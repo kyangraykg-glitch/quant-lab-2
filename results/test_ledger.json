@@ -1,0 +1,15 @@
+{
+ "runs": [
+  {
+   "spec": "E4 long, exit A",
+   "spec_sha256": "b8217e7764269c1c791aca62a993ed9f0d4345d2d12183924bb462ed7bd9eb7c",
+   "rules_md_sha256": "4ceab61ba2722d3025b25b581ab448610c54aa8315c2a2efcec71451416e218e",
+   "detector_sha256": "54edb947d9e20f64f668d85de16565bed7ae0170ca539bcf5ab90d7a38b73d30",
+   "started_utc": "2026-12-07T17:16:51.163802+00:00",
+   "status": "completed",
+   "finished_utc": "2026-12-07T17:17:29.779346+00:00",
+   "trades": 24,
+   "label": "inconclusive on sample size"
+  }
+ ]
+}

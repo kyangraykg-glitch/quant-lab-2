@@ -166,6 +166,8 @@ The journal module can be built at any stage; it touches no market data.
 - [x] Owner declined TEST (2026-12-07). TEST stays locked and unspent. The lab closes with the
   TRAIN labels in the Verdict section at the top of `docs/lab2_findings.md`. The example-trade check was skipped by the
   owner.
+- [x] Owner approved one TEST run of E4 long with exit A (2026-12-07, section 18). Run once:
+  24 trades, inconclusive on sample size. No rule, parameter or exit changed after it.
 
 ## 15. Revision 3: detector-review clarifications (rules v1.2)
 Set by the owner on 2026-12-07 after reviewing 12 detector charts and the signal counts.

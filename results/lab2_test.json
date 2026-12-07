@@ -1,0 +1,233 @@
+{
+ "note": "Single TEST run of the frozen spec (plan section 18). TEST 2020-12-05 to 2026-12-04; TRAIN minutes used as warm-up only. Nothing was tuned. TEST is about as short as TRAIN: it can support or weaken the lead, it cannot prove an edge.",
+ "spec": {
+  "name": "E4 long, exit A",
+  "config": "E4",
+  "entry_variant": "E4",
+  "exit_variant": "A",
+  "direction": "long",
+  "symbols": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "DIA"
+  ],
+  "cost_per_side": 0.01
+ },
+ "hashes": {
+  "rules_md": "4ceab61ba2722d3025b25b581ab448610c54aa8315c2a2efcec71451416e218e",
+  "detector": "54edb947d9e20f64f668d85de16565bed7ae0170ca539bcf5ab90d7a38b73d30",
+  "spec_sha256": "b8217e7764269c1c791aca62a993ed9f0d4345d2d12183924bb462ed7bd9eb7c"
+ },
+ "test": {
+  "trades": 24,
+  "clusters": 20,
+  "episodes": 20,
+  "wins": 7,
+  "win_rate": 0.2916666666666667,
+  "win_rate_ci95_exact": [
+   0.12615208852369136,
+   0.5109478138578332
+  ],
+  "mean_net_r": 0.04694137859169115,
+  "mean_gross_r": 0.07465032358802075,
+  "median_net_r": -1.016297739263257,
+  "total_net_r": 1.1265930862005877,
+  "sd_net_r": 1.9004091089168724,
+  "avg_win_r": 2.7269058125083947,
+  "avg_loss_r": -1.0565733883151867,
+  "profit_factor": 1.0627217969656473,
+  "max_drawdown_r": -7.107727686735919,
+  "longest_losing_streak": 7,
+  "avg_hold_hours": 15.13263888888889,
+  "mean_mfe_r": 1.4088906573826343,
+  "mean_mae_r": 0.854768953010038,
+  "mean_giveback_r": 1.3342403337946136,
+  "exit_reasons": {
+   "stop": 17,
+   "target": 7
+  },
+  "per_symbol": {
+   "DIA": {
+    "trades": 8,
+    "mean_net_r": -1.0191872867942806
+   },
+   "IWM": {
+    "trades": 5,
+    "mean_net_r": -0.4484161473968863
+   },
+   "QQQ": {
+    "trades": 5,
+    "mean_net_r": 1.4578083966337831
+   },
+   "SPY": {
+    "trades": 6,
+    "mean_net_r": 0.705521689061725
+   }
+  },
+  "by_year": {
+   "2020": {
+    "trades": 2,
+    "mean_net_r": 0.5010514542992931,
+    "mean_excess_r": 0.22196381602287418
+   },
+   "2021": {
+    "trades": 5,
+    "mean_net_r": 0.13087537489894566,
+    "mean_excess_r": 0.296750830051539
+   },
+   "2023": {
+    "trades": 1,
+    "mean_net_r": -1.021707172577708,
+    "mean_excess_r": -1.0426890920041656
+   },
+   "2024": {
+    "trades": 7,
+    "mean_net_r": -0.5239579404665707,
+    "mean_excess_r": -0.6372579883742705
+   },
+   "2025": {
+    "trades": 5,
+    "mean_net_r": -0.09801662147988552,
+    "mean_excess_r": -0.04944916015590746
+   },
+   "2026": {
+    "trades": 4,
+    "mean_net_r": 1.162402291587601,
+    "mean_excess_r": 1.1840706281352906
+   }
+  },
+  "random_mean_net_r": 0.008890400114982483,
+  "mean_excess_r": 0.038050978476708706,
+  "trades_without_random_match": 0,
+  "mean_net_r_ci95": [
+   -0.6155709073162184,
+   0.8434236228774088
+  ],
+  "mde_r_trades": 0.9306406574125728,
+  "mde_r_clusters": 1.019465761992607,
+  "mean_excess_r_ci95": [
+   -0.62643601013769,
+   0.8688802468002388
+  ],
+  "excess_p_one_sided_information_only": 0.4323,
+  "label": "inconclusive on sample size",
+  "percentile_vs_random_draw_sets": 58.4
+ },
+ "secondary_pooled_train_plus_test_information_only": {
+  "trades": 54,
+  "clusters": 46,
+  "episodes": 50,
+  "wins": 17,
+  "win_rate": 0.3148148148148148,
+  "win_rate_ci95_exact": [
+   0.19523941100319153,
+   0.4555239948728429
+  ],
+  "mean_net_r": 0.0605905778796859,
+  "mean_gross_r": 0.10896788207019485,
+  "median_net_r": -1.0196992141495795,
+  "total_net_r": 3.2718912055030387,
+  "sd_net_r": 1.7964093306693556,
+  "avg_win_r": 2.5117746292389462,
+  "avg_loss_r": -1.0656291213934876,
+  "profit_factor": 1.082983366600367,
+  "max_drawdown_r": -7.698319371536437,
+  "longest_losing_streak": 7,
+  "avg_hold_hours": 14.128703703703703,
+  "mean_mfe_r": 1.1975004762891444,
+  "mean_mae_r": 0.8276286349251575,
+  "mean_giveback_r": 1.0885325942189494,
+  "exit_reasons": {
+   "stop": 37,
+   "target": 16,
+   "time": 1
+  },
+  "per_symbol": {
+   "DIA": {
+    "trades": 18,
+    "mean_net_r": -0.21066516732367357
+   },
+   "IWM": {
+    "trades": 9,
+    "mean_net_r": -0.12487494194089936
+   },
+   "QQQ": {
+    "trades": 16,
+    "mean_net_r": 0.0916534256982055
+   },
+   "SPY": {
+    "trades": 11,
+    "mean_net_r": 0.611025807602361
+   }
+  },
+  "by_year": {
+   "2016": {
+    "trades": 4,
+    "mean_net_r": -1.0942246766841452,
+    "mean_excess_r": -0.8841239521940039
+   },
+   "2017": {
+    "trades": 8,
+    "mean_net_r": -0.14083590228110682,
+    "mean_excess_r": -0.2668387796697097
+   },
+   "2018": {
+    "trades": 8,
+    "mean_net_r": 0.5345025296101639,
+    "mean_excess_r": 0.35901217076517844
+   },
+   "2019": {
+    "trades": 5,
+    "mean_net_r": 1.2025912880581775,
+    "mean_excess_r": 1.2175513807128804
+   },
+   "2020": {
+    "trades": 7,
+    "mean_net_r": -0.23399853204081772,
+    "mean_excess_r": -0.2957028565929488
+   },
+   "2021": {
+    "trades": 5,
+    "mean_net_r": 0.13087537489894566,
+    "mean_excess_r": 0.296750830051539
+   },
+   "2023": {
+    "trades": 1,
+    "mean_net_r": -1.021707172577708,
+    "mean_excess_r": -1.0426890920041656
+   },
+   "2024": {
+    "trades": 7,
+    "mean_net_r": -0.5239579404665707,
+    "mean_excess_r": -0.6372579883742705
+   },
+   "2025": {
+    "trades": 5,
+    "mean_net_r": -0.09801662147988552,
+    "mean_excess_r": -0.04944916015590746
+   },
+   "2026": {
+    "trades": 4,
+    "mean_net_r": 1.162402291587601,
+    "mean_excess_r": 1.1840706281352906
+   }
+  },
+  "random_mean_net_r": 0.029330872716783068,
+  "mean_excess_r": 0.03125970516290291,
+  "trades_without_random_match": 0,
+  "mean_net_r_ci95": [
+   -0.3983394015325844,
+   0.586855810755829
+  ],
+  "mde_r_trades": 0.6258460929043903,
+  "mde_r_clusters": 0.6780871421522153,
+  "mean_excess_r_ci95": [
+   -0.422798930349135,
+   0.5576389654694577
+  ],
+  "excess_p_one_sided_information_only": 0.4344
+ },
+ "running_test_count": "456 TRAIN tests plus this 1 TEST run",
+ "runtime_s": 40
+}
