@@ -31,13 +31,18 @@ def load(path: str | Path) -> pd.DataFrame:
     missing = [c for c in REQUIRED if c not in df.columns]
     if missing:
         raise ValueError(f"missing columns: {missing}")
-    rows = []
+    rows, incomplete = [], []
     for i, r in df.iterrows():
         n = i + 2  # line number in the file
+        need = ["entry", "stop", "actual_exit", "confidence_1to5"] + YESNO
+        gaps = [c for c in need if not str(r[c]).strip()]
+        if gaps:  # kept out of every number, listed in the report instead
+            incomplete.append({"line": n, "date": r["date"], "symbol": r["symbol"], "missing": ", ".join(gaps)})
+            continue
         d = r["direction"].strip().lower()
         if d not in ("long", "short"):
             raise ValueError(f"row {n}: direction must be long or short")
-        entry, stop, target, ex = (float(r[c]) for c in ("entry", "stop", "target", "actual_exit"))
+        entry, stop, ex = (float(r[c]) for c in ("entry", "stop", "actual_exit"))
         sg = 1.0 if d == "long" else -1.0
         risk = sg * (entry - stop)
         if risk <= 0:
@@ -46,13 +51,14 @@ def load(path: str | Path) -> pd.DataFrame:
         if not 1 <= conf <= 5:
             raise ValueError(f"row {n}: confidence_1to5 must be 1 to 5")
         rec = {"date": pd.Timestamp(r["date"]), "symbol": r["symbol"].strip().upper(), "direction": d,
-               "r": sg * (ex - entry) / risk, "planned_r": sg * (target - entry) / risk,
-               "confidence": conf, "reason": r["reason"]}
+               "r": sg * (ex - entry) / risk, "confidence": conf, "reason": r["reason"]}
         for c in YESNO:
             rec[c] = _yn(r[c], c, n)
         rec["checklist_score"] = sum(rec[c] for c in CHECKS)
         rows.append(rec)
-    return pd.DataFrame(rows)
+    out = pd.DataFrame(rows)
+    out.attrs["incomplete"] = incomplete
+    return out
 
 
 def table(df: pd.DataFrame, col: str, order=None) -> pd.DataFrame:
@@ -78,8 +84,15 @@ def md(t: pd.DataFrame) -> str:
 def report(df: pd.DataFrame) -> str:
     n = len(df)
     lines = ["# Trade journal report (descriptive only, no significance tests)", ""]
+    inc = df.attrs.get("incomplete", [])
+    tail = []
+    if inc:
+        lines.append(f"Incomplete rows left out of every number below: {len(inc)} (listed at the end).")
+        lines.append("")
+        tail = ["", "## Incomplete rows (fill these in to include them)", "",
+                md(pd.DataFrame(inc).set_index("line"))]
     if n == 0:
-        return "\n".join(lines + ["No trades yet."])
+        return "\n".join(lines + ["No complete trades yet."] + tail) + "\n"
     wins = (df.r > 0).sum()
     lines += [f"Trades: {n}. Win rate: {100 * wins / n:.1f}%. Expectancy: {df.r.mean():+.2f}R per trade. "
               f"Total: {df.r.sum():+.2f}R. Average win {df.r[df.r > 0].mean():+.2f}R, "
@@ -105,7 +118,7 @@ def report(df: pd.DataFrame) -> str:
     item = pd.DataFrame({c: {"yes_trades": int(df[c].sum()), "avg_r_yes": df.r[df[c]].mean(),
                              "no_trades": int((~df[c]).sum()), "avg_r_no": df.r[~df[c]].mean()} for c in CHECKS}).T.round(2)
     lines += ["", "## Each checklist item: trades and average R when yes vs no", "", md(item.rename_axis("item"))]
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines + tail) + "\n"
 
 
 def main() -> None:

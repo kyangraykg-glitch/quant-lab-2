@@ -1,0 +1,5 @@
+date,symbol,direction,entry,stop,target,planned_exit,actual_exit,reason,rule_followed,exit_rule_followed,confidence_1to5,chk_1h_uptrend,chk_4h_uptrend,chk_key_level,chk_dip_above_hl,chk_reclaim_close,chk_1r_room,chk_stop_before_entry,chk_exit_plan_written
+2026-04-24,QQQ,long,652.5,649,657,657,659,logged after the fact; stop 649 was a mental level not an order; target 657 was an alert; held past target on engulfing candles,yes,no,,yes,yes,yes,yes,yes,yes,no,yes
+2026-04-16,SPY,long,701.5,,704,704,709,logged after the fact; alert at 704 not an order; entered at close above 701.5; swing held overnight; sold at gap-up open,,no,,,,yes,,yes,,no,yes
+2026-04-20,QQQ,long,645.5,,648,648,,logged after the fact; 648 was an alert not a fill; trend line bounce; entered on break of 645.50; exit price still needed,,,,,,yes,,yes,,no,yes
+2026-05-13,SPY,long,740.5,,,,740.5,logged after the fact; no stop and no TP; held to May 15; had +40% on the option and gave it back; underlying peaked near 749 so best open gain about 8.9 points; exit about 740.5,,no,,,,,,,,no,no

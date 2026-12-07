@@ -49,4 +49,15 @@ def test_validation(tmp_path):
 
 
 def test_empty_template_reports_no_trades():
-    assert "No trades yet" in jr.report(jr.load(ROOT / "journal" / "trades_template.csv"))
+    assert "No complete trades yet" in jr.report(jr.load(ROOT / "journal" / "trades_template.csv"))
+
+
+def test_incomplete_rows_listed_not_counted(tmp_path):
+    p = write(tmp_path, [
+        row("long", 100, 99, 102, 102, "yes", "yes", 4, ["yes"] * 8),
+        row("long", 100, "", "", 101, "", "no", "", [""] * 8),
+    ])
+    df = jr.load(p)
+    assert len(df) == 1 and df.attrs["incomplete"][0]["line"] == 3
+    text = jr.report(df)
+    assert "Incomplete rows left out of every number below: 1" in text and "stop" in text

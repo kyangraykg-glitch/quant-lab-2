@@ -7,6 +7,10 @@ you want your trades in the repo). Then run:
 python journal/report.py journal/trades.csv
 ```
 
+A row missing a stop, an exit, a confidence score or any yes/no answer is left out of every
+number and listed at the end of the report with what is missing. R needs a stop, so a trade
+with no stop cannot be scored.
+
 The report is descriptive only: counts, win rate and average R. It runs no significance tests
 and proves nothing; with few trades, every split is noise-prone, and the report says how many
 trades each number rests on.
