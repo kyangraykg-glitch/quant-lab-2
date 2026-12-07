@@ -1,6 +1,8 @@
 # Lab 4 rules: Setups B and C, frozen, on new instruments
 
-Status: **v1.0, approved by the owner** (2026-12-07), Q1 to Q6 as proposed. Nothing has been run for Lab 4: no new data downloaded, no
+Status: **v1.1** (2026-12-07). v1.0 was approved by the owner with Q1 to Q6 as proposed. v1.1
+(owner, plan revision 2): the TRAIN window becomes 2016-01-04 to 2024-12-31 and the locked holdout
+2025-01-01 to 2026-12-04 (sections 3 and 6). **No setup, trigger, exit or tag rule changed.** Nothing has been run for Lab 4: no new data downloaded, no
 code written, no detector run on the new symbols. Items marked **[Q#]** are gaps in the owner's
 description. Each has a proposed default, chosen before any Lab 4 data was seen. The owner
 confirms or changes them before approval; they never change after results. Every Lab 4 number
@@ -40,7 +42,8 @@ as B. Shorts are the mirror and are descriptive only.
   run.
 - **Benchmark, bootstrap and labels**: Lab 3b's (matched random entries on the trigger's own bar
   size, week-block bootstrap, labels, cost-fragile flag), with Lab 4's seeds.
-- **TEST lock and ledger**: `lab2/safety.py`, `results/test_ledger.json`, unchanged.
+- **Holdout lock and ledger**: Lab 2's lock code (`lab2/safety.py`) and ledger
+  (`results/test_ledger.json`), with Lab 4's own window and frozen-spec files (section 3).
 
 ## 3. Instruments and data
 | Group | Symbols | Status |
@@ -49,11 +52,17 @@ as B. Shorts are the mirror and are descriptive only.
 | Old (secondary) | SPY, QQQ, IWM, DIA | analyzed in Labs 2, 3 and 3b |
 
 - SPX is skipped: index data is not on the free Alpaca feed, and SPY already tracks it.
-- Alpaca SIP 1-minute bars, adjustment `all` (splits and dividends), regular session only, TRAIN
-  2016-01-04 to 2020-12-04, as Lab 2. No new data source, no sign-up.
-- **PLTR** listed on 2020-09-30, so TRAIN holds about 47 of its sessions, part of them used up by
-  the warm-up of ATR, pivots and the 1h trend. It will contribute almost no TRAIN trades. It stays
-  in the primary line regardless of its count (no symbol is added or dropped after any result).
+- Alpaca SIP 1-minute bars, adjustment `all` (splits and dividends), regular session only, as
+  Lab 2. No new data source, no sign-up.
+- **Windows (v1.1, plan revision 2)**: **TRAIN 2016-01-04 to 2024-12-31** for all nine symbols.
+  **Holdout 2025-01-01 to 2026-12-04, locked**: the loader refuses any request that ends after the
+  close of 2024-12-31 unless the unlock flag is set, Lab 4's own frozen spec
+  (`results/lab4_frozen_spec.yaml`) matches its hash, and the ledger has no run for that spec.
+  Periods, lock files and a separate cache folder sit in `config/lab4.yaml` block `lab4` (hashed).
+  `config/lab2.yaml` is not edited, so Labs 2 to 3b keep their own window.
+- **PLTR** listed on 2020-09-30, so TRAIN holds its sessions from then to 2024-12-31 (about four
+  years), less the warm-up of ATR, pivots and the 1h trend. It stays in the primary line
+  regardless of its count (no symbol is added or dropped after any result).
 - **Coverage per session** is reported for every symbol: sessions present, minutes present
   against the calendar's expected minutes, sessions below the Lab 2 coverage flag (half the
   expected minutes), and the first and last session. Single stocks can halt; halted minutes
@@ -75,8 +84,10 @@ Default: costs are charged **per real share at the time of the trade**:
 - Cost per adjusted share per side = c / F(d of the fill), where c is 1 cent (base case) or 2
   cents (sensitivity). Net R = (exit - entry - entry cost - exit cost) / 1R, all in adjusted
   prices.
-- For SPY, QQQ, IWM, DIA, GLD and PLTR, F = 1 throughout TRAIN (no splits), so their costs are
-  exactly Labs 3 and 3b's. The old four reproduce Lab 3 and Lab 3b trade by trade (section 6).
+- Splits inside TRAIN 2016 to 2024 (to be confirmed from the data at stage 2): AAPL 4:1
+  (2020-08-31); TSLA 5:1 (2020-08-31) and 3:1 (2022-08-25); NVDA 4:1 (2021-07-20) and 10:1
+  (2024-06-10). For SPY, QQQ, IWM, DIA, GLD and PLTR, F = 1 if no split is found, so their costs
+  are exactly Labs 3 and 3b's. The old four reproduce Lab 3 and Lab 3b trade by trade (section 6).
 - F enters **only the cost**. The detectors, skip rules (raw next open before costs), stops,
   targets and exits never use it. Dividends are left in the adjustment as before (a small scale
   change, no effect on R before costs).
@@ -106,14 +117,16 @@ time, exit reason), plus:
   - News and events stay information only.
 
 ## 6. Regression check (before any new result counts)
-On SPY, QQQ, IWM and DIA, the Lab 4 pipeline at 1 cent, exit A, must reproduce Lab 3's 15m trade
-list and Lab 3b's 5m trade list exactly (same signals, entries, stops, targets, exits and net R;
+On SPY, QQQ, IWM and DIA, **over Lab 3's own window 2016-01-04 to 2020-12-04** (v1.1: kept on
+that window), the Lab 4 pipeline at 1 cent, exit A, must reproduce Lab 3's 15m trade list and Lab 3b's 5m trade list exactly (same signals, entries, stops, targets, exits and net R;
 `results/lab3_trades_train.csv`, `results/lab3b_trades_train.csv`). A mismatch stops the lab
 before any new-symbol performance number.
 
 ## 7. Single values (no grids)
 | Name | Value |
 | --- | --- |
+| TRAIN | 2016-01-04 to 2024-12-31 (v1.1) |
+| Holdout, locked | 2025-01-01 to 2026-12-04 (v1.1) |
 | Primary symbols | TSLA, GLD, PLTR, AAPL, NVDA |
 | Secondary symbols | SPY, QQQ, IWM, DIA |
 | Triggers | 15m (rules v1.2), 5m (Lab 3b v1.1) |
@@ -137,3 +150,4 @@ before any new-symbol performance number.
 | Version | Date | Change | Performance numbers seen? |
 | --- | --- | --- | --- |
 | v1.0 | 2026-12-07 | First draft with Q1 to Q6; approved by the owner with all defaults | No. No Lab 4 data downloaded, no code run. Lab 3 and 3b TRAIN results on the old four had been seen |
+| v1.1 | 2026-12-07 | Owner (plan revision 2): TRAIN 2016-01-04 to 2024-12-31, holdout 2025-01-01 to 2026-12-04 locked; regression stays on 2016-01-04 to 2020-12-04. No setup, trigger, exit or tag rule changed | No. Stage 2 under v1.0 (2016 to 2020 window) had run to the end of its detector counts and 24 charts when the owner's revision arrived; no exit was simulated and no performance number computed. Those outputs were discarded uncommitted; the owner had not seen them |

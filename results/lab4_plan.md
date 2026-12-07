@@ -1,8 +1,9 @@
 # Lab 4 pre-registered test plan
 
-Revision 1, approved by the owner 2026-12-07. Written before any Lab 4 data was downloaded or any Lab 4 code
-was run. Once approved, results never change these criteria. The mechanical rules are in
-`docs/rules_lab4.md` (v1.0), hashed with `config/lab4.yaml` block `lab4` and this plan in
+Revision 2, 2026-12-07 (owner): TRAIN 2016-01-04 to 2024-12-31, holdout 2025-01-01 to 2026-12-04
+locked (section 14). Revision 1 was approved by the owner on 2026-12-07; it was written before any
+Lab 4 data was downloaded or any Lab 4 code was run. Once approved, results never change these criteria. The mechanical rules are in
+`docs/rules_lab4.md` (v1.1), hashed with `config/lab4.yaml` block `lab4` and this plan in
 `results/rules_lab4.sha256`. Setups B and C stay on rules v1.2 (`results/rules_lab3.sha256`) and
 the 5m trigger on Lab 3b v1.1 (`results/rules_lab3b.sha256`); both are checked by code before
 every run.
@@ -11,31 +12,44 @@ every run.
 Do Setups B and C, long, with the rules frozen exactly as in Lab 3 (15m trigger) and Lab 3b (5m
 trigger), exit A, earn more per trade than matched random entries with the same stops, targets,
 time stop and costs, **on TSLA, GLD, PLTR, AAPL and NVDA**, instruments the rules were never
-examined on, on TRAIN? "No edge found on TRAIN" and "inconclusive on sample size" are acceptable
+examined on, on TRAIN (2016-01-04 to 2024-12-31)? "No edge found on TRAIN" and "inconclusive on sample size" are acceptable
 answers. No rule is loosened or tuned. No options, no paper trading, no live trading, no
 purchases or sign-ups.
 
 Why: Labs 2, 3 and 3b found no detectable edge on SPY, QQQ, IWM and DIA, with samples that could
-only detect effects of about 0.3 to 0.9R per trade. New instruments add trades and, more
+only detect effects of about 0.3 to 0.9R per trade (2016 to 2020 only). New instruments add trades and, more
 importantly, a test the rules were not shaped on.
 
 ## 2. Data split and limitations (disclosed before any run)
-- TRAIN = 2016-01-04 to 2020-12-04: all work in this plan.
-- TEST = 2020-12-05 to 2026-12-04: locked behind the existing loader lock and ledger
-  (`lab2/safety.py`, `results/test_ledger.json`), unchanged.
-- **Limitation 1, TEST already used once.** Lab 2 ran TEST once, for Setup A (E4 long, exit A,
-  SPY, QQQ, IWM, DIA): 24 trades, "inconclusive on sample size". Labs 3 and 3b did not use TEST.
-- **Limitation 2, ideas drawn from TEST.** The owner's own trades of April and May 2026, inside
-  TEST, inspired Setups B and C. Those trades may have been on the new symbols (they are on the
-  owner's watchlist). "Never examined" means never examined by any lab on TRAIN; it does not mean
-  the owner never looked at these charts. A TEST result would be weaker evidence than a clean
-  holdout and will be reported with this caveat.
+- **TRAIN = 2016-01-04 to 2024-12-31** (revision 2): all work in this plan.
+- **Holdout ("TEST" in the code) = 2025-01-01 to 2026-12-04, locked.** Lab 2's lock code
+  (`lab2/safety.py`) with Lab 4's window and its own frozen-spec files (`config/lab4.yaml` block
+  `lab4`, hashed): any request ending after the close of 2024-12-31 is refused unless the unlock
+  flag is set, `results/lab4_frozen_spec.yaml` matches its hash and the ledger
+  (`results/test_ledger.json`, which records the new windows) has no run for that spec.
+- **Disclosure 1, Lab 2 used the old TEST period once.** Lab 2 ran 2020-12-05 to 2026-12-04 once,
+  for **Setup A only** (E4 long, exit A, SPY, QQQ, IWM, DIA): 24 trades, "inconclusive on sample
+  size". Of that period, 2020-12-05 to 2024-12-31 is now Lab 4 TRAIN, and 2025-01-01 to 2026-12-04
+  is the holdout. So the holdout's price data on the old four was seen once, through Setup A. The
+  new symbols' data after 2020-12-04 had never been loaded by any lab.
+- **Disclosure 2, no B or C detector had seen data after 2020-12-04** before this revision. Labs 3
+  and 3b ran on 2016-01-04 to 2020-12-04 only, and Lab 4 stage 2 under revision 1 used that window
+  too (its outputs were discarded, section 14).
+- **Disclosure 3, ideas drawn from the holdout.** The owner's own trades of April and May 2026
+  inspired Setups B and C, and they **fall inside the holdout**. They may have been on the new
+  symbols (they are on the owner's watchlist). "Never examined" means never examined by any lab;
+  it does not mean the owner never looked at these charts. A holdout result would be weaker
+  evidence than a clean holdout and will be reported with this caveat.
+- **Disclosure 4, the old TEST years are now TRAIN.** Moving 2020-12-05 to 2024-12-31 into TRAIN is
+  the owner's decision, made after Labs 2 to 3b closed with no edge and before any B or C detector
+  ran on those years. The holdout is shorter (about 23 months, about 485 sessions) and can detect
+  only large effects; see section 7.
 - **Limitation 3, the instruments were chosen by the owner**, not at random. NVDA, TSLA and AAPL
   rose very strongly in 2016 to 2020. Long-only trend rules will look good on such symbols in
   absolute terms; that is why the primary statistic is the excess over random long entries
   matched on symbol, year, hour and the 1h trend, which take the same drift.
-- **Limitation 4, PLTR** has about 47 TRAIN sessions (listed 2020-09-30) and will contribute
-  almost nothing until TEST.
+- **Limitation 4, PLTR** listed on 2020-09-30, so it has about four years of TRAIN (revision 2),
+  against about nine for the others.
 - **Limitation 5, the two triggers are not independent.** The 15m and 5m lines share most of
   their setup episodes, so 6 tests are really about 3 questions asked twice. Holm treats them as
   6, which is conservative.
@@ -128,35 +142,44 @@ one-sided) and 2.49 at the loosest (alpha 0.05). Before clustering:
 | 250 | 0.27 / 0.20 | 0.31 / 0.24 | 0.37 / 0.28 |
 | 350 | 0.22 / 0.17 | 0.26 / 0.20 | 0.31 / 0.24 |
 
-**Plain expectation, stated before any count:** with PLTR nearly empty, the primary line has
-about four symbols' worth of TRAIN, about the same as Lab 3b's four ETFs. If single stocks fire at
-the ETFs' rate, expect roughly 140 (15m) to 180 (5m) B+C long trades on the new symbols, and an
-MDE of about 0.3 to 0.5R per trade. The leads so far were +0.02 to +0.10R over random. **Lab 4
-on TRAIN can therefore detect only an effect several times larger than anything seen so far.**
+**Plain expectation (revision 2, stated before any count on the new window):** TRAIN is now
+about 9 years for four new symbols and about 4 for PLTR, about 40 symbol-years against Lab 3b's
+about 20 (four ETFs over 4.9 years). If single stocks fire at the ETFs' rate (Lab 3: about 7 B+C
+long trades per symbol-year at 15m; Lab 3b: about 9 at 5m), expect roughly 280 (15m) to 380 (5m)
+B+C long trades on the new symbols, and an MDE of about 0.2 to 0.3R per trade. The leads so far
+were +0.02 to +0.10R over random. **Lab 4 on TRAIN can still detect only an effect two to three
+times larger than anything seen so far.**
 Its main value is the out-of-sample direction check: does the sign of the excess hold on symbols
 the rules never saw. Stage 2 prints the MDE at the real counts (trades and clusters) with the
 measured SD; stage 3 prints it from the new trades' SD.
 
 **Pass bar for any TRAIN label: at least 30 trades per configuration.**
 
-## 8. TEST (at most one run, only with the owner's written approval)
+## 8. Holdout (at most one run, only with the owner's written approval)
+"TEST" below means the locked holdout, 2025-01-01 to 2026-12-04 (revision 2).
 - TEST stays locked. At most **one** TEST run in Lab 4, on **one** frozen specification (setup,
-  trigger, exit A, cost case, long, symbols = the five new instruments), written to its own
-  frozen-spec file and hashed **before** any TEST bar is loaded, and only after the owner
+  trigger, exit A, cost case, long, symbols = the five new instruments), written to
+  `results/lab4_frozen_spec.yaml` and hashed in `results/lab4_frozen_spec.sha256` **before** any
+  holdout bar is loaded, and only after the owner
   approves it in writing. The ledger records the run and refuses a second one.
 - The specification is chosen **before the owner sees any TEST result**, from TRAIN results
   only. Proposal rule (default, owner may change it before stage 3): among the primary
   exploratory leads that are not cost-fragile, the one with the most clusters; ties go to the
   15m trigger. With no eligible lead there is no TEST run. The owner may decline TEST in any case.
-- Disclosed with any TEST result: TEST was used once before (Lab 2, Setup A); the owner's April
-  and May 2026 trades inside TEST inspired Setups B and C (plan section 2).
+- Disclosed with any TEST result: Lab 2 used 2020-12-05 to 2026-12-04 once, for Setup A only; no
+  B or C detector had loaded data after 2020-12-04 before revision 2; the owner's April and May 2026
+  trades inspired Setups B and C and fall inside the holdout (section 2).
+- Power: about 485 holdout sessions. At the TRAIN trade rate, a single configuration would have
+  very roughly 60 to 90 holdout trades on the new symbols, so the holdout could detect only an
+  effect of about 0.4 to 0.6R per trade. Stage 3 prints this from the real TRAIN rate.
 
 ## 9. Checks that must pass before any result counts
 1. **Rules hashes**: Lab 3 v1.2, Lab 3b v1.1 and Lab 4 (this plan, the rules, the config block)
    checked by code before every run; any mismatch refuses the run.
 2. **Data coverage** per symbol and session (rules section 3), split factors and the splits found
    (rules section 4).
-3. **Regression** on the old four against Lab 3 and Lab 3b trade lists (rules section 6).
+3. **Regression** on the old four against Lab 3 and Lab 3b trade lists, on their own window
+   2016-01-04 to 2020-12-04 (rules section 6).
 4. **Causality** on the new symbols' TRAIN data: 25 random cut times per new symbol at arbitrary
    minutes (seed in config), both triggers; every bar, level, armed state, signal, stop, target,
    entry and the earnings-gap tag before the cut must be identical after truncation.
@@ -183,14 +206,14 @@ at 1 percent risk per trade. Low-sample warning under 100 trades.
 The owner takes 2 to 3 trades a week. Lab 3 (15m) gave about 1.2 A+B+C trades a week on the old
 four. Stage 2 reports signals and tradable trades for B, C and B+C, long and short, both
 triggers, per symbol and per year, with attrition (armed, triggered, skipped and why, blocked by
-an open trade), and the **weekly rate across all nine symbols** against the owner's 2 to 3 (PLTR
+an open trade), and the **weekly rate across all nine symbols** over TRAIN 2016 to 2024 against the owner's 2 to 3 (PLTR
 counted over its own weeks). A low or high rate is a finding about the rules, not a reason to
 change them.
 
 ## 12. Stages (each committed, tests run, then a stop)
 1. `docs/rules_lab4.md`, this plan, `config/lab4.yaml`, hashes. **Stop for approval.**
-2. Download TRAIN minutes for the five new symbols (and the old four again, Q5) and daily bars
-   raw and split-adjusted for the split factors; run both detectors on all nine. Report coverage,
+2. Download TRAIN minutes 2016-01-04 to 2024-12-31 for all nine symbols (PLTR from its listing)
+   and daily bars raw and split-adjusted for the split factors; run both detectors on all nine. Report coverage,
    split factors, counts per setup, trigger, symbol and direction, weekly rate against the owner,
    regression, causality and random-walk checks, MDE at the real counts, and 12 charts per setup
    on the new symbols. **Stop before any performance number.**
@@ -204,4 +227,21 @@ change them.
 - [x] Owner approved this plan (6 primary tests on the new instruments, Holm over 6, running
   total 480) and stage 2 on TRAIN only (2026-12-07): charts 12 per setup, new symbols only, 6 per
   trigger. Stop before any performance number.
+- [x] Owner revision 2 (2026-12-07): TRAIN 2016-01-04 to 2024-12-31, holdout 2025-01-01 to
+  2026-12-04 locked, regression on 2016-01-04 to 2020-12-04, disclosures in section 2; rules stay
+  frozen; re-hash, commit, then stage 2 on the new TRAIN window. Stop before any performance number.
 - [ ] TEST proposal rule and disclosures (section 8): to confirm before any TEST decision.
+
+## 14. Revision 2 (owner, 2026-12-07)
+1. TRAIN becomes 2016-01-04 to 2024-12-31 for all nine symbols (PLTR from its listing); the locked
+   holdout becomes 2025-01-01 to 2026-12-04. The lock refuses any request after the close of
+   2024-12-31 without the unlock flag and Lab 4's own frozen spec; the ledger records the windows.
+2. The old-four regression check stays on 2016-01-04 to 2020-12-04 against Lab 3 and Lab 3b.
+3. Rules for Setups B and C, both triggers, exit A, tags, costs, the 6 primary tests, Holm over 6,
+   the running total of 480, labels and the closure rule are unchanged. Rules file v1.1 changes
+   only the windows.
+4. State at the time of the revision: stage 2 under revision 1 (2016 to 2020 window) had finished
+   its detector counts and 24 charts, and its causality, random-walk and regression checks were
+   still running. They were stopped. No exit was simulated and no performance number computed.
+   Its outputs were discarded uncommitted and not reported; the owner had not seen them. The code
+   is reused unchanged except for the window settings.

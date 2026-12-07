@@ -2,12 +2,26 @@
 # Rules: docs/rules_lab4.md (v1.0, approved). Plan: results/lab4_plan.md (revision 1, approved).
 # Setups B and C: rules v1.2 frozen (config/lab3.yaml block `setups`, results/rules_lab3.sha256).
 # 5m trigger: Lab 3b v1.1 frozen (config/lab3b.yaml block `trigger5m`, results/rules_lab3b.sha256).
-# Data, sessions, bars, periods, TEST lock: config/lab2.yaml.
+# Data source, sessions and bars: config/lab2.yaml. Periods, the holdout lock and the cache folder:
+# block lab4 below (plan revision 2), which the Lab 4 loader puts in place of config/lab2.yaml's.
 
 base_config_15m: config/lab3.yaml
 base_config_5m: config/lab3b.yaml
 
 lab4:                                 # hashed in results/rules_lab4.sha256
+  periods:                            # plan revision 2 (owner, 2026-12-07)
+    train_start: "2016-01-04"
+    train_end: "2024-12-31"           # last TRAIN session (inclusive)
+    test_start: "2025-01-01"          # locked holdout
+    test_end: "2026-12-04"
+  test_lock:                          # Lab 4's own frozen spec; the ledger is shared with Lab 2
+    frozen_spec: results/lab4_frozen_spec.yaml
+    frozen_hash: results/lab4_frozen_spec.sha256
+    ledger: results/test_ledger.json
+  cache_dir: data/cache/lab4          # a separate cache: Lab 2's 2020 files stop at 2020-12-04
+  regression_window:                  # old-four regression against Labs 3 and 3b (rules section 6)
+    train_start: "2016-01-04"
+    train_end: "2020-12-04"
   symbols_new: ["TSLA", "GLD", "PLTR", "AAPL", "NVDA"]   # primary line
   symbols_old: ["SPY", "QQQ", "IWM", "DIA"]              # secondary lines
   etf: ["GLD", "SPY", "QQQ", "IWM", "DIA"]

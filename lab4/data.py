@@ -44,8 +44,8 @@ def load_minutes(cfg: Config, symbol: str) -> pd.DataFrame:
 
 
 def load_daily(cfg: Config, symbol: str, adjustment: str) -> pd.DataFrame:
-    """Alpaca daily bars over TRAIN with the given adjustment ('raw' or 'split'), cached."""
-    path = ROOT / cfg["project.cache_dir"] / f"{symbol}_{cfg['alpaca.feed']}_{adjustment}_1d_train.parquet"
+    """Alpaca daily bars over the TRAIN window of cfg with the given adjustment ('raw' or 'split'), cached."""
+    path = ROOT / cfg["project.cache_dir"] / f"{symbol}_{cfg['alpaca.feed']}_{adjustment}_1d_to_{cfg['periods.train_end']}.parquet"
     if path.exists():
         return pd.read_parquet(path)
     from alpaca.data.enums import Adjustment, DataFeed
