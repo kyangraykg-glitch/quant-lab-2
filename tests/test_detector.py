@@ -97,7 +97,7 @@ def test_cut_right_after_a_signal_bar():
     m, sess = _data(3)
     c = cfg()
     full = build_all(m, sess, c)
-    p = detector.Params.from_cfg(c, "E2")
+    p = detector.Params.from_cfg(c, "ABL")
     fr = run_on(full, p, "long", "SYN")
     assert fr["signals"]
     for s in fr["signals"][:5]:
@@ -105,3 +105,46 @@ def test_cut_right_after_a_signal_bar():
         cr = run_on(truncated_bars(m, sess, c, cut), p, "long", "SYN")
         assert compare(fr, cr, cut) == []
         assert cr["signals"][-1]["skip_reason"] == "no_next_bar"
+
+
+def test_v12_arm_depth_and_min_target():
+    from lab2.indicators import atr
+    m, sess = _data(1)
+    c = cfg()
+    b = build_all(m, sess, c)
+    p = detector.Params.from_cfg(c, "ABL")
+    assert p.arm_depth_atr == 1.0 and p.min_target_r == 1.0
+    a15 = atr(b["15m"], p.atr_length)
+    ends = b["15m"]["end"]
+    n_checked = 0
+    for d in ("long", "short"):
+        sg = 1 if d == "long" else -1
+        for s in run_on(b, p, d, "SYN")["signals"]:
+            i = int(np.flatnonzero(ends == s["arm_time"])[0])
+            ext = b["15m"]["low"].iloc[i] if d == "long" else b["15m"]["high"].iloc[i]
+            assert sg * (s["support"] - ext) >= p.arm_depth_atr * a15[i] - 1e-9
+            if s["skip_reason"] == "":
+                assert s["target_r_at_open"] >= p.min_target_r
+            n_checked += 1
+    assert n_checked > 0
+
+
+def test_episodes_and_clusters():
+    from lab2.calendar import sessions
+    from lab2.episodes import assign_clusters, assign_episodes, episode_table
+    sess = sessions("2019-03-04", "2019-03-29", "XNYS", "America/New_York")
+    t = lambda s: pd.Timestamp(s, tz="America/New_York")
+    sig = pd.DataFrame({
+        "symbol": ["SPY", "SPY", "SPY", "SPY", "QQQ", "QQQ"],
+        "direction": ["long"] * 6,
+        "support": [10.0, 10.0, 10.0, 11.0, 5.0, 5.0],
+        "signal_time": [t("2019-03-04 10:00"), t("2019-03-06 15:00"), t("2019-03-07 10:00"),
+                        t("2019-03-05 11:00"), t("2019-03-07 12:00"), t("2019-03-25 12:00")]})
+    df = assign_episodes(sig, sess, 2)
+    ep = episode_table(df)
+    # SPY 10.0: Mar 4 and Mar 6 (2 sessions later) together; Mar 7 (3 later) new episode
+    spy10 = ep[(ep.symbol == "SPY") & (ep.support == 10.0)].sort_values("first_session")
+    assert list(spy10["signals"]) == [2, 1]
+    assert len(ep) == 5
+    cl = assign_clusters(ep, 2)
+    assert cl["cluster_id"].nunique() == 2   # everything in Mar 4-7 joins; Mar 25 alone

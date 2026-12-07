@@ -19,7 +19,7 @@ from .config import ns
 from .indicators import atr
 from .pivots import Pivots, break_times, find_pivots, trend_up
 
-IDLE, ARMED, IN_TRADE = 0, 1, 2
+IDLE, ARMED, IN_TRADE, DIP = 0, 1, 2, 3
 NONE = np.nan
 DEPTH_LABELS = ["<38", "38-50", "50-62", "62-79", "79-100", ">100"]
 
@@ -35,13 +35,16 @@ class Params:
     atr_length: int
     depth_edges: list = field(default_factory=list)
     lock_levels_at_arm: bool = False   # approved rule: False (S and T recomputed every bar)
+    arm_depth_atr: float = 0.0         # v1.2: 1.0 (dip must reach S - 1.0 x atr15); 0 = v1.1
+    min_target_r: float = 0.0          # v1.2: 1.0 (skip if target under 1.0R); 0 = v1.1
 
     @classmethod
     def from_cfg(cls, cfg, variant: str) -> "Params":
         v = cfg[f"detector.entry_variants.{variant}"]
         return cls(v["swing_n"], v["cancel"], bool(v["trend_filter"]), cfg["detector.buffer_atr"],
                    cfg["detector.stop_atr"], cfg["detector.expiry_bars"], cfg["atr.length"],
-                   list(cfg["depth_buckets"]), bool(cfg["detector.lock_levels_at_arm"]))
+                   list(cfg["depth_buckets"]), bool(cfg["detector.lock_levels_at_arm"]),
+                   float(cfg["detector.arm_depth_atr"]), float(cfg["detector.min_target_r"]))
 
 
 def mirror(bars: pd.DataFrame) -> pd.DataFrame:
@@ -131,8 +134,8 @@ def run(b15: pd.DataFrame, b1h: pd.DataFrame, b4h: pd.DataFrame, p: Params, dire
         def hl_broken(HLv):
             return (lo[t] < HLv) if p.cancel == "wick" else (c < HLv)
 
-        # 1. cancel checks on an existing ARMED setup
-        if state == ARMED:
+        # 1. cancel checks on an existing DIP or ARMED setup
+        if state in (DIP, ARMED):
             reason = None
             if not np.isfinite(HL) or hl_broken(HL):
                 reason = "hl_break"
@@ -145,24 +148,22 @@ def run(b15: pd.DataFrame, b1h: pd.DataFrame, b4h: pd.DataFrame, p: Params, dire
             if reason:
                 arm["cancel_reason"], arm["cancel_time"] = reason, e
                 arm["S_at_cancel"], arm["T_at_cancel"] = S, T
+                arm["cancel_state"] = "dip" if state == DIP else "armed"
                 state, arm = IDLE, None
             else:
                 arm["HL"] = HL
 
-        # 2. arm check (may re-arm on the same bar after a cancel)
+        # 2. dip-start check (may restart on the same bar after a cancel)
+        new_dip = False
         if state == IDLE and t > 0 and trend_ok and np.isfinite(HL):
             if np.isfinite(S) and np.isfinite(T):
                 if pc > S and lo[t] < S:
-                    arm = {"bar": t, "arm_ns": e, "S": S, "T": T, "HL": HL, "jT": jT,
-                           "cancel_reason": None, "cancel_time": None}
+                    arm = {"bar": t, "dip_ns": e, "arm_ns": None, "S": S, "T": T, "HL": HL, "jT": jT,
+                           "cancel_reason": None, "cancel_time": None, "cancel_state": None}
                     arms.append(arm)
-                    state = ARMED
-                    # 3. cancel checks on the arming bar itself (HL break only)
-                    if hl_broken(HL):
-                        arm["cancel_reason"], arm["cancel_time"] = "hl_break", e
-                        state, arm = IDLE, None
+                    state, new_dip = DIP, True
             elif not np.isfinite(T):
-                # Q3 skip count: no swing high above price, but a would-be support is armed
+                # Q3 skip count: no swing high above price, but a would-be support is entered
                 pr = h1.price[:kh]
                 m = (pr > HL) & (pr < pc) & (brk[:kh] <= e) if kh else np.zeros(0, bool)
                 if m.any():
@@ -171,7 +172,22 @@ def run(b15: pd.DataFrame, b1h: pd.DataFrame, b4h: pd.DataFrame, p: Params, dire
                         q3.append({"symbol": symbol, "direction": direction, "time": pd.Timestamp(e, tz="UTC"),
                                    "would_be_support": sign * s_alt})
 
-        # 4. trigger check
+        # 3. HL break on the dip-start bar itself
+        if new_dip and hl_broken(HL):
+            arm["cancel_reason"], arm["cancel_time"], arm["cancel_state"] = "hl_break", e, "dip"
+            state, arm = IDLE, None
+
+        # 4. arm check (v1.2): the low must reach S - arm_depth x atr15 of this bar
+        if state == DIP and np.isfinite(a15[t]) and lo[t] <= arm["S"] - p.arm_depth_atr * a15[t]:
+            arm["arm_ns"], arm["atr_at_arm"] = e, a15[t]
+            state = ARMED
+
+        # 5. shallow dip ends (v1.2): a close above S before the depth was reached
+        if state == DIP and c > arm["S"]:
+            arm["cancel_reason"], arm["cancel_time"], arm["cancel_state"] = "shallow_dip", e, "dip"
+            state, arm = IDLE, None
+
+        # 6. trigger check
         if state == ARMED and np.isfinite(a15[t]) and c >= arm["S"] + p.buffer_atr * a15[t]:
             # The signal fires on the bar close whether or not a next bar exists yet, so the
             # state never depends on later data. Entry fields need the next bar.
@@ -211,18 +227,21 @@ def _signal(t, arm, a, p, b15, start, lo, o, h1, l1, h1_start, kl, sign, directi
     has_next = t + 1 < len(o)
     entry_ts = b15.index[t + 1] if has_next else pd.NaT
     o_next = o[t + 1] if has_next else np.nan
+    tr = (T - o_next) / (o_next - stop) if o_next > stop else NONE
     sig_open = sig_end.normalize() + pd.Timedelta(hours=9, minutes=30)
     return {
         "symbol": symbol, "direction": direction,
+        "dip_time": pd.Timestamp(arm["dip_ns"], tz="UTC").tz_convert(sig_end.tz),
         "arm_time": pd.Timestamp(arm["arm_ns"], tz="UTC").tz_convert(sig_end.tz),
         "signal_time": sig_end, "signal_bar": t, "entry_time": entry_ts,
         "entry_open": sign * o_next,
         "support": sign * S, "target": sign * T, "invalidation": sign * arm["HL"],
-        "atr15": a, "stop": sign * stop, "buffer": p.buffer_atr * a,
+        "atr15": a, "atr_at_arm": arm["atr_at_arm"], "stop": sign * stop, "buffer": p.buffer_atr * a,
         "risk_at_open": (o_next - stop),
-        "target_r_at_open": (T - o_next) / (o_next - stop) if o_next > stop else NONE,
+        "target_r_at_open": tr,
         "skip_reason": ("no_next_bar" if not has_next else "open_beyond_stop" if o_next <= stop
-                        else "open_beyond_target" if o_next >= T else ""),
+                        else "open_beyond_target" if o_next >= T
+                        else "target_under_min_r" if tr < p.min_target_r else ""),
         "target_pivot_time": pd.Timestamp(h1_start[jT], tz="UTC").tz_convert(sig_end.tz),
         "leg_low": sign * leg_low if np.isfinite(leg_low) else NONE,
         "pullback_extreme": sign * pb_low,

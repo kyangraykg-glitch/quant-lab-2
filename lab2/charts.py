@@ -11,7 +11,7 @@ import pandas as pd
 from .config import ns
 
 UP, DOWN = "#3b7d5a", "#b5523b"
-COL = {"S": "#2f5fa7", "T": "#7a4aa0", "HL": "#c0392b", "stop": "#555555", "trig": "#2f5fa7"}
+COL = {"depth": "#e08e0b", "S": "#2f5fa7", "T": "#7a4aa0", "HL": "#c0392b", "stop": "#555555", "trig": "#2f5fa7"}
 
 
 def _candles(ax, df):
@@ -83,17 +83,28 @@ def render(sig: dict, b15, b1h, b4h, piv1h, piv4h, sign: float, path, n1h: int, 
     a2.set_xlim(-1, len(w15) + 7)
     i_sig = len(w15) - 2
     arm_ns = ns([sig["arm_time"]])[0]
+    dip_ns = ns([sig["dip_time"]])[0]
     ends = ns(w15["end"])
     i_arm = int(np.searchsorted(ends, arm_ns))
+    i_dip = int(np.searchsorted(ends, dip_ns))
     _hline(a2, sig["support"], "S", "support")
     sgn = 1 if d == "long" else -1
     _hline(a2, sig["support"] + sgn * sig["buffer"], "trig", "trigger", ls=":")
     _hline(a2, sig["target"], "T", "target")
     _hline(a2, sig["invalidation"], "HL", "HL" if d == "long" else "LH")
     _hline(a2, sig["stop"], "stop", "stop", ls="--")
+    if i_dip < len(w15) and i_dip != i_arm:
+        a2.axvline(i_dip, color="#cccccc", linestyle=":", linewidth=1)
+        a2.text(i_dip - 0.3, a2.get_ylim()[1], "dip", fontsize=7, ha="right", va="bottom", color="#888888")
     if i_arm < len(w15):
         a2.axvline(i_arm, color="#999999", linestyle=":", linewidth=1)
-        a2.text(i_arm - 0.3, a2.get_ylim()[1], "armed", fontsize=7, ha="right", va="bottom")
+        a2.text(i_arm + (0.3 if i_arm != i_sig else -0.3), a2.get_ylim()[1] * 1.0, "armed", fontsize=7,
+                ha="left" if i_arm != i_sig else "right", va="bottom")
+        # depth the low had to reach: S - arm_depth x atr15 of the arming bar
+        a_arm = sig.get("atr_at_arm")
+        if a_arm is not None and np.isfinite(a_arm):
+            yd = sig["support"] - sgn * sig["arm_depth"] * a_arm
+            _hline(a2, yd, "depth", "arm depth", x0=max(0, i_dip - 2), x1=a2.get_xlim()[1], ls="-.")
     a2.axvline(i_sig, color=COL["S"], linestyle=":", linewidth=1)
     a2.text(i_sig + 0.3, a2.get_ylim()[1], "signal", fontsize=7, ha="left", va="bottom")
     a2.scatter(i_sig + 1, sig["entry_open"], marker=">", color="black", s=60, zorder=6)
@@ -101,7 +112,8 @@ def render(sig: dict, b15, b1h, b4h, piv1h, piv4h, sign: float, path, n1h: int, 
 
     depth = "none" if not np.isfinite(sig["depth"]) else f"{sig['depth']*100:.0f}%"
     tr = sig["target_r_at_open"]
-    fig.suptitle(f"{sig['symbol']} {d.upper()}  signal {sig['signal_time']:%Y-%m-%d %H:%M} ET  |  "
+    epi = sig.get("episode_id")
+    fig.suptitle(f"{sig['symbol']} {d.upper()}  episode {epi}  signal {sig['signal_time']:%Y-%m-%d %H:%M} ET  |  "
                  f"depth {depth} ({sig['depth_bucket']})  |  target {tr:.2f}R from entry  |  "
                  f"atr15 {sig['atr15']:.3f}", fontsize=10)
     fig.tight_layout()

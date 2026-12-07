@@ -9,7 +9,7 @@ from . import detector
 from .bars import build_all, closed_bars, truncate_minutes
 from .config import ns
 
-SIGNAL_KEYS = ["arm_time", "signal_time", "entry_time", "entry_open", "support", "target", "invalidation",
+SIGNAL_KEYS = ["dip_time", "arm_time", "signal_time", "entry_time", "entry_open", "support", "target", "invalidation",
                "atr15", "stop", "depth", "depth_bucket", "trend_1h", "trend_4h", "skip_reason"]
 
 
@@ -57,8 +57,11 @@ def compare(full: dict, cut: dict, cut_ns: int) -> list[str]:
                 if not _same(s1[k], s2[k]):
                     bad.append(f"signal {s1['signal_time']} field {k}: {s1[k]} vs {s2[k]}")
                     break
-    arms_a = [x["arm_ns"] for x in full["arms"] if x["arm_ns"] <= cut_ns]
-    arms_b = [x["arm_ns"] for x in cut["arms"]]
+    def armed(x):
+        return x["arm_ns"] if x["arm_ns"] is not None and x["arm_ns"] <= cut_ns else None
+
+    arms_a = [(x["dip_ns"], armed(x)) for x in full["arms"] if x["dip_ns"] <= cut_ns]
+    arms_b = [(x["dip_ns"], armed(x)) for x in cut["arms"]]
     if arms_a != arms_b:
         bad.append(f"arms {len(arms_a)} vs {len(arms_b)}")
     return bad
