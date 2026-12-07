@@ -54,7 +54,27 @@ Full table: `results/lab2_detector_counts.csv`.
 | E4 default (N=3, close) | 197 | 190 | 53 | 51 | 81 | 0 |
 | ABL (no trend filter) | 1,272 | 1,223 | 698 | 674 | 266 | 13 |
 
-Q3 skips per symbol are in the counts file; each skip is listed in `results/lab2_q3_skips.csv`.
+
+### Per symbol and direction (raw signals / tradable signals / Q3 skips)
+
+| Variant | SPY long | QQQ long | SPY short | QQQ short |
+| --- | --- | --- | --- | --- |
+| E1 | 124 / 118 / 24 | 122 / 116 / 36 | 40 / 39 / 0 | 33 / 33 / 0 |
+| E2 | 128 / 122 / 24 | 123 / 117 / 36 | 41 / 40 / 0 | 33 / 33 / 0 |
+| E3 | 101 / 98 / 41 | 89 / 85 / 40 | 25 / 24 / 0 | 28 / 27 / 0 |
+| E4 | 103 / 100 / 41 | 94 / 90 / 40 | 25 / 24 / 0 | 28 / 27 / 0 |
+| ABL | 646 / 618 / 130 | 626 / 605 / 136 | 333 / 323 / 3 | 365 / 351 / 10 |
+
+### Why setups were cancelled before a signal (E4 default, arms that did not trigger)
+
+| Symbol | Direction | Arms | Signals | HL break | Trend lost | Levels changed | Expired |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| SPY | long | 182 | 103 | 17 | 11 | 51 | 0 |
+| SPY | short | 93 | 25 | 2 | 4 | 62 | 0 |
+| QQQ | long | 157 | 94 | 19 | 8 | 36 | 0 |
+| QQQ | short | 84 | 28 | 4 | 5 | 47 | 0 |
+
+Q3 skips per symbol are also in the counts file; each skip is listed in `results/lab2_q3_skips.csv`.
 Shorts have almost no Q3 skips because the target search looks back through all earlier
 swing lows, and in a rising 2016-2020 market an older low below price nearly always exists.
 
@@ -90,6 +110,23 @@ the signal, confirmed 1h pivots as black triangles, confirmed 4h pivots as orang
 the S, T and HL lines) and a 15m panel (up to and including the entry bar, with support,
 trigger, target, HL, stop, the arming bar, the signal bar and the entry arrow). The charts stop
 at the entry bar on purpose, so no outcome is shown.
+
+### Chart list
+
+| Chart | Symbol | Direction | Signal (ET) | Support | Target | HL/LH | Stop | Target distance | Depth |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 01 | QQQ | long | 2017-02-08 10:00 | 117.64 | 118.23 | 117.11 | 117.51 | 1.60R | 50-62 |
+| 02 | QQQ | long | 2017-02-24 10:00 | 121.10 | 122.10 | 120.97 | 120.94 | 3.14R | 62-79 |
+| 03 | SPY | long | 2017-05-16 12:30 | 208.15 | 208.36 | 206.90 | 207.96 | 0.66R | 38-50 |
+| 04 | QQQ | short | 2017-08-18 16:00 | 132.96 | 132.03 | 133.49 | 133.24 | 0.86R | <38 |
+| 05 | SPY | long | 2018-06-08 15:30 | 245.34 | 245.76 | 244.05 | 245.05 | 0.55R | 38-50 |
+| 06 | SPY | long | 2018-06-11 14:30 | 246.37 | 246.65 | 244.05 | 246.14 | 0.88R | >100 |
+| 07 | SPY | long | 2018-06-12 14:00 | 246.37 | 246.72 | 245.90 | 246.15 | 0.79R | <38 |
+| 08 | SPY | long | 2018-08-28 15:00 | 256.02 | 256.48 | 252.11 | 255.82 | 1.63R | <38 |
+| 09 | SPY | long | 2018-08-29 09:45 | 256.02 | 256.48 | 255.58 | 255.79 | 0.50R | <38 |
+| 10 | QQQ | short | 2018-10-24 14:45 | 160.66 | 160.04 | 165.07 | 161.46 | 0.08R | 79-100 |
+| 11 | SPY | short | 2019-05-08 09:45 | 258.14 | 257.74 | 262.88 | 258.94 | 0.09R | >100 |
+| 12 | SPY | long | 2020-02-12 14:45 | 306.42 | 306.66 | 304.36 | 306.10 | 0.44R | <38 |
 
 ## 6. Next step (needs owner approval)
 Owner reviews the charts and points 1 to 4. Detector fixes are allowed at this point (no
