@@ -162,6 +162,10 @@ The journal module can be built at any stage; it touches no market data.
   16 (30 trades for a TRAIN label, 20 trades for the matched-benchmark interval), 2026-12-07.
 - [x] Owner added two descriptive tags (section 17) and approved stage 4 on TRAIN only,
   2026-12-07. Stop at the results; no rule changes after seeing them.
+- [x] Stage 4 run on TRAIN once; no rule changed after the results (2026-12-07).
+- [x] Owner declined TEST (2026-12-07). TEST stays locked and unspent. The lab closes with the
+  TRAIN labels in `docs/lab2_findings.md` section 7. The example-trade check was skipped by the
+  owner.
 
 ## 15. Revision 3: detector-review clarifications (rules v1.2)
 Set by the owner on 2026-12-07 after reviewing 12 detector charts and the signal counts.

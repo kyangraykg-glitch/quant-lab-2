@@ -141,17 +141,29 @@ comparison; it shows the setup is not a substitute for holding the index.
 - **Fragility:** E4 long has exactly 30 trades, the threshold for a label. One fewer and it would
   be "inconclusive on sample size".
 
-## 7. Decisions for the owner
-1. **TEST.** Under plan 16.5, if several configurations are leads, the proposal is the one with
-   the most clusters, ties going to E4 with exit A. E4, XB, XC and XD tie at 26 clusters, so the
-   rule proposes **E4 long with exit A**. The owner may approve one TEST run on that frozen spec
-   or decline TEST. Choosing E2 instead because it looks better now would be selection after
-   seeing results. Nothing has been frozen or run on TEST.
-2. If TEST is declined, the lab closes with the labels above.
-3. Still to build from the original brief: the trade journal module, the check of the owner's own
-   example trades (find or not find only), and the pull request.
+## 7. Verdict (owner decisions, 2026-12-07)
+- **TEST declined.** The rule-proposed spec (E4 long with exit A) was not frozen and TEST was
+  not run. TEST (2020-12-05 to 2026-12-04) stays locked and unspent; the loader still refuses
+  it without the flag and a frozen-spec hash.
+- **The lab closes on TRAIN with these labels** (plan section 16.5):
+  - Exploratory leads, unconfirmed: E2 long, E4 long, XB long, XC long, XD long. "Lead" means
+    positive mean net R and positive excess over matched random entries on at least 30 trades.
+    It proves nothing: every interval spans zero and every Holm-adjusted p-value is 1.00.
+  - Inconclusive on sample size: E1 long and E3 long (27 trades each), and every short E, XB,
+    XC and XD configuration (3 to 5 trades).
+  - No edge found on TRAIN: the ablation without the trend filter, long (137 trades) and short
+    (64 trades).
+- **Overall: no edge was demonstrated.** The trend-filtered long setup is unproven, neither
+  shown to work nor shown not to; the sample is too small to tell. The setup without the trend
+  filter did not beat random entries.
+- **Running test count:** 456 (440 from Lab 1 plus the 16 configurations here). No TEST run was
+  used.
+- **Skipped by the owner:** the check of the owner's own example trades.
+- **Kept for later:** the review pipeline (data with the TEST lock, bars, detector, causality and
+  random-walk checks, exits, matched benchmark, intervals, labels) and the trade journal
+  (`journal/`), which records real trades against the checklist and reports them descriptively.
+  Real journal trades are the main way to add evidence on this idea without spending TEST.
 
-Files: `results/lab2_train.json` (Lab 1 shape: note, header, plan, profile, bar,
-configurations_tried, results with overall / by_year / random), `results/lab2_train_summary.csv`,
-`results/lab2_trades_train.csv` (all 438 trades with tags and random means),
+Files: `results/lab2_train.json` (Lab 1 shape), `results/lab2_train_summary.csv`,
+`results/lab2_trades_train.csv` (438 trades with tags and random means),
 `results/lab2_exits_side_by_side_E4.csv`, `results/lab2_random_walk_excess.json`.
