@@ -17,14 +17,23 @@ Source: Alpaca SIP 1-minute bars, adjustment `all` (Q1). Report: `results/lab2_d
 | 1h bars / 4h bars | 8,657 / 2,472 | same |
 
 ## 2. Checks
-- **Unit tests** (`python -m pytest -q`): 13 pass. They cover session cuts (full day and
+- **Unit tests** (`python -m pytest -q`): 14 pass. They cover session cuts (full day and
   early close, 1h and 4h boundaries), pre-market removal, a forming bar being invisible after
   truncation, pivot confirmation lag and ties, the TEST lock (flag and hash both required) and
   the loader never asking for TEST minutes, next-open fills, the short side being the exact
   mirror of the long side, causality on synthetic data, and a deliberately leaky detector
   (pivots usable without the N-bar lag) that the causality check must catch. It does.
 - **Causality on real TRAIN data** (`scripts/causality_check.py`,
-  `results/lab2_causality.json`): CAUSALITY_RESULT
+  `results/lab2_causality.json`): **PASS**, 500 checks (25 random cuts
+  per symbol at arbitrary minute times, 5 entry variants, 2 directions, 2 symbols), 0 failures.
+  Every per-bar state (1h and 4h trend, HL, S, T, setup state), every arm and every signal
+  before the cut matched the full run exactly.
+  The first run FAILED 6 of 500. Cause: a bug in my code, not in the rules. A trigger only fired
+  if the next 15m bar already existed, so on the last bar before a cut the setup stayed
+  "armed" while the full run had fired. Fixed (the signal now fires on the bar close; the entry
+  is filled from the next bar when it exists), a regression test was added, and the whole check
+  was rerun. Signal counts did not change, except one extra ABL long signal on the last TRAIN
+  bar that has no next bar and so cannot be traded.
 - **Random-walk check, detector part** (`scripts/random_walk_check.py`,
   `results/lab2_random_walk_detector.json`): synthetic minutes with volatility matched to SPY
   and QQQ by minute of session, same sessions, fixed seed. Bars, detector and causality run
@@ -34,7 +43,7 @@ Source: Alpaca SIP 1-minute bars, adjustment `all` (Q1). Report: `results/lab2_d
 
 ## 3. Detector counts (descriptive, raw signals)
 "Raw" means before the one-trade-at-a-time rule (Q6), which needs exits. "Tradable" removes
-signals whose next open is already beyond the stop or the target. Pooled over SPY and QQQ.
+signals whose next open is already beyond the stop or the target, or that have no next bar. Pooled over SPY and QQQ.
 Full table: `results/lab2_detector_counts.csv`.
 
 | Variant | Long raw | Long tradable | Short raw | Short tradable | Q3 skips long | Q3 skips short |
@@ -43,7 +52,7 @@ Full table: `results/lab2_detector_counts.csv`.
 | E2 (N=2, close) | 251 | 239 | 74 | 73 | 60 | 0 |
 | E3 (N=3, wick) | 190 | 183 | 53 | 51 | 81 | 0 |
 | E4 default (N=3, close) | 197 | 190 | 53 | 51 | 81 | 0 |
-| ABL (no trend filter) | 1,271 | 1,223 | 698 | 674 | 266 | 13 |
+| ABL (no trend filter) | 1,272 | 1,223 | 698 | 674 | 266 | 13 |
 
 Q3 skips per symbol are in the counts file; each skip is listed in `results/lab2_q3_skips.csv`.
 Shorts have almost no Q3 skips because the target search looks back through all earlier
