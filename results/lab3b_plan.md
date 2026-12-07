@@ -201,6 +201,11 @@ low rate is a finding about the rules, not a reason to loosen them.
   section 3).
 - [x] Owner approved stage 2 on TRAIN only (2026-12-07). Stop before any performance number.
 - [ ] TEST proposal rule and disclosures (section 8): to confirm before any TEST decision.
+- [x] Stage 2 run on TRAIN only (2026-12-07): `docs/lab3b_counts.md`. Causality PASS 400 of 400
+  (all cuts inside a 5m bar); regression against Lab 3's detector identical; random-walk
+  detector check PASS; 45 unit tests pass. Smallest primary configuration: B long, 57 trades
+  (floor). No exit simulated, no performance number. **Stop for owner review of the counts and
+  the 24 charts.**
 
 ## 14. Revision 2 (owner, 2026-12-07)
 Set before any Lab 3b code was run, any 5m bar was built or any data was loaded for Lab 3b.

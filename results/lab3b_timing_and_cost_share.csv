@@ -1,0 +1,7 @@
+config,direction,trades_floor,share_no_15m_trigger,share_earlier,share_same_bar,share_later,median_minutes_earlier,p25_minutes_earlier,p75_minutes_earlier,share_shared_close,median_1R_cents_5m,median_1R_cents_lab3_15m,median_cost_share_1R_1c,p90_cost_share_1R_1c,median_cost_share_1R_2c,p90_cost_share_1R_2c,lab3_15m_median_cost_share_1R_1c,median_target_r_at_open,median_risk_atr15
+B,long,57,0.246,0.596,0.158,0.0,10.0,5.0,10.0,0.228,54.3,66.8,0.0369,0.1074,0.0737,0.2148,0.0299,2.07,1.68
+B,short,63,0.127,0.698,0.175,0.0,10.0,5.0,25.0,0.222,71.6,91.6,0.0279,0.0802,0.0558,0.1605,0.0218,2.22,1.92
+C,long,123,0.106,0.846,0.049,0.0,10.0,10.0,10.0,0.089,83.7,92.7,0.0239,0.0457,0.0478,0.0915,0.0216,1.56,3.0
+C,short,124,0.21,0.669,0.121,0.0,10.0,5.0,13.75,0.177,96.5,103.0,0.0207,0.0409,0.0415,0.0818,0.0194,1.5,3.03
+B+C,long,177,0.147,0.768,0.085,0.0,10.0,5.0,10.0,0.136,72.3,82.4,0.0277,0.0647,0.0553,0.1293,0.0243,1.82,2.7
+B+C,short,175,0.189,0.674,0.137,0.0,10.0,5.0,20.0,0.194,88.5,101.3,0.0226,0.0539,0.0452,0.1079,0.0197,1.88,2.6

@@ -1,0 +1,9 @@
+setup,one_trade_floor,per_year_floor,per_week_floor
+B long (5m),57,11.6,0.23
+C long (5m),123,25.0,0.5
+"B+C long (5m), primary tests",177,36.0,0.71
+"B+C short (5m), descriptive",175,35.6,0.71
+B+C both directions (5m),352,71.6,1.42
+"A (Lab 2, 15m) + B+C (5m), both directions",386,78.5,1.56
+"Lab 3 A+B+C at 15m (v1.2), for comparison",299,60.8,1.2
+Owner (2 to 3 a week),496-745,104-156,2-3

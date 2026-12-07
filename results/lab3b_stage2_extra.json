@@ -1,0 +1,35 @@
+{
+ "years": 4.92,
+ "weeks": 248.2,
+ "sessions": 1241,
+ "trigger_counts": [
+  {
+   "setup": "B",
+   "direction": "long",
+   "trigger_5m_intrabar": 136,
+   "trigger_5m_shared_close": 44,
+   "trigger_15m_without_5m": 0
+  },
+  {
+   "setup": "B",
+   "direction": "short",
+   "trigger_5m_intrabar": 110,
+   "trigger_5m_shared_close": 32,
+   "trigger_15m_without_5m": 0
+  },
+  {
+   "setup": "C",
+   "direction": "long",
+   "trigger_5m_intrabar": 576,
+   "trigger_5m_shared_close": 90,
+   "trigger_15m_without_5m": 0
+  },
+  {
+   "setup": "C",
+   "direction": "short",
+   "trigger_5m_intrabar": 369,
+   "trigger_5m_shared_close": 68,
+   "trigger_15m_without_5m": 0
+  }
+ ]
+}
