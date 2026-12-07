@@ -1,7 +1,9 @@
 # Lab 2 pre-registered test plan
 
-Revision 3 (rules v1.2), 2026-12-07. Revision 2 was approved by the owner on 2026-12-07;
-revision 3 records the owner's detector-review clarifications (section 15). Written before any data was downloaded or any code was
+Revision 4 (rules v1.2, frozen), 2026-12-07. Revision 2 was approved by the owner; revision 3
+records the owner's detector-review clarifications (section 15); revision 4 is set by the owner
+(section 16) and **replaces sections 5 and 6**. All revisions were made before any
+performance number was computed. Written before any data was downloaded or any code was
 run. Once approved, results never change these criteria. The mechanical rules are in
 `docs/rules.md`; the open questions there (Q1 to Q10) are settled before approval.
 
@@ -57,7 +59,7 @@ No options, no paper trading, no live trading.
 - Also reported (not used for the decision): the percentile of the strategy's mean R among
   1,000 random draw-sets (one random match per trade per set), the Lab 1 style statistic.
 
-## 5. Pass bar (all required, decided before any run)
+## 5. Pass bar (SUPERSEDED by revision 4, section 16; kept for the record)
 A test **survives** only if all of these hold on TRAIN:
 1. Holm-adjusted p < 0.05 for mean excess > 0.
 2. At least 100 trades.
@@ -67,7 +69,7 @@ A test **survives** only if all of these hold on TRAIN:
 
 Even a survivor is labelled **exploratory** until a TEST run confirms it.
 
-## 6. Closure rule
+## 6. Closure rule (SUPERSEDED by revision 4, section 16; kept for the record)
 - If no test survives: the lab closes as **"no edge found on TRAIN"**. No rescue tuning, no
   new variants, no loosened bar, no TEST run. The pipeline stays for future ideas.
 - If one or more survive: the frozen spec is the survivor with the smallest Holm-adjusted
@@ -155,7 +157,9 @@ The journal module can be built at any stage; it touches no market data.
   the causality test, the random-walk check, and the 12 detector charts. Stop there, before any
   performance number.
 - [x] Detector review done (2026-12-07); revision 3 / rules v1.2 recorded (section 15).
-- [ ] Owner reviews the v1.2 counts, causality check and 12 new charts, then approves stage 4.
+- [x] Owner reviewed the v1.2 counts, attrition table and MDE (2026-12-07) and set revision 4.
+- [ ] Owner reviews the four-symbol counts (revision 4, step 1) and confirms the proposed
+  values marked [PROPOSED] in section 16. Then stage 4 may start. No performance number before.
 
 ## 15. Revision 3: detector-review clarifications (rules v1.2)
 Set by the owner on 2026-12-07 after reviewing 12 detector charts and the signal counts.
@@ -177,4 +181,87 @@ Effect on the plan:
   sample size, beside the trade count, so the power statement does not overstate the sample.
 - Stage 4 still needs the owner's go after this revision's counts, causality check and 12 new
   charts are reviewed.
+
+## 16. Revision 4: exploratory design (set by the owner, 2026-12-07)
+Set after the v1.2 attrition table and minimum detectable effect were reported. **No
+performance number had been computed**: no exit was simulated and no outcome was seen.
+
+### 16.1 Plain statement
+**No test in this lab can prove an edge at this sample size.** Under rules v1.2 the default
+entry has about 15 long and 4 short trades on SPY and QQQ in TRAIN, and even the largest
+configuration could only detect an effect of roughly 0.4 to 0.6R. Everything this lab reports
+on TRAIN is exploratory and descriptive. A positive number would be a lead to examine, not
+evidence; a negative or flat number would not show the idea is worthless.
+
+### 16.2 What stays fixed
+1. **Rules v1.2 are frozen.** `docs/rules.md` and the `detector` block of `config/lab2.yaml`
+   are hashed in `results/rules_v1_2.sha256` at this revision. Any change to them after this
+   point would need a new plan revision and would be recorded as such.
+2. **The 16 configurations** of section 3 are unchanged (4 entry variants with exit A; exits
+   B, C, D on E4; the ablation; each long and short). They are now exploratory analyses, not
+   hypothesis tests with a pass bar. They still count toward the running total: **456**.
+3. **The TEST lock** stays (rules section 9): the loader refuses TEST without the flag and a
+   matching frozen-spec hash; the ledger refuses a second run. A TEST run happens **only once,
+   on one frozen spec, and only after the owner approves it.**
+4. Costs (1 cent per side base case, break-even slippage reported), the matched random
+   benchmark design (section 4), the causality and random-walk checks (section 7), and the
+   descriptive tags (section 11) are unchanged.
+
+### 16.3 Universe
+- **IWM and DIA are added** (Alpaca SIP, 1-minute, adjustment `all`, TRAIN period only), with
+  exactly the same rules, sessions and bars. LESSONS.md: IWM and DIA are available for 2016 to
+  2020.
+- **Counts come first**: data report, detector counts, attrition table, episodes, clusters and
+  MDE for all four symbols are reported and reviewed before stage 4 starts.
+- Each configuration pools all four symbols for one direction; per-symbol results are
+  descriptive. Clusters join episodes of the same direction across all four symbols (they are
+  strongly correlated), and the cluster count is the conservative sample size.
+- The causality check is rerun on IWM and DIA (25 cuts each, all variants, both directions).
+- The 1-cent cost is kept for IWM and DIA as the base case. DIA trades fewer shares than SPY,
+  so its real spread may be wider; the break-even slippage per symbol is reported.
+
+### 16.4 What is reported per configuration (stage 4)
+1. **Every trade**: symbol, direction, times, entry, stop, target, exit, exit reason, net R at
+   1 cent, gross R, MFE, MAE, giveback (MFE minus exit R), hold time, tags, episode and
+   cluster. One-trade-at-a-time applies with the real exits.
+2. **Win rate** with an exact (Clopper-Pearson) 95 percent confidence interval.
+3. **R**: mean net and gross R, median, total, average win and loss, profit factor, max
+   drawdown in R, break-even slippage.
+4. **MFE, MAE and giveback** for each of exits A, B, C and D, on the same E4 trades, side by
+   side.
+5. **Matched random benchmark where the sample allows** [PROPOSED threshold]: for every
+   configuration with at least **20 trades**, the mean excess R over matched random entries,
+   its 95 percent block-bootstrap interval (whole weeks resampled, all symbols together) and
+   the percentile among random draw-sets. Below 20 trades, the trade list, win-rate interval
+   and the random entries' mean R are shown, with no interval on the excess.
+6. Holm-adjusted p-values are printed beside the excess as information only. They decide
+   nothing.
+7. The MDE is printed beside every interval, with trades and with clusters as the sample size.
+8. Results by year, by symbol and by depth tag, all descriptive.
+
+### 16.5 Closure outcomes (replaces section 6)
+Each configuration gets exactly one label, by these rules in order:
+1. **Inconclusive on sample size** [PROPOSED threshold]: fewer than **30 trades** after
+   one-trade-at-a-time. This is a valid outcome, not a failure of the method.
+2. **No edge found on TRAIN**: at least 30 trades, and mean net R at 1 cent is at or below 0,
+   or mean excess over matched random is at or below 0.
+3. **Exploratory lead**: at least 30 trades, mean net R > 0 and mean excess > 0. This proves
+   nothing; it only makes the configuration eligible to be proposed as the frozen spec.
+
+Lab verdict:
+- If any configuration is an exploratory lead, the owner may pick one as the frozen spec
+  (written to `results/frozen_spec.yaml`, hashed, then a TEST run only with the owner's
+  approval, once). If several are leads, the proposal is the one with the most clusters, ties
+  going to E4 with exit A. The owner may also decline TEST.
+- Otherwise, if any configuration reached 30 trades and none is a lead, the lab closes as
+  **"no edge found on TRAIN"** for those configurations and **"inconclusive on sample size"**
+  for the rest.
+- If no configuration reaches 30 trades, the lab closes as **"inconclusive on sample size"**.
+- No rescue tuning after results, no new variants, no loosened thresholds.
+
+### 16.6 TEST, if it ever runs
+The frozen spec is run once on TEST (2020-12-05 to 2026-12-04) and reported in the same
+exploratory way. TEST is about as long as TRAIN, so it will also have a small sample: a TEST
+result can support or weaken a lead, and the report will state its MDE; it cannot prove an edge
+either.
 
