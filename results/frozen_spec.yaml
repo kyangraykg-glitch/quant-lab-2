@@ -1,0 +1,42 @@
+# Lab 2 frozen spec for the single TEST run (rules.md section 9, plan sections 16.5, 16.6, 18).
+# Approved by the owner in writing on 2026-12-07: "one TEST run on the frozen spec: E4 long with
+# exit A, rules v1.2 as hashed in results/rules_v1_2.sha256". Written and hashed BEFORE any TEST
+# bar was downloaded. Nothing here changes after the run.
+
+spec:
+  name: "E4 long, exit A"
+  config: E4                 # config/lab2.yaml stage4.configs.E4
+  entry_variant: E4          # swing_n 3, cancel close, trend filter on
+  exit_variant: A            # fixed target
+  direction: long
+  symbols: ["SPY", "QQQ", "IWM", "DIA"]   # pooled, one trade at a time per symbol
+  cost_per_side: 0.01
+
+rules:
+  version: "v1.2"
+  docs/rules.md: 4ceab61ba2722d3025b25b581ab448610c54aa8315c2a2efcec71451416e218e
+  config/lab2.yaml:detector: 54edb947d9e20f64f668d85de16565bed7ae0170ca539bcf5ab90d7a38b73d30
+
+test_period:
+  start: "2020-12-05"        # first TEST session is 2020-12-07
+  end: "2026-12-04"
+
+procedure:
+  data: "Alpaca SIP 1-minute, adjustment all, same as TRAIN; TRAIN minutes used only as indicator warm-up"
+  bars: "15m/1h/4h built once on the continuous 2016-01-04 to 2026-12-04 minutes"
+  trades_counted: "signal bar session date in the TEST period; trades signalled in TRAIN are not counted"
+  one_trade_at_a_time: "state runs continuously from TRAIN into TEST, real exits"
+  end_of_data: "a trade still open at the last TEST bar exits at that bar, as at the end of TRAIN"
+  random_benchmark: "1,000 draws per trade, seed 44, matched on symbol, direction, hour bucket, calendar year, trend state (1h and 4h); pool restricted to TEST-period 15m bars"
+  bootstrap: "whole calendar weeks of signal time, all symbols together, 10,000 resamples, seed 4, percentile intervals; one-sided p for mean excess > 0 by the centred bootstrap (information only)"
+  win: "net R > 0 at 1 cent per side; exact Clopper-Pearson 95 percent interval"
+  causality_check: "before the run: E4 long detector, 25 cuts per symbol inside TEST (seed causality.seed + symbol index), full run vs truncated run must match; no outcomes computed"
+
+label_on_test:             # plan 16.5 rules, applied to TEST, in order
+  - "inconclusive on sample size: fewer than 30 trades"
+  - "no edge found on TEST: mean net R <= 0 or mean excess over matched random <= 0"
+  - "lead supported on TEST (exploratory, not proof): mean net R > 0 and mean excess > 0"
+  excess_interval_min_trades: 20
+
+secondary:
+  pooled_train_test: "TRAIN E4 long trades exactly as reported in results/lab2_trades_train.csv plus the TEST trades; same statistics; secondary, information only, no label; TRAIN was used to choose the spec, so the pooled line is not independent evidence"

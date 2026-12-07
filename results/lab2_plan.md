@@ -311,3 +311,13 @@ Results by both tags are descriptive only: no p-values, no intervals used for de
   with 20 or more trades, zero lies inside the 95 percent interval of mean excess. If it fails,
   the real results are reported but marked as not counting, as section 7 requires.
 
+
+## 18. TEST run (owner approval, 2026-12-07)
+The owner reversed the earlier decline in writing: one TEST run, on the frozen spec E4 long with
+exit A, rules v1.2 as hashed in `results/rules_v1_2.sha256`. The spec and the scoring of the
+TEST run are fixed in `results/frozen_spec.yaml`, hashed in `results/frozen_spec.sha256`, and
+committed before any TEST bar was downloaded. Order: verify the rules hash, download TEST data
+(2020-12-05 to 2026-12-04) through the TEST lock, run the causality check on TEST, then run the
+spec once (recorded in `results/test_ledger.json`, which refuses a second run). No rule,
+parameter or exit changes after the results; no other configuration is run on TEST. TRAIN and
+TEST pooled is a secondary line only. Running test count: 456 plus this one TEST run.
