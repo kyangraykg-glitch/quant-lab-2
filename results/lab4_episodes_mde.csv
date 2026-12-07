@@ -1,0 +1,37 @@
+line,trigger,config,direction,primary_test,tradable_upper,trades_floor,episodes,clusters,mde_R_sd1.3_strict_n=trades_floor,mde_R_sd1.3_loose_n=trades_floor,mde_R_sd1.3_strict_n=clusters,mde_R_sd1.3_loose_n=clusters,mde_R_sd1.8_strict_n=trades_floor,mde_R_sd1.8_loose_n=trades_floor,mde_R_sd1.8_strict_n=clusters,mde_R_sd1.8_loose_n=clusters,label_possible_(>=30)
+new (primary),15m,B,long,True,121,114,114,102,0.39,0.3,0.42,0.32,0.55,0.42,0.58,0.44,True
+new (primary),15m,B,short,False,98,88,88,80,0.45,0.34,0.47,0.36,0.62,0.48,0.65,0.5,True
+nine (secondary),15m,B,long,False,221,206,206,157,0.29,0.23,0.34,0.26,0.41,0.31,0.46,0.36,True
+nine (secondary),15m,B,short,False,181,169,169,122,0.32,0.25,0.38,0.29,0.45,0.34,0.53,0.41,True
+old four (secondary),15m,B,long,False,100,92,92,79,0.44,0.34,0.47,0.36,0.61,0.47,0.66,0.5,True
+old four (secondary),15m,B,short,False,83,81,81,63,0.47,0.36,0.53,0.41,0.65,0.5,0.73,0.56,True
+new (primary),15m,C,long,True,243,226,226,178,0.28,0.22,0.32,0.24,0.39,0.3,0.44,0.34,True
+new (primary),15m,C,short,False,233,226,226,167,0.28,0.22,0.33,0.25,0.39,0.3,0.45,0.35,True
+nine (secondary),15m,C,long,False,434,412,412,247,0.21,0.16,0.27,0.21,0.29,0.22,0.37,0.28,True
+nine (secondary),15m,C,short,False,420,400,400,234,0.21,0.16,0.27,0.21,0.29,0.22,0.38,0.29,True
+old four (secondary),15m,C,long,False,191,186,186,137,0.31,0.24,0.36,0.28,0.43,0.33,0.5,0.38,True
+old four (secondary),15m,C,short,False,187,174,174,124,0.32,0.25,0.38,0.29,0.44,0.34,0.52,0.4,True
+new (primary),15m,B+C,long,True,347,328,323,216,0.23,0.18,0.29,0.22,0.32,0.25,0.4,0.3,True
+new (primary),15m,B+C,short,False,312,297,294,198,0.24,0.19,0.3,0.23,0.34,0.26,0.41,0.32,True
+nine (secondary),15m,B+C,long,False,631,600,591,271,0.17,0.13,0.26,0.2,0.24,0.18,0.35,0.27,True
+nine (secondary),15m,B+C,short,False,566,538,533,257,0.18,0.14,0.26,0.2,0.25,0.19,0.36,0.28,True
+old four (secondary),15m,B+C,long,False,284,272,268,173,0.26,0.2,0.32,0.25,0.35,0.27,0.44,0.34,True
+old four (secondary),15m,B+C,short,False,254,241,239,152,0.27,0.21,0.34,0.26,0.38,0.29,0.47,0.36,True
+new (primary),5m,B,long,True,180,160,160,134,0.33,0.26,0.36,0.28,0.46,0.35,0.5,0.39,True
+new (primary),5m,B,short,False,140,118,118,102,0.39,0.3,0.42,0.32,0.54,0.41,0.58,0.44,True
+nine (secondary),5m,B,long,False,321,278,278,188,0.25,0.19,0.31,0.24,0.35,0.27,0.42,0.33,True
+nine (secondary),5m,B,short,False,268,230,230,159,0.28,0.21,0.33,0.26,0.38,0.3,0.46,0.35,True
+old four (secondary),5m,B,long,False,141,118,118,100,0.39,0.3,0.42,0.32,0.54,0.41,0.58,0.45,True
+old four (secondary),5m,B,short,False,128,112,112,81,0.4,0.31,0.47,0.36,0.55,0.42,0.65,0.5,True
+new (primary),5m,C,long,True,333,302,302,232,0.24,0.19,0.28,0.21,0.34,0.26,0.38,0.29,True
+new (primary),5m,C,short,False,322,304,304,207,0.24,0.19,0.29,0.22,0.33,0.26,0.4,0.31,True
+nine (secondary),5m,C,long,False,609,558,558,309,0.18,0.14,0.24,0.18,0.25,0.19,0.33,0.25,True
+nine (secondary),5m,C,short,False,584,542,542,276,0.18,0.14,0.25,0.19,0.25,0.19,0.35,0.27,True
+old four (secondary),5m,C,long,False,276,256,256,190,0.26,0.2,0.31,0.23,0.36,0.28,0.42,0.32,True
+old four (secondary),5m,C,short,False,262,238,238,161,0.27,0.21,0.33,0.25,0.38,0.29,0.46,0.35,True
+new (primary),5m,B+C,long,True,492,445,440,267,0.2,0.15,0.26,0.2,0.28,0.21,0.36,0.27,True
+new (primary),5m,B+C,short,False,442,405,395,236,0.21,0.16,0.27,0.21,0.29,0.22,0.38,0.29,True
+nine (secondary),5m,B+C,long,False,902,812,803,313,0.15,0.11,0.24,0.18,0.2,0.16,0.33,0.25,True
+nine (secondary),5m,B+C,short,False,814,741,727,293,0.15,0.12,0.25,0.19,0.21,0.16,0.34,0.26,True
+old four (secondary),5m,B+C,long,False,410,367,363,229,0.22,0.17,0.28,0.21,0.3,0.23,0.38,0.3,True
+old four (secondary),5m,B+C,short,False,372,336,332,192,0.23,0.18,0.3,0.23,0.32,0.24,0.42,0.32,True

@@ -230,6 +230,11 @@ change them.
 - [x] Owner revision 2 (2026-12-07): TRAIN 2016-01-04 to 2024-12-31, holdout 2025-01-01 to
   2026-12-04 locked, regression on 2016-01-04 to 2020-12-04, disclosures in section 2; rules stay
   frozen; re-hash, commit, then stage 2 on the new TRAIN window. Stop before any performance number.
+- [x] Stage 2 run on TRAIN 2016-01-04 to 2024-12-31 (2026-12-07): `docs/lab4_counts.md`.
+  Regression on the old four PASS (283 of 283 and 383 of 383); causality PASS 1,125 of 1,125;
+  random-walk detector check PASS; 50 unit tests pass. Smallest primary configuration: B long 15m,
+  114 trades (floor). No exit simulated, no performance number. **Stop for owner review of the
+  counts and the 24 charts.**
 - [ ] TEST proposal rule and disclosures (section 8): to confirm before any TEST decision.
 
 ## 14. Revision 2 (owner, 2026-12-07)

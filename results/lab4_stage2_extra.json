@@ -1,0 +1,107 @@
+{
+ "years": 8.99,
+ "weeks": 452.8,
+ "sessions": 2264,
+ "split_factors": {
+  "TSLA": {
+   "F_first_train_session": 15.0,
+   "F_last_train_session": 1.0,
+   "splits_found_in_train": [
+    {
+     "first_session_after": "2020-08-31",
+     "F_before": 15.0,
+     "F_after": 3.0,
+     "split_ratio": 5.0
+    },
+    {
+     "first_session_after": "2022-08-25",
+     "F_before": 3.0,
+     "F_after": 1.0,
+     "split_ratio": 3.0
+    }
+   ]
+  },
+  "GLD": {
+   "F_first_train_session": 1.0,
+   "F_last_train_session": 1.0,
+   "splits_found_in_train": []
+  },
+  "PLTR": {
+   "F_first_train_session": 1.0,
+   "F_last_train_session": 1.0,
+   "splits_found_in_train": []
+  },
+  "AAPL": {
+   "F_first_train_session": 4.0,
+   "F_last_train_session": 1.0,
+   "splits_found_in_train": [
+    {
+     "first_session_after": "2020-08-31",
+     "F_before": 4.0,
+     "F_after": 1.0,
+     "split_ratio": 4.0
+    }
+   ]
+  },
+  "NVDA": {
+   "F_first_train_session": 40.0,
+   "F_last_train_session": 1.0,
+   "splits_found_in_train": [
+    {
+     "first_session_after": "2021-07-20",
+     "F_before": 40.0,
+     "F_after": 10.0,
+     "split_ratio": 4.0
+    },
+    {
+     "first_session_after": "2024-06-10",
+     "F_before": 10.0,
+     "F_after": 1.0,
+     "split_ratio": 10.0
+    }
+   ]
+  },
+  "SPY": {
+   "F_first_train_session": 1.0,
+   "F_last_train_session": 1.0,
+   "splits_found_in_train": []
+  },
+  "QQQ": {
+   "F_first_train_session": 1.0,
+   "F_last_train_session": 1.0,
+   "splits_found_in_train": []
+  },
+  "IWM": {
+   "F_first_train_session": 1.0,
+   "F_last_train_session": 1.0,
+   "splits_found_in_train": []
+  },
+  "DIA": {
+   "F_first_train_session": 1.0,
+   "F_last_train_session": 1.0,
+   "splits_found_in_train": []
+  }
+ },
+ "gap_sessions_flagged": {
+  "TSLA": 6,
+  "GLD": 4,
+  "PLTR": 6,
+  "AAPL": 7,
+  "NVDA": 7,
+  "SPY": 2,
+  "QQQ": 1,
+  "IWM": 3,
+  "DIA": 2
+ },
+ "gap_sessions_known": {
+  "TSLA": 2250,
+  "GLD": 2250,
+  "PLTR": 1056,
+  "AAPL": 2250,
+  "NVDA": 2250,
+  "SPY": 2250,
+  "QQQ": 2250,
+  "IWM": 2250,
+  "DIA": 2250
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "symbols": [
+  "SPY",
+  "QQQ",
+  "IWM",
+  "DIA"
+ ],
+ "split_factor_constant_1": {
+  "SPY": true,
+  "QQQ": true,
+  "IWM": true,
+  "DIA": true
+ },
+ "trigger_15m_vs_lab3_trades_train.csv": {
+  "trades_new": 283,
+  "trades_old": 283,
+  "matched": 283,
+  "only_new": 0,
+  "only_old": 0,
+  "field_mismatches": {},
+  "pass": true,
+  "lab4_cost_equals_flat_1c": true
+ },
+ "trigger_5m_vs_lab3b_trades_train.csv": {
+  "trades_new": 383,
+  "trades_old": 383,
+  "matched": 383,
+  "only_new": 0,
+  "only_old": 0,
+  "field_mismatches": {},
+  "pass": true,
+  "lab4_cost_equals_flat_1c": true
+ },
+ "pass": true
+}

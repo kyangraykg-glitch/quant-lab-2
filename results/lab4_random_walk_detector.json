@@ -1,0 +1,252 @@
+{
+ "data": "SYNTHETIC random walk, not market data",
+ "seed": 7,
+ "symbols": {
+  "RW_TSLA": {
+   "vol_matched_to": "TSLA",
+   "start_price": 15.38,
+   "sessions": 2264,
+   "counts": {
+    "15m_B_long": {
+     "setups_pending": 328,
+     "signals": 55,
+     "tradable": 23
+    },
+    "5m_B_long": {
+     "setups_pending": 328,
+     "signals": 66,
+     "tradable": 32
+    },
+    "15m_B_short": {
+     "setups_pending": 277,
+     "signals": 52,
+     "tradable": 25
+    },
+    "5m_B_short": {
+     "setups_pending": 277,
+     "signals": 61,
+     "tradable": 29
+    },
+    "15m_C_long": {
+     "setups_pending": 604,
+     "signals": 244,
+     "tradable": 70
+    },
+    "5m_C_long": {
+     "setups_pending": 606,
+     "signals": 283,
+     "tradable": 86
+    },
+    "15m_C_short": {
+     "setups_pending": 601,
+     "signals": 251,
+     "tradable": 72
+    },
+    "5m_C_short": {
+     "setups_pending": 605,
+     "signals": 294,
+     "tradable": 80
+    }
+   },
+   "causality_checks": 80,
+   "causality_failed": 0
+  },
+  "RW_GLD": {
+   "vol_matched_to": "GLD",
+   "start_price": 103.13,
+   "sessions": 2264,
+   "counts": {
+    "15m_B_long": {
+     "setups_pending": 346,
+     "signals": 58,
+     "tradable": 29
+    },
+    "5m_B_long": {
+     "setups_pending": 346,
+     "signals": 69,
+     "tradable": 33
+    },
+    "15m_B_short": {
+     "setups_pending": 317,
+     "signals": 54,
+     "tradable": 23
+    },
+    "5m_B_short": {
+     "setups_pending": 317,
+     "signals": 58,
+     "tradable": 26
+    },
+    "15m_C_long": {
+     "setups_pending": 624,
+     "signals": 238,
+     "tradable": 59
+    },
+    "5m_C_long": {
+     "setups_pending": 626,
+     "signals": 290,
+     "tradable": 88
+    },
+    "15m_C_short": {
+     "setups_pending": 593,
+     "signals": 214,
+     "tradable": 60
+    },
+    "5m_C_short": {
+     "setups_pending": 594,
+     "signals": 250,
+     "tradable": 77
+    }
+   },
+   "causality_checks": 80,
+   "causality_failed": 0
+  },
+  "RW_PLTR": {
+   "vol_matched_to": "PLTR",
+   "start_price": 10.0,
+   "sessions": 1070,
+   "counts": {
+    "15m_B_long": {
+     "setups_pending": 138,
+     "signals": 20,
+     "tradable": 8
+    },
+    "5m_B_long": {
+     "setups_pending": 138,
+     "signals": 23,
+     "tradable": 10
+    },
+    "15m_B_short": {
+     "setups_pending": 126,
+     "signals": 20,
+     "tradable": 8
+    },
+    "5m_B_short": {
+     "setups_pending": 126,
+     "signals": 22,
+     "tradable": 11
+    },
+    "15m_C_long": {
+     "setups_pending": 280,
+     "signals": 112,
+     "tradable": 25
+    },
+    "5m_C_long": {
+     "setups_pending": 281,
+     "signals": 136,
+     "tradable": 30
+    },
+    "15m_C_short": {
+     "setups_pending": 268,
+     "signals": 107,
+     "tradable": 33
+    },
+    "5m_C_short": {
+     "setups_pending": 269,
+     "signals": 118,
+     "tradable": 40
+    }
+   },
+   "causality_checks": 80,
+   "causality_failed": 0
+  },
+  "RW_AAPL": {
+   "vol_matched_to": "AAPL",
+   "start_price": 23.06,
+   "sessions": 2264,
+   "counts": {
+    "15m_B_long": {
+     "setups_pending": 360,
+     "signals": 59,
+     "tradable": 23
+    },
+    "5m_B_long": {
+     "setups_pending": 361,
+     "signals": 71,
+     "tradable": 26
+    },
+    "15m_B_short": {
+     "setups_pending": 266,
+     "signals": 37,
+     "tradable": 19
+    },
+    "5m_B_short": {
+     "setups_pending": 266,
+     "signals": 46,
+     "tradable": 26
+    },
+    "15m_C_long": {
+     "setups_pending": 620,
+     "signals": 250,
+     "tradable": 60
+    },
+    "5m_C_long": {
+     "setups_pending": 621,
+     "signals": 292,
+     "tradable": 71
+    },
+    "15m_C_short": {
+     "setups_pending": 555,
+     "signals": 209,
+     "tradable": 45
+    },
+    "5m_C_short": {
+     "setups_pending": 558,
+     "signals": 257,
+     "tradable": 78
+    }
+   },
+   "causality_checks": 80,
+   "causality_failed": 0
+  },
+  "RW_NVDA": {
+   "vol_matched_to": "NVDA",
+   "start_price": 0.7845,
+   "sessions": 2264,
+   "counts": {
+    "15m_B_long": {
+     "setups_pending": 346,
+     "signals": 66,
+     "tradable": 27
+    },
+    "5m_B_long": {
+     "setups_pending": 346,
+     "signals": 75,
+     "tradable": 35
+    },
+    "15m_B_short": {
+     "setups_pending": 322,
+     "signals": 59,
+     "tradable": 25
+    },
+    "5m_B_short": {
+     "setups_pending": 322,
+     "signals": 69,
+     "tradable": 35
+    },
+    "15m_C_long": {
+     "setups_pending": 648,
+     "signals": 251,
+     "tradable": 66
+    },
+    "5m_C_long": {
+     "setups_pending": 651,
+     "signals": 299,
+     "tradable": 82
+    },
+    "15m_C_short": {
+     "setups_pending": 565,
+     "signals": 228,
+     "tradable": 63
+    },
+    "5m_C_short": {
+     "setups_pending": 567,
+     "signals": 271,
+     "tradable": 79
+    }
+   },
+   "causality_checks": 80,
+   "causality_failed": 0
+  }
+ },
+ "pass": true
+}

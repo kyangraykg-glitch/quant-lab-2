@@ -1,0 +1,12 @@
+what,one_trade_floor,tradable_upper,per_week_floor,per_week_upper
+"B+C both directions, nine symbols (15m)",1138,1197,2.51,2.64
+"B+C long, nine symbols (15m)",600,631,1.33,1.39
+"B+C long, new five, primary (15m)",328,347,0.72,0.77
+"B+C both directions, new five (15m)",625,659,1.38,1.46
+"B+C both directions, old four (15m)",513,538,1.13,1.19
+"B+C both directions, nine symbols (5m)",1553,1716,3.43,3.79
+"B+C long, nine symbols (5m)",812,902,1.79,1.99
+"B+C long, new five, primary (5m)",445,492,0.98,1.09
+"B+C both directions, new five (5m)",850,934,1.88,2.06
+"B+C both directions, old four (5m)",703,782,1.55,1.73
+Owner,906-1358,,2-3,
