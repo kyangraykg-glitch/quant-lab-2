@@ -90,3 +90,18 @@ def test_causality_test_catches_lookahead(monkeypatch):
         tb = truncated_bars(m, sess, c, int(cut))
         fails += bool(compare(fr, run_on(tb, p, "long", "SYN"), int(cut)))
     assert fails > 0
+
+
+def test_cut_right_after_a_signal_bar():
+    """Regression: the state on the signal bar must not depend on whether a next bar exists."""
+    m, sess = _data(3)
+    c = cfg()
+    full = build_all(m, sess, c)
+    p = detector.Params.from_cfg(c, "E2")
+    fr = run_on(full, p, "long", "SYN")
+    assert fr["signals"]
+    for s in fr["signals"][:5]:
+        cut = int(ns([s["signal_time"]])[0])
+        cr = run_on(truncated_bars(m, sess, c, cut), p, "long", "SYN")
+        assert compare(fr, cr, cut) == []
+        assert cr["signals"][-1]["skip_reason"] == "no_next_bar"

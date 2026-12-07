@@ -45,7 +45,8 @@ def compare(full: dict, cut: dict, cut_ns: int) -> list[str]:
     tf15 = pd.Timedelta(minutes=15).value
 
     def sigs(r):
-        return [s for s in r["signals"] if ns([s["entry_time"]])[0] + tf15 <= cut_ns]
+        return [s for s in r["signals"]
+                if pd.notna(s["entry_time"]) and ns([s["entry_time"]])[0] + tf15 <= cut_ns]
 
     a, b = sigs(full), sigs(cut)
     if len(a) != len(b):

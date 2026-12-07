@@ -173,17 +173,18 @@ def run(b15: pd.DataFrame, b1h: pd.DataFrame, b4h: pd.DataFrame, p: Params, dire
 
         # 4. trigger check
         if state == ARMED and np.isfinite(a15[t]) and c >= arm["S"] + p.buffer_atr * a15[t]:
-            if t + 1 < n:
-                sig = _signal(t, arm, a15[t], p, b15, start, lo, o, h1, l1, h1_start, kl, sign,
-                              direction, symbol, t1, t4)
-                signals.append(sig)
-                arm["triggered"] = e
-                if exit_ns_fn is not None:
-                    busy_until = exit_ns_fn(sig)
-                    state = IN_TRADE
-                else:
-                    state = IDLE
-                arm = None
+            # The signal fires on the bar close whether or not a next bar exists yet, so the
+            # state never depends on later data. Entry fields need the next bar.
+            sig = _signal(t, arm, a15[t], p, b15, start, lo, o, h1, l1, h1_start, kl, sign,
+                          direction, symbol, t1, t4)
+            signals.append(sig)
+            arm["triggered"] = e
+            if exit_ns_fn is not None and sig["skip_reason"] == "":
+                busy_until = exit_ns_fn(sig)
+                state = IN_TRADE
+            else:
+                state = IDLE
+            arm = None
         st_state[t] = state
 
     frame = pd.DataFrame({"trend_1h": st_trend1, "trend_4h": st_trend4, "HL": sign * st_HL,
@@ -207,19 +208,21 @@ def _signal(t, arm, a, p, b15, start, lo, o, h1, l1, h1_start, kl, sign, directi
     pb_low = lo[i0:t + 1].min()
     depth = (T - pb_low) / (T - leg_low) if np.isfinite(leg_low) and T > leg_low else NONE
     sig_end = b15["end"].iloc[t]
-    entry_ts = b15.index[t + 1]
-    sess_open = entry_ts.normalize() + pd.Timedelta(hours=9, minutes=30)
+    has_next = t + 1 < len(o)
+    entry_ts = b15.index[t + 1] if has_next else pd.NaT
+    o_next = o[t + 1] if has_next else np.nan
     sig_open = sig_end.normalize() + pd.Timedelta(hours=9, minutes=30)
     return {
         "symbol": symbol, "direction": direction,
         "arm_time": pd.Timestamp(arm["arm_ns"], tz="UTC").tz_convert(sig_end.tz),
         "signal_time": sig_end, "signal_bar": t, "entry_time": entry_ts,
-        "entry_open": sign * o[t + 1],
+        "entry_open": sign * o_next,
         "support": sign * S, "target": sign * T, "invalidation": sign * arm["HL"],
         "atr15": a, "stop": sign * stop, "buffer": p.buffer_atr * a,
-        "risk_at_open": (o[t + 1] - stop),
-        "target_r_at_open": (T - o[t + 1]) / (o[t + 1] - stop) if o[t + 1] > stop else NONE,
-        "skip_reason": ("open_beyond_stop" if o[t + 1] <= stop else "open_beyond_target" if o[t + 1] >= T else ""),
+        "risk_at_open": (o_next - stop),
+        "target_r_at_open": (T - o_next) / (o_next - stop) if o_next > stop else NONE,
+        "skip_reason": ("no_next_bar" if not has_next else "open_beyond_stop" if o_next <= stop
+                        else "open_beyond_target" if o_next >= T else ""),
         "target_pivot_time": pd.Timestamp(h1_start[jT], tz="UTC").tz_convert(sig_end.tz),
         "leg_low": sign * leg_low if np.isfinite(leg_low) else NONE,
         "pullback_extreme": sign * pb_low,
