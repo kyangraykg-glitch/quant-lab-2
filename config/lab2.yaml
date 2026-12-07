@@ -81,3 +81,23 @@ power:
   power: 0.80
   assumed_sd_r: 1.2                 # plan section 8 pre-run assumption, NOT a measured value
 
+stage4:
+  cost_per_side: 0.01               # base case, dollars per share per side
+  random_draws: 1000
+  random_seed: 44
+  bootstrap_reps: 10000
+  bootstrap_seed: 4
+  min_trades_label: 30              # revision 4, accepted by the owner
+  min_trades_benchmark_ci: 20       # revision 4, accepted by the owner
+  risk_per_trade: 0.01              # for the buy-and-hold comparison, no compounding
+  entry_position_buckets: [25, 50, 75]
+  configs:                          # plan section 3
+    E1: {entry: E1, exit: A}
+    E2: {entry: E2, exit: A}
+    E3: {entry: E3, exit: A}
+    E4: {entry: E4, exit: A}
+    XB: {entry: E4, exit: B}
+    XC: {entry: E4, exit: C}
+    XD: {entry: E4, exit: D}
+    ABL: {entry: ABL, exit: A}
+

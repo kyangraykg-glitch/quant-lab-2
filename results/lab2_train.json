@@ -1,0 +1,5998 @@
+{
+ "note": "TRAIN only (2016-01-04 to 2020-12-04). Underlying only (SPY, QQQ, IWM, DIA shares). Exploratory design (plan revision 4): no test can prove an edge at this sample size. TEST not run.",
+ "header": [
+  "Rules v1.2 frozen (results/rules_v1_2.sha256). Cost 1 cent per share per side.",
+  "Holm-adjusted p-values are information only; labels follow plan section 16.5.",
+  "One trade at a time per symbol and direction, with the real exits."
+ ],
+ "plan": "results/lab2_plan.md revision 4 with section 17",
+ "profile": "one position per symbol and direction, 1 cent per share per side",
+ "bar": {
+  "min_trades_label": 30,
+  "min_trades_benchmark_ci": 20,
+  "labels": [
+   "inconclusive on sample size",
+   "no edge found on TRAIN",
+   "exploratory lead"
+  ]
+ },
+ "configurations_tried": {
+  "selection": 16,
+  "running_total_tests": 456,
+  "note": "Side-by-side exits, tags, by-year and random-walk runs choose nothing."
+ },
+ "results": {
+  "E1 long": {
+   "name": "E1 long",
+   "config": "E1",
+   "direction": "long",
+   "entry_variant": "E1",
+   "exit_variant": "A",
+   "overall": {
+    "trades": 27,
+    "low_sample": true,
+    "episodes": 24,
+    "clusters": 19,
+    "wins": 11,
+    "win_rate": 0.4074074074074074,
+    "win_rate_ci95_exact": [
+     0.22389729135058145,
+     0.6120160697403181
+    ],
+    "expectancy_r": 0.4116489580869244,
+    "expectancy_gross_r": 0.48027613412199904,
+    "median_net_r": -1.042990908072812,
+    "total_r": 11.114521868346959,
+    "avg_win_r": 2.735580283308121,
+    "avg_loss_r": -1.1860538280026487,
+    "profit_factor": 1.5856881031626613,
+    "max_drawdown_r": -8.232259713059362,
+    "longest_losing_streak": 6,
+    "avg_hold_minutes": 1015.8888888888889,
+    "median_hold_minutes": 1065.0,
+    "mean_mfe_r": 1.5418712886111048,
+    "mean_mae_r": 0.8845255471104951,
+    "mean_giveback_r": 1.0615951544891058,
+    "cost_r_per_trade": 0.06862717603507479,
+    "breakeven_slippage_cents_per_side": 6.99833742068206,
+    "breakeven_slippage_vs_random_cents_per_side": 220.50060074834698,
+    "exit_reasons": {
+     "stop": 16,
+     "target": 9,
+     "time": 2
+    },
+    "per_symbol_trades": {
+     "QQQ": 10,
+     "SPY": 8,
+     "DIA": 5,
+     "IWM": 4
+    },
+    "mde_r_strict_trades": 1.6222137814829134,
+    "mde_r_loose_trades": 1.127747052787059,
+    "mde_r_strict_clusters": 1.9338071792858649,
+    "mde_r_loose_clusters": 1.3443637158010795,
+    "sd_net_r": 2.1678028849345994,
+    "expectancy_r_ci95": [
+     -0.461271706711575,
+     1.3157535984054698
+    ]
+   },
+   "random": {
+    "runs": 1000,
+    "random_mean_net_r": -0.05727533100266201,
+    "mean_excess_r": 0.4689242890895863,
+    "excess_ci95": [
+     -0.41269384745019927,
+     1.3926236491659298
+    ],
+    "excess_p_one_sided": 0.1576,
+    "holm_adjusted_p_information_only": 1.0,
+    "strategy_percentile_among_draw_sets": 92.0,
+    "random_set_mean_r_pct": {
+     "5": -0.594958843174202,
+     "25": -0.2703625032257902,
+     "50": -0.07955635503274641,
+     "75": 0.15499580876182256,
+     "95": 0.5052467259059561
+    }
+   },
+   "by_year": {
+    "2016": {
+     "trades": 4,
+     "win_rate": 0.0,
+     "mean_net_r": -1.3332840572814426,
+     "total_net_r": -5.3331362291257705,
+     "mean_mfe_r": 0.4663677893648569,
+     "mean_mae_r": 1.2461705608891975,
+     "mean_giveback_r": 1.7125383502540543,
+     "mean_excess_r": -1.202093489095509
+    },
+    "2017": {
+     "trades": 4,
+     "win_rate": 0.25,
+     "mean_net_r": 0.5105777243693699,
+     "total_net_r": 2.0423108974774795,
+     "mean_mfe_r": 1.904106630114374,
+     "mean_mae_r": 1.1349150884111578,
+     "mean_giveback_r": 1.2833757790100815,
+     "mean_excess_r": 0.5745670001320747
+    },
+    "2018": {
+     "trades": 9,
+     "win_rate": 0.5555555555555556,
+     "mean_net_r": 0.913954435798791,
+     "total_net_r": 8.225589922189119,
+     "mean_mfe_r": 1.9140908202829137,
+     "mean_mae_r": 0.7206398094875899,
+     "mean_giveback_r": 0.9325580003555698,
+     "mean_excess_r": 0.8723604129718363
+    },
+    "2019": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 0.8672537722274329,
+     "total_net_r": 5.203522633364598,
+     "mean_mfe_r": 1.7179115939451002,
+     "mean_mae_r": 0.7159716913827175,
+     "mean_giveback_r": 0.7931668754371838,
+     "mean_excess_r": 1.0405210708663124
+    },
+    "2020": {
+     "trades": 4,
+     "win_rate": 0.5,
+     "mean_net_r": 0.24405866111038266,
+     "total_net_r": 0.9762346444415306,
+     "mean_mfe_r": 1.153585042091521,
+     "mean_mae_r": 0.894064685274333,
+     "mean_giveback_r": 0.8818473495815199,
+     "mean_excess_r": 0.2691729048320409
+    }
+   },
+   "by_symbol": {
+    "DIA": {
+     "trades": 5,
+     "win_rate": 0.6,
+     "mean_net_r": 1.2911789509017813,
+     "total_net_r": 6.455894754508907,
+     "mean_mfe_r": 1.8511282953756993,
+     "mean_mae_r": 0.7537552907650736,
+     "mean_giveback_r": 0.5031040543127245,
+     "mean_excess_r": 1.267986690902138
+    },
+    "IWM": {
+     "trades": 4,
+     "win_rate": 0.25,
+     "mean_net_r": -0.31984146291074533,
+     "total_net_r": -1.2793658516429813,
+     "mean_mfe_r": 1.5280145311430813,
+     "mean_mae_r": 0.791827677461167,
+     "mean_giveback_r": 1.741226003724785,
+     "mean_excess_r": -0.33271759855602967
+    },
+    "QQQ": {
+     "trades": 10,
+     "win_rate": 0.5,
+     "mean_net_r": 0.821637837196333,
+     "total_net_r": 8.21637837196333,
+     "mean_mfe_r": 1.5331841360192844,
+     "mean_mae_r": 0.8423016797140347,
+     "mean_giveback_r": 0.6312698961424171,
+     "mean_excess_r": 0.9339616420159741
+    },
+    "SPY": {
+     "trades": 8,
+     "win_rate": 0.25,
+     "mean_net_r": -0.28479817581028727,
+     "total_net_r": -2.278385406482298,
+     "mean_mfe_r": 1.3663729788570207,
+     "mean_mae_r": 1.065385726396623,
+     "mean_giveback_r": 1.608743240414865,
+     "mean_excess_r": -0.2109654593784355
+    }
+   },
+   "by_depth": {
+    "38-50": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.20203226969576912,
+     "total_net_r": -0.6060968090873073,
+     "mean_mfe_r": 0.6846446770369825,
+     "mean_mae_r": 0.9279952391359704,
+     "mean_giveback_r": 0.8490453991661582,
+     "mean_excess_r": -0.26485854059813324
+    },
+    "50-62": {
+     "trades": 9,
+     "win_rate": 0.4444444444444444,
+     "mean_net_r": 0.5798498640391041,
+     "total_net_r": 5.218648776351937,
+     "mean_mfe_r": 1.8882286124244736,
+     "mean_mae_r": 0.7556898850297475,
+     "mean_giveback_r": 1.2541041447625538,
+     "mean_excess_r": 0.6758243319190931
+    },
+    "62-79": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 1.3177153292391044,
+     "total_net_r": 7.906291975434627,
+     "mean_mfe_r": 2.361786875882026,
+     "mean_mae_r": 0.917776897605294,
+     "mean_giveback_r": 0.975361624896289,
+     "mean_excess_r": 1.3874546771977185
+    },
+    "79-100": {
+     "trades": 6,
+     "win_rate": 0.16666666666666666,
+     "mean_net_r": -0.7605272445044577,
+     "total_net_r": -4.5631634670267465,
+     "mean_mfe_r": 0.44219661002006444,
+     "mean_mae_r": 0.999594266512417,
+     "mean_giveback_r": 1.097043941558195,
+     "mean_excess_r": -0.7081203345185977
+    },
+    "<38": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -2.0278275097210683,
+     "total_net_r": -2.0278275097210683,
+     "mean_mfe_r": 0.4098800285607034,
+     "mean_mae_r": 1.98468224355679,
+     "mean_giveback_r": 2.3945622721174935,
+     "mean_excess_r": -2.0732476277827527
+    },
+    ">100": {
+     "trades": 2,
+     "win_rate": 1.0,
+     "mean_net_r": 2.593334451197757,
+     "total_net_r": 5.186668902395514,
+     "mean_mfe_r": 2.6743761527976875,
+     "mean_mae_r": 0.4040429305223362,
+     "mean_giveback_r": 0.0,
+     "mean_excess_r": 2.6851770058247095
+    }
+   },
+   "by_entry_position": {
+    "25-50": {
+     "trades": 3,
+     "win_rate": 0.6666666666666666,
+     "mean_net_r": 1.5067755518086665,
+     "total_net_r": 4.5203266554259995,
+     "mean_mfe_r": 2.229933856677441,
+     "mean_mae_r": 0.6154321420505092,
+     "mean_giveback_r": 0.6506580924912068,
+     "mean_excess_r": 1.726784376260558
+    },
+    "50-75": {
+     "trades": 18,
+     "win_rate": 0.3888888888888889,
+     "mean_net_r": 0.4245707955339094,
+     "total_net_r": 7.64227431961037,
+     "mean_mfe_r": 1.5764249824595302,
+     "mean_mae_r": 0.8854664593643313,
+     "mean_giveback_r": 1.0767209530634556,
+     "mean_excess_r": 0.46528002914239824
+    },
+    "75-100": {
+     "trades": 6,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.17467985111490206,
+     "total_net_r": -1.0480791066894124,
+     "mean_mfe_r": 1.0941789230326606,
+     "mean_mae_r": 1.0162495128789792,
+     "mean_giveback_r": 1.2216862897650058,
+     "mean_excess_r": -0.14907297465433514
+    }
+   },
+   "by_gap_flag": {
+    "False": {
+     "trades": 24,
+     "win_rate": 0.375,
+     "mean_net_r": 0.2675625966133982,
+     "total_net_r": 6.421502318721557,
+     "mean_mfe_r": 1.4336032259178546,
+     "mean_mae_r": 0.9131328641665099,
+     "mean_giveback_r": 1.0947770792596578,
+     "mean_excess_r": 0.30447432114045186
+    },
+    "True": {
+     "trades": 3,
+     "win_rate": 0.6666666666666666,
+     "mean_net_r": 1.5643398498751326,
+     "total_net_r": 4.693019549625398,
+     "mean_mfe_r": 2.408015790157106,
+     "mean_mae_r": 0.6556670106623773,
+     "mean_giveback_r": 0.7961397563246891,
+     "mean_excess_r": 1.784524032682662
+    }
+   },
+   "by_gap_part": {
+    "armed_through_gap": 3,
+    "triggered_through_gap": 0
+   },
+   "by_weekday": {
+    "Friday": {
+     "trades": 4,
+     "win_rate": 0.0,
+     "mean_net_r": -1.3307858683651361,
+     "total_net_r": -5.3231434734605445,
+     "mean_mfe_r": 0.28032260674483606,
+     "mean_mae_r": 1.2461705608891975,
+     "mean_giveback_r": 1.5264931676340336,
+     "mean_excess_r": -1.345686744930394
+    },
+    "Monday": {
+     "trades": 6,
+     "win_rate": 0.6666666666666666,
+     "mean_net_r": 1.47278292399135,
+     "total_net_r": 8.8366975439481,
+     "mean_mfe_r": 2.267430244969016,
+     "mean_mae_r": 0.629181148838634,
+     "mean_giveback_r": 0.7367001771202449,
+     "mean_excess_r": 1.6191710647336164
+    },
+    "Thursday": {
+     "trades": 4,
+     "win_rate": 0.5,
+     "mean_net_r": 0.36015548777573325,
+     "total_net_r": 1.440621951102933,
+     "mean_mfe_r": 1.6280517038371385,
+     "mean_mae_r": 0.7500940785401522,
+     "mean_giveback_r": 1.2064230874685893,
+     "mean_excess_r": 0.4403448386186858
+    },
+    "Tuesday": {
+     "trades": 7,
+     "win_rate": 0.14285714285714285,
+     "mean_net_r": -0.28884852662558214,
+     "total_net_r": -2.021939686379075,
+     "mean_mfe_r": 1.1053162621146797,
+     "mean_mae_r": 0.9438402476000362,
+     "mean_giveback_r": 1.3213275992627345,
+     "mean_excess_r": -0.314625306576018
+    },
+    "Wednesday": {
+     "trades": 6,
+     "win_rate": 0.6666666666666666,
+     "mean_net_r": 1.3637142555225905,
+     "total_net_r": 8.182285533135543,
+     "mean_mfe_r": 2.1092053742591794,
+     "mean_mae_r": 0.9191937646723186,
+     "mean_giveback_r": 0.676984982205792,
+     "mean_excess_r": 1.4616123647160153
+    }
+   },
+   "by_hour": {
+    "09:30": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 0.6714579705674747,
+     "total_net_r": 4.028747823404848,
+     "mean_mfe_r": 1.3855170497955855,
+     "mean_mae_r": 0.8000111060505121,
+     "mean_giveback_r": 0.6563523069125416,
+     "mean_excess_r": 0.7705686538946955
+    },
+    "10:30": {
+     "trades": 4,
+     "win_rate": 0.5,
+     "mean_net_r": 0.4571442007231984,
+     "total_net_r": 1.8285768028927936,
+     "mean_mfe_r": 1.8172750660023769,
+     "mean_mae_r": 0.7444841588286943,
+     "mean_giveback_r": 1.3074043317193924,
+     "mean_excess_r": 0.6158879834412327
+    },
+    "11:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0915629504131796,
+     "total_net_r": -1.0915629504131796,
+     "mean_mfe_r": 0.12692592446667864,
+     "mean_mae_r": 1.0407925806265197,
+     "mean_giveback_r": 1.1677185050931984,
+     "mean_excess_r": -1.3198071482970866
+    },
+    "12:30": {
+     "trades": 2,
+     "win_rate": 0.5,
+     "mean_net_r": 0.7481446053118601,
+     "total_net_r": 1.4962892106237202,
+     "mean_mfe_r": 1.3900060347374514,
+     "mean_mae_r": 0.6644145581545869,
+     "mean_giveback_r": 0.5335859299623285,
+     "mean_excess_r": 0.9779182718904167
+    },
+    "13:30": {
+     "trades": 5,
+     "win_rate": 0.4,
+     "mean_net_r": 0.9731496996880319,
+     "total_net_r": 4.865748498440159,
+     "mean_mfe_r": 2.1334835869809665,
+     "mean_mae_r": 0.8029727844049266,
+     "mean_giveback_r": 1.069046655869962,
+     "mean_excess_r": 1.1493060354860334
+    },
+    "14:30": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 0.6628696424694515,
+     "total_net_r": 3.9772178548167085,
+     "mean_mfe_r": 1.8853370698863412,
+     "mean_mae_r": 1.0045989566567541,
+     "mean_giveback_r": 1.1768605559113927,
+     "mean_excess_r": 0.5459182559528127
+    },
+    "15:30": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -1.3301651238060321,
+     "total_net_r": -3.9904953714180964,
+     "mean_mfe_r": 0.38731462718411597,
+     "mean_mae_r": 1.2307023804882222,
+     "mean_giveback_r": 1.6180170076723381,
+     "mean_excess_r": -1.3613590534483546
+    }
+   },
+   "label": "inconclusive on sample size",
+   "vs_buy_and_hold": {
+    "strategy_total_return_pct_at_1pct_risk_no_compounding": 11.114521868346955,
+    "time_in_market_pct_per_symbol_book": {
+     "SPY": 0.3609022556390977,
+     "QQQ": 0.2389669657211015,
+     "IWM": 0.23562354161265234,
+     "DIA": 0.17388218594748048
+    }
+   }
+  },
+  "E1 short": {
+   "name": "E1 short",
+   "config": "E1",
+   "direction": "short",
+   "entry_variant": "E1",
+   "exit_variant": "A",
+   "overall": {
+    "trades": 3,
+    "low_sample": true,
+    "episodes": 3,
+    "clusters": 3,
+    "wins": 0,
+    "win_rate": 0.0,
+    "win_rate_ci95_exact": [
+     0.0,
+     0.7075982261787133
+    ],
+    "expectancy_r": -2.0062377588495806,
+    "expectancy_gross_r": -1.9487991534407378,
+    "median_net_r": -1.0749967780277188,
+    "total_r": -6.018713276548741,
+    "avg_win_r": null,
+    "avg_loss_r": -2.0062377588495806,
+    "profit_factor": 0.0,
+    "max_drawdown_r": -6.018713276548741,
+    "longest_losing_streak": 3,
+    "avg_hold_minutes": 379.0,
+    "median_hold_minutes": 32.0,
+    "mean_mfe_r": 0.44966305234296483,
+    "mean_mae_r": 1.9487991534407378,
+    "mean_giveback_r": 2.398462205783703,
+    "cost_r_per_trade": 0.05743860540884218,
+    "breakeven_slippage_cents_per_side": -33.92838561398528,
+    "breakeven_slippage_vs_random_cents_per_side": 167.4018061660869,
+    "exit_reasons": {
+     "stop": 3
+    },
+    "per_symbol_trades": {
+     "SPY": 2,
+     "DIA": 1
+    },
+    "mde_r_strict_trades": 2.799052234211259,
+    "mde_r_loose_trades": 1.9458735610316527,
+    "mde_r_strict_clusters": 2.799052234211259,
+    "mde_r_loose_clusters": 1.9458735610316527,
+    "sd_net_r": 1.6625512340769033
+   },
+   "random": {
+    "runs": 1000,
+    "random_mean_net_r": -0.10714608733439268,
+    "mean_excess_r": -1.8990916715151875,
+    "holm_adjusted_p_information_only": null,
+    "strategy_percentile_among_draw_sets": 1.6,
+    "random_set_mean_r_pct": {
+     "5": -1.6342149420443937,
+     "25": -1.0594879352572888,
+     "50": -0.19934242690332385,
+     "75": 0.5941392181448639,
+     "95": 1.245974493317427
+    }
+   },
+   "by_year": {
+    "2016": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -1.522871514994928
+    },
+    "2017": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -2.5003507012401442,
+     "total_net_r": -5.0007014024802885,
+     "mean_mfe_r": 0.40881943600476683,
+     "mean_mae_r": 2.423198730161107,
+     "mean_giveback_r": 2.8320181661658737,
+     "mean_excess_r": -2.0872017497753172
+    }
+   },
+   "by_symbol": {
+    "DIA": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -3.38708496869451
+    },
+    "SPY": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0465043260480857,
+     "total_net_r": -2.0930086520961715,
+     "mean_mfe_r": 0.3969195040581754,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.3969195040581752,
+     "mean_excess_r": -1.1550950229255263
+    }
+   },
+   "by_depth": {
+    "50-62": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -3.38708496869451
+    },
+    "79-100": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -1.522871514994928
+    },
+    ">100": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0749967780277188,
+     "total_net_r": -1.0749967780277188,
+     "mean_mfe_r": 0.2624887230969899,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.26248872309699,
+     "mean_excess_r": -0.7873185308561247
+    }
+   },
+   "by_entry_position": {
+    "25-50": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -1.522871514994928
+    },
+    "50-75": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0749967780277188,
+     "total_net_r": -1.0749967780277188,
+     "mean_mfe_r": 0.2624887230969899,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.26248872309699,
+     "mean_excess_r": -0.7873185308561247
+    },
+    "75-100": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -3.38708496869451
+    }
+   },
+   "by_gap_flag": {
+    "False": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -2.0062377588495806,
+     "total_net_r": -6.018713276548741,
+     "mean_mfe_r": 0.44966305234296483,
+     "mean_mae_r": 1.9487991534407378,
+     "mean_giveback_r": 2.398462205783703,
+     "mean_excess_r": -1.8990916715151875
+    }
+   },
+   "by_gap_part": {
+    "armed_through_gap": 0,
+    "triggered_through_gap": 0
+   },
+   "by_weekday": {
+    "Thursday": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -1.522871514994928
+    },
+    "Wednesday": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -2.5003507012401442,
+     "total_net_r": -5.0007014024802885,
+     "mean_mfe_r": 0.40881943600476683,
+     "mean_mae_r": 2.423198730161107,
+     "mean_giveback_r": 2.8320181661658737,
+     "mean_excess_r": -2.0872017497753172
+    }
+   },
+   "by_hour": {
+    "09:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -1.522871514994928
+    },
+    "13:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0749967780277188,
+     "total_net_r": -1.0749967780277188,
+     "mean_mfe_r": 0.2624887230969899,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.26248872309699,
+     "mean_excess_r": -0.7873185308561247
+    },
+    "14:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -3.38708496869451
+    }
+   },
+   "label": "inconclusive on sample size",
+   "vs_buy_and_hold": {
+    "strategy_total_return_pct_at_1pct_risk_no_compounding": -6.018713276548741,
+    "time_in_market_pct_per_symbol_book": {
+     "SPY": 0.011822660098522167,
+     "QQQ": 0.0,
+     "IWM": 0.0,
+     "DIA": 0.0062622635995491175
+    }
+   }
+  },
+  "E2 long": {
+   "name": "E2 long",
+   "config": "E2",
+   "direction": "long",
+   "entry_variant": "E2",
+   "exit_variant": "A",
+   "overall": {
+    "trades": 32,
+    "low_sample": true,
+    "episodes": 29,
+    "clusters": 24,
+    "wins": 14,
+    "win_rate": 0.4375,
+    "win_rate_ci95_exact": [
+     0.2636381244109847,
+     0.6233742684099061
+    ],
+    "expectancy_r": 0.49444805437893447,
+    "expectancy_gross_r": 0.5618552884602008,
+    "median_net_r": -1.0416173144501908,
+    "total_r": 15.822337740125903,
+    "avg_win_r": 2.6367402538828038,
+    "avg_loss_r": -1.1717792119018524,
+    "profit_factor": 1.7501573286264738,
+    "max_drawdown_r": -8.16363925171462,
+    "longest_losing_streak": 6,
+    "avg_hold_minutes": 947.625,
+    "median_hold_minutes": 632.0,
+    "mean_mfe_r": 1.541669556221187,
+    "mean_mae_r": 0.8319399443015585,
+    "mean_giveback_r": 0.9798142677609862,
+    "cost_r_per_trade": 0.06740723408126631,
+    "breakeven_slippage_cents_per_side": 8.335237250394028,
+    "breakeven_slippage_vs_random_cents_per_side": 230.0814298716023,
+    "exit_reasons": {
+     "stop": 18,
+     "target": 12,
+     "time": 2
+    },
+    "per_symbol_trades": {
+     "QQQ": 11,
+     "SPY": 10,
+     "DIA": 7,
+     "IWM": 4
+    },
+    "mde_r_strict_trades": 1.458783131937737,
+    "mde_r_loose_trades": 1.014131673936581,
+    "mde_r_strict_clusters": 1.6844576678270755,
+    "mde_r_loose_clusters": 1.1710183898820217,
+    "sd_net_r": 2.1108286120454194,
+    "expectancy_r_ci95": [
+     -0.2872808995173035,
+     1.2942722177956902
+    ]
+   },
+   "random": {
+    "runs": 1000,
+    "random_mean_net_r": -0.041691560849934195,
+    "mean_excess_r": 0.5361396152288688,
+    "excess_ci95": [
+     -0.2512747635679737,
+     1.3444894090224893
+    ],
+    "excess_p_one_sided": 0.1022,
+    "holm_adjusted_p_information_only": 1.0,
+    "strategy_percentile_among_draw_sets": 96.39999999999999,
+    "random_set_mean_r_pct": {
+     "5": -0.5347906222984982,
+     "25": -0.23892168500027405,
+     "50": -0.04206788368806498,
+     "75": 0.1548778442455933,
+     "95": 0.44444325968142273
+    }
+   },
+   "by_year": {
+    "2016": {
+     "trades": 4,
+     "win_rate": 0.0,
+     "mean_net_r": -1.3332840572814426,
+     "total_net_r": -5.3331362291257705,
+     "mean_mfe_r": 0.4663677893648569,
+     "mean_mae_r": 1.2461705608891975,
+     "mean_giveback_r": 1.7125383502540543,
+     "mean_excess_r": -1.1356201256216762
+    },
+    "2017": {
+     "trades": 6,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": 0.3804389323941975,
+     "total_net_r": 2.282633594365185,
+     "mean_mfe_r": 1.5767581283174408,
+     "mean_mae_r": 0.930826366608071,
+     "mean_giveback_r": 1.0955653565617542,
+     "mean_excess_r": 0.36710177769680014
+    },
+    "2018": {
+     "trades": 10,
+     "win_rate": 0.6,
+     "mean_net_r": 1.0824647676174959,
+     "total_net_r": 10.824647676174958,
+     "mean_mfe_r": 1.9878381353784302,
+     "mean_mae_r": 0.6722036263023395,
+     "mean_giveback_r": 0.8393022003200128,
+     "mean_excess_r": 1.0454160712016682
+    },
+    "2019": {
+     "trades": 8,
+     "win_rate": 0.5,
+     "mean_net_r": 0.8839947567837501,
+     "total_net_r": 7.0719580542700005,
+     "mean_mfe_r": 1.6893355436954414,
+     "mean_mae_r": 0.7192678462904913,
+     "mean_giveback_r": 0.7512624533048262,
+     "mean_excess_r": 1.0304036622522634
+    },
+    "2020": {
+     "trades": 4,
+     "win_rate": 0.5,
+     "mean_net_r": 0.24405866111038266,
+     "total_net_r": 0.9762346444415306,
+     "mean_mfe_r": 1.153585042091521,
+     "mean_mae_r": 0.894064685274333,
+     "mean_giveback_r": 0.8818473495815199,
+     "mean_excess_r": 0.19973687839872917
+    }
+   },
+   "by_symbol": {
+    "DIA": {
+     "trades": 7,
+     "win_rate": 0.5714285714285714,
+     "mean_net_r": 1.1402339530390069,
+     "total_net_r": 7.981637671273048,
+     "mean_mfe_r": 1.7638706387781107,
+     "mean_mae_r": 0.7150077759229222,
+     "mean_giveback_r": 0.5650584706991174,
+     "mean_excess_r": 1.068969720056541
+    },
+    "IWM": {
+     "trades": 4,
+     "win_rate": 0.25,
+     "mean_net_r": -0.31984146291074533,
+     "total_net_r": -1.2793658516429813,
+     "mean_mfe_r": 1.5280145311430813,
+     "mean_mae_r": 0.791827677461167,
+     "mean_giveback_r": 1.741226003724785,
+     "mean_excess_r": -0.28884850150802854
+    },
+    "QQQ": {
+     "trades": 11,
+     "win_rate": 0.5454545454545454,
+     "mean_net_r": 0.8663650823702486,
+     "total_net_r": 9.530015906072734,
+     "mean_mfe_r": 1.5214613260281629,
+     "mean_mae_r": 0.7698467857403767,
+     "mean_giveback_r": 0.5738817237658338,
+     "mean_excess_r": 0.9550175016075694
+    },
+    "SPY": {
+     "trades": 10,
+     "win_rate": 0.3,
+     "mean_net_r": -0.04099499855768951,
+     "total_net_r": -0.4099499855768951,
+     "mean_mfe_r": 1.4138198616749098,
+     "mean_mae_r": 0.998139843320061,
+     "mean_giveback_r": 1.4121044297134426,
+     "mean_excess_r": 0.032388113527686425
+    }
+   },
+   "by_depth": {
+    "38-50": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.20203226969576912,
+     "total_net_r": -0.6060968090873073,
+     "mean_mfe_r": 0.6846446770369825,
+     "mean_mae_r": 0.9279952391359704,
+     "mean_giveback_r": 0.8490453991661582,
+     "mean_excess_r": -0.2568272637222546
+    },
+    "50-62": {
+     "trades": 9,
+     "win_rate": 0.4444444444444444,
+     "mean_net_r": 0.5798498640391041,
+     "total_net_r": 5.218648776351937,
+     "mean_mfe_r": 1.8882286124244736,
+     "mean_mae_r": 0.7556898850297475,
+     "mean_giveback_r": 1.2541041447625538,
+     "mean_excess_r": 0.6329832342364193
+    },
+    "62-79": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 1.3177153292391044,
+     "total_net_r": 7.906291975434627,
+     "mean_mfe_r": 2.361786875882026,
+     "mean_mae_r": 0.917776897605294,
+     "mean_giveback_r": 0.975361624896289,
+     "mean_excess_r": 1.3768279368070069
+    },
+    "79-100": {
+     "trades": 7,
+     "win_rate": 0.14285714285714285,
+     "mean_net_r": -0.8007161708565737,
+     "total_net_r": -5.605013195996015,
+     "mean_mfe_r": 0.41489686199084197,
+     "mean_mae_r": 0.9996522284392145,
+     "mean_giveback_r": 1.1190517175949537,
+     "mean_excess_r": -0.7389625534561487
+    },
+    "<38": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -2.0278275097210683,
+     "total_net_r": -2.0278275097210683,
+     "mean_mfe_r": 0.4098800285607034,
+     "mean_mae_r": 1.98468224355679,
+     "mean_giveback_r": 2.3945622721174935,
+     "mean_excess_r": -1.9867872279388763
+    },
+    ">100": {
+     "trades": 6,
+     "win_rate": 0.8333333333333334,
+     "mean_net_r": 1.822722417190622,
+     "total_net_r": 10.936334503143732,
+     "mean_mfe_r": 2.1334258230596705,
+     "mean_mae_r": 0.42466238445186333,
+     "mean_giveback_r": 0.2399815038883665,
+     "mean_excess_r": 1.8547763086087776
+    }
+   },
+   "by_entry_position": {
+    "25-50": {
+     "trades": 7,
+     "win_rate": 0.5714285714285714,
+     "mean_net_r": 1.1306435704422206,
+     "total_net_r": 7.9145049930955444,
+     "mean_mfe_r": 1.8554956214990759,
+     "mean_mae_r": 0.6486981465448913,
+     "mean_giveback_r": 0.6632802392313325,
+     "mean_excess_r": 1.2481038759922103
+    },
+    "50-75": {
+     "trades": 19,
+     "win_rate": 0.42105263157894735,
+     "mean_net_r": 0.471363781774725,
+     "total_net_r": 8.955911853719774,
+     "mean_mfe_r": 1.5673622584414997,
+     "mean_mae_r": 0.8412470586611454,
+     "mean_giveback_r": 1.0200514292180105,
+     "mean_excess_r": 0.4770307659755752
+    },
+    "75-100": {
+     "trades": 6,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.17467985111490206,
+     "total_net_r": -1.0480791066894124,
+     "mean_mfe_r": 1.0941789230326606,
+     "mean_mae_r": 1.0162495128789792,
+     "mean_giveback_r": 1.2216862897650058,
+     "mean_excess_r": -0.10730733302626698
+    }
+   },
+   "by_gap_flag": {
+    "False": {
+     "trades": 28,
+     "win_rate": 0.42857142857142855,
+     "mean_net_r": 0.43580832241865014,
+     "total_net_r": 12.202633027722204,
+     "mean_mfe_r": 1.4881960501884453,
+     "mean_mae_r": 0.8448241852022408,
+     "mean_giveback_r": 0.9830624384302605,
+     "mean_excess_r": 0.4695765066862525
+    },
+    "True": {
+     "trades": 4,
+     "win_rate": 0.5,
+     "mean_net_r": 0.9049261781009252,
+     "total_net_r": 3.619704712403701,
+     "mean_mfe_r": 1.9159840984503793,
+     "mean_mae_r": 0.741750257996783,
+     "mean_giveback_r": 0.9570770730760666,
+     "mean_excess_r": 1.0020813750271826
+    }
+   },
+   "by_gap_part": {
+    "armed_through_gap": 4,
+    "triggered_through_gap": 0
+   },
+   "by_weekday": {
+    "Friday": {
+     "trades": 5,
+     "win_rate": 0.0,
+     "mean_net_r": -1.2792916621364483,
+     "total_net_r": -6.396458310682242,
+     "mean_mfe_r": 0.31223589006190866,
+     "mean_mae_r": 1.196936448711358,
+     "mean_giveback_r": 1.5091723387732667,
+     "mean_excess_r": -1.3407475392778492
+    },
+    "Monday": {
+     "trades": 6,
+     "win_rate": 0.6666666666666666,
+     "mean_net_r": 1.47278292399135,
+     "total_net_r": 8.8366975439481,
+     "mean_mfe_r": 2.267430244969016,
+     "mean_mae_r": 0.629181148838634,
+     "mean_giveback_r": 0.7367001771202449,
+     "mean_excess_r": 1.6134382272082106
+    },
+    "Thursday": {
+     "trades": 4,
+     "win_rate": 0.5,
+     "mean_net_r": 0.36015548777573325,
+     "total_net_r": 1.440621951102933,
+     "mean_mfe_r": 1.6280517038371385,
+     "mean_mae_r": 0.7500940785401522,
+     "mean_giveback_r": 1.2064230874685893,
+     "mean_excess_r": 0.425588213593922
+    },
+    "Tuesday": {
+     "trades": 8,
+     "win_rate": 0.25,
+     "mean_net_r": 0.11104318293694965,
+     "total_net_r": 0.8883454634955972,
+     "mean_mfe_r": 1.336666280860023,
+     "mean_mae_r": 0.8831492944034848,
+     "mean_giveback_r": 1.1561616493548927,
+     "mean_excess_r": 0.1081124175052823
+    },
+    "Wednesday": {
+     "trades": 9,
+     "win_rate": 0.6666666666666666,
+     "mean_net_r": 1.228125676917946,
+     "total_net_r": 11.053131092261514,
+     "mean_mfe_r": 1.884680868525068,
+     "mean_mae_r": 0.7551931568525326,
+     "mean_giveback_r": 0.5903342518944732,
+     "mean_excess_r": 1.2902582028939817
+    }
+   },
+   "by_hour": {
+    "09:30": {
+     "trades": 9,
+     "win_rate": 0.5555555555555556,
+     "mean_net_r": 0.7631253638087103,
+     "total_net_r": 6.868128274278393,
+     "mean_mfe_r": 1.4231987243843043,
+     "mean_mae_r": 0.6757380511046617,
+     "mean_giveback_r": 0.5975558738672722,
+     "mean_excess_r": 0.7683112221011034
+    },
+    "10:30": {
+     "trades": 5,
+     "win_rate": 0.4,
+     "mean_net_r": 0.15734541478470482,
+     "total_net_r": 0.7867270739235241,
+     "mean_mfe_r": 1.504039727565003,
+     "mean_mae_r": 0.7955873270629554,
+     "mean_giveback_r": 1.2961431401386154,
+     "mean_excess_r": 0.33305289685138406
+    },
+    "11:30": {
+     "trades": 2,
+     "win_rate": 0.5,
+     "mean_net_r": 0.9093610997307465,
+     "total_net_r": 1.818722199461493,
+     "mean_mfe_r": 1.5415211682720518,
+     "mean_mae_r": 0.7495526013270722,
+     "mean_giveback_r": 0.5838592525465992,
+     "mean_excess_r": 0.9576419976655656
+    },
+    "12:30": {
+     "trades": 2,
+     "win_rate": 0.5,
+     "mean_net_r": 0.7481446053118601,
+     "total_net_r": 1.4962892106237202,
+     "mean_mfe_r": 1.3900060347374514,
+     "mean_mae_r": 0.6644145581545869,
+     "mean_giveback_r": 0.5335859299623285,
+     "mean_excess_r": 1.0572005408850083
+    },
+    "13:30": {
+     "trades": 5,
+     "win_rate": 0.4,
+     "mean_net_r": 0.9731496996880319,
+     "total_net_r": 4.865748498440159,
+     "mean_mfe_r": 2.1334835869809665,
+     "mean_mae_r": 0.8029727844049266,
+     "mean_giveback_r": 1.069046655869962,
+     "mean_excess_r": 1.1504355072914967
+    },
+    "14:30": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 0.6628696424694515,
+     "total_net_r": 3.9772178548167085,
+     "mean_mfe_r": 1.8853370698863412,
+     "mean_mae_r": 1.0045989566567541,
+     "mean_giveback_r": 1.1768605559113927,
+     "mean_excess_r": 0.514836603940985
+    },
+    "15:30": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -1.3301651238060321,
+     "total_net_r": -3.9904953714180964,
+     "mean_mfe_r": 0.38731462718411597,
+     "mean_mae_r": 1.2307023804882222,
+     "mean_giveback_r": 1.6180170076723381,
+     "mean_excess_r": -1.431493344349197
+    }
+   },
+   "label": "exploratory lead",
+   "vs_buy_and_hold": {
+    "strategy_total_return_pct_at_1pct_risk_no_compounding": 15.822337740125908,
+    "time_in_market_pct_per_symbol_book": {
+     "SPY": 0.430801140782992,
+     "QQQ": 0.25514702069180106,
+     "IWM": 0.23562354161265234,
+     "DIA": 0.2532041915417693
+    }
+   }
+  },
+  "E2 short": {
+   "name": "E2 short",
+   "config": "E2",
+   "direction": "short",
+   "entry_variant": "E2",
+   "exit_variant": "A",
+   "overall": {
+    "trades": 3,
+    "low_sample": true,
+    "episodes": 3,
+    "clusters": 3,
+    "wins": 0,
+    "win_rate": 0.0,
+    "win_rate_ci95_exact": [
+     0.0,
+     0.7075982261787133
+    ],
+    "expectancy_r": -2.0062377588495806,
+    "expectancy_gross_r": -1.9487991534407378,
+    "median_net_r": -1.0749967780277188,
+    "total_r": -6.018713276548741,
+    "avg_win_r": null,
+    "avg_loss_r": -2.0062377588495806,
+    "profit_factor": 0.0,
+    "max_drawdown_r": -6.018713276548741,
+    "longest_losing_streak": 3,
+    "avg_hold_minutes": 379.0,
+    "median_hold_minutes": 32.0,
+    "mean_mfe_r": 0.44966305234296483,
+    "mean_mae_r": 1.9487991534407378,
+    "mean_giveback_r": 2.398462205783703,
+    "cost_r_per_trade": 0.05743860540884218,
+    "breakeven_slippage_cents_per_side": -33.92838561398528,
+    "breakeven_slippage_vs_random_cents_per_side": 168.2155344891485,
+    "exit_reasons": {
+     "stop": 3
+    },
+    "per_symbol_trades": {
+     "SPY": 2,
+     "DIA": 1
+    },
+    "mde_r_strict_trades": 2.799052234211259,
+    "mde_r_loose_trades": 1.9458735610316527,
+    "mde_r_strict_clusters": 2.799052234211259,
+    "mde_r_loose_clusters": 1.9458735610316527,
+    "sd_net_r": 1.6625512340769033
+   },
+   "random": {
+    "runs": 1000,
+    "random_mean_net_r": -0.14474772813873868,
+    "mean_excess_r": -1.8614900307108417,
+    "holm_adjusted_p_information_only": null,
+    "strategy_percentile_among_draw_sets": 2.0,
+    "random_set_mean_r_pct": {
+     "5": -1.610549422321951,
+     "25": -1.0629800737845554,
+     "50": -0.2100404658875725,
+     "75": 0.3698495967455246,
+     "95": 1.5283690926727571
+    }
+   },
+   "by_year": {
+    "2016": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -1.3656375849630424
+    },
+    "2017": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -2.5003507012401442,
+     "total_net_r": -5.0007014024802885,
+     "mean_mfe_r": 0.40881943600476683,
+     "mean_mae_r": 2.423198730161107,
+     "mean_giveback_r": 2.8320181661658737,
+     "mean_excess_r": -2.109416253584741
+    }
+   },
+   "by_symbol": {
+    "DIA": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -3.3329202693991595
+    },
+    "SPY": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0465043260480857,
+     "total_net_r": -2.0930086520961715,
+     "mean_mfe_r": 0.3969195040581754,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.3969195040581752,
+     "mean_excess_r": -1.1257749113666826
+    }
+   },
+   "by_depth": {
+    "50-62": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -3.3329202693991595
+    },
+    "79-100": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -1.3656375849630424
+    },
+    ">100": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0749967780277188,
+     "total_net_r": -1.0749967780277188,
+     "mean_mfe_r": 0.2624887230969899,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.26248872309699,
+     "mean_excess_r": -0.8859122377703227
+    }
+   },
+   "by_entry_position": {
+    "25-50": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -1.3656375849630424
+    },
+    "50-75": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0749967780277188,
+     "total_net_r": -1.0749967780277188,
+     "mean_mfe_r": 0.2624887230969899,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.26248872309699,
+     "mean_excess_r": -0.8859122377703227
+    },
+    "75-100": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -3.3329202693991595
+    }
+   },
+   "by_gap_flag": {
+    "False": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -2.0062377588495806,
+     "total_net_r": -6.018713276548741,
+     "mean_mfe_r": 0.44966305234296483,
+     "mean_mae_r": 1.9487991534407378,
+     "mean_giveback_r": 2.398462205783703,
+     "mean_excess_r": -1.8614900307108417
+    }
+   },
+   "by_gap_part": {
+    "armed_through_gap": 0,
+    "triggered_through_gap": 0
+   },
+   "by_weekday": {
+    "Thursday": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -1.3656375849630424
+    },
+    "Wednesday": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -2.5003507012401442,
+     "total_net_r": -5.0007014024802885,
+     "mean_mfe_r": 0.40881943600476683,
+     "mean_mae_r": 2.423198730161107,
+     "mean_giveback_r": 2.8320181661658737,
+     "mean_excess_r": -2.109416253584741
+    }
+   },
+   "by_hour": {
+    "09:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -1.3656375849630424
+    },
+    "13:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0749967780277188,
+     "total_net_r": -1.0749967780277188,
+     "mean_mfe_r": 0.2624887230969899,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.26248872309699,
+     "mean_excess_r": -0.8859122377703227
+    },
+    "14:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -3.3329202693991595
+    }
+   },
+   "label": "inconclusive on sample size",
+   "vs_buy_and_hold": {
+    "strategy_total_return_pct_at_1pct_risk_no_compounding": -6.018713276548741,
+    "time_in_market_pct_per_symbol_book": {
+     "SPY": 0.011822660098522167,
+     "QQQ": 0.0,
+     "IWM": 0.0,
+     "DIA": 0.0062622635995491175
+    }
+   }
+  },
+  "E3 long": {
+   "name": "E3 long",
+   "config": "E3",
+   "direction": "long",
+   "entry_variant": "E3",
+   "exit_variant": "A",
+   "overall": {
+    "trades": 27,
+    "low_sample": true,
+    "episodes": 27,
+    "clusters": 24,
+    "wins": 9,
+    "win_rate": 0.3333333333333333,
+    "win_rate_ci95_exact": [
+     0.1651881796873157,
+     0.5396072860922572
+    ],
+    "expectancy_r": 0.10900842548341928,
+    "expectancy_gross_r": 0.17364535702078057,
+    "median_net_r": -1.0371669922558002,
+    "total_r": 2.9432274880523206,
+    "avg_win_r": 2.477576719488214,
+    "avg_loss_r": -1.075275721518978,
+    "profit_factor": 1.1520657771330913,
+    "max_drawdown_r": -6.035312354831094,
+    "longest_losing_streak": 5,
+    "avg_hold_minutes": 882.9629629629629,
+    "median_hold_minutes": 93.0,
+    "mean_mfe_r": 1.072050579757291,
+    "mean_mae_r": 0.8197108728782887,
+    "mean_giveback_r": 0.8984052227365107,
+    "cost_r_per_trade": 0.06463693153736125,
+    "breakeven_slippage_cents_per_side": 2.6864727778794792,
+    "breakeven_slippage_vs_random_cents_per_side": 15.341365320048078,
+    "exit_reasons": {
+     "stop": 18,
+     "target": 8,
+     "time": 1
+    },
+    "per_symbol_trades": {
+     "DIA": 10,
+     "QQQ": 9,
+     "IWM": 4,
+     "SPY": 4
+    },
+    "mde_r_strict_trades": 1.330847399355335,
+    "mde_r_loose_trades": 0.9251920119679427,
+    "mde_r_strict_clusters": 1.4115768312129577,
+    "mde_r_loose_clusters": 0.9813143183432365,
+    "sd_net_r": 1.7957092964891532,
+    "expectancy_r_ci95": [
+     -0.576972261774686,
+     0.8706666168805584
+    ]
+   },
+   "random": {
+    "runs": 1000,
+    "random_mean_net_r": 0.03632198398197358,
+    "mean_excess_r": 0.07268644150144579,
+    "excess_ci95": [
+     -0.614743252174373,
+     0.827185545343505
+    ],
+    "excess_p_one_sided": 0.4004,
+    "holm_adjusted_p_information_only": 1.0,
+    "strategy_percentile_among_draw_sets": 60.4,
+    "random_set_mean_r_pct": {
+     "5": -0.49321920237233685,
+     "25": -0.1963394748486629,
+     "50": 0.021775168660299785,
+     "75": 0.2564602101786402,
+     "95": 0.6080079040397416
+    }
+   },
+   "by_year": {
+    "2016": {
+     "trades": 4,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0942246766841452,
+     "total_net_r": -4.376898706736581,
+     "mean_mfe_r": 0.13139188586937406,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1313918858693741,
+     "mean_excess_r": -0.9455904647157436
+    },
+    "2017": {
+     "trades": 5,
+     "win_rate": 0.4,
+     "mean_net_r": -0.06575156989979684,
+     "total_net_r": -0.32875784949898423,
+     "mean_mfe_r": 0.8564282452002232,
+     "mean_mae_r": 0.7610849507656382,
+     "mean_giveback_r": 0.8356440504526749,
+     "mean_excess_r": -0.29502594865815884
+    },
+    "2018": {
+     "trades": 8,
+     "win_rate": 0.375,
+     "mean_net_r": 0.5345025296101639,
+     "total_net_r": 4.276020236881311,
+     "mean_mfe_r": 1.4873062307241962,
+     "mean_mae_r": 0.7404400264334003,
+     "mean_giveback_r": 0.8857386816736834,
+     "mean_excess_r": 0.4002376464242221
+    },
+    "2019": {
+     "trades": 5,
+     "win_rate": 0.6,
+     "mean_net_r": 1.2025912880581775,
+     "total_net_r": 6.012956440290887,
+     "mean_mfe_r": 1.9155879068892194,
+     "mean_mae_r": 0.7140365996204923,
+     "mean_giveback_r": 0.6690673233655751,
+     "mean_excess_r": 1.2900358884490655
+    },
+    "2020": {
+     "trades": 5,
+     "win_rate": 0.2,
+     "mean_net_r": -0.5280185265768621,
+     "total_net_r": -2.6400926328843104,
+     "mean_mfe_r": 0.5322535007457172,
+     "mean_mae_r": 0.9666131208631882,
+     "mean_giveback_r": 1.024381429585515,
+     "mean_excess_r": -0.4864110181892598
+    }
+   },
+   "by_symbol": {
+    "DIA": {
+     "trades": 10,
+     "win_rate": 0.4,
+     "mean_net_r": 0.43615252825281203,
+     "total_net_r": 4.36152528252812,
+     "mean_mfe_r": 1.1901508903224258,
+     "mean_mae_r": 0.8353148116060478,
+     "mean_giveback_r": 0.7005600576962336,
+     "mean_excess_r": 0.23790433291415064
+    },
+    "IWM": {
+     "trades": 4,
+     "win_rate": 0.5,
+     "mean_net_r": 0.27955156487908434,
+     "total_net_r": 1.1182062595163373,
+     "mean_mfe_r": 1.456727399121329,
+     "mean_mae_r": 0.5522156133877145,
+     "mean_giveback_r": 1.066749050201096,
+     "mean_excess_r": 0.10330018817589709
+    },
+    "QQQ": {
+     "trades": 9,
+     "win_rate": 0.1111111111111111,
+     "mean_net_r": -0.6738846564855275,
+     "total_net_r": -6.064961908369748,
+     "mean_mfe_r": 0.5649331353376814,
+     "mean_mae_r": 0.935952251354149,
+     "mean_giveback_r": 1.173647449336221,
+     "mean_excess_r": -0.5424539138595752
+    },
+    "SPY": {
+     "trades": 4,
+     "win_rate": 0.5,
+     "mean_net_r": 0.8821144635944034,
+     "total_net_r": 3.5284578543776135,
+     "mean_mfe_r": 1.5331372339245393,
+     "mean_mae_r": 0.7866531839787799,
+     "mean_giveback_r": 0.60537929802327,
+     "mean_excess_r": 1.0130937658575292
+    }
+   },
+   "by_depth": {
+    "38-50": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": 0.32665161748199206,
+     "total_net_r": 0.9799548524459762,
+     "mean_mfe_r": 1.184745038860105,
+     "mean_mae_r": 0.7300401163496005,
+     "mean_giveback_r": 0.8058540181465118,
+     "mean_excess_r": 0.2036024751862863
+    },
+    "50-62": {
+     "trades": 7,
+     "win_rate": 0.5714285714285714,
+     "mean_net_r": 1.0426452845628082,
+     "total_net_r": 7.298516991939658,
+     "mean_mfe_r": 1.7769231508956231,
+     "mean_mae_r": 0.7287893250044745,
+     "mean_giveback_r": 0.6797339137522439,
+     "mean_excess_r": 1.010713116874912
+    },
+    "62-79": {
+     "trades": 4,
+     "win_rate": 0.75,
+     "mean_net_r": 1.5888227581933845,
+     "total_net_r": 6.355291032773538,
+     "mean_mfe_r": 1.907241552405563,
+     "mean_mae_r": 0.681181947645856,
+     "mean_giveback_r": 0.27400754221732493,
+     "mean_excess_r": 1.5348453002068223
+    },
+    "79-100": {
+     "trades": 10,
+     "win_rate": 0.1,
+     "mean_net_r": -0.8499719263235,
+     "total_net_r": -8.499719263235,
+     "mean_mfe_r": 0.48442241816593673,
+     "mean_mae_r": 0.9109673901524541,
+     "mean_giveback_r": 1.249958705346997,
+     "mean_excess_r": -0.8051898436972872
+    },
+    "<38": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0645319954000727,
+     "total_net_r": -1.0645319954000727,
+     "mean_mfe_r": 0.29039397930033745,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.2903939793003374,
+     "mean_excess_r": -0.8818648640175967
+    },
+    ">100": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0631420652358887,
+     "total_net_r": -2.1262841304717774,
+     "mean_mfe_r": 0.09454205500761512,
+     "mean_mae_r": 1.0030731257628542,
+     "mean_giveback_r": 1.0976151807704695,
+     "mean_excess_r": -1.464441611490514
+    }
+   },
+   "by_entry_position": {
+    "25-50": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": 0.35936322292938216,
+     "total_net_r": 1.0780896687881465,
+     "mean_mfe_r": 1.2102870992834989,
+     "mean_mae_r": 0.8705176425393805,
+     "mean_giveback_r": 0.7949755093949132,
+     "mean_excess_r": 0.3481790735646766
+    },
+    "50-75": {
+     "trades": 21,
+     "win_rate": 0.38095238095238093,
+     "mean_net_r": 0.24301241522546,
+     "total_net_r": 5.10326071973466,
+     "mean_mfe_r": 1.1779404521788401,
+     "mean_mae_r": 0.7859816514814051,
+     "mean_giveback_r": 0.8704396984225801,
+     "mean_excess_r": 0.1782825730781
+    },
+    "75-100": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0793743001568277,
+     "total_net_r": -3.2381229004704832,
+     "mean_mfe_r": 0.1925849532802404,
+     "mean_mae_r": 1.0050086529953834,
+     "mean_giveback_r": 1.1975936062756238,
+     "mean_excess_r": -0.9419791115983648
+    }
+   },
+   "by_gap_flag": {
+    "False": {
+     "trades": 22,
+     "win_rate": 0.2727272727272727,
+     "mean_net_r": -0.10512599197030813,
+     "total_net_r": -2.312771823346779,
+     "mean_mfe_r": 0.9483071834606609,
+     "mean_mae_r": 0.8367029898695624,
+     "mean_giveback_r": 0.9866940653330191,
+     "mean_excess_r": -0.1501084597859422
+    },
+    "True": {
+     "trades": 5,
+     "win_rate": 0.6,
+     "mean_net_r": 1.05119986227982,
+     "total_net_r": 5.2559993113991,
+     "mean_mfe_r": 1.6165215234624646,
+     "mean_mae_r": 0.7449455581166848,
+     "mean_giveback_r": 0.5099343153118737,
+     "mean_excess_r": 1.0529840071659524
+    }
+   },
+   "by_gap_part": {
+    "armed_through_gap": 4,
+    "triggered_through_gap": 1
+   },
+   "by_weekday": {
+    "Friday": {
+     "trades": 5,
+     "win_rate": 0.4,
+     "mean_net_r": -0.0731605937366198,
+     "total_net_r": -0.36580296868309903,
+     "mean_mfe_r": 0.6809535330123301,
+     "mean_mae_r": 0.7598557004604964,
+     "mean_giveback_r": 0.6589400879596401,
+     "mean_excess_r": -0.15142250737509014
+    },
+    "Monday": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 0.9439662953348745,
+     "total_net_r": 5.663797772009247,
+     "mean_mfe_r": 1.646717364056651,
+     "mean_mae_r": 0.6903492370082972,
+     "mean_giveback_r": 0.6488295102859537,
+     "mean_excess_r": 0.9647247075792281
+    },
+    "Thursday": {
+     "trades": 8,
+     "win_rate": 0.25,
+     "mean_net_r": -0.34974427535582764,
+     "total_net_r": -2.797954202846621,
+     "mean_mfe_r": 0.9863323262649153,
+     "mean_mae_r": 0.8835623089973699,
+     "mean_giveback_r": 1.2840332878079346,
+     "mean_excess_r": -0.3807173170846052
+    },
+    "Tuesday": {
+     "trades": 6,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": 0.4376288666793247,
+     "total_net_r": 2.6257732000759484,
+     "mean_mfe_r": 1.2589928055904762,
+     "mean_mae_r": 0.8526958199761436,
+     "mean_giveback_r": 0.7625287663332587,
+     "mean_excess_r": 0.46772809021754486
+    },
+    "Wednesday": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0912931562515773,
+     "total_net_r": -2.1825863125031546,
+     "mean_mfe_r": 0.10783918019156404,
+     "mean_mae_r": 1.0030731257628542,
+     "mean_giveback_r": 1.1109123059544181,
+     "mean_excess_r": -1.414665896344655
+    }
+   },
+   "by_hour": {
+    "09:30": {
+     "trades": 11,
+     "win_rate": 0.45454545454545453,
+     "mean_net_r": 0.35386275516499777,
+     "total_net_r": 3.8924903068149757,
+     "mean_mfe_r": 1.1066585002510483,
+     "mean_mae_r": 0.7817586489641414,
+     "mean_giveback_r": 0.6989261654727108,
+     "mean_excess_r": 0.3829219867357365
+    },
+    "10:30": {
+     "trades": 5,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0710093050534177,
+     "total_net_r": -5.355046525267088,
+     "mean_mfe_r": 0.30945653313235516,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.309456533132355,
+     "mean_excess_r": -1.0851479712812733
+    },
+    "11:30": {
+     "trades": 5,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0720907587568163,
+     "total_net_r": -5.360453793784082,
+     "mean_mfe_r": 0.3108807478638965,
+     "mean_mae_r": 1.0178588736660419,
+     "mean_giveback_r": 1.3287396215299385,
+     "mean_excess_r": -1.1577047913706875
+    },
+    "12:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.134343719849245,
+     "total_net_r": -1.134343719849245,
+     "mean_mfe_r": 0.06717185992465692,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.067171859924657,
+     "mean_excess_r": -0.9612655830222527
+    },
+    "13:30": {
+     "trades": 2,
+     "win_rate": 1.0,
+     "mean_net_r": 2.259131144631062,
+     "total_net_r": 4.518262289262124,
+     "mean_mfe_r": 2.9614258220311753,
+     "mean_mae_r": 0.3511852590708231,
+     "mean_giveback_r": 0.6553002802249228,
+     "mean_excess_r": 2.2420319206027894
+    },
+    "14:30": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 4.490973943751886,
+     "total_net_r": 4.490973943751886,
+     "mean_mfe_r": 4.528713220590136,
+     "mean_mae_r": 0.5660891525737336,
+     "mean_giveback_r": 0.0,
+     "mean_excess_r": 4.193073476522507
+    },
+    "15:30": {
+     "trades": 2,
+     "win_rate": 0.5,
+     "mean_net_r": 0.9456724935618767,
+     "total_net_r": 1.8913449871237533,
+     "mean_mfe_r": 1.5758495105634651,
+     "mean_mae_r": 0.5875471950313257,
+     "mean_giveback_r": 0.5,
+     "mean_excess_r": 0.6243920724999515
+    }
+   },
+   "label": "inconclusive on sample size",
+   "vs_buy_and_hold": {
+    "strategy_total_return_pct_at_1pct_risk_no_compounding": 2.9432274880523197,
+    "time_in_market_pct_per_symbol_book": {
+     "SPY": 0.14083484573502722,
+     "QQQ": 0.2213348545350827,
+     "IWM": 0.19787399533316047,
+     "DIA": 0.33377864985596795
+    }
+   }
+  },
+  "E3 short": {
+   "name": "E3 short",
+   "config": "E3",
+   "direction": "short",
+   "entry_variant": "E3",
+   "exit_variant": "A",
+   "overall": {
+    "trades": 5,
+    "low_sample": true,
+    "episodes": 5,
+    "clusters": 5,
+    "wins": 1,
+    "win_rate": 0.2,
+    "win_rate_ci95_exact": [
+     0.005050763379468061,
+     0.7164179361180895
+    ],
+    "expectancy_r": -1.2120202598178103,
+    "expectancy_gross_r": -1.1610430149380266,
+    "median_net_r": -1.0570358743583244,
+    "total_r": -6.060101299089051,
+    "avg_win_r": 0.9995350902067972,
+    "avg_loss_r": -1.764909097323962,
+    "profit_factor": 0.14158450026156294,
+    "max_drawdown_r": -7.059636389295848,
+    "longest_losing_streak": 4,
+    "avg_hold_minutes": 272.2,
+    "median_hold_minutes": 96.0,
+    "mean_mfe_r": 0.548084113152549,
+    "mean_mae_r": 1.373444221606979,
+    "mean_giveback_r": 1.7091271280905758,
+    "cost_r_per_trade": 0.05097724487978343,
+    "breakeven_slippage_cents_per_side": -22.77571135270344,
+    "breakeven_slippage_vs_random_cents_per_side": 277.4453046757317,
+    "exit_reasons": {
+     "stop": 4,
+     "target": 1
+    },
+    "per_symbol_trades": {
+     "SPY": 3,
+     "QQQ": 1,
+     "DIA": 1
+    },
+    "mde_r_strict_trades": 2.5062290959860785,
+    "mde_r_loose_trades": 1.742305797712917,
+    "mde_r_strict_clusters": 2.5062290959860785,
+    "mde_r_loose_clusters": 1.742305797712917,
+    "sd_net_r": 1.7564289068736891
+   },
+   "random": {
+    "runs": 1000,
+    "random_mean_net_r": -0.39500582722065336,
+    "mean_excess_r": -0.817014432597157,
+    "holm_adjusted_p_information_only": null,
+    "strategy_percentile_among_draw_sets": 16.5,
+    "random_set_mean_r_pct": {
+     "5": -1.7362856116626975,
+     "25": -1.0352305012599987,
+     "50": -0.35543428149604894,
+     "75": 0.2153177676385314,
+     "95": 0.9710319417689133
+    }
+   },
+   "by_year": {
+    "2016": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0446439216144263,
+     "total_net_r": -3.133931764843279,
+     "mean_mfe_r": 0.38136267707270693,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.3813626770727068,
+     "mean_excess_r": -1.0730448758307742
+    },
+    "2017": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.7220384370788637
+    },
+    "2018": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 0.9995350902067972,
+     "total_net_r": 0.9995350902067972,
+     "mean_mfe_r": 1.0411823856320805,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 0.0,
+     "mean_excess_r": 0.856100901585402
+    }
+   },
+   "by_symbol": {
+    "DIA": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.7220384370788637
+    },
+    "QQQ": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0570358743583244,
+     "total_net_r": -1.0570358743583244,
+     "mean_mfe_r": 0.1711076230749792,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1711076230749793,
+     "mean_excess_r": -1.2687930319636163
+    },
+    "SPY": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.3591202667593858,
+     "total_net_r": -1.0773608002781574,
+     "mean_mfe_r": 0.6713875979250741,
+     "mean_mae_r": 0.6736078825708939,
+     "mean_giveback_r": 0.990993469381047,
+     "mean_excess_r": -0.3647468979811015
+    }
+   },
+   "by_depth": {
+    "38-50": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 0.9995350902067972,
+     "total_net_r": 0.9995350902067972,
+     "mean_mfe_r": 1.0411823856320805,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 0.0,
+     "mean_excess_r": 0.856100901585402
+    },
+    "50-62": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -2.013874838409132,
+     "total_net_r": -6.0416245152273955,
+     "mean_mfe_r": 0.38929596503710123,
+     "mean_mae_r": 1.9487991534407378,
+     "mean_giveback_r": 2.338095118477839,
+     "mean_excess_r": -1.2408254236187937
+    },
+    "79-100": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -1.2186967937148057
+    }
+   },
+   "by_entry_position": {
+    "25-50": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -1.2186967937148057
+    },
+    "50-75": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0588840164165019,
+     "total_net_r": -1.0588840164165019,
+     "mean_mfe_r": 0.4416301231237807,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.4416301231237807,
+     "mean_excess_r": -0.7316448018139008
+    },
+    "75-100": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -1.3277351362013654,
+     "total_net_r": -3.983205408604096,
+     "mean_mfe_r": 0.5891467192065345,
+     "mean_mae_r": 1.6224070360116318,
+     "mean_giveback_r": 1.8575517441032456,
+     "mean_excess_r": -0.711576855819026
+    }
+   },
+   "by_gap_flag": {
+    "False": {
+     "trades": 4,
+     "win_rate": 0.25,
+     "mean_net_r": -1.2507663561826816,
+     "total_net_r": -5.0030654247307265,
+     "mean_mfe_r": 0.6423282356719415,
+     "mean_mae_r": 1.4668052770087239,
+     "mean_giveback_r": 1.8436320043444747,
+     "mean_excess_r": -0.7040697827555421
+    },
+    "True": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0570358743583244,
+     "total_net_r": -1.0570358743583244,
+     "mean_mfe_r": 0.1711076230749792,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1711076230749793,
+     "mean_excess_r": -1.2687930319636163
+    }
+   },
+   "by_gap_part": {
+    "armed_through_gap": 1,
+    "triggered_through_gap": 0
+   },
+   "by_weekday": {
+    "Monday": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 0.9995350902067972,
+     "total_net_r": 0.9995350902067972,
+     "mean_mfe_r": 1.0411823856320805,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 0.0,
+     "mean_excess_r": 0.856100901585402
+    },
+    "Thursday": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0384479452424773,
+     "total_net_r": -2.0768958904849546,
+     "mean_mfe_r": 0.4864902040715708,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.4864902040715706,
+     "mean_excess_r": -0.9751707977643532
+    },
+    "Tuesday": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0570358743583244,
+     "total_net_r": -1.0570358743583244,
+     "mean_mfe_r": 0.1711076230749792,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1711076230749793,
+     "mean_excess_r": -1.2687930319636163
+    },
+    "Wednesday": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.7220384370788637
+    }
+   },
+   "by_hour": {
+    "09:30": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0375238742133885,
+     "total_net_r": -2.075047748426777,
+     "mean_mfe_r": 0.35122895404717003,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.35122895404717,
+     "mean_excess_r": -1.2437449128392108
+    },
+    "10:30": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 0.9995350902067972,
+     "total_net_r": 0.9995350902067972,
+     "mean_mfe_r": 1.0411823856320805,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 0.0,
+     "mean_excess_r": 0.856100901585402
+    },
+    "13:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0588840164165019,
+     "total_net_r": -1.0588840164165019,
+     "mean_mfe_r": 0.4416301231237807,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.4416301231237807,
+     "mean_excess_r": -0.7316448018139008
+    },
+    "14:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.7220384370788637
+    }
+   },
+   "label": "inconclusive on sample size",
+   "vs_buy_and_hold": {
+    "strategy_total_return_pct_at_1pct_risk_no_compounding": -6.060101299089051,
+    "time_in_market_pct_per_symbol_book": {
+     "SPY": 0.028208452164894995,
+     "QQQ": 0.030078307317326143,
+     "IWM": 0.0,
+     "DIA": 0.0062622635995491175
+    }
+   }
+  },
+  "E4 long": {
+   "name": "E4 long",
+   "config": "E4",
+   "direction": "long",
+   "entry_variant": "E4",
+   "exit_variant": "A",
+   "overall": {
+    "trades": 30,
+    "low_sample": true,
+    "episodes": 30,
+    "clusters": 26,
+    "wins": 10,
+    "win_rate": 0.3333333333333333,
+    "win_rate_ci95_exact": [
+     0.1728742215260392,
+     0.5281200447898806
+    ],
+    "expectancy_r": 0.07150993731008173,
+    "expectancy_gross_r": 0.1364219288559341,
+    "median_net_r": -1.0387355486888965,
+    "total_r": 2.145298119302452,
+    "avg_win_r": 2.361182800950333,
+    "avg_loss_r": -1.073326494510044,
+    "profit_factor": 1.0999368845488968,
+    "max_drawdown_r": -6.833241723580963,
+    "longest_losing_streak": 6,
+    "avg_hold_minutes": 799.5333333333333,
+    "median_hold_minutes": 80.5,
+    "mean_mfe_r": 1.0283883314143518,
+    "mean_mae_r": 0.805916380457253,
+    "mean_giveback_r": 0.891966402558418,
+    "cost_r_per_trade": 0.06491199154585235,
+    "breakeven_slippage_cents_per_side": 2.101644482122671,
+    "breakeven_slippage_vs_random_cents_per_side": 7.335812440053534,
+    "exit_reasons": {
+     "stop": 20,
+     "target": 9,
+     "time": 1
+    },
+    "per_symbol_trades": {
+     "QQQ": 11,
+     "DIA": 10,
+     "SPY": 5,
+     "IWM": 4
+    },
+    "mde_r_strict_trades": 1.1862336194840444,
+    "mde_r_loose_trades": 0.8246579356927669,
+    "mde_r_strict_clusters": 1.2742193084972353,
+    "mde_r_loose_clusters": 0.8858247206163667,
+    "sd_net_r": 1.7415983093144027,
+    "expectancy_r_ci95": [
+     -0.5379163043832446,
+     0.752035916627551
+    ]
+   },
+   "random": {
+    "runs": 1000,
+    "random_mean_net_r": 0.045683250798223524,
+    "mean_excess_r": 0.025826686511858193,
+    "excess_ci95": [
+     -0.5827264157588925,
+     0.6979022466592328
+    ],
+    "excess_p_one_sided": 0.4469,
+    "holm_adjusted_p_information_only": 1.0,
+    "strategy_percentile_among_draw_sets": 56.599999999999994,
+    "random_set_mean_r_pct": {
+     "5": -0.4572866941013803,
+     "25": -0.1746415385796244,
+     "50": 0.029089115156923456,
+     "75": 0.2641206119952728,
+     "95": 0.5758671049108529
+    }
+   },
+   "by_year": {
+    "2016": {
+     "trades": 4,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0942246766841452,
+     "total_net_r": -4.376898706736581,
+     "mean_mfe_r": 0.13139188586937406,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1313918858693741,
+     "mean_excess_r": -0.8841239521940039
+    },
+    "2017": {
+     "trades": 8,
+     "win_rate": 0.375,
+     "mean_net_r": -0.1408359022811068,
+     "total_net_r": -1.1266872182488543,
+     "mean_mfe_r": 0.7735531893731015,
+     "mean_mae_r": 0.7313403249789983,
+     "mean_giveback_r": 0.8350339143912653,
+     "mean_excess_r": -0.2668387796697097
+    },
+    "2018": {
+     "trades": 8,
+     "win_rate": 0.375,
+     "mean_net_r": 0.5345025296101639,
+     "total_net_r": 4.276020236881311,
+     "mean_mfe_r": 1.4873062307241962,
+     "mean_mae_r": 0.7404400264334003,
+     "mean_giveback_r": 0.8857386816736834,
+     "mean_excess_r": 0.35901217076517844
+    },
+    "2019": {
+     "trades": 5,
+     "win_rate": 0.6,
+     "mean_net_r": 1.2025912880581775,
+     "total_net_r": 6.012956440290887,
+     "mean_mfe_r": 1.9155879068892194,
+     "mean_mae_r": 0.7140365996204923,
+     "mean_giveback_r": 0.6690673233655751,
+     "mean_excess_r": 1.2175513807128804
+    },
+    "2020": {
+     "trades": 5,
+     "win_rate": 0.2,
+     "mean_net_r": -0.5280185265768621,
+     "total_net_r": -2.6400926328843104,
+     "mean_mfe_r": 0.5322535007457172,
+     "mean_mae_r": 0.9666131208631882,
+     "mean_giveback_r": 1.024381429585515,
+     "mean_excess_r": -0.502769525639278
+    }
+   },
+   "by_symbol": {
+    "DIA": {
+     "trades": 10,
+     "win_rate": 0.4,
+     "mean_net_r": 0.43615252825281203,
+     "total_net_r": 4.36152528252812,
+     "mean_mfe_r": 1.1901508903224258,
+     "mean_mae_r": 0.8353148116060478,
+     "mean_giveback_r": 0.7005600576962336,
+     "mean_excess_r": 0.1982713044660314
+    },
+    "IWM": {
+     "trades": 4,
+     "win_rate": 0.5,
+     "mean_net_r": 0.27955156487908434,
+     "total_net_r": 1.1182062595163373,
+     "mean_mfe_r": 1.456727399121329,
+     "mean_mae_r": 0.5522156133877145,
+     "mean_giveback_r": 1.066749050201096,
+     "mean_excess_r": 0.0731233547196154
+    },
+    "QQQ": {
+     "trades": 11,
+     "win_rate": 0.18181818181818182,
+     "mean_net_r": -0.5293261065452387,
+     "total_net_r": -5.822587171997625,
+     "mean_mfe_r": 0.6190285485430778,
+     "mean_mae_r": 0.8608061916537397,
+     "mean_giveback_r": 1.0803190576221604,
+     "mean_excess_r": -0.41253994310100595
+    },
+    "SPY": {
+     "trades": 5,
+     "win_rate": 0.4,
+     "mean_net_r": 0.4976307498511242,
+     "total_net_r": 2.488153749255621,
+     "mean_mfe_r": 1.2627834817494261,
+     "mean_mae_r": 0.829322547183024,
+     "mean_giveback_r": 0.7205771330284106,
+     "mean_excess_r": 0.6075067011856075
+    }
+   },
+   "by_depth": {
+    "38-50": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": 0.32665161748199206,
+     "total_net_r": 0.9799548524459762,
+     "mean_mfe_r": 1.184745038860105,
+     "mean_mae_r": 0.7300401163496005,
+     "mean_giveback_r": 0.8058540181465118,
+     "mean_excess_r": 0.14494018754733973
+    },
+    "50-62": {
+     "trades": 7,
+     "win_rate": 0.5714285714285714,
+     "mean_net_r": 1.0426452845628082,
+     "total_net_r": 7.298516991939658,
+     "mean_mfe_r": 1.7769231508956231,
+     "mean_mae_r": 0.7287893250044745,
+     "mean_giveback_r": 0.6797339137522439,
+     "mean_excess_r": 0.9741996134587355
+    },
+    "62-79": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 0.7072873549857107,
+     "total_net_r": 4.2437241299142645,
+     "mean_mfe_r": 1.3551695454148334,
+     "mean_mae_r": 0.7874546317639041,
+     "mean_giveback_r": 0.5996802052893412,
+     "mean_excess_r": 0.7014437696022253
+    },
+    "79-100": {
+     "trades": 10,
+     "win_rate": 0.1,
+     "mean_net_r": -0.8499719263235,
+     "total_net_r": -8.499719263235,
+     "mean_mfe_r": 0.48442241816593673,
+     "mean_mae_r": 0.9109673901524541,
+     "mean_giveback_r": 1.249958705346997,
+     "mean_excess_r": -0.8232202530233778
+    },
+    "<38": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0645319954000727,
+     "total_net_r": -1.0645319954000727,
+     "mean_mfe_r": 0.29039397930033745,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.2903939793003374,
+     "mean_excess_r": -0.8630142611508524
+    },
+    ">100": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.27088219878745784,
+     "total_net_r": -0.8126465963623735,
+     "mean_mfe_r": 0.5311057787107262,
+     "mean_mae_r": 0.6838146991765012,
+     "mean_giveback_r": 0.7317434538469797,
+     "mean_excess_r": -0.5309543625753808
+    }
+   },
+   "by_entry_position": {
+    "0-25": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0712627977372806,
+     "total_net_r": -1.0712627977372806,
+     "mean_mfe_r": 0.32068258981777453,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.3206825898177745,
+     "mean_excess_r": -0.8549662775522621
+    },
+    "25-50": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": 0.35936322292938216,
+     "total_net_r": 1.0780896687881465,
+     "mean_mfe_r": 1.2102870992834989,
+     "mean_mae_r": 0.8705176425393805,
+     "mean_giveback_r": 0.7949755093949132,
+     "mean_excess_r": 0.33955752253196253
+    },
+    "50-75": {
+     "trades": 23,
+     "win_rate": 0.391304347826087,
+     "mean_net_r": 0.23376496298791616,
+     "total_net_r": 5.376594148722072,
+     "mean_mfe_r": 1.1444500519531113,
+     "mean_mae_r": 0.763083153352752,
+     "mean_giveback_r": 0.8461131365183978,
+     "mean_excess_r": 0.14932869352527076
+    },
+    "75-100": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0793743001568277,
+     "total_net_r": -3.2381229004704832,
+     "mean_mfe_r": 0.1925849532802404,
+     "mean_mae_r": 1.0050086529953834,
+     "mean_giveback_r": 1.1975936062756238,
+     "mean_excess_r": -0.9411552152563688
+    }
+   },
+   "by_gap_flag": {
+    "False": {
+     "trades": 24,
+     "win_rate": 0.2916666666666667,
+     "mean_net_r": -0.08626654529061069,
+     "total_net_r": -2.0703970869746566,
+     "mean_mfe_r": 0.9411530771695528,
+     "mean_mae_r": 0.8105318176305903,
+     "mean_giveback_r": 0.9594980011310081,
+     "mean_excess_r": -0.14224664702319442
+    },
+    "True": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 0.7026158677128514,
+     "total_net_r": 4.2156952062771085,
+     "mean_mfe_r": 1.3773293483935491,
+     "mean_mae_r": 0.7874546317639041,
+     "mean_giveback_r": 0.621840008268057,
+     "mean_excess_r": 0.6981200206520691
+    }
+   },
+   "by_gap_part": {
+    "armed_through_gap": 5,
+    "triggered_through_gap": 1
+   },
+   "by_weekday": {
+    "Friday": {
+     "trades": 6,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.23951096107006328,
+     "total_net_r": -1.4370657664203796,
+     "mean_mfe_r": 0.6209083758132375,
+     "mean_mae_r": 0.799879750383747,
+     "mean_giveback_r": 0.7692305049359959,
+     "mean_excess_r": -0.294995995696606
+    },
+    "Monday": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 0.9439662953348745,
+     "total_net_r": 5.663797772009247,
+     "mean_mfe_r": 1.646717364056651,
+     "mean_mae_r": 0.6903492370082972,
+     "mean_giveback_r": 0.6488295102859537,
+     "mean_excess_r": 0.9210607962340442
+    },
+    "Thursday": {
+     "trades": 9,
+     "win_rate": 0.2222222222222222,
+     "mean_net_r": -0.42647314532984587,
+     "total_net_r": -3.838258307968613,
+     "mean_mfe_r": 0.8968918981298106,
+     "mean_mae_r": 0.8964998302198843,
+     "mean_giveback_r": 1.27262608616805,
+     "mean_excess_r": -0.44538260697248233
+    },
+    "Tuesday": {
+     "trades": 6,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": 0.4376288666793247,
+     "total_net_r": 2.6257732000759484,
+     "mean_mfe_r": 1.2589928055904762,
+     "mean_mae_r": 0.8526958199761436,
+     "mean_giveback_r": 0.7625287663332587,
+     "mean_excess_r": 0.43677858134262415
+    },
+    "Wednesday": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.28964959279791685,
+     "total_net_r": -0.8689487783937506,
+     "mean_mfe_r": 0.5399705288333587,
+     "mean_mae_r": 0.6838146991765012,
+     "mean_giveback_r": 0.7406082039696121,
+     "mean_excess_r": -0.5312720777240959
+    }
+   },
+   "by_hour": {
+    "09:30": {
+     "trades": 13,
+     "win_rate": 0.46153846153846156,
+     "mean_net_r": 0.3180665417836229,
+     "total_net_r": 4.134865043187098,
+     "mean_mfe_r": 1.0690891783612504,
+     "mean_mae_r": 0.7418956142007194,
+     "mean_giveback_r": 0.6929900315398149,
+     "mean_excess_r": 0.32941691859481614
+    },
+    "10:30": {
+     "trades": 6,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0658917717315133,
+     "total_net_r": -6.39535063038908,
+     "mean_mfe_r": 0.28810852311845814,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.2881085231184581,
+     "mean_excess_r": -1.068565635945541
+    },
+    "11:30": {
+     "trades": 5,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0720907587568163,
+     "total_net_r": -5.360453793784082,
+     "mean_mfe_r": 0.3108807478638965,
+     "mean_mae_r": 1.0178588736660419,
+     "mean_giveback_r": 1.3287396215299385,
+     "mean_excess_r": -1.14988964229935
+    },
+    "12:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.134343719849245,
+     "total_net_r": -1.134343719849245,
+     "mean_mfe_r": 0.06717185992465692,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.067171859924657,
+     "mean_excess_r": -0.7872511600001714
+    },
+    "13:30": {
+     "trades": 2,
+     "win_rate": 1.0,
+     "mean_net_r": 2.259131144631062,
+     "total_net_r": 4.518262289262124,
+     "mean_mfe_r": 2.9614258220311753,
+     "mean_mae_r": 0.3511852590708231,
+     "mean_giveback_r": 0.6553002802249228,
+     "mean_excess_r": 2.2106924435311486
+    },
+    "14:30": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 4.490973943751886,
+     "total_net_r": 4.490973943751886,
+     "mean_mfe_r": 4.528713220590136,
+     "mean_mae_r": 0.5660891525737336,
+     "mean_giveback_r": 0.0,
+     "mean_excess_r": 3.959943775563372
+    },
+    "15:30": {
+     "trades": 2,
+     "win_rate": 0.5,
+     "mean_net_r": 0.9456724935618767,
+     "total_net_r": 1.8913449871237533,
+     "mean_mfe_r": 1.5758495105634651,
+     "mean_mae_r": 0.5875471950313257,
+     "mean_giveback_r": 0.5,
+     "mean_excess_r": 0.5295725890838174
+    }
+   },
+   "label": "exploratory lead",
+   "vs_buy_and_hold": {
+    "strategy_total_return_pct_at_1pct_risk_no_compounding": 2.145298119302452,
+    "time_in_market_pct_per_symbol_book": {
+     "SPY": 0.15120560020741508,
+     "QQQ": 0.2412487683451745,
+     "IWM": 0.19787399533316047,
+     "DIA": 0.33377864985596795
+    }
+   }
+  },
+  "E4 short": {
+   "name": "E4 short",
+   "config": "E4",
+   "direction": "short",
+   "entry_variant": "E4",
+   "exit_variant": "A",
+   "overall": {
+    "trades": 5,
+    "low_sample": true,
+    "episodes": 5,
+    "clusters": 5,
+    "wins": 1,
+    "win_rate": 0.2,
+    "win_rate_ci95_exact": [
+     0.005050763379468061,
+     0.7164179361180895
+    ],
+    "expectancy_r": -1.2120202598178103,
+    "expectancy_gross_r": -1.1610430149380266,
+    "median_net_r": -1.0570358743583244,
+    "total_r": -6.060101299089051,
+    "avg_win_r": 0.9995350902067972,
+    "avg_loss_r": -1.764909097323962,
+    "profit_factor": 0.14158450026156294,
+    "max_drawdown_r": -7.059636389295848,
+    "longest_losing_streak": 4,
+    "avg_hold_minutes": 272.2,
+    "median_hold_minutes": 96.0,
+    "mean_mfe_r": 0.548084113152549,
+    "mean_mae_r": 1.373444221606979,
+    "mean_giveback_r": 1.7091271280905758,
+    "cost_r_per_trade": 0.05097724487978343,
+    "breakeven_slippage_cents_per_side": -22.77571135270344,
+    "breakeven_slippage_vs_random_cents_per_side": 187.80233222460407,
+    "exit_reasons": {
+     "stop": 4,
+     "target": 1
+    },
+    "per_symbol_trades": {
+     "SPY": 3,
+     "QQQ": 1,
+     "DIA": 1
+    },
+    "mde_r_strict_trades": 2.5062290959860785,
+    "mde_r_loose_trades": 1.742305797712917,
+    "mde_r_strict_clusters": 2.5062290959860785,
+    "mde_r_loose_clusters": 1.742305797712917,
+    "sd_net_r": 1.7564289068736891
+   },
+   "random": {
+    "runs": 1000,
+    "random_mean_net_r": -0.4396087335180975,
+    "mean_excess_r": -0.7724115262997127,
+    "holm_adjusted_p_information_only": null,
+    "strategy_percentile_among_draw_sets": 16.6,
+    "random_set_mean_r_pct": {
+     "5": -1.6739268235395859,
+     "25": -1.0537435989385473,
+     "50": -0.516178813880946,
+     "75": 0.07336278830244045,
+     "95": 0.836302220612997
+    }
+   },
+   "by_year": {
+    "2016": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0446439216144263,
+     "total_net_r": -3.133931764843279,
+     "mean_mfe_r": 0.38136267707270693,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.3813626770727068,
+     "mean_excess_r": -1.0595037112001222
+    },
+    "2017": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.6424555104389027
+    },
+    "2018": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 0.9995350902067972,
+     "total_net_r": 0.9995350902067972,
+     "mean_mfe_r": 1.0411823856320805,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 0.0,
+     "mean_excess_r": 0.9589090125407059
+    }
+   },
+   "by_symbol": {
+    "DIA": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.6424555104389027
+    },
+    "QQQ": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0570358743583244,
+     "total_net_r": -1.0570358743583244,
+     "mean_mfe_r": 0.1711076230749792,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1711076230749793,
+     "mean_excess_r": -1.2645513526813354
+    },
+    "SPY": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.3591202667593858,
+     "total_net_r": -1.0773608002781574,
+     "mean_mfe_r": 0.6713875979250741,
+     "mean_mae_r": 0.6736078825708939,
+     "mean_giveback_r": 0.990993469381047,
+     "mean_excess_r": -0.3183502561261084
+    }
+   },
+   "by_depth": {
+    "38-50": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 0.9995350902067972,
+     "total_net_r": 0.9995350902067972,
+     "mean_mfe_r": 1.0411823856320805,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 0.0,
+     "mean_excess_r": 0.9589090125407059
+    },
+    "50-62": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -2.013874838409132,
+     "total_net_r": -6.0416245152273955,
+     "mean_mfe_r": 0.38929596503710123,
+     "mean_mae_r": 1.9487991534407378,
+     "mean_giveback_r": 2.338095118477839,
+     "mean_excess_r": -1.224273211077333
+    },
+    "79-100": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -1.1481470108072709
+    }
+   },
+   "by_entry_position": {
+    "25-50": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -1.1481470108072709
+    },
+    "50-75": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0588840164165019,
+     "total_net_r": -1.0588840164165019,
+     "mean_mfe_r": 0.4416301231237807,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.4416301231237807,
+     "mean_excess_r": -0.7658127701117603
+    },
+    "75-100": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -1.3277351362013654,
+     "total_net_r": -3.983205408604096,
+     "mean_mfe_r": 0.5891467192065345,
+     "mean_mae_r": 1.6224070360116318,
+     "mean_giveback_r": 1.8575517441032456,
+     "mean_excess_r": -0.6493659501931774
+    }
+   },
+   "by_gap_flag": {
+    "False": {
+     "trades": 4,
+     "win_rate": 0.25,
+     "mean_net_r": -1.2507663561826816,
+     "total_net_r": -5.0030654247307265,
+     "mean_mfe_r": 0.6423282356719415,
+     "mean_mae_r": 1.4668052770087239,
+     "mean_giveback_r": 1.8436320043444747,
+     "mean_excess_r": -0.6493765697043069
+    },
+    "True": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0570358743583244,
+     "total_net_r": -1.0570358743583244,
+     "mean_mfe_r": 0.1711076230749792,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1711076230749793,
+     "mean_excess_r": -1.2645513526813354
+    }
+   },
+   "by_gap_part": {
+    "armed_through_gap": 1,
+    "triggered_through_gap": 0
+   },
+   "by_weekday": {
+    "Monday": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 0.9995350902067972,
+     "total_net_r": 0.9995350902067972,
+     "mean_mfe_r": 1.0411823856320805,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 0.0,
+     "mean_excess_r": 0.9589090125407059
+    },
+    "Thursday": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0384479452424773,
+     "total_net_r": -2.0768958904849546,
+     "mean_mfe_r": 0.4864902040715708,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.4864902040715706,
+     "mean_excess_r": -0.9569798904595156
+    },
+    "Tuesday": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0570358743583244,
+     "total_net_r": -1.0570358743583244,
+     "mean_mfe_r": 0.1711076230749792,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1711076230749793,
+     "mean_excess_r": -1.2645513526813354
+    },
+    "Wednesday": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.6424555104389027
+    }
+   },
+   "by_hour": {
+    "09:30": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0375238742133885,
+     "total_net_r": -2.075047748426777,
+     "mean_mfe_r": 0.35122895404717003,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.35122895404717,
+     "mean_excess_r": -1.206349181744303
+    },
+    "10:30": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 0.9995350902067972,
+     "total_net_r": 0.9995350902067972,
+     "mean_mfe_r": 1.0411823856320805,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 0.0,
+     "mean_excess_r": 0.9589090125407059
+    },
+    "13:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0588840164165019,
+     "total_net_r": -1.0588840164165019,
+     "mean_mfe_r": 0.4416301231237807,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.4416301231237807,
+     "mean_excess_r": -0.7658127701117603
+    },
+    "14:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.6424555104389027
+    }
+   },
+   "label": "inconclusive on sample size",
+   "vs_buy_and_hold": {
+    "strategy_total_return_pct_at_1pct_risk_no_compounding": -6.060101299089051,
+    "time_in_market_pct_per_symbol_book": {
+     "SPY": 0.028208452164894995,
+     "QQQ": 0.030078307317326143,
+     "IWM": 0.0,
+     "DIA": 0.0062622635995491175
+    }
+   }
+  },
+  "XB long": {
+   "name": "XB long",
+   "config": "XB",
+   "direction": "long",
+   "entry_variant": "E4",
+   "exit_variant": "B",
+   "overall": {
+    "trades": 30,
+    "low_sample": true,
+    "episodes": 30,
+    "clusters": 26,
+    "wins": 9,
+    "win_rate": 0.3,
+    "win_rate_ci95_exact": [
+     0.1473451847547011,
+     0.4939590414625536
+    ],
+    "expectancy_r": 0.08196603209529595,
+    "expectancy_gross_r": 0.14687802364114833,
+    "median_net_r": -1.0387355486888965,
+    "total_r": 2.4589809628588783,
+    "avg_win_r": 2.6634231887848343,
+    "avg_loss_r": -1.0243727493430776,
+    "profit_factor": 1.1143083234494475,
+    "max_drawdown_r": -8.464958736788791,
+    "longest_losing_streak": 6,
+    "avg_hold_minutes": 856.0666666666667,
+    "median_hold_minutes": 94.0,
+    "mean_mfe_r": 1.3116800388165841,
+    "mean_mae_r": 0.805916380457253,
+    "mean_giveback_r": 1.1648020151754361,
+    "cost_r_per_trade": 0.06491199154585235,
+    "breakeven_slippage_cents_per_side": 2.262725578792279,
+    "breakeven_slippage_vs_random_cents_per_side": 9.737928395330393,
+    "exit_reasons": {
+     "stop": 20,
+     "trail": 9,
+     "time": 1
+    },
+    "per_symbol_trades": {
+     "QQQ": 11,
+     "DIA": 10,
+     "SPY": 5,
+     "IWM": 4
+    },
+    "mde_r_strict_trades": 1.267249651478066,
+    "mde_r_loose_trades": 0.8809794836617652,
+    "mde_r_strict_clusters": 1.3612444868170956,
+    "mde_r_loose_clusters": 0.9463237679606543,
+    "sd_net_r": 1.8458613318697283,
+    "expectancy_r_ci95": [
+     -0.5665700324938603,
+     0.8121622350494723
+    ]
+   },
+   "random": {
+    "runs": 1000,
+    "random_mean_net_r": 0.048554575197074894,
+    "mean_excess_r": 0.033411456898221156,
+    "excess_ci95": [
+     -0.5989635313894944,
+     0.731376329648513
+    ],
+    "excess_p_one_sided": 0.432,
+    "holm_adjusted_p_information_only": 1.0,
+    "strategy_percentile_among_draw_sets": 55.400000000000006,
+    "random_set_mean_r_pct": {
+     "5": -0.5010230980596619,
+     "25": -0.2205490571708543,
+     "50": 0.0321249995471109,
+     "75": 0.28524387424979925,
+     "95": 0.6764159448870135
+    }
+   },
+   "by_year": {
+    "2016": {
+     "trades": 4,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0942246766841452,
+     "total_net_r": -4.376898706736581,
+     "mean_mfe_r": 0.13139188586937406,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1313918858693741,
+     "mean_excess_r": -1.0296796204583962
+    },
+    "2017": {
+     "trades": 8,
+     "win_rate": 0.25,
+     "mean_net_r": -0.3499944968953591,
+     "total_net_r": -2.799955975162873,
+     "mean_mfe_r": 1.021071296982282,
+     "mean_mae_r": 0.7313403249789983,
+     "mean_giveback_r": 1.291710616614698,
+     "mean_excess_r": -0.5431768974217457
+    },
+    "2018": {
+     "trades": 8,
+     "win_rate": 0.375,
+     "mean_net_r": 0.6351818038961736,
+     "total_net_r": 5.081454431169389,
+     "mean_mfe_r": 1.8369014878234815,
+     "mean_mae_r": 0.7404400264334003,
+     "mean_giveback_r": 1.1346546644869593,
+     "mean_excess_r": 0.5015398086850698
+    },
+    "2019": {
+     "trades": 5,
+     "win_rate": 0.6,
+     "mean_net_r": 1.5040912078932873,
+     "total_net_r": 7.520456039466437,
+     "mean_mfe_r": 2.602004377903607,
+     "mean_mae_r": 0.7140365996204923,
+     "mean_giveback_r": 1.0539838745448524,
+     "mean_excess_r": 1.5032569358507648
+    },
+    "2020": {
+     "trades": 5,
+     "win_rate": 0.2,
+     "mean_net_r": -0.5932149651754983,
+     "total_net_r": -2.9660748258774916,
+     "mean_mfe_r": 0.5902058906111785,
+     "mean_mae_r": 0.9666131208631882,
+     "mean_giveback_r": 1.1475302580496123,
+     "mean_excess_r": -0.41242515611603964
+    }
+   },
+   "by_symbol": {
+    "DIA": {
+     "trades": 10,
+     "win_rate": 0.4,
+     "mean_net_r": 0.45681956507283406,
+     "total_net_r": 4.568195650728341,
+     "mean_mfe_r": 1.5291123612784345,
+     "mean_mae_r": 0.8353148116060478,
+     "mean_giveback_r": 1.0188544918322204,
+     "mean_excess_r": 0.14228834495594972
+    },
+    "IWM": {
+     "trades": 4,
+     "win_rate": 0.5,
+     "mean_net_r": 0.2691636289525367,
+     "total_net_r": 1.0766545158101468,
+     "mean_mfe_r": 1.8306930924763019,
+     "mean_mae_r": 0.5522156133877145,
+     "mean_giveback_r": 1.4511026794826165,
+     "mean_excess_r": 0.15903980193654182
+    },
+    "QQQ": {
+     "trades": 11,
+     "win_rate": 0.09090909090909091,
+     "mean_net_r": -0.6228603270958035,
+     "total_net_r": -6.851463598053838,
+     "mean_mfe_r": 0.7439814075142134,
+     "mean_mae_r": 0.8608061916537397,
+     "mean_giveback_r": 1.2988061371438604,
+     "mean_excess_r": -0.48092892926475045
+    },
+    "SPY": {
+     "trades": 5,
+     "win_rate": 0.4,
+     "mean_net_r": 0.7331188788748462,
+     "total_net_r": 3.6655943943742306,
+     "mean_mfe_r": 1.7105419398303259,
+     "mean_mae_r": 0.829322547183024,
+     "mean_giveback_r": 0.9328474620855886,
+     "mean_excess_r": 0.8467038543106448
+    }
+   },
+   "by_depth": {
+    "38-50": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": 0.5951296822446844,
+     "total_net_r": 1.7853890467340534,
+     "mean_mfe_r": 1.8150848430855309,
+     "mean_mae_r": 0.7300401163496005,
+     "mean_giveback_r": 1.1677157576092452,
+     "mean_excess_r": 0.45012331813622936
+    },
+    "50-62": {
+     "trades": 7,
+     "win_rate": 0.5714285714285714,
+     "mean_net_r": 1.1407609398481622,
+     "total_net_r": 7.985326578937135,
+     "mean_mfe_r": 2.1633713828952486,
+     "mean_mae_r": 0.7287893250044745,
+     "mean_giveback_r": 0.9680664904665157,
+     "mean_excess_r": 0.964647549045111
+    },
+    "62-79": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 0.7442750526674132,
+     "total_net_r": 4.46565031600448,
+     "mean_mfe_r": 1.7260928834078948,
+     "mean_mae_r": 0.7874546317639041,
+     "mean_giveback_r": 0.9336158456006999,
+     "mean_excess_r": 0.7702779953996063
+    },
+    "79-100": {
+     "trades": 10,
+     "win_rate": 0.1,
+     "mean_net_r": -0.8541271006941191,
+     "total_net_r": -8.54127100694119,
+     "mean_mfe_r": 0.6340086955079258,
+     "mean_mae_r": 0.9109673901524541,
+     "mean_giveback_r": 1.403700157059605,
+     "mean_excess_r": -0.8011534916597156
+    },
+    "<38": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0645319954000727,
+     "total_net_r": -1.0645319954000727,
+     "mean_mfe_r": 0.29039397930033745,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.2903939793003374,
+     "mean_excess_r": -0.7212770528756083
+    },
+    ">100": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -0.7238606588251754,
+     "total_net_r": -2.171581976475526,
+     "mean_mfe_r": 0.5915029067157437,
+     "mean_mae_r": 0.6838146991765012,
+     "mean_giveback_r": 1.245119041889715,
+     "mean_excess_r": -0.9964716979009015
+    }
+   },
+   "by_entry_position": {
+    "0-25": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0712627977372806,
+     "total_net_r": -1.0712627977372806,
+     "mean_mfe_r": 0.32068258981777453,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.3206825898177745,
+     "mean_excess_r": -0.8938203810640606
+    },
+    "25-50": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": 0.4142461779720324,
+     "total_net_r": 1.2427385339160972,
+     "mean_mfe_r": 1.4533401859009756,
+     "mean_mae_r": 0.8705176425393805,
+     "mean_giveback_r": 0.9831456409697396,
+     "mean_excess_r": 0.4140840290206458
+    },
+    "50-75": {
+     "trades": 23,
+     "win_rate": 0.34782608695652173,
+     "mean_net_r": 0.24024470118045857,
+     "total_net_r": 5.525628127150547,
+     "mean_mfe_r": 1.4822583981363529,
+     "mean_mae_r": 0.763083153352752,
+     "mean_giveback_r": 1.1774417445090963,
+     "mean_excess_r": 0.1503881487621766
+    },
+    "75-100": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0793743001568277,
+     "total_net_r": -3.2381229004704832,
+     "mean_mfe_r": 0.1925849532802404,
+     "mean_mae_r": 1.0050086529953834,
+     "mean_giveback_r": 1.1975936062756238,
+     "mean_excess_r": -0.9350051401937689
+    }
+   },
+   "by_gap_flag": {
+    "False": {
+     "trades": 24,
+     "win_rate": 0.25,
+     "mean_net_r": -0.08244335122951855,
+     "total_net_r": -1.9786404295084452,
+     "mean_mfe_r": 1.2025368769240778,
+     "mean_mae_r": 0.8105318176305903,
+     "mean_giveback_r": 1.217058606824441,
+     "mean_excess_r": -0.1355001821672539
+    },
+    "True": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 0.739603565394554,
+     "total_net_r": 4.437621392367324,
+     "mean_mfe_r": 1.7482526863866106,
+     "mean_mae_r": 0.7874546317639041,
+     "mean_giveback_r": 0.9557756485794157,
+     "mean_excess_r": 0.7090580131601212
+    }
+   },
+   "by_gap_part": {
+    "armed_through_gap": 5,
+    "triggered_through_gap": 1
+   },
+   "by_weekday": {
+    "Friday": {
+     "trades": 6,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.2918998572035409,
+     "total_net_r": -1.7513991432212455,
+     "mean_mfe_r": 0.9207339552896361,
+     "mean_mae_r": 0.799879750383747,
+     "mean_giveback_r": 1.1214449805458722,
+     "mean_excess_r": -0.30127625890785764
+    },
+    "Monday": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 1.1606566309137027,
+     "total_net_r": 6.963939785482217,
+     "mean_mfe_r": 2.282295486922675,
+     "mean_mae_r": 0.6903492370082972,
+     "mean_giveback_r": 1.06771729757315,
+     "mean_excess_r": 1.185019549622981
+    },
+    "Thursday": {
+     "trades": 9,
+     "win_rate": 0.2222222222222222,
+     "mean_net_r": -0.4626933889957549,
+     "total_net_r": -4.164240500961794,
+     "mean_mfe_r": 0.9290876702772892,
+     "mean_mae_r": 0.8964998302198843,
+     "mean_giveback_r": 1.3410421019814374,
+     "mean_excess_r": -0.501101430546708
+    },
+    "Tuesday": {
+     "trades": 6,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": 0.6064274966777679,
+     "total_net_r": 3.638564980066607,
+     "mean_mfe_r": 1.6615554180354888,
+     "mean_mae_r": 0.8526958199761436,
+     "mean_giveback_r": 0.9962927487798279,
+     "mean_excess_r": 0.5283754778831714
+    },
+    "Wednesday": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -0.7426280528356344,
+     "total_net_r": -2.227884158506903,
+     "mean_mfe_r": 0.6003676568383763,
+     "mean_mae_r": 0.6838146991765012,
+     "mean_giveback_r": 1.2539837920123473,
+     "mean_excess_r": -0.9868186765742548
+    }
+   },
+   "by_hour": {
+    "09:30": {
+     "trades": 13,
+     "win_rate": 0.38461538461538464,
+     "mean_net_r": 0.2023324548049838,
+     "total_net_r": 2.6303219124647894,
+     "mean_mfe_r": 1.391578111801298,
+     "mean_mae_r": 0.7418956142007194,
+     "mean_giveback_r": 1.1312130519585015,
+     "mean_excess_r": 0.22756180328258546
+    },
+    "10:30": {
+     "trades": 6,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0658917717315133,
+     "total_net_r": -6.39535063038908,
+     "mean_mfe_r": 0.28810852311845814,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.2881085231184581,
+     "mean_excess_r": -1.1675470206227312
+    },
+    "11:30": {
+     "trades": 5,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0720907587568163,
+     "total_net_r": -5.360453793784082,
+     "mean_mfe_r": 0.3108807478638965,
+     "mean_mae_r": 1.0178588736660419,
+     "mean_giveback_r": 1.3287396215299385,
+     "mean_excess_r": -1.1265655234083385
+    },
+    "12:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.134343719849245,
+     "total_net_r": -1.134343719849245,
+     "mean_mfe_r": 0.06717185992465692,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.067171859924657,
+     "mean_excess_r": -0.9561960840080419
+    },
+    "13:30": {
+     "trades": 2,
+     "win_rate": 1.0,
+     "mean_net_r": 2.765527034626391,
+     "total_net_r": 5.531054069252782,
+     "mean_mfe_r": 3.71624233730721,
+     "mean_mae_r": 0.3511852590708231,
+     "mean_giveback_r": 0.9037209055056279,
+     "mean_excess_r": 2.7140697063053407
+    },
+    "14:30": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 4.490973943751886,
+     "total_net_r": 4.490973943751886,
+     "mean_mfe_r": 5.434455864708142,
+     "mean_mae_r": 0.5660891525737336,
+     "mean_giveback_r": 0.9057426441180061,
+     "mean_excess_r": 3.6338066045587927
+    },
+    "15:30": {
+     "trades": 2,
+     "win_rate": 0.5,
+     "mean_net_r": 1.3483895907059154,
+     "total_net_r": 2.6967791814118307,
+     "mean_mfe_r": 2.5213592169016037,
+     "mean_mae_r": 0.5875471950313257,
+     "mean_giveback_r": 1.0427926091941,
+     "mean_excess_r": 1.2882000359448345
+    }
+   },
+   "label": "exploratory lead",
+   "vs_buy_and_hold": {
+    "strategy_total_return_pct_at_1pct_risk_no_compounding": 2.45898096285888,
+    "time_in_market_pct_per_symbol_book": {
+     "SPY": 0.18439201451905626,
+     "QQQ": 0.27236425867344294,
+     "IWM": 0.20907441016333939,
+     "DIA": 0.3922264434517597
+    }
+   }
+  },
+  "XB short": {
+   "name": "XB short",
+   "config": "XB",
+   "direction": "short",
+   "entry_variant": "E4",
+   "exit_variant": "B",
+   "overall": {
+    "trades": 5,
+    "low_sample": true,
+    "episodes": 5,
+    "clusters": 5,
+    "wins": 1,
+    "win_rate": 0.2,
+    "win_rate_ci95_exact": [
+     0.005050763379468061,
+     0.7164179361180895
+    ],
+    "expectancy_r": -1.0537605372017358,
+    "expectancy_gross_r": -1.0027832923219524,
+    "median_net_r": -1.0570358743583244,
+    "total_r": -5.268802686008679,
+    "avg_win_r": 1.7908337032871688,
+    "avg_loss_r": -1.764909097323962,
+    "profit_factor": 0.2536722296352989,
+    "max_drawdown_r": -7.059636389295848,
+    "longest_losing_streak": 4,
+    "avg_hold_minutes": 296.2,
+    "median_hold_minutes": 135.0,
+    "mean_mfe_r": 0.9853807151180156,
+    "mean_mae_r": 1.373444221606979,
+    "mean_giveback_r": 1.988164007439968,
+    "cost_r_per_trade": 0.05097724487978343,
+    "breakeven_slippage_cents_per_side": -19.67119436695247,
+    "breakeven_slippage_vs_random_cents_per_side": 203.68951396532137,
+    "exit_reasons": {
+     "stop": 4,
+     "trail": 1
+    },
+    "per_symbol_trades": {
+     "SPY": 3,
+     "QQQ": 1,
+     "DIA": 1
+    },
+    "mde_r_strict_trades": 2.8834323929114443,
+    "mde_r_loose_trades": 2.0045338167723297,
+    "mde_r_strict_clusters": 2.8834323929114443,
+    "mde_r_loose_clusters": 2.0045338167723297,
+    "sd_net_r": 2.0212059629158428
+   },
+   "random": {
+    "runs": 1000,
+    "random_mean_net_r": -0.4319748802008744,
+    "mean_excess_r": -0.6217856570008615,
+    "holm_adjusted_p_information_only": null,
+    "strategy_percentile_among_draw_sets": 25.4,
+    "random_set_mean_r_pct": {
+     "5": -1.735232456981528,
+     "25": -1.0549171129865067,
+     "50": -0.5346205658406056,
+     "75": 0.03555534322109062,
+     "95": 1.0827482472525305
+    }
+   },
+   "by_year": {
+    "2016": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0446439216144263,
+     "total_net_r": -3.133931764843279,
+     "mean_mfe_r": 0.38136267707270693,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.3813626770727068,
+     "mean_excess_r": -1.031226533130826
+    },
+    "2017": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.5974153898284822
+    },
+    "2018": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 1.7908337032871688,
+     "total_net_r": 1.7908337032871688,
+     "mean_mfe_r": 3.2276653954594137,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 1.3951843967469615,
+     "mean_excess_r": 1.582166704216652
+    }
+   },
+   "by_symbol": {
+    "DIA": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.5974153898284822
+    },
+    "QQQ": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0570358743583244,
+     "total_net_r": -1.0570358743583244,
+     "mean_mfe_r": 0.1711076230749792,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1711076230749793,
+     "mean_excess_r": -1.1833218360663975
+    },
+    "SPY": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.09535406239926192,
+     "total_net_r": -0.28606218719778576,
+     "mean_mfe_r": 1.4002152678675184,
+     "mean_mae_r": 0.6736078825708939,
+     "mean_giveback_r": 1.4560549349633678,
+     "mean_excess_r": -0.10939701970314264
+    }
+   },
+   "by_depth": {
+    "38-50": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 1.7908337032871688,
+     "total_net_r": 1.7908337032871688,
+     "mean_mfe_r": 3.2276653954594137,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 1.3951843967469615,
+     "mean_excess_r": 1.582166704216652
+    },
+    "50-62": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -2.013874838409132,
+     "total_net_r": -6.0416245152273955,
+     "mean_mfe_r": 0.38929596503710123,
+     "mean_mae_r": 1.9487991534407378,
+     "mean_giveback_r": 2.338095118477839,
+     "mean_excess_r": -1.2589302900190662
+    },
+    "79-100": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -0.9143041191637613
+    }
+   },
+   "by_entry_position": {
+    "25-50": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -0.9143041191637613
+    },
+    "50-75": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0588840164165019,
+     "total_net_r": -1.0588840164165019,
+     "mean_mfe_r": 0.4416301231237807,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.4416301231237807,
+     "mean_excess_r": -0.9960536441623187
+    },
+    "75-100": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -1.0639689318412415,
+     "total_net_r": -3.1919067955237246,
+     "mean_mfe_r": 1.317974389148979,
+     "mean_mae_r": 1.6224070360116318,
+     "mean_giveback_r": 2.322613209685566,
+     "mean_excess_r": -0.39952350722607594
+    }
+   },
+   "by_gap_flag": {
+    "False": {
+     "trades": 4,
+     "win_rate": 0.25,
+     "mean_net_r": -1.0529417029125887,
+     "total_net_r": -4.211766811650355,
+     "mean_mfe_r": 1.1889489881287747,
+     "mean_mae_r": 1.4668052770087239,
+     "mean_giveback_r": 2.192428103531215,
+     "mean_excess_r": -0.4814016122344775
+    },
+    "True": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0570358743583244,
+     "total_net_r": -1.0570358743583244,
+     "mean_mfe_r": 0.1711076230749792,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1711076230749793,
+     "mean_excess_r": -1.1833218360663975
+    }
+   },
+   "by_gap_part": {
+    "armed_through_gap": 1,
+    "triggered_through_gap": 0
+   },
+   "by_weekday": {
+    "Monday": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 1.7908337032871688,
+     "total_net_r": 1.7908337032871688,
+     "mean_mfe_r": 3.2276653954594137,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 1.3951843967469615,
+     "mean_excess_r": 1.582166704216652
+    },
+    "Thursday": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0384479452424773,
+     "total_net_r": -2.0768958904849546,
+     "mean_mfe_r": 0.4864902040715708,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.4864902040715706,
+     "mean_excess_r": -0.95517888166304
+    },
+    "Tuesday": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0570358743583244,
+     "total_net_r": -1.0570358743583244,
+     "mean_mfe_r": 0.1711076230749792,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1711076230749793,
+     "mean_excess_r": -1.1833218360663975
+    },
+    "Wednesday": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.5974153898284822
+    }
+   },
+   "by_hour": {
+    "09:30": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0375238742133885,
+     "total_net_r": -2.075047748426777,
+     "mean_mfe_r": 0.35122895404717003,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.35122895404717,
+     "mean_excess_r": -1.0488129776150794
+    },
+    "10:30": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 1.7908337032871688,
+     "total_net_r": 1.7908337032871688,
+     "mean_mfe_r": 3.2276653954594137,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 1.3951843967469615,
+     "mean_excess_r": 1.582166704216652
+    },
+    "13:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0588840164165019,
+     "total_net_r": -1.0588840164165019,
+     "mean_mfe_r": 0.4416301231237807,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.4416301231237807,
+     "mean_excess_r": -0.9960536441623187
+    },
+    "14:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.5974153898284822
+    }
+   },
+   "label": "inconclusive on sample size",
+   "vs_buy_and_hold": {
+    "strategy_total_return_pct_at_1pct_risk_no_compounding": -5.268802686008679,
+    "time_in_market_pct_per_symbol_book": {
+     "SPY": 0.053098262898625875,
+     "QQQ": 0.030078307317326143,
+     "IWM": 0.0,
+     "DIA": 0.0062622635995491175
+    }
+   }
+  },
+  "XC long": {
+   "name": "XC long",
+   "config": "XC",
+   "direction": "long",
+   "entry_variant": "E4",
+   "exit_variant": "C",
+   "overall": {
+    "trades": 30,
+    "low_sample": true,
+    "episodes": 30,
+    "clusters": 26,
+    "wins": 10,
+    "win_rate": 0.3333333333333333,
+    "win_rate_ci95_exact": [
+     0.1728742215260392,
+     0.5281200447898806
+    ],
+    "expectancy_r": 0.0767379847026888,
+    "expectancy_gross_r": 0.1416499762485412,
+    "median_net_r": -1.0387355486888965,
+    "total_r": 2.302139541080664,
+    "avg_win_r": 2.376866943128154,
+    "avg_loss_r": -1.073326494510044,
+    "profit_factor": 1.1072432085137127,
+    "max_drawdown_r": -7.649100230184876,
+    "longest_losing_streak": 6,
+    "avg_hold_minutes": 856.0666666666667,
+    "median_hold_minutes": 94.0,
+    "mean_mfe_r": 1.3116800388165841,
+    "mean_mae_r": 0.805916380457253,
+    "mean_giveback_r": 1.1700300625680433,
+    "cost_r_per_trade": 0.06491199154585235,
+    "breakeven_slippage_cents_per_side": 2.1821850304574752,
+    "breakeven_slippage_vs_random_cents_per_side": 14.040720811552749,
+    "exit_reasons": {
+     "stop": 20,
+     "trail": 9,
+     "time": 1
+    },
+    "per_symbol_trades": {
+     "QQQ": 11,
+     "DIA": 10,
+     "SPY": 5,
+     "IWM": 4
+    },
+    "mde_r_strict_trades": 1.2217594775604081,
+    "mde_r_loose_trades": 0.8493551625322078,
+    "mde_r_strict_clusters": 1.3123802015694823,
+    "mde_r_loose_clusters": 0.9123537978472409,
+    "sd_net_r": 1.7852485588928184,
+    "expectancy_r_ci95": [
+     -0.5510821826061832,
+     0.7774065632084931
+    ]
+   },
+   "random": {
+    "runs": 1000,
+    "random_mean_net_r": 0.024369383928665132,
+    "mean_excess_r": 0.05236860077402371,
+    "excess_ci95": [
+     -0.5687995563002893,
+     0.7345209881787257
+    ],
+    "excess_p_one_sided": 0.4116,
+    "holm_adjusted_p_information_only": 1.0,
+    "strategy_percentile_among_draw_sets": 57.3,
+    "random_set_mean_r_pct": {
+     "5": -0.4933430123806373,
+     "25": -0.20712095526208169,
+     "50": 0.01391966704856858,
+     "75": 0.24045643701695799,
+     "95": 0.5939821777159262
+    }
+   },
+   "by_year": {
+    "2016": {
+     "trades": 4,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0942246766841452,
+     "total_net_r": -4.376898706736581,
+     "mean_mfe_r": 0.13139188586937406,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1313918858693741,
+     "mean_excess_r": -0.9772259048113159
+    },
+    "2017": {
+     "trades": 8,
+     "win_rate": 0.375,
+     "mean_net_r": -0.2454151995882329,
+     "total_net_r": -1.9633215967058633,
+     "mean_mfe_r": 1.021071296982282,
+     "mean_mae_r": 0.7313403249789983,
+     "mean_giveback_r": 1.1871313193075719,
+     "mean_excess_r": -0.3922924850212166
+    },
+    "2018": {
+     "trades": 8,
+     "win_rate": 0.375,
+     "mean_net_r": 0.5848421667531687,
+     "total_net_r": 4.6787373340253495,
+     "mean_mfe_r": 1.8369014878234815,
+     "mean_mae_r": 0.7404400264334003,
+     "mean_giveback_r": 1.1849943016299642,
+     "mean_excess_r": 0.5214562097750246
+    },
+    "2019": {
+     "trades": 5,
+     "win_rate": 0.6,
+     "mean_net_r": 1.3533412479757323,
+     "total_net_r": 6.766706239878662,
+     "mean_mfe_r": 2.602004377903607,
+     "mean_mae_r": 0.7140365996204923,
+     "mean_giveback_r": 1.2047338344624077,
+     "mean_excess_r": 1.3372823521231652
+    },
+    "2020": {
+     "trades": 5,
+     "win_rate": 0.2,
+     "mean_net_r": -0.5606167458761803,
+     "total_net_r": -2.8030837293809014,
+     "mean_mfe_r": 0.5902058906111785,
+     "mean_mae_r": 0.9666131208631882,
+     "mean_giveback_r": 1.1149320387502943,
+     "mean_excess_r": -0.447951983236063
+    }
+   },
+   "by_symbol": {
+    "DIA": {
+     "trades": 10,
+     "win_rate": 0.4,
+     "mean_net_r": 0.4464860466628231,
+     "total_net_r": 4.464860466628231,
+     "mean_mfe_r": 1.5291123612784345,
+     "mean_mae_r": 0.8353148116060478,
+     "mean_giveback_r": 1.0291880102422315,
+     "mean_excess_r": 0.2528758854891546
+    },
+    "IWM": {
+     "trades": 4,
+     "win_rate": 0.5,
+     "mean_net_r": 0.2743575969158106,
+     "total_net_r": 1.0974303876632423,
+     "mean_mfe_r": 1.8306930924763019,
+     "mean_mae_r": 0.5522156133877145,
+     "mean_giveback_r": 1.4459087115193427,
+     "mean_excess_r": 0.16275094793295947
+    },
+    "QQQ": {
+     "trades": 11,
+     "win_rate": 0.18181818181818182,
+     "mean_net_r": -0.576093216820521,
+     "total_net_r": -6.337025385025731,
+     "mean_mfe_r": 0.7439814075142134,
+     "mean_mae_r": 0.8608061916537397,
+     "mean_giveback_r": 1.2520390268685782,
+     "mean_excess_r": -0.46320802128539557
+    },
+    "SPY": {
+     "trades": 5,
+     "win_rate": 0.4,
+     "mean_net_r": 0.6153748143629851,
+     "total_net_r": 3.0768740718149257,
+     "mean_mfe_r": 1.7105419398303259,
+     "mean_mae_r": 0.829322547183024,
+     "mean_giveback_r": 1.0505915265974495,
+     "mean_excess_r": 0.6973167221473359
+    }
+   },
+   "by_depth": {
+    "38-50": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": 0.4608906498633383,
+     "total_net_r": 1.3826719495900148,
+     "mean_mfe_r": 1.8150848430855309,
+     "mean_mae_r": 0.7300401163496005,
+     "mean_giveback_r": 1.3019547899905914,
+     "mean_excess_r": 0.3509303068429852
+    },
+    "50-62": {
+     "trades": 7,
+     "win_rate": 0.5714285714285714,
+     "mean_net_r": 1.0917031122054852,
+     "total_net_r": 7.641921785438397,
+     "mean_mfe_r": 2.1633713828952486,
+     "mean_mae_r": 0.7287893250044745,
+     "mean_giveback_r": 1.0171243181091927,
+     "mean_excess_r": 1.0240291094167209
+    },
+    "62-79": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 0.725781203826562,
+     "total_net_r": 4.354687222959372,
+     "mean_mfe_r": 1.7260928834078948,
+     "mean_mae_r": 0.7874546317639041,
+     "mean_giveback_r": 0.9521096944415514,
+     "mean_excess_r": 0.7122671769972951
+    },
+    "79-100": {
+     "trades": 10,
+     "win_rate": 0.1,
+     "mean_net_r": -0.8520495135088095,
+     "total_net_r": -8.520495135088096,
+     "mean_mfe_r": 0.6340086955079258,
+     "mean_mae_r": 0.9109673901524541,
+     "mean_giveback_r": 1.4016225698742957,
+     "mean_excess_r": -0.7895298463418879
+    },
+    "<38": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0645319954000727,
+     "total_net_r": -1.0645319954000727,
+     "mean_mfe_r": 0.29039397930033745,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.2903939793003374,
+     "mean_excess_r": -0.845831694522938
+    },
+    ">100": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.49737142880631663,
+     "total_net_r": -1.4921142864189498,
+     "mean_mfe_r": 0.5915029067157437,
+     "mean_mae_r": 0.6838146991765012,
+     "mean_giveback_r": 1.0186298118708559,
+     "mean_excess_r": -0.7274698557557473
+    }
+   },
+   "by_entry_position": {
+    "0-25": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0712627977372806,
+     "total_net_r": -1.0712627977372806,
+     "mean_mfe_r": 0.32068258981777453,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.3206825898177745,
+     "mean_excess_r": -0.8418485087988808
+    },
+    "25-50": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": 0.3868047004507072,
+     "total_net_r": 1.1604141013521216,
+     "mean_mfe_r": 1.4533401859009756,
+     "mean_mae_r": 0.8705176425393805,
+     "mean_giveback_r": 1.0105871184910649,
+     "mean_excess_r": 0.36905655396383247
+    },
+    "50-75": {
+     "trades": 23,
+     "win_rate": 0.391304347826087,
+     "mean_net_r": 0.23700483208418732,
+     "total_net_r": 5.451111137936309,
+     "mean_mfe_r": 1.4822583981363529,
+     "mean_mae_r": 0.763083153352752,
+     "mean_giveback_r": 1.1806816136053675,
+     "mean_excess_r": 0.18197416322938045
+    },
+    "75-100": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0793743001568277,
+     "total_net_r": -3.2381229004704832,
+     "mean_mfe_r": 0.1925849532802404,
+     "mean_mae_r": 1.0050086529953834,
+     "mean_giveback_r": 1.1975936062756238,
+     "mean_excess_r": -0.9598896280492187
+    }
+   },
+   "by_gap_flag": {
+    "False": {
+     "trades": 24,
+     "win_rate": 0.2916666666666667,
+     "mean_net_r": -0.08435494826006458,
+     "total_net_r": -2.02451875824155,
+     "mean_mfe_r": 1.2025368769240778,
+     "mean_mae_r": 0.8105318176305903,
+     "mean_giveback_r": 1.218970203854987,
+     "mean_excess_r": -0.10639473450650212
+    },
+    "True": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 0.7211097165537027,
+     "total_net_r": 4.326658299322216,
+     "mean_mfe_r": 1.7482526863866106,
+     "mean_mae_r": 0.7874546317639041,
+     "mean_giveback_r": 0.9742694974202671,
+     "mean_excess_r": 0.687421941896127
+    }
+   },
+   "by_gap_part": {
+    "armed_through_gap": 5,
+    "triggered_through_gap": 1
+   },
+   "by_weekday": {
+    "Friday": {
+     "trades": 6,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.2657054091368021,
+     "total_net_r": -1.5942324548208124,
+     "mean_mfe_r": 0.9207339552896361,
+     "mean_mae_r": 0.799879750383747,
+     "mean_giveback_r": 1.0952505324791335,
+     "mean_excess_r": -0.2747600390745086
+    },
+    "Monday": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 1.0523114631242885,
+     "total_net_r": 6.313868778745731,
+     "mean_mfe_r": 2.282295486922675,
+     "mean_mae_r": 0.6903492370082972,
+     "mean_giveback_r": 1.176062465362564,
+     "mean_excess_r": 1.0563741184094002
+    },
+    "Thursday": {
+     "trades": 9,
+     "win_rate": 0.2222222222222222,
+     "mean_net_r": -0.44458326716280044,
+     "total_net_r": -4.001249404465204,
+     "mean_mfe_r": 0.9290876702772892,
+     "mean_mae_r": 0.8964998302198843,
+     "mean_giveback_r": 1.322931980148483,
+     "mean_excess_r": -0.4795575185796189
+    },
+    "Tuesday": {
+     "trades": 6,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": 0.5220281816785463,
+     "total_net_r": 3.1321690900712778,
+     "mean_mfe_r": 1.6615554180354888,
+     "mean_mae_r": 0.8526958199761436,
+     "mean_giveback_r": 1.0806920637790496,
+     "mean_excess_r": 0.5550519116666415
+    },
+    "Wednesday": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.5161388228167757,
+     "total_net_r": -1.548416468450327,
+     "mean_mfe_r": 0.6003676568383763,
+     "mean_mae_r": 0.6838146991765012,
+     "mean_giveback_r": 1.0274945619934883,
+     "mean_excess_r": -0.710973418523972
+    }
+   },
+   "by_hour": {
+    "09:30": {
+     "trades": 13,
+     "win_rate": 0.46153846153846156,
+     "mean_net_r": 0.26019949829430333,
+     "total_net_r": 3.3825934778259437,
+     "mean_mfe_r": 1.391578111801298,
+     "mean_mae_r": 0.7418956142007194,
+     "mean_giveback_r": 1.0733460084691822,
+     "mean_excess_r": 0.27449037431510714
+    },
+    "10:30": {
+     "trades": 6,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0658917717315133,
+     "total_net_r": -6.39535063038908,
+     "mean_mfe_r": 0.28810852311845814,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.2881085231184581,
+     "mean_excess_r": -1.1430004076438387
+    },
+    "11:30": {
+     "trades": 5,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0720907587568163,
+     "total_net_r": -5.360453793784082,
+     "mean_mfe_r": 0.3108807478638965,
+     "mean_mae_r": 1.0178588736660419,
+     "mean_giveback_r": 1.3287396215299385,
+     "mean_excess_r": -1.114310671790839
+    },
+    "12:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.134343719849245,
+     "total_net_r": -1.134343719849245,
+     "mean_mfe_r": 0.06717185992465692,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.067171859924657,
+     "mean_excess_r": -0.821300717067712
+    },
+    "13:30": {
+     "trades": 2,
+     "win_rate": 1.0,
+     "mean_net_r": 2.5123290896287265,
+     "total_net_r": 5.024658179257453,
+     "mean_mfe_r": 3.71624233730721,
+     "mean_mae_r": 0.3511852590708231,
+     "mean_giveback_r": 1.1569188505032926,
+     "mean_excess_r": 2.520296217679416
+    },
+    "14:30": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 4.490973943751886,
+     "total_net_r": 4.490973943751886,
+     "mean_mfe_r": 5.434455864708142,
+     "mean_mae_r": 0.5660891525737336,
+     "mean_giveback_r": 0.9057426441180061,
+     "mean_excess_r": 4.118493747765065
+    },
+    "15:30": {
+     "trades": 2,
+     "win_rate": 0.5,
+     "mean_net_r": 1.147031042133896,
+     "total_net_r": 2.294062084267792,
+     "mean_mfe_r": 2.5213592169016037,
+     "mean_mae_r": 0.5875471950313257,
+     "mean_giveback_r": 1.2441511577661193,
+     "mean_excess_r": 1.0472267479426813
+    }
+   },
+   "label": "exploratory lead",
+   "vs_buy_and_hold": {
+    "strategy_total_return_pct_at_1pct_risk_no_compounding": 2.302139541080666,
+    "time_in_market_pct_per_symbol_book": {
+     "SPY": 0.18439201451905626,
+     "QQQ": 0.27236425867344294,
+     "IWM": 0.20907441016333939,
+     "DIA": 0.3922264434517597
+    }
+   }
+  },
+  "XC short": {
+   "name": "XC short",
+   "config": "XC",
+   "direction": "short",
+   "entry_variant": "E4",
+   "exit_variant": "C",
+   "overall": {
+    "trades": 5,
+    "low_sample": true,
+    "episodes": 5,
+    "clusters": 5,
+    "wins": 1,
+    "win_rate": 0.2,
+    "win_rate_ci95_exact": [
+     0.005050763379468061,
+     0.7164179361180895
+    ],
+    "expectancy_r": -1.132890398509773,
+    "expectancy_gross_r": -1.0819131536299895,
+    "median_net_r": -1.0570358743583244,
+    "total_r": -5.664451992548865,
+    "avg_win_r": 1.395184396746983,
+    "avg_loss_r": -1.764909097323962,
+    "profit_factor": 0.19762836494843092,
+    "max_drawdown_r": -7.059636389295848,
+    "longest_losing_streak": 4,
+    "avg_hold_minutes": 296.2,
+    "median_hold_minutes": 135.0,
+    "mean_mfe_r": 0.9853807151180156,
+    "mean_mae_r": 1.373444221606979,
+    "mean_giveback_r": 2.0672938687480054,
+    "cost_r_per_trade": 0.05097724487978343,
+    "breakeven_slippage_cents_per_side": -21.223452859827955,
+    "breakeven_slippage_vs_random_cents_per_side": 193.1199061323488,
+    "exit_reasons": {
+     "stop": 4,
+     "trail": 1
+    },
+    "per_symbol_trades": {
+     "SPY": 3,
+     "QQQ": 1,
+     "DIA": 1
+    },
+    "mde_r_strict_trades": 2.689634688081293,
+    "mde_r_loose_trades": 1.869807560002823,
+    "mde_r_strict_clusters": 2.689634688081293,
+    "mde_r_loose_clusters": 1.869807560002823,
+    "sd_net_r": 1.8851658680235237
+   },
+   "random": {
+    "runs": 1000,
+    "random_mean_net_r": -0.41755928114579355,
+    "mean_excess_r": -0.7153311173639796,
+    "holm_adjusted_p_information_only": null,
+    "strategy_percentile_among_draw_sets": 22.2,
+    "random_set_mean_r_pct": {
+     "5": -1.7128953447393223,
+     "25": -1.0599551464375756,
+     "50": -0.5032712625557207,
+     "75": 0.14299673478641925,
+     "95": 1.2016754674319925
+    }
+   },
+   "by_year": {
+    "2016": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0446439216144263,
+     "total_net_r": -3.133931764843279,
+     "mean_mfe_r": 0.38136267707270693,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.3813626770727068,
+     "mean_excess_r": -1.0884626387158722
+    },
+    "2017": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.607103742149365
+    },
+    "2018": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 1.395184396746983,
+     "total_net_r": 1.395184396746983,
+     "mean_mfe_r": 3.2276653954594137,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 1.7908337032871473,
+     "mean_excess_r": 1.2958360714770838
+    }
+   },
+   "by_symbol": {
+    "DIA": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.607103742149365
+    },
+    "QQQ": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0570358743583244,
+     "total_net_r": -1.0570358743583244,
+     "mean_mfe_r": 0.1711076230749792,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1711076230749793,
+     "mean_excess_r": -1.2230496497104206
+    },
+    "SPY": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.22723716457932386,
+     "total_net_r": -0.6817114937379716,
+     "mean_mfe_r": 1.4002152678675184,
+     "mean_mae_r": 0.6736078825708939,
+     "mean_giveback_r": 1.5879380371434297,
+     "mean_excess_r": -0.24883406498670402
+    }
+   },
+   "by_depth": {
+    "38-50": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 1.395184396746983,
+     "total_net_r": 1.395184396746983,
+     "mean_mfe_r": 3.2276653954594137,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 1.7908337032871473,
+     "mean_excess_r": 1.2958360714770838
+    },
+    "50-62": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -2.013874838409132,
+     "total_net_r": -6.0416245152273955,
+     "mean_mfe_r": 0.38929596503710123,
+     "mean_mae_r": 1.9487991534407378,
+     "mean_giveback_r": 2.338095118477839,
+     "mean_excess_r": -1.2672391709050883
+    },
+    "79-100": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -1.0707741455817166
+    }
+   },
+   "by_entry_position": {
+    "25-50": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -1.0707741455817166
+    },
+    "50-75": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0588840164165019,
+     "total_net_r": -1.0588840164165019,
+     "mean_mfe_r": 0.4416301231237807,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.4416301231237807,
+     "mean_excess_r": -0.9715641208554794
+    },
+    "75-100": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -1.1958520340213035,
+     "total_net_r": -3.5875561020639104,
+     "mean_mfe_r": 1.317974389148979,
+     "mean_mae_r": 1.6224070360116318,
+     "mean_giveback_r": 2.4544963118656278,
+     "mean_excess_r": -0.511439106794234
+    }
+   },
+   "by_gap_flag": {
+    "False": {
+     "trades": 4,
+     "win_rate": 0.25,
+     "mean_net_r": -1.1518540295476352,
+     "total_net_r": -4.607416118190541,
+     "mean_mfe_r": 1.1889489881287747,
+     "mean_mae_r": 1.4668052770087239,
+     "mean_giveback_r": 2.2913404301662617,
+     "mean_excess_r": -0.5884014842773693
+    },
+    "True": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0570358743583244,
+     "total_net_r": -1.0570358743583244,
+     "mean_mfe_r": 0.1711076230749792,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1711076230749793,
+     "mean_excess_r": -1.2230496497104206
+    }
+   },
+   "by_gap_part": {
+    "armed_through_gap": 1,
+    "triggered_through_gap": 0
+   },
+   "by_weekday": {
+    "Monday": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 1.395184396746983,
+     "total_net_r": 1.395184396746983,
+     "mean_mfe_r": 3.2276653954594137,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 1.7908337032871473,
+     "mean_excess_r": 1.2958360714770838
+    },
+    "Thursday": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0384479452424773,
+     "total_net_r": -2.0768958904849546,
+     "mean_mfe_r": 0.4864902040715708,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.4864902040715706,
+     "mean_excess_r": -1.021169133218598
+    },
+    "Tuesday": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0570358743583244,
+     "total_net_r": -1.0570358743583244,
+     "mean_mfe_r": 0.1711076230749792,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1711076230749793,
+     "mean_excess_r": -1.2230496497104206
+    },
+    "Wednesday": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.607103742149365
+    }
+   },
+   "by_hour": {
+    "09:30": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0375238742133885,
+     "total_net_r": -2.075047748426777,
+     "mean_mfe_r": 0.35122895404717003,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.35122895404717,
+     "mean_excess_r": -1.1469118976460686
+    },
+    "10:30": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 1.395184396746983,
+     "total_net_r": 1.395184396746983,
+     "mean_mfe_r": 3.2276653954594137,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 1.7908337032871473,
+     "mean_excess_r": 1.2958360714770838
+    },
+    "13:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0588840164165019,
+     "total_net_r": -1.0588840164165019,
+     "mean_mfe_r": 0.4416301231237807,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.4416301231237807,
+     "mean_excess_r": -0.9715641208554794
+    },
+    "14:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.607103742149365
+    }
+   },
+   "label": "inconclusive on sample size",
+   "vs_buy_and_hold": {
+    "strategy_total_return_pct_at_1pct_risk_no_compounding": -5.664451992548865,
+    "time_in_market_pct_per_symbol_book": {
+     "SPY": 0.053098262898625875,
+     "QQQ": 0.030078307317326143,
+     "IWM": 0.0,
+     "DIA": 0.0062622635995491175
+    }
+   }
+  },
+  "XD long": {
+   "name": "XD long",
+   "config": "XD",
+   "direction": "long",
+   "entry_variant": "E4",
+   "exit_variant": "D",
+   "overall": {
+    "trades": 30,
+    "low_sample": true,
+    "episodes": 30,
+    "clusters": 26,
+    "wins": 10,
+    "win_rate": 0.3333333333333333,
+    "win_rate_ci95_exact": [
+     0.1728742215260392,
+     0.5281200447898806
+    ],
+    "expectancy_r": 0.07150993731008173,
+    "expectancy_gross_r": 0.1364219288559341,
+    "median_net_r": -1.0387355486888965,
+    "total_r": 2.145298119302452,
+    "avg_win_r": 2.361182800950333,
+    "avg_loss_r": -1.073326494510044,
+    "profit_factor": 1.0999368845488968,
+    "max_drawdown_r": -6.833241723580963,
+    "longest_losing_streak": 6,
+    "avg_hold_minutes": 799.5333333333333,
+    "median_hold_minutes": 80.5,
+    "mean_mfe_r": 1.0283883314143518,
+    "mean_mae_r": 0.805916380457253,
+    "mean_giveback_r": 0.891966402558418,
+    "cost_r_per_trade": 0.06491199154585235,
+    "breakeven_slippage_cents_per_side": 2.101644482122671,
+    "breakeven_slippage_vs_random_cents_per_side": 12.85364401672616,
+    "exit_reasons": {
+     "stop": 20,
+     "target": 9,
+     "time": 1
+    },
+    "per_symbol_trades": {
+     "QQQ": 11,
+     "DIA": 10,
+     "SPY": 5,
+     "IWM": 4
+    },
+    "mde_r_strict_trades": 1.1862336194840444,
+    "mde_r_loose_trades": 0.8246579356927669,
+    "mde_r_strict_clusters": 1.2742193084972353,
+    "mde_r_loose_clusters": 0.8858247206163667,
+    "sd_net_r": 1.7415983093144027,
+    "expectancy_r_ci95": [
+     -0.5379163043832446,
+     0.752035916627551
+    ]
+   },
+   "random": {
+    "runs": 1000,
+    "random_mean_net_r": 0.025883045328604807,
+    "mean_excess_r": 0.045626891981476944,
+    "excess_ci95": [
+     -0.5605949047705197,
+     0.7138056293523553
+    ],
+    "excess_p_one_sided": 0.4205,
+    "holm_adjusted_p_information_only": 1.0,
+    "strategy_percentile_among_draw_sets": 57.9,
+    "random_set_mean_r_pct": {
+     "5": -0.4281928669491519,
+     "25": -0.1788348017956201,
+     "50": 0.017919112142396873,
+     "75": 0.21788758681065537,
+     "95": 0.49922137542876854
+    }
+   },
+   "by_year": {
+    "2016": {
+     "trades": 4,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0942246766841452,
+     "total_net_r": -4.376898706736581,
+     "mean_mfe_r": 0.13139188586937406,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1313918858693741,
+     "mean_excess_r": -0.8875968882587237
+    },
+    "2017": {
+     "trades": 8,
+     "win_rate": 0.375,
+     "mean_net_r": -0.1408359022811068,
+     "total_net_r": -1.1266872182488543,
+     "mean_mfe_r": 0.7735531893731015,
+     "mean_mae_r": 0.7313403249789983,
+     "mean_giveback_r": 0.8350339143912653,
+     "mean_excess_r": -0.23468419528789647
+    },
+    "2018": {
+     "trades": 8,
+     "win_rate": 0.375,
+     "mean_net_r": 0.5345025296101639,
+     "total_net_r": 4.276020236881311,
+     "mean_mfe_r": 1.4873062307241962,
+     "mean_mae_r": 0.7404400264334003,
+     "mean_giveback_r": 0.8857386816736834,
+     "mean_excess_r": 0.391708559701833
+    },
+    "2019": {
+     "trades": 5,
+     "win_rate": 0.6,
+     "mean_net_r": 1.2025912880581775,
+     "total_net_r": 6.012956440290887,
+     "mean_mfe_r": 1.9155879068892194,
+     "mean_mae_r": 0.7140365996204923,
+     "mean_giveback_r": 0.6690673233655751,
+     "mean_excess_r": 1.3159892944764475
+    },
+    "2020": {
+     "trades": 5,
+     "win_rate": 0.2,
+     "mean_net_r": -0.5280185265768621,
+     "total_net_r": -2.6400926328843104,
+     "mean_mfe_r": 0.5322535007457172,
+     "mean_mae_r": 0.9666131208631882,
+     "mean_giveback_r": 1.024381429585515,
+     "mean_excess_r": -0.5833894150429055
+    }
+   },
+   "by_symbol": {
+    "DIA": {
+     "trades": 10,
+     "win_rate": 0.4,
+     "mean_net_r": 0.43615252825281203,
+     "total_net_r": 4.36152528252812,
+     "mean_mfe_r": 1.1901508903224258,
+     "mean_mae_r": 0.8353148116060478,
+     "mean_giveback_r": 0.7005600576962336,
+     "mean_excess_r": 0.2844757795266749
+    },
+    "IWM": {
+     "trades": 4,
+     "win_rate": 0.5,
+     "mean_net_r": 0.27955156487908434,
+     "total_net_r": 1.1182062595163373,
+     "mean_mfe_r": 1.456727399121329,
+     "mean_mae_r": 0.5522156133877145,
+     "mean_giveback_r": 1.066749050201096,
+     "mean_excess_r": 0.10993790514393603
+    },
+    "QQQ": {
+     "trades": 11,
+     "win_rate": 0.18181818181818182,
+     "mean_net_r": -0.5293261065452387,
+     "total_net_r": -5.822587171997625,
+     "mean_mfe_r": 0.6190285485430778,
+     "mean_mae_r": 0.8608061916537397,
+     "mean_giveback_r": 1.0803190576221604,
+     "mean_excess_r": -0.45166934107637374
+    },
+    "SPY": {
+     "trades": 5,
+     "win_rate": 0.4,
+     "mean_net_r": 0.4976307498511242,
+     "total_net_r": 2.488153749255621,
+     "mean_mfe_r": 1.2627834817494261,
+     "mean_mae_r": 0.829322547183024,
+     "mean_giveback_r": 0.7205771330284106,
+     "mean_excess_r": 0.6105320190883854
+    }
+   },
+   "by_depth": {
+    "38-50": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": 0.32665161748199206,
+     "total_net_r": 0.9799548524459762,
+     "mean_mfe_r": 1.184745038860105,
+     "mean_mae_r": 0.7300401163496005,
+     "mean_giveback_r": 0.8058540181465118,
+     "mean_excess_r": 0.3109762848024831
+    },
+    "50-62": {
+     "trades": 7,
+     "win_rate": 0.5714285714285714,
+     "mean_net_r": 1.0426452845628082,
+     "total_net_r": 7.298516991939658,
+     "mean_mfe_r": 1.7769231508956231,
+     "mean_mae_r": 0.7287893250044745,
+     "mean_giveback_r": 0.6797339137522439,
+     "mean_excess_r": 0.9367877155947648
+    },
+    "62-79": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 0.7072873549857107,
+     "total_net_r": 4.2437241299142645,
+     "mean_mfe_r": 1.3551695454148334,
+     "mean_mae_r": 0.7874546317639041,
+     "mean_giveback_r": 0.5996802052893412,
+     "mean_excess_r": 0.7182507238784988
+    },
+    "79-100": {
+     "trades": 10,
+     "win_rate": 0.1,
+     "mean_net_r": -0.8499719263235,
+     "total_net_r": -8.499719263235,
+     "mean_mfe_r": 0.48442241816593673,
+     "mean_mae_r": 0.9109673901524541,
+     "mean_giveback_r": 1.249958705346997,
+     "mean_excess_r": -0.8275300462647298
+    },
+    "<38": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0645319954000727,
+     "total_net_r": -1.0645319954000727,
+     "mean_mfe_r": 0.29039397930033745,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.2903939793003374,
+     "mean_excess_r": -0.77011237716893
+    },
+    ">100": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.27088219878745784,
+     "total_net_r": -0.8126465963623735,
+     "mean_mfe_r": 0.5311057787107262,
+     "mean_mae_r": 0.6838146991765012,
+     "mean_giveback_r": 0.7317434538469797,
+     "mean_excess_r": -0.46190920252708695
+    }
+   },
+   "by_entry_position": {
+    "0-25": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0712627977372806,
+     "total_net_r": -1.0712627977372806,
+     "mean_mfe_r": 0.32068258981777453,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.3206825898177745,
+     "mean_excess_r": -1.0336934335415242
+    },
+    "25-50": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": 0.35936322292938216,
+     "total_net_r": 1.0780896687881465,
+     "mean_mfe_r": 1.2102870992834989,
+     "mean_mae_r": 0.8705176425393805,
+     "mean_giveback_r": 0.7949755093949132,
+     "mean_excess_r": 0.3444026225657704
+    },
+    "50-75": {
+     "trades": 23,
+     "win_rate": 0.391304347826087,
+     "mean_net_r": 0.23376496298791616,
+     "total_net_r": 5.376594148722072,
+     "mean_mfe_r": 1.1444500519531113,
+     "mean_mae_r": 0.763083153352752,
+     "mean_giveback_r": 0.8461131365183978,
+     "mean_excess_r": 0.1733813127253358
+    },
+    "75-100": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0793743001568277,
+     "total_net_r": -3.2381229004704832,
+     "mean_mfe_r": 0.1925849532802404,
+     "mean_mae_r": 1.0050086529953834,
+     "mean_giveback_r": 1.1975936062756238,
+     "mean_excess_r": -0.8728259557980674
+    }
+   },
+   "by_gap_flag": {
+    "False": {
+     "trades": 24,
+     "win_rate": 0.2916666666666667,
+     "mean_net_r": -0.08626654529061069,
+     "total_net_r": -2.0703970869746566,
+     "mean_mfe_r": 0.9411530771695528,
+     "mean_mae_r": 0.8105318176305903,
+     "mean_giveback_r": 0.9594980011310081,
+     "mean_excess_r": -0.1305618259849669
+    },
+    "True": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 0.7026158677128514,
+     "total_net_r": 4.2156952062771085,
+     "mean_mfe_r": 1.3773293483935491,
+     "mean_mae_r": 0.7874546317639041,
+     "mean_giveback_r": 0.621840008268057,
+     "mean_excess_r": 0.7503817638472524
+    }
+   },
+   "by_gap_part": {
+    "armed_through_gap": 5,
+    "triggered_through_gap": 1
+   },
+   "by_weekday": {
+    "Friday": {
+     "trades": 6,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.23951096107006328,
+     "total_net_r": -1.4370657664203796,
+     "mean_mfe_r": 0.6209083758132375,
+     "mean_mae_r": 0.799879750383747,
+     "mean_giveback_r": 0.7692305049359959,
+     "mean_excess_r": -0.25850758328535867
+    },
+    "Monday": {
+     "trades": 6,
+     "win_rate": 0.5,
+     "mean_net_r": 0.9439662953348745,
+     "total_net_r": 5.663797772009247,
+     "mean_mfe_r": 1.646717364056651,
+     "mean_mae_r": 0.6903492370082972,
+     "mean_giveback_r": 0.6488295102859537,
+     "mean_excess_r": 1.010838546993294
+    },
+    "Thursday": {
+     "trades": 9,
+     "win_rate": 0.2222222222222222,
+     "mean_net_r": -0.42647314532984587,
+     "total_net_r": -3.838258307968613,
+     "mean_mfe_r": 0.8968918981298106,
+     "mean_mae_r": 0.8964998302198843,
+     "mean_giveback_r": 1.27262608616805,
+     "mean_excess_r": -0.5166916786996053
+    },
+    "Tuesday": {
+     "trades": 6,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": 0.4376288666793247,
+     "total_net_r": 2.6257732000759484,
+     "mean_mfe_r": 1.2589928055904762,
+     "mean_mae_r": 0.8526958199761436,
+     "mean_giveback_r": 0.7625287663332587,
+     "mean_excess_r": 0.4724116519871407
+    },
+    "Wednesday": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.28964959279791685,
+     "total_net_r": -0.8689487783937506,
+     "mean_mfe_r": 0.5399705288333587,
+     "mean_mae_r": 0.6838146991765012,
+     "mean_giveback_r": 0.7406082039696121,
+     "mean_excess_r": -0.443141275476566
+    }
+   },
+   "by_hour": {
+    "09:30": {
+     "trades": 13,
+     "win_rate": 0.46153846153846156,
+     "mean_net_r": 0.3180665417836229,
+     "total_net_r": 4.134865043187098,
+     "mean_mfe_r": 1.0690891783612504,
+     "mean_mae_r": 0.7418956142007194,
+     "mean_giveback_r": 0.6929900315398149,
+     "mean_excess_r": 0.35192868309030206
+    },
+    "10:30": {
+     "trades": 6,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0658917717315133,
+     "total_net_r": -6.39535063038908,
+     "mean_mfe_r": 0.28810852311845814,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.2881085231184581,
+     "mean_excess_r": -1.1070246456509854
+    },
+    "11:30": {
+     "trades": 5,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0720907587568163,
+     "total_net_r": -5.360453793784082,
+     "mean_mfe_r": 0.3108807478638965,
+     "mean_mae_r": 1.0178588736660419,
+     "mean_giveback_r": 1.3287396215299385,
+     "mean_excess_r": -1.0667457923822898
+    },
+    "12:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.134343719849245,
+     "total_net_r": -1.134343719849245,
+     "mean_mfe_r": 0.06717185992465692,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.067171859924657,
+     "mean_excess_r": -0.8068769383926544
+    },
+    "13:30": {
+     "trades": 2,
+     "win_rate": 1.0,
+     "mean_net_r": 2.259131144631062,
+     "total_net_r": 4.518262289262124,
+     "mean_mfe_r": 2.9614258220311753,
+     "mean_mae_r": 0.3511852590708231,
+     "mean_giveback_r": 0.6553002802249228,
+     "mean_excess_r": 2.1732400493939505
+    },
+    "14:30": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 4.490973943751886,
+     "total_net_r": 4.490973943751886,
+     "mean_mfe_r": 4.528713220590136,
+     "mean_mae_r": 0.5660891525737336,
+     "mean_giveback_r": 0.0,
+     "mean_excess_r": 3.977204110845514
+    },
+    "15:30": {
+     "trades": 2,
+     "win_rate": 0.5,
+     "mean_net_r": 0.9456724935618767,
+     "total_net_r": 1.8913449871237533,
+     "mean_mfe_r": 1.5758495105634651,
+     "mean_mae_r": 0.5875471950313257,
+     "mean_giveback_r": 0.5,
+     "mean_excess_r": 0.6264017219234903
+    }
+   },
+   "label": "exploratory lead",
+   "vs_buy_and_hold": {
+    "strategy_total_return_pct_at_1pct_risk_no_compounding": 2.145298119302452,
+    "time_in_market_pct_per_symbol_book": {
+     "SPY": 0.15120560020741508,
+     "QQQ": 0.2412487683451745,
+     "IWM": 0.19787399533316047,
+     "DIA": 0.33377864985596795
+    }
+   }
+  },
+  "XD short": {
+   "name": "XD short",
+   "config": "XD",
+   "direction": "short",
+   "entry_variant": "E4",
+   "exit_variant": "D",
+   "overall": {
+    "trades": 5,
+    "low_sample": true,
+    "episodes": 5,
+    "clusters": 5,
+    "wins": 1,
+    "win_rate": 0.2,
+    "win_rate_ci95_exact": [
+     0.005050763379468061,
+     0.7164179361180895
+    ],
+    "expectancy_r": -1.2120202598178103,
+    "expectancy_gross_r": -1.1610430149380266,
+    "median_net_r": -1.0570358743583244,
+    "total_r": -6.060101299089051,
+    "avg_win_r": 0.9995350902067972,
+    "avg_loss_r": -1.764909097323962,
+    "profit_factor": 0.14158450026156294,
+    "max_drawdown_r": -7.059636389295848,
+    "longest_losing_streak": 4,
+    "avg_hold_minutes": 272.2,
+    "median_hold_minutes": 96.0,
+    "mean_mfe_r": 0.548084113152549,
+    "mean_mae_r": 1.373444221606979,
+    "mean_giveback_r": 1.7091271280905758,
+    "cost_r_per_trade": 0.05097724487978343,
+    "breakeven_slippage_cents_per_side": -22.77571135270344,
+    "breakeven_slippage_vs_random_cents_per_side": 286.05686476265953,
+    "exit_reasons": {
+     "stop": 4,
+     "target": 1
+    },
+    "per_symbol_trades": {
+     "SPY": 3,
+     "QQQ": 1,
+     "DIA": 1
+    },
+    "mde_r_strict_trades": 2.5062290959860785,
+    "mde_r_loose_trades": 1.742305797712917,
+    "mde_r_strict_clusters": 2.5062290959860785,
+    "mde_r_loose_clusters": 1.742305797712917,
+    "sd_net_r": 1.7564289068736891
+   },
+   "random": {
+    "runs": 1000,
+    "random_mean_net_r": -0.3428034020742651,
+    "mean_excess_r": -0.8692168577435451,
+    "holm_adjusted_p_information_only": null,
+    "strategy_percentile_among_draw_sets": 14.299999999999999,
+    "random_set_mean_r_pct": {
+     "5": -1.57364726963171,
+     "25": -0.8614450206248891,
+     "50": -0.31458236089419084,
+     "75": 0.17624479390361153,
+     "95": 0.8813746688295819
+    }
+   },
+   "by_year": {
+    "2016": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0446439216144263,
+     "total_net_r": -3.133931764843279,
+     "mean_mfe_r": 0.38136267707270693,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.3813626770727068,
+     "mean_excess_r": -1.180869376860402
+    },
+    "2017": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.7722041785556994
+    },
+    "2018": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 0.9995350902067972,
+     "total_net_r": 0.9995350902067972,
+     "mean_mfe_r": 1.0411823856320805,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 0.0,
+     "mean_excess_r": 0.96872802041918
+    }
+   },
+   "by_symbol": {
+    "DIA": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.7722041785556994
+    },
+    "QQQ": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0570358743583244,
+     "total_net_r": -1.0570358743583244,
+     "mean_mfe_r": 0.1711076230749792,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1711076230749793,
+     "mean_excess_r": -1.3214012800108936
+    },
+    "SPY": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.3591202667593858,
+     "total_net_r": -1.0773608002781574,
+     "mean_mfe_r": 0.6713875979250741,
+     "mean_mae_r": 0.6736078825708939,
+     "mean_giveback_r": 0.990993469381047,
+     "mean_excess_r": -0.41749294338371074
+    }
+   },
+   "by_depth": {
+    "38-50": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 0.9995350902067972,
+     "total_net_r": 0.9995350902067972,
+     "mean_mfe_r": 1.0411823856320805,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 0.0,
+     "mean_excess_r": 0.96872802041918
+    },
+    "50-62": {
+     "trades": 3,
+     "win_rate": 0.0,
+     "mean_net_r": -2.013874838409132,
+     "total_net_r": -6.0416245152273955,
+     "mean_mfe_r": 0.38929596503710123,
+     "mean_mae_r": 1.9487991534407378,
+     "mean_giveback_r": 2.338095118477839,
+     "mean_excess_r": -1.26748922760286
+    },
+    "79-100": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -1.5123446263283256
+    }
+   },
+   "by_entry_position": {
+    "25-50": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0180118740684527,
+     "total_net_r": -1.0180118740684527,
+     "mean_mfe_r": 0.5313502850193609,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.5313502850193608,
+     "mean_excess_r": -1.5123446263283256
+    },
+    "50-75": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0588840164165019,
+     "total_net_r": -1.0588840164165019,
+     "mean_mfe_r": 0.4416301231237807,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.4416301231237807,
+     "mean_excess_r": -0.7088622242419869
+    },
+    "75-100": {
+     "trades": 3,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -1.3277351362013654,
+     "total_net_r": -3.983205408604096,
+     "mean_mfe_r": 0.5891467192065345,
+     "mean_mae_r": 1.6224070360116318,
+     "mean_giveback_r": 1.8575517441032456,
+     "mean_excess_r": -0.7082924793824709
+    }
+   },
+   "by_gap_flag": {
+    "False": {
+     "trades": 4,
+     "win_rate": 0.25,
+     "mean_net_r": -1.2507663561826816,
+     "total_net_r": -5.0030654247307265,
+     "mean_mfe_r": 0.6423282356719415,
+     "mean_mae_r": 1.4668052770087239,
+     "mean_giveback_r": 1.8436320043444747,
+     "mean_excess_r": -0.7561707521767079
+    },
+    "True": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0570358743583244,
+     "total_net_r": -1.0570358743583244,
+     "mean_mfe_r": 0.1711076230749792,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1711076230749793,
+     "mean_excess_r": -1.3214012800108936
+    }
+   },
+   "by_gap_part": {
+    "armed_through_gap": 1,
+    "triggered_through_gap": 0
+   },
+   "by_weekday": {
+    "Monday": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 0.9995350902067972,
+     "total_net_r": 0.9995350902067972,
+     "mean_mfe_r": 1.0411823856320805,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 0.0,
+     "mean_excess_r": 0.96872802041918
+    },
+    "Thursday": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0384479452424773,
+     "total_net_r": -2.0768958904849546,
+     "mean_mfe_r": 0.4864902040715708,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.4864902040715706,
+     "mean_excess_r": -1.1106034252851562
+    },
+    "Tuesday": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0570358743583244,
+     "total_net_r": -1.0570358743583244,
+     "mean_mfe_r": 0.1711076230749792,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.1711076230749793,
+     "mean_excess_r": -1.3214012800108936
+    },
+    "Wednesday": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.7722041785556994
+    }
+   },
+   "by_hour": {
+    "09:30": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0375238742133885,
+     "total_net_r": -2.075047748426777,
+     "mean_mfe_r": 0.35122895404717003,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.35122895404717,
+     "mean_excess_r": -1.4168729531696096
+    },
+    "10:30": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 0.9995350902067972,
+     "total_net_r": 0.9995350902067972,
+     "mean_mfe_r": 1.0411823856320805,
+     "mean_mae_r": 0.020823647712681855,
+     "mean_giveback_r": 0.0,
+     "mean_excess_r": 0.96872802041918
+    },
+    "13:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0588840164165019,
+     "total_net_r": -1.0588840164165019,
+     "mean_mfe_r": 0.4416301231237807,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.4416301231237807,
+     "mean_excess_r": -0.7088622242419869
+    },
+    "14:30": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -3.9257046244525693,
+     "total_net_r": -3.9257046244525693,
+     "mean_mfe_r": 0.5551501489125438,
+     "mean_mae_r": 3.846397460322214,
+     "mean_giveback_r": 4.401547609234758,
+     "mean_excess_r": -1.7722041785556994
+    }
+   },
+   "label": "inconclusive on sample size",
+   "vs_buy_and_hold": {
+    "strategy_total_return_pct_at_1pct_risk_no_compounding": -6.060101299089051,
+    "time_in_market_pct_per_symbol_book": {
+     "SPY": 0.028208452164894995,
+     "QQQ": 0.030078307317326143,
+     "IWM": 0.0,
+     "DIA": 0.0062622635995491175
+    }
+   }
+  },
+  "ABL long": {
+   "name": "ABL long",
+   "config": "ABL",
+   "direction": "long",
+   "entry_variant": "ABL",
+   "exit_variant": "A",
+   "overall": {
+    "trades": 137,
+    "low_sample": false,
+    "episodes": 122,
+    "clusters": 87,
+    "wins": 47,
+    "win_rate": 0.34306569343065696,
+    "win_rate_ci95_exact": [
+     0.2641299895056646,
+     0.4289501730885271
+    ],
+    "expectancy_r": -0.03790407110253585,
+    "expectancy_gross_r": 0.02012283860304313,
+    "median_net_r": -1.0393396727546633,
+    "total_r": -5.192857741047412,
+    "avg_win_r": 2.080962318071375,
+    "avg_loss_r": -1.1444231854489115,
+    "profit_factor": 0.9495829688889617,
+    "max_drawdown_r": -38.66288898481747,
+    "longest_losing_streak": 9,
+    "avg_hold_minutes": 759.4160583941606,
+    "median_hold_minutes": 135.0,
+    "mean_mfe_r": 1.0526275232884708,
+    "mean_mae_r": 0.8514859346236303,
+    "mean_giveback_r": 1.0325046846854278,
+    "cost_r_per_trade": 0.058026909705578895,
+    "breakeven_slippage_cents_per_side": 0.34678459882050994,
+    "breakeven_slippage_vs_random_cents_per_side": -17.345433190986377,
+    "exit_reasons": {
+     "stop": 90,
+     "target": 46,
+     "time": 1
+    },
+    "per_symbol_trades": {
+     "SPY": 39,
+     "QQQ": 37,
+     "DIA": 35,
+     "IWM": 26
+    },
+    "mde_r_strict_trades": 0.552319101208397,
+    "mde_r_loose_trades": 0.38396680246198966,
+    "mde_r_strict_clusters": 0.6930917353961117,
+    "mde_r_loose_clusters": 0.48183055206787856,
+    "sd_net_r": 1.7388263693648274,
+    "expectancy_r_ci95": [
+     -0.3296720053041613,
+     0.27494345402217774
+    ]
+   },
+   "random": {
+    "runs": 1000,
+    "random_mean_net_r": 0.06340930637286916,
+    "mean_excess_r": -0.10131337747540502,
+    "excess_ci95": [
+     -0.39094916781725547,
+     0.20314967493614697
+    ],
+    "excess_p_one_sided": 0.7461,
+    "holm_adjusted_p_information_only": 1.0,
+    "strategy_percentile_among_draw_sets": 24.4,
+    "random_set_mean_r_pct": {
+     "5": -0.17470488397030406,
+     "25": -0.03565878232269256,
+     "50": 0.06481558225429268,
+     "75": 0.16602541098992504,
+     "95": 0.29674601234316084
+    }
+   },
+   "by_year": {
+    "2016": {
+     "trades": 23,
+     "win_rate": 0.2608695652173913,
+     "mean_net_r": -0.37571188895436297,
+     "total_net_r": -8.641373445950348,
+     "mean_mfe_r": 0.8461096352490302,
+     "mean_mae_r": 0.924047875573527,
+     "mean_giveback_r": 1.145586857233851,
+     "mean_excess_r": -0.3309597553147698
+    },
+    "2017": {
+     "trades": 35,
+     "win_rate": 0.2857142857142857,
+     "mean_net_r": -0.48268000228490826,
+     "total_net_r": -16.89380007997179,
+     "mean_mfe_r": 0.7143603972250775,
+     "mean_mae_r": 0.9855405672980688,
+     "mean_giveback_r": 1.1205495322163255,
+     "mean_excess_r": -0.5960875518765999
+    },
+    "2018": {
+     "trades": 28,
+     "win_rate": 0.25,
+     "mean_net_r": -0.31213638706547836,
+     "total_net_r": -8.739818837833393,
+     "mean_mfe_r": 0.980815963955289,
+     "mean_mae_r": 0.8831680875844355,
+     "mean_giveback_r": 1.2415399010180739,
+     "mean_excess_r": -0.37218178922623774
+    },
+    "2019": {
+     "trades": 33,
+     "win_rate": 0.5454545454545454,
+     "mean_net_r": 0.9548035940032027,
+     "total_net_r": 31.50851860210569,
+     "mean_mfe_r": 1.716003692297927,
+     "mean_mae_r": 0.6781558606308028,
+     "mean_giveback_r": 0.7128436445678197,
+     "mean_excess_r": 0.8756329048964471
+    },
+    "2020": {
+     "trades": 18,
+     "win_rate": 0.3333333333333333,
+     "mean_net_r": -0.1347991099665314,
+     "total_net_r": -2.4263839793975652,
+     "mean_mfe_r": 0.8697703522408555,
+     "mean_mae_r": 0.7665945664796187,
+     "mean_giveback_r": 0.9776918310394165,
+     "mean_excess_r": -0.21553276608099303
+    }
+   },
+   "by_symbol": {
+    "DIA": {
+     "trades": 35,
+     "win_rate": 0.3142857142857143,
+     "mean_net_r": -0.20584408472359175,
+     "total_net_r": -7.204542965325711,
+     "mean_mfe_r": 1.0059102475992592,
+     "mean_mae_r": 0.9952738631492362,
+     "mean_giveback_r": 1.149534522457415,
+     "mean_excess_r": -0.2904545358639293
+    },
+    "IWM": {
+     "trades": 26,
+     "win_rate": 0.4230769230769231,
+     "mean_net_r": 0.020928902797017868,
+     "total_net_r": 0.5441514727224646,
+     "mean_mfe_r": 0.9608039987384983,
+     "mean_mae_r": 0.697281256664069,
+     "mean_giveback_r": 0.8736586735695853,
+     "mean_excess_r": -0.019222097458811673
+    },
+    "QQQ": {
+     "trades": 37,
+     "win_rate": 0.2972972972972973,
+     "mean_net_r": -0.12694965642985634,
+     "total_net_r": -4.697137287904685,
+     "mean_mfe_r": 0.9392788596920535,
+     "mean_mae_r": 0.8429497447778469,
+     "mean_giveback_r": 1.0038732907479482,
+     "mean_excess_r": -0.17646521691976733
+    },
+    "SPY": {
+     "trades": 39,
+     "win_rate": 0.358974358974359,
+     "mean_net_r": 0.15806848819129546,
+     "total_net_r": 6.164671039460523,
+     "mean_mfe_r": 1.263304878172807,
+     "mean_mae_r": 0.8333470411068709,
+     "mean_giveback_r": 1.0605383652669427,
+     "mean_excess_r": 0.08499906669403931
+    }
+   },
+   "by_depth": {
+    "38-50": {
+     "trades": 18,
+     "win_rate": 0.4444444444444444,
+     "mean_net_r": 0.23842458291436566,
+     "total_net_r": 4.291642492458582,
+     "mean_mfe_r": 1.116158050882295,
+     "mean_mae_r": 0.718084723020477,
+     "mean_giveback_r": 0.8320219479137013,
+     "mean_excess_r": 0.15897160423319878
+    },
+    "50-62": {
+     "trades": 18,
+     "win_rate": 0.5,
+     "mean_net_r": 0.628857890524591,
+     "total_net_r": 11.319442029442637,
+     "mean_mfe_r": 1.4801133665873945,
+     "mean_mae_r": 0.7417661730617289,
+     "mean_giveback_r": 0.7944307060786977,
+     "mean_excess_r": 0.5459299953950367
+    },
+    "62-79": {
+     "trades": 20,
+     "win_rate": 0.4,
+     "mean_net_r": -0.016114400911660266,
+     "total_net_r": -0.3222880182332053,
+     "mean_mfe_r": 0.9115832161594769,
+     "mean_mae_r": 0.8414110930733225,
+     "mean_giveback_r": 0.8740152360389256,
+     "mean_excess_r": -0.03446577959244944
+    },
+    "79-100": {
+     "trades": 22,
+     "win_rate": 0.13636363636363635,
+     "mean_net_r": -0.6519288031560501,
+     "total_net_r": -14.3424336694331,
+     "mean_mfe_r": 0.6037205836045304,
+     "mean_mae_r": 0.9018937278521953,
+     "mean_giveback_r": 1.1887207537220084,
+     "mean_excess_r": -0.6428456186330916
+    },
+    "<38": {
+     "trades": 16,
+     "win_rate": 0.25,
+     "mean_net_r": -0.5110740757785442,
+     "total_net_r": -8.177185212456708,
+     "mean_mfe_r": 0.8759719722611855,
+     "mean_mae_r": 0.945167048650361,
+     "mean_giveback_r": 1.3252908545356545,
+     "mean_excess_r": -0.5287071341445274
+    },
+    ">100": {
+     "trades": 43,
+     "win_rate": 0.3488372093023256,
+     "mean_net_r": 0.047394526445915866,
+     "total_net_r": 2.0379646371743823,
+     "mean_mfe_r": 1.2080934059859976,
+     "mean_mae_r": 0.8972953549148168,
+     "mean_giveback_r": 1.1009343966234237,
+     "mean_excess_r": -0.07620763161277397
+    }
+   },
+   "by_entry_position": {
+    "0-25": {
+     "trades": 2,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0532952026470332,
+     "total_net_r": -2.1065904052940665,
+     "mean_mfe_r": 0.7874063290418186,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.7874063290418185,
+     "mean_excess_r": -1.017842112467
+    },
+    "25-50": {
+     "trades": 21,
+     "win_rate": 0.19047619047619047,
+     "mean_net_r": -0.13013844055478416,
+     "total_net_r": -2.732907251650467,
+     "mean_mfe_r": 1.177631601904419,
+     "mean_mae_r": 0.899895347091723,
+     "mean_giveback_r": 1.254441069116371,
+     "mean_excess_r": -0.23901346365554976
+    },
+    "50-75": {
+     "trades": 76,
+     "win_rate": 0.35526315789473684,
+     "mean_net_r": -0.05358581446645752,
+     "total_net_r": -4.072521899450772,
+     "mean_mfe_r": 1.0217291922247735,
+     "mean_mae_r": 0.8551025935307813,
+     "mean_giveback_r": 1.0163849338898137,
+     "mean_excess_r": -0.1193878210970577
+    },
+    "75-100": {
+     "trades": 38,
+     "win_rate": 0.42105263157894735,
+     "mean_net_r": 0.09787267935126043,
+     "total_net_r": 3.7191618153478965,
+     "mean_mfe_r": 1.0593019942989803,
+     "mean_mae_r": 0.8096835170045207,
+     "mean_giveback_r": 0.9023634662302712,
+     "mean_excess_r": 0.0591712802880644
+    }
+   },
+   "by_gap_flag": {
+    "False": {
+     "trades": 121,
+     "win_rate": 0.3305785123966942,
+     "mean_net_r": -0.08987320339065859,
+     "total_net_r": -10.87465761026969,
+     "mean_mfe_r": 1.0365227496453788,
+     "mean_mae_r": 0.8642491139826342,
+     "mean_giveback_r": 1.067592615225549,
+     "mean_excess_r": -0.15602691306002323
+    },
+    "True": {
+     "trades": 16,
+     "win_rate": 0.4375,
+     "mean_net_r": 0.3551124918263926,
+     "total_net_r": 5.6817998692222815,
+     "mean_mfe_r": 1.1744198739643532,
+     "mean_mae_r": 0.7549643907211632,
+     "mean_giveback_r": 0.7671522099757586,
+     "mean_excess_r": 0.3124577353832705
+    }
+   },
+   "by_gap_part": {
+    "armed_through_gap": 11,
+    "triggered_through_gap": 5
+   },
+   "by_weekday": {
+    "Friday": {
+     "trades": 25,
+     "win_rate": 0.4,
+     "mean_net_r": -0.02074290364485649,
+     "total_net_r": -0.5185725911214123,
+     "mean_mfe_r": 0.9505993330286256,
+     "mean_mae_r": 0.8418376642614191,
+     "mean_giveback_r": 0.9080391946812347,
+     "mean_excess_r": -0.06802902022702514
+    },
+    "Monday": {
+     "trades": 20,
+     "win_rate": 0.5,
+     "mean_net_r": 0.3945432267552727,
+     "total_net_r": 7.890864535105454,
+     "mean_mfe_r": 1.2858812633558068,
+     "mean_mae_r": 0.6805136404784403,
+     "mean_giveback_r": 0.8382486918073239,
+     "mean_excess_r": 0.35209291240180274
+    },
+    "Thursday": {
+     "trades": 33,
+     "win_rate": 0.2727272727272727,
+     "mean_net_r": -0.22001721544322467,
+     "total_net_r": -7.260568109626414,
+     "mean_mfe_r": 1.0216288467887389,
+     "mean_mae_r": 0.8849978138543781,
+     "mean_giveback_r": 1.1888661333055177,
+     "mean_excess_r": -0.27469721446541334
+    },
+    "Tuesday": {
+     "trades": 28,
+     "win_rate": 0.25,
+     "mean_net_r": 0.12697212794657609,
+     "total_net_r": 3.5552195825041304,
+     "mean_mfe_r": 1.261021029415072,
+     "mean_mae_r": 0.8449876318954764,
+     "mean_giveback_r": 1.0670992052217176,
+     "mean_excess_r": 0.03693131626165826
+    },
+    "Wednesday": {
+     "trades": 31,
+     "win_rate": 0.3548387096774194,
+     "mean_net_r": -0.2858000373519087,
+     "total_net_r": -8.85980115790917,
+     "mean_mfe_r": 0.8291942364528488,
+     "mean_mae_r": 0.9397670024859757,
+     "mean_giveback_r": 1.0605105791430984,
+     "mean_excess_r": -0.360972072079313
+    }
+   },
+   "by_hour": {
+    "09:30": {
+     "trades": 42,
+     "win_rate": 0.40476190476190477,
+     "mean_net_r": 0.04543013452032717,
+     "total_net_r": 1.908065649853741,
+     "mean_mfe_r": 0.992028909491981,
+     "mean_mae_r": 0.7667969698921333,
+     "mean_giveback_r": 0.895524069547866,
+     "mean_excess_r": 0.02335550119976624
+    },
+    "10:30": {
+     "trades": 26,
+     "win_rate": 0.19230769230769232,
+     "mean_net_r": -0.39961123507828067,
+     "total_net_r": -10.389892112035298,
+     "mean_mfe_r": 0.9324044196969965,
+     "mean_mae_r": 0.8734894150426574,
+     "mean_giveback_r": 1.2726574822655903,
+     "mean_excess_r": -0.47010107693362096
+    },
+    "11:30": {
+     "trades": 20,
+     "win_rate": 0.2,
+     "mean_net_r": -0.6411228945175587,
+     "total_net_r": -12.822457890351172,
+     "mean_mfe_r": 0.7595374542586443,
+     "mean_mae_r": 1.091534308005993,
+     "mean_giveback_r": 1.3351360343503291,
+     "mean_excess_r": -0.7043521267554123
+    },
+    "12:30": {
+     "trades": 16,
+     "win_rate": 0.1875,
+     "mean_net_r": -0.5698324701181117,
+     "total_net_r": -9.117319521889787,
+     "mean_mfe_r": 0.6051364232227134,
+     "mean_mae_r": 0.87060403329312,
+     "mean_giveback_r": 1.1244783290064133,
+     "mean_excess_r": -0.6379197827782355
+    },
+    "13:30": {
+     "trades": 12,
+     "win_rate": 0.5833333333333334,
+     "mean_net_r": 0.7296837035113879,
+     "total_net_r": 8.756204442136655,
+     "mean_mfe_r": 1.4476103871003119,
+     "mean_mae_r": 0.7550886804666588,
+     "mean_giveback_r": 0.6650187956518631,
+     "mean_excess_r": 0.6872058671747757
+    },
+    "14:30": {
+     "trades": 11,
+     "win_rate": 0.45454545454545453,
+     "mean_net_r": 0.6433247904880832,
+     "total_net_r": 7.076572695368916,
+     "mean_mfe_r": 1.7724025091057654,
+     "mean_mae_r": 0.9675870257142297,
+     "mean_giveback_r": 1.0715424834685658,
+     "mean_excess_r": 0.5291247576928513
+    },
+    "15:30": {
+     "trades": 10,
+     "win_rate": 0.6,
+     "mean_net_r": 0.9395968995869535,
+     "total_net_r": 9.395968995869534,
+     "mean_mfe_r": 1.65615574776319,
+     "mean_mae_r": 0.6272503375592458,
+     "mean_giveback_r": 0.6290469524902076,
+     "mean_excess_r": 0.7588680554594813
+    }
+   },
+   "label": "no edge found on TRAIN",
+   "vs_buy_and_hold": {
+    "strategy_total_return_pct_at_1pct_risk_no_compounding": -5.192857741047409,
+    "time_in_market_pct_per_symbol_book": {
+     "SPY": 1.5010630023334197,
+     "QQQ": 0.9998444225483587,
+     "IWM": 0.7516722841586726,
+     "DIA": 0.9059408007347722
+    }
+   }
+  },
+  "ABL short": {
+   "name": "ABL short",
+   "config": "ABL",
+   "direction": "short",
+   "entry_variant": "ABL",
+   "exit_variant": "A",
+   "overall": {
+    "trades": 64,
+    "low_sample": true,
+    "episodes": 59,
+    "clusters": 45,
+    "wins": 24,
+    "win_rate": 0.375,
+    "win_rate_ci95_exact": [
+     0.2570489224480666,
+     0.5049235399473353
+    ],
+    "expectancy_r": -0.26633592718039223,
+    "expectancy_gross_r": -0.2022766146908597,
+    "median_net_r": -1.0504393892052728,
+    "total_r": -17.045499339545103,
+    "avg_win_r": 1.8417829791620057,
+    "avg_loss_r": -1.5312072709858306,
+    "profit_factor": 0.7216983673188353,
+    "max_drawdown_r": -31.568988951476666,
+    "longest_losing_streak": 9,
+    "avg_hold_minutes": 718.625,
+    "median_hold_minutes": 132.5,
+    "mean_mfe_r": 1.0828291796632932,
+    "mean_mae_r": 1.0958183451371843,
+    "mean_giveback_r": 1.2851057943541528,
+    "cost_r_per_trade": 0.0640593124895325,
+    "breakeven_slippage_cents_per_side": -3.157645732209698,
+    "breakeven_slippage_vs_random_cents_per_side": -28.31084091214381,
+    "exit_reasons": {
+     "stop": 40,
+     "target": 24
+    },
+    "per_symbol_trades": {
+     "DIA": 25,
+     "QQQ": 17,
+     "SPY": 12,
+     "IWM": 10
+    },
+    "mde_r_strict_trades": 0.9425924032370991,
+    "mde_r_loose_trades": 0.6552809604159476,
+    "mde_r_strict_clusters": 1.1241070339802914,
+    "mde_r_loose_clusters": 0.7814681449874175,
+    "sd_net_r": 1.874026822115503,
+    "expectancy_r_ci95": [
+     -0.7725516003807733,
+     0.2524471995998802
+    ]
+   },
+   "random": {
+    "runs": 1000,
+    "random_mean_net_r": -0.1826971377716356,
+    "mean_excess_r": -0.08363878940875663,
+    "excess_ci95": [
+     -0.5584988705925849,
+     0.4059793965912228
+    ],
+    "excess_p_one_sided": 0.6319,
+    "holm_adjusted_p_information_only": 1.0,
+    "strategy_percentile_among_draw_sets": 35.099999999999994,
+    "random_set_mean_r_pct": {
+     "5": -0.5719317773979139,
+     "25": -0.340873798118846,
+     "50": -0.18356882781495987,
+     "75": -0.03110950950532785,
+     "95": 0.2100755694576434
+    }
+   },
+   "by_year": {
+    "2016": {
+     "trades": 21,
+     "win_rate": 0.2857142857142857,
+     "mean_net_r": -0.46980391726750304,
+     "total_net_r": -9.865882262617564,
+     "mean_mfe_r": 0.946647006208173,
+     "mean_mae_r": 1.0670923516413604,
+     "mean_giveback_r": 1.3508883430409107,
+     "mean_excess_r": -0.3862163410758591
+    },
+    "2017": {
+     "trades": 16,
+     "win_rate": 0.25,
+     "mean_net_r": -0.8214232534262292,
+     "total_net_r": -13.142772054819668,
+     "mean_mfe_r": 0.8444475772161865,
+     "mean_mae_r": 1.3990925459908792,
+     "mean_giveback_r": 1.5836866567080932,
+     "mean_excess_r": -0.3796113247707513
+    },
+    "2018": {
+     "trades": 11,
+     "win_rate": 0.5454545454545454,
+     "mean_net_r": 0.45134846894224284,
+     "total_net_r": 4.964833158364671,
+     "mean_mfe_r": 1.3484721586258417,
+     "mean_mae_r": 0.6868584645374376,
+     "mean_giveback_r": 0.8489751237606271,
+     "mean_excess_r": 0.4466095919195825
+    },
+    "2019": {
+     "trades": 8,
+     "win_rate": 0.25,
+     "mean_net_r": -0.9793984203233006,
+     "total_net_r": -7.835187362586405,
+     "mean_mfe_r": 1.0258375183427968,
+     "mean_mae_r": 1.3298297277047182,
+     "mean_giveback_r": 1.9236076310574135,
+     "mean_excess_r": -0.7684685283389813
+    },
+    "2020": {
+     "trades": 8,
+     "win_rate": 0.75,
+     "mean_net_r": 1.104188647764233,
+     "total_net_r": 8.833509182113865,
+     "mean_mfe_r": 1.6088031551241888,
+     "mean_mae_r": 0.8929841296134496,
+     "mean_giveback_r": 0.47644271470636956,
+     "mean_excess_r": 1.2583105690451353
+    }
+   },
+   "by_symbol": {
+    "DIA": {
+     "trades": 25,
+     "win_rate": 0.36,
+     "mean_net_r": -0.4022337506702506,
+     "total_net_r": -10.055843766756265,
+     "mean_mfe_r": 1.1858321680544155,
+     "mean_mae_r": 1.361953960555012,
+     "mean_giveback_r": 1.5209931919312583,
+     "mean_excess_r": -0.12949734501075535
+    },
+    "IWM": {
+     "trades": 10,
+     "win_rate": 0.6,
+     "mean_net_r": 0.46113411362019374,
+     "total_net_r": 4.611341136201937,
+     "mean_mfe_r": 1.3220534374644,
+     "mean_mae_r": 0.6943353388186134,
+     "mean_giveback_r": 0.7843293506894767,
+     "mean_excess_r": 0.5338848352407133
+    },
+    "QQQ": {
+     "trades": 17,
+     "win_rate": 0.23529411764705882,
+     "mean_net_r": -0.7538637425762579,
+     "total_net_r": -12.815683623796383,
+     "mean_mfe_r": 0.8680261146592078,
+     "mean_mae_r": 1.1899862068676246,
+     "mean_giveback_r": 1.5594119644021662,
+     "mean_excess_r": -0.6337670665253228
+    },
+    "SPY": {
+     "trades": 12,
+     "win_rate": 0.4166666666666667,
+     "mean_net_r": 0.10122390956713417,
+     "total_net_r": 1.21468691480561,
+     "mean_mfe_r": 0.9731904144366532,
+     "mean_mae_r": 0.7425338474973948,
+     "mean_giveback_r": 0.8223870115543939,
+     "mean_excess_r": 0.2766452401359844
+    }
+   },
+   "by_depth": {
+    "38-50": {
+     "trades": 8,
+     "win_rate": 0.75,
+     "mean_net_r": 0.5616115288691292,
+     "total_net_r": 4.492892230953034,
+     "mean_mfe_r": 1.0520072486455803,
+     "mean_mae_r": 0.4111776215741906,
+     "mean_giveback_r": 0.43296574496564355,
+     "mean_excess_r": 0.6583976579739341
+    },
+    "50-62": {
+     "trades": 13,
+     "win_rate": 0.3076923076923077,
+     "mean_net_r": -0.7370497857081738,
+     "total_net_r": -9.58164721420626,
+     "mean_mfe_r": 1.1461014448484386,
+     "mean_mae_r": 1.7552109785554877,
+     "mean_giveback_r": 1.8136645059703527,
+     "mean_excess_r": -0.45294971272674667
+    },
+    "62-79": {
+     "trades": 13,
+     "win_rate": 0.3076923076923077,
+     "mean_net_r": -0.338843824975184,
+     "total_net_r": -4.404969724677392,
+     "mean_mfe_r": 0.9608152722609691,
+     "mean_mae_r": 1.0443426083274474,
+     "mean_giveback_r": 1.2335081102466516,
+     "mean_excess_r": -0.19518482927065836
+    },
+    "79-100": {
+     "trades": 15,
+     "win_rate": 0.4,
+     "mean_net_r": 0.024052786365085708,
+     "total_net_r": 0.3607917954762856,
+     "mean_mfe_r": 1.271497816563073,
+     "mean_mae_r": 0.8626578144193662,
+     "mean_giveback_r": 1.1842621440850971,
+     "mean_excess_r": 0.2334905236363648
+    },
+    "<38": {
+     "trades": 1,
+     "win_rate": 0.0,
+     "mean_net_r": -1.0767836207051478,
+     "total_net_r": -1.0767836207051478,
+     "mean_mfe_r": 0.49909353458355227,
+     "mean_mae_r": 1.0,
+     "mean_giveback_r": 1.4990935345835523,
+     "mean_excess_r": -0.8838347835945448
+    },
+    ">100": {
+     "trades": 13,
+     "win_rate": 0.23076923076923078,
+     "mean_net_r": -0.6762428988914952,
+     "total_net_r": -8.791157685589438,
+     "mean_mfe_r": 0.9147288582168028,
+     "mean_mae_r": 1.2020810415831265,
+     "mean_giveback_r": 1.5312903978661203,
+     "mean_excess_r": -0.5271831600303557
+    },
+    "none": {
+     "trades": 1,
+     "win_rate": 1.0,
+     "mean_net_r": 1.9553748792038195,
+     "total_net_r": 1.9553748792038195,
+     "mean_mfe_r": 2.032056247015734,
+     "mean_mae_r": 0.8818357298369754,
+     "mean_giveback_r": 0.0,
+     "mean_excess_r": 2.0405432694580643
+    }
+   },
+   "by_entry_position": {
+    "25-50": {
+     "trades": 10,
+     "win_rate": 0.0,
+     "mean_net_r": -1.2963515573504854,
+     "total_net_r": -12.963515573504854,
+     "mean_mfe_r": 0.7901482210196058,
+     "mean_mae_r": 1.231484059474125,
+     "mean_giveback_r": 2.021632280493731,
+     "mean_excess_r": -1.107686413862545
+    },
+    "50-75": {
+     "trades": 43,
+     "win_rate": 0.46511627906976744,
+     "mean_net_r": 0.10503054271041892,
+     "total_net_r": 4.516313336548014,
+     "mean_mfe_r": 1.2750895072450377,
+     "mean_mae_r": 1.0422099252959693,
+     "mean_giveback_r": 1.1052296250494817,
+     "mean_excess_r": 0.2596683699166874
+    },
+    "75-100": {
+     "trades": 11,
+     "win_rate": 0.36363636363636365,
+     "mean_net_r": -0.7816633729625693,
+     "total_net_r": -8.598297102588262,
+     "mean_mfe_r": 0.5973396797016448,
+     "mean_mae_r": 1.182046064210169,
+     "mean_giveback_r": 1.3186885596909785,
+     "mean_excess_r": -0.49470529908659366
+    }
+   },
+   "by_gap_flag": {
+    "False": {
+     "trades": 50,
+     "win_rate": 0.38,
+     "mean_net_r": -0.3418514519152916,
+     "total_net_r": -17.09257259576458,
+     "mean_mfe_r": 1.030196655578501,
+     "mean_mae_r": 1.1392895065382476,
+     "mean_giveback_r": 1.3057927801453593,
+     "mean_excess_r": -0.15802320415156196
+    },
+    "True": {
+     "trades": 14,
+     "win_rate": 0.35714285714285715,
+     "mean_net_r": 0.003362375444248254,
+     "total_net_r": 0.04707325621947556,
+     "mean_mfe_r": 1.2708024799661228,
+     "mean_mae_r": 0.9405641972762434,
+     "mean_giveback_r": 1.211223702242701,
+     "mean_excess_r": 0.18201983467269117
+    }
+   },
+   "by_gap_part": {
+    "armed_through_gap": 12,
+    "triggered_through_gap": 2
+   },
+   "by_weekday": {
+    "Friday": {
+     "trades": 13,
+     "win_rate": 0.46153846153846156,
+     "mean_net_r": 0.06189132120242753,
+     "total_net_r": 0.8045871756315579,
+     "mean_mfe_r": 1.1584444247770174,
+     "mean_mae_r": 0.6987917334604696,
+     "mean_giveback_r": 1.0259541232451512,
+     "mean_excess_r": 0.2166267628267719
+    },
+    "Monday": {
+     "trades": 2,
+     "win_rate": 1.0,
+     "mean_net_r": 1.3404455600988625,
+     "total_net_r": 2.680891120197725,
+     "mean_mfe_r": 1.387136223657519,
+     "mean_mae_r": 0.3984170615465772,
+     "mean_giveback_r": 0.0,
+     "mean_excess_r": 1.5006090080190302
+    },
+    "Thursday": {
+     "trades": 15,
+     "win_rate": 0.2,
+     "mean_net_r": -0.8811555379040882,
+     "total_net_r": -13.217333068561322,
+     "mean_mfe_r": 0.88671663458516,
+     "mean_mae_r": 1.4250227920726277,
+     "mean_giveback_r": 1.6990627139579302,
+     "mean_excess_r": -0.7580479701505035
+    },
+    "Tuesday": {
+     "trades": 17,
+     "win_rate": 0.35294117647058826,
+     "mean_net_r": -0.038394112827863654,
+     "total_net_r": -0.6526999180736821,
+     "mean_mfe_r": 1.2231474400740048,
+     "mean_mae_r": 1.1010101677808266,
+     "mean_giveback_r": 1.2006543640845346,
+     "mean_excess_r": 0.13966611920120492
+    },
+    "Wednesday": {
+     "trades": 17,
+     "win_rate": 0.4117647058823529,
+     "mean_net_r": -0.3918202734552576,
+     "total_net_r": -6.660944648739379,
+     "mean_mfe_r": 1.021927148764648,
+     "mean_mae_r": 1.1858078057257098,
+     "mean_giveback_r": 1.353664843392516,
+     "mean_excess_r": -0.12787370171232054
+    }
+   },
+   "by_hour": {
+    "09:30": {
+     "trades": 8,
+     "win_rate": 0.375,
+     "mean_net_r": -0.05845217108434153,
+     "total_net_r": -0.46761736867473225,
+     "mean_mfe_r": 0.9759613767010106,
+     "mean_mae_r": 0.8802616803426617,
+     "mean_giveback_r": 0.9839829344240347,
+     "mean_excess_r": -0.06003502484770307
+    },
+    "10:30": {
+     "trades": 13,
+     "win_rate": 0.5384615384615384,
+     "mean_net_r": 0.4180383259279129,
+     "total_net_r": 5.434498237062868,
+     "mean_mfe_r": 1.3092361884538224,
+     "mean_mae_r": 0.9145848283260247,
+     "mean_giveback_r": 0.8376156658731332,
+     "mean_excess_r": 0.5834627518923402
+    },
+    "11:30": {
+     "trades": 8,
+     "win_rate": 0.375,
+     "mean_net_r": -0.07393487340829841,
+     "total_net_r": -0.5914789872663873,
+     "mean_mfe_r": 1.2314485516589273,
+     "mean_mae_r": 0.80687364969693,
+     "mean_giveback_r": 1.241053079387557,
+     "mean_excess_r": 0.051996111069792905
+    },
+    "12:30": {
+     "trades": 8,
+     "win_rate": 0.25,
+     "mean_net_r": -0.9753522662488222,
+     "total_net_r": -7.802818129990578,
+     "mean_mfe_r": 0.6749321680627529,
+     "mean_mae_r": 1.239696645018772,
+     "mean_giveback_r": 1.590669785350192,
+     "mean_excess_r": -0.8811343265240545
+    },
+    "13:30": {
+     "trades": 10,
+     "win_rate": 0.2,
+     "mean_net_r": -0.7966716610908393,
+     "total_net_r": -7.966716610908393,
+     "mean_mfe_r": 0.7805139559653356,
+     "mean_mae_r": 1.2040101460057817,
+     "mean_giveback_r": 1.5079706673923878,
+     "mean_excess_r": -0.6034916975500433
+    },
+    "14:30": {
+     "trades": 12,
+     "win_rate": 0.5,
+     "mean_net_r": 0.13803507209321766,
+     "total_net_r": 1.656420865118612,
+     "mean_mfe_r": 1.5501405679224527,
+     "mean_mae_r": 1.195499761855577,
+     "mean_giveback_r": 1.3435999005368935,
+     "mean_excess_r": 0.5435366072545885
+    },
+    "15:30": {
+     "trades": 5,
+     "win_rate": 0.2,
+     "mean_net_r": -1.461557468977298,
+     "total_net_r": -7.30778734488649,
+     "mean_mfe_r": 0.5630867804893501,
+     "mean_mae_r": 1.6884033835499654,
+     "mean_giveback_r": 1.9258430617308355,
+     "mean_excess_r": -1.2624069371799513
+    }
+   },
+   "label": "no edge found on TRAIN",
+   "vs_buy_and_hold": {
+    "strategy_total_return_pct_at_1pct_risk_no_compounding": -17.045499339545103,
+    "time_in_market_pct_per_symbol_book": {
+     "SPY": 0.218822919367384,
+     "QQQ": 0.5051081263288907,
+     "IWM": 0.2926626912107856,
+     "DIA": 0.6308186865945811
+    }
+   }
+  }
+ },
+ "buy_and_hold": {
+  "SPY": {
+   "total_return_pct": 100.36421312342125,
+   "annualised_pct": 15.180972607907739,
+   "max_drawdown_pct": -33.84265279583876,
+   "rth_minutes": 482125
+  },
+  "QQQ": {
+   "total_return_pct": 191.25704678073387,
+   "annualised_pct": 24.28515220330436,
+   "max_drawdown_pct": -28.44250748371191,
+   "rth_minutes": 482075
+  },
+  "IWM": {
+   "total_return_pct": 81.47917961466746,
+   "annualised_pct": 12.885261832151285,
+   "max_drawdown_pct": -41.17345959434384,
+   "rth_minutes": 482125
+  },
+  "DIA": {
+   "total_return_pct": 97.03420406985134,
+   "annualised_pct": 14.789064567401745,
+   "max_drawdown_pct": -36.784418560244426,
+   "rth_minutes": 479060
+  }
+ },
+ "labels": {
+  "E1 long": "inconclusive on sample size",
+  "E1 short": "inconclusive on sample size",
+  "E2 long": "exploratory lead",
+  "E2 short": "inconclusive on sample size",
+  "E3 long": "inconclusive on sample size",
+  "E3 short": "inconclusive on sample size",
+  "E4 long": "exploratory lead",
+  "E4 short": "inconclusive on sample size",
+  "XB long": "exploratory lead",
+  "XB short": "inconclusive on sample size",
+  "XC long": "exploratory lead",
+  "XC short": "inconclusive on sample size",
+  "XD long": "exploratory lead",
+  "XD short": "inconclusive on sample size",
+  "ABL long": "no edge found on TRAIN",
+  "ABL short": "no edge found on TRAIN"
+ },
+ "verdict": "exploratory lead(s) on TRAIN: E2 long, E4 long, XB long, XC long, XD long. Proves nothing; owner decides on TEST.",
+ "runtime_s": 66
+}

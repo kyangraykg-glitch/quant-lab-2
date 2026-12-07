@@ -1,0 +1,114 @@
+{
+ "data": "SYNTHETIC random walk (no edge by construction)",
+ "symbols": [
+  "RW_SPY",
+  "RW_QQQ"
+ ],
+ "checks": {
+  "E1 long": {
+   "trades": 4,
+   "mean_excess_r": -0.9126402094996395,
+   "excess_ci95": null,
+   "zero_inside": null
+  },
+  "E1 short": {
+   "trades": 3,
+   "mean_excess_r": -0.18071294091351398,
+   "excess_ci95": null,
+   "zero_inside": null
+  },
+  "E2 long": {
+   "trades": 4,
+   "mean_excess_r": -0.9087486222892178,
+   "excess_ci95": null,
+   "zero_inside": null
+  },
+  "E2 short": {
+   "trades": 3,
+   "mean_excess_r": -0.24033768340409822,
+   "excess_ci95": null,
+   "zero_inside": null
+  },
+  "E3 long": {
+   "trades": 4,
+   "mean_excess_r": -0.21455116716325712,
+   "excess_ci95": null,
+   "zero_inside": null
+  },
+  "E3 short": {
+   "trades": 6,
+   "mean_excess_r": -0.6450636024919002,
+   "excess_ci95": null,
+   "zero_inside": null
+  },
+  "E4 long": {
+   "trades": 4,
+   "mean_excess_r": -0.20178846501811043,
+   "excess_ci95": null,
+   "zero_inside": null
+  },
+  "E4 short": {
+   "trades": 7,
+   "mean_excess_r": -0.015139937991813759,
+   "excess_ci95": null,
+   "zero_inside": null
+  },
+  "XB long": {
+   "trades": 4,
+   "mean_excess_r": 0.7996266757492501,
+   "excess_ci95": null,
+   "zero_inside": null
+  },
+  "XB short": {
+   "trades": 7,
+   "mean_excess_r": -0.24618550253676913,
+   "excess_ci95": null,
+   "zero_inside": null
+  },
+  "XC long": {
+   "trades": 4,
+   "mean_excess_r": 0.3042113227049148,
+   "excess_ci95": null,
+   "zero_inside": null
+  },
+  "XC short": {
+   "trades": 7,
+   "mean_excess_r": -0.18284149905869468,
+   "excess_ci95": null,
+   "zero_inside": null
+  },
+  "XD long": {
+   "trades": 4,
+   "mean_excess_r": -0.24555704616809887,
+   "excess_ci95": null,
+   "zero_inside": null
+  },
+  "XD short": {
+   "trades": 7,
+   "mean_excess_r": 0.1921193538709466,
+   "excess_ci95": null,
+   "zero_inside": null
+  },
+  "ABL long": {
+   "trades": 35,
+   "mean_excess_r": 0.265915719274722,
+   "excess_ci95": [
+    -0.32481877604571113,
+    0.8872191303474583
+   ],
+   "zero_inside": true
+  },
+  "ABL short": {
+   "trades": 34,
+   "mean_excess_r": 0.2299165963961874,
+   "excess_ci95": [
+    -0.24661438955181428,
+    0.7384703314983335
+   ],
+   "zero_inside": true
+  }
+ },
+ "configs_judged": 2,
+ "pass": true,
+ "runtime_s": 35
+}
