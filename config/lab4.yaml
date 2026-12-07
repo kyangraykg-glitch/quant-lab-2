@@ -1,5 +1,5 @@
 # Lab 4 configuration. Every tunable value lives here (LESSONS.md rule 4).
-# Rules: docs/rules_lab4.md (v1.0 draft). Plan: results/lab4_plan.md (revision 1 draft).
+# Rules: docs/rules_lab4.md (v1.0, approved). Plan: results/lab4_plan.md (revision 1, approved).
 # Setups B and C: rules v1.2 frozen (config/lab3.yaml block `setups`, results/rules_lab3.sha256).
 # 5m trigger: Lab 3b v1.1 frozen (config/lab3b.yaml block `trigger5m`, results/rules_lab3b.sha256).
 # Data, sessions, bars, periods, TEST lock: config/lab2.yaml.

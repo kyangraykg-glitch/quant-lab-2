@@ -1,6 +1,6 @@
 # Lab 4 rules: Setups B and C, frozen, on new instruments
 
-Status: **v1.0 draft** (2026-12-07). Nothing has been run for Lab 4: no new data downloaded, no
+Status: **v1.0, approved by the owner** (2026-12-07), Q1 to Q6 as proposed. Nothing has been run for Lab 4: no new data downloaded, no
 code written, no detector run on the new symbols. Items marked **[Q#]** are gaps in the owner's
 description. Each has a proposed default, chosen before any Lab 4 data was seen. The owner
 confirms or changes them before approval; they never change after results. Every Lab 4 number
@@ -136,4 +136,4 @@ before any new-symbol performance number.
 ## 9. Revision history
 | Version | Date | Change | Performance numbers seen? |
 | --- | --- | --- | --- |
-| v1.0 | 2026-12-07 | First draft with Q1 to Q6 | No. No Lab 4 data downloaded, no code run. Lab 3 and 3b TRAIN results on the old four had been seen |
+| v1.0 | 2026-12-07 | First draft with Q1 to Q6; approved by the owner with all defaults | No. No Lab 4 data downloaded, no code run. Lab 3 and 3b TRAIN results on the old four had been seen |

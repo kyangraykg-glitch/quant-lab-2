@@ -1,6 +1,6 @@
 # Lab 4 pre-registered test plan
 
-Revision 1 (draft), 2026-12-07. Written before any Lab 4 data was downloaded or any Lab 4 code
+Revision 1, approved by the owner 2026-12-07. Written before any Lab 4 data was downloaded or any Lab 4 code
 was run. Once approved, results never change these criteria. The mechanical rules are in
 `docs/rules_lab4.md` (v1.0), hashed with `config/lab4.yaml` block `lab4` and this plan in
 `results/rules_lab4.sha256`. Setups B and C stay on rules v1.2 (`results/rules_lab3.sha256`) and
@@ -199,7 +199,9 @@ change them.
 4. `docs/lab4_findings.md` with the verdict at the top; pull request.
 
 ## 13. Approval
-- [ ] Owner settled Q1 to Q6 of `docs/rules_lab4.md`.
-- [ ] Owner approved this plan (6 primary tests on the new instruments, Holm over 6, running
-  total 480) and stage 2 on TRAIN only.
+- [x] Owner settled Q1 to Q6 of `docs/rules_lab4.md` (2026-12-07): all defaults accepted, Q1 cost per
+  real share at the time of the trade.
+- [x] Owner approved this plan (6 primary tests on the new instruments, Holm over 6, running
+  total 480) and stage 2 on TRAIN only (2026-12-07): charts 12 per setup, new symbols only, 6 per
+  trigger. Stop before any performance number.
 - [ ] TEST proposal rule and disclosures (section 8): to confirm before any TEST decision.
