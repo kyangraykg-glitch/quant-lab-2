@@ -145,5 +145,7 @@ is logged for a future, separately counted plan.
 The journal module can be built at any stage; it touches no market data.
 
 ## 14. Approval
-- [ ] Owner answers Q1 to Q10 in `docs/rules.md` (or accepts the defaults).
+- [x] Owner accepted defaults for Q1, Q2, Q4, Q8, the 16-test family, the detector-chart stop
+  point and the random-walk check (2026-12-07).
+- [ ] Owner answers Q3, Q5, Q6, Q7, Q9, Q10 in `docs/rules.md`.
 - [ ] Owner approves this plan. Until then nothing is downloaded, built or run.

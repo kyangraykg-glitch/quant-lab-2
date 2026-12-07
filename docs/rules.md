@@ -218,15 +218,15 @@ atr15, stop 1.0 x atr15, ATR length 14 and the 2-day time stop are fixed, not tu
 - Trend state at the signal (for the ablation: whether the trend filter would have passed).
 
 ## 12. Open questions for the owner (defaults apply unless changed)
-| # | Question | Proposed default |
-| --- | --- | --- |
-| Q1 | Price adjustment | `all` (splits and dividends) because holds cross ex-dates |
-| Q2 | Same swing N on 1h and 4h? | Yes, same N. (N = 3 on 4h means a 4h pivot confirms 1.5 sessions late.) |
-| Q3 | No swing high above price (new highs) | No target, so no trade |
-| Q4 | Consolidation areas as support | Not used; swing highs only |
-| Q5 | Support zone width | A single price, S |
-| Q6 | Overlapping signals | One open trade per symbol and direction; others ignored |
-| Q7 | "Slight undercut of the prior swing low" | Same as the cancel-on-close variant; no separate allowance |
-| Q8 | How long a setup may wait for its trigger | 2 sessions (52 15m bars) |
-| Q9 | May the bar that dips below S also be the trigger? | Yes, if it closes at least the buffer above S |
-| Q10 | Exact time stop | Same time of day, 2 trading days after entry |
+| # | Question | Proposed default | Status |
+| --- | --- | --- | --- |
+| Q1 | Price adjustment | `all` (splits and dividends) because holds cross ex-dates | Accepted by owner 2026-12-07 |
+| Q2 | Same swing N on 1h and 4h? | Yes, same N. (N = 3 on 4h means a 4h pivot confirms 1.5 sessions late.) | Accepted by owner 2026-12-07 |
+| Q3 | No swing high above price (new highs) | No target, so no trade | Open |
+| Q4 | Consolidation areas as support | Not used; swing highs only | Accepted by owner 2026-12-07 |
+| Q5 | Support zone width | A single price, S | Open |
+| Q6 | Overlapping signals | One open trade per symbol and direction; others ignored | Open |
+| Q7 | "Slight undercut of the prior swing low" | Same as the cancel-on-close variant; no separate allowance | Open |
+| Q8 | How long a setup may wait for its trigger | 2 sessions (52 15m bars) | Accepted by owner 2026-12-07 |
+| Q9 | May the bar that dips below S also be the trigger? | Yes, if it closes at least the buffer above S | Open |
+| Q10 | Exact time stop | Same time of day, 2 trading days after entry | Open |
