@@ -1,5 +1,5 @@
 # Lab 3 configuration. Every tunable value lives here (LESSONS.md rule 4).
-# Rules: docs/rules_lab3.md (v1.0 draft). Plan: results/lab3_plan.md.
+# Rules: docs/rules_lab3.md (v1.1, approved). Plan: results/lab3_plan.md.
 # Data, sessions, bars, periods, TEST lock, costs: reused from config/lab2.yaml unchanged.
 
 base_config: config/lab2.yaml
@@ -7,9 +7,9 @@ base_config: config/lab2.yaml
 setups:                              # hashed in results/rules_lab3.sha256
   swing_n: 3                         # 15m, 1h and 4h pivots
   trend_filter: true                 # 1h AND 4h trend (Lab 2 definition)
-  hl_cancel:                         # Q4
+  hl_cancel:                         # Q4 (owner, v1.1): one rule for both setups
     B: "close"
-    C: "wick"
+    C: "close"
   line_min_gap_bars: 8               # B: trend-line pivots at least 8 15m bars apart (Q1: bars)
   touch_atr: 0.25                    # B: touch tolerance and line-drop distance
   buffer_atr: 0.15                   # trigger close beyond R (B) or L (C)

@@ -1,9 +1,9 @@
 # Lab 3 pre-registered test plan
 
-Revision 1, 2026-12-07. Draft for owner approval. Written before any Lab 3 data was loaded or
+Revision 2, 2026-12-07. Approved by the owner (section 11). Revision 1 was the draft. Written before any Lab 3 data was loaded or
 any Lab 3 code was run. Once approved, results never change these criteria. The mechanical
-rules are in `docs/rules_lab3.md` (v1.0, hashed in `results/rules_lab3.sha256`); its open
-questions Q1 to Q12 are settled before approval.
+rules are in `docs/rules_lab3.md` (v1.1, hashed in `results/rules_lab3.sha256`); its open
+questions Q1 to Q12 were settled by the owner before approval.
 
 ## 1. Question
 Do the owner's Setup B (trend-line bounce) and Setup C (break of the last lower high), with the
@@ -20,11 +20,13 @@ rules and tests them on a larger sample. Setup A is not re-tested.
 - TRAIN = 2016-01-04 to 2020-12-04: all work in this plan.
 - TEST = 2020-12-05 to 2026-12-04: locked behind the existing loader lock (`--unlock-test` plus a
   matching frozen-spec hash) and the ledger (`results/test_ledger.json`), unchanged from Lab 2.
-- **Limitation 1, prior use of TEST.** The owner's instructions state that Lab 2 already used
-  TEST once, for a different setup. The repository records disagree: `docs/lab2_findings.md`
-  records TEST as declined by the owner on 2026-12-07, and no `results/test_ledger.json` exists.
-  **The owner is asked to confirm which is true** before approval. Either way, this plan treats
-  TEST as not fully clean.
+- **Limitation 1, prior use of TEST (confirmed by the owner).** TEST was used **once**, in Lab 2,
+  for **Setup A** (E4 long with exit A, rules v1.2): 24 trades, label "inconclusive on sample
+  size". The run is recorded in `results/test_ledger.json` and `docs/lab2_findings.md` section
+  7, merged into this branch from `claude/lab2-test-e4-long-exit-a-ncpp6d`. The earlier
+  "TEST declined" record was superseded the same day. TEST data has therefore been seen once,
+  for Setup A only, and this plan treats TEST as not fully clean. The ledger refuses a second
+  run of the Setup A spec; a Lab 3 spec would need its own frozen spec and the owner's approval.
 - **Limitation 2, ideas drawn from TEST.** The owner's own trades of April and May 2026 (inside
   TEST; some are in `journal/trades.csv`, e.g. a "trend line bounce" on 2026-04-20) inspired
   Setups B and C. So TEST is not independent of the design: the setups were shaped by price
@@ -38,7 +40,8 @@ rules and tests them on a larger sample. Setup A is not re-tested.
   Nothing is retuned after any TEST run.
 
 ## 3. Test budget
-- Counted tests before this lab: **456** (440 Lab 1 + 16 Lab 2).
+- Counted tests before this lab: **456** (440 Lab 1 + 16 Lab 2), plus the one Lab 2 TEST run
+  (Setup A).
 - New primary tests: **12**, the cap:
 
 | # | Setup | Direction | Exit |
@@ -153,6 +156,10 @@ the descriptive splits; any idea they suggest is logged for a future, separately
    the top; pull request.
 
 ## 11. Approval
-- [ ] Owner confirms whether Lab 2 used TEST (section 2, limitation 1).
-- [ ] Owner settles Q1 to Q12 in `docs/rules_lab3.md` (defaults apply unless changed).
-- [ ] Owner approves this plan; stage 2 may start. Stop before any performance number.
+- [x] Owner confirmed (2026-12-07): TEST was used once in Lab 2, for Setup A (E4 long, exit A).
+  Branch merged; ledger and findings present (section 2, limitation 1).
+- [x] Owner settled Q1 to Q12 (2026-12-07): Q2, Q9, Q12 and all other defaults accepted; **Q4
+  changed** to one rule for both setups (cancel on a 15m close below the 1h HL). Rules v1.1,
+  re-hashed in `results/rules_lab3.sha256`.
+- [x] Owner approved stage 2 on TRAIN only (2026-12-07). Stop at the counts, the comparison with
+  the owner's 2 to 3 trades a week and the 12 charts per setup, before any performance number.

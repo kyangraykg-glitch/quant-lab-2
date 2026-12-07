@@ -1,7 +1,7 @@
 # Lab 3 rules: trend-line bounce (Setup B) and break of the last lower high (Setup C)
 
-Status: rules **v1.0, draft for owner approval** (2026-12-07). No data has been loaded and no
-code has been run for Lab 3. Every number below goes into `config/lab3.yaml`; the code holds no
+Status: rules **v1.1, approved by the owner** (2026-12-07). Q1 to Q12 settled (section 9): all
+defaults accepted except Q4, changed by the owner before any Lab 3 data was loaded or code run. Every number below goes into `config/lab3.yaml`; the code holds no
 magic numbers. Items marked **[Q#]** are gaps in the owner's description. Each has a proposed
 default, chosen before any data was seen. The owner confirms or changes them before approval;
 they never change after results.
@@ -97,8 +97,8 @@ as written there. In short:
    swing low whose pivot bar is after j2 (a confirmed pullback low after the lower high). The
    **pullback low P** used for the stop is the lowest 15m low from bar j1 (H_prev) through the
    signal bar, as the owner wrote ("lowest low since the previous pivot high").
-4. **Cancel**: at the close of any bar whose low is below the 1h HL known at that bar (the owner
-   wrote "trades below", i.e. the `wick` variant **[Q4]**); on trend loss; on expiry (52 bars
+4. **Cancel**: at the close of any bar that closes below the 1h HL known at that bar (the
+   `close` rule, the same as Setup B, set by the owner **[Q4]**); on trend loss; on expiry (52 bars
    from becoming pending); or when a newer confirmed 15m swing high replaces L. If that newer
    high is again lower than its predecessor, it becomes the new L and the setup restarts (it
    again needs a confirmed pullback low after it); if it is higher, there is no lower high and
@@ -169,7 +169,7 @@ Lab 2 exits C (half and runner) and D (breakeven) are dropped: Lab 2 showed no d
 | Q1 | Measure trend-line slope and the 8-bar gap in bars or clock time? | 15m bars of the continuous series (the overnight gap counts as one bar step). Clock time would make every line flatten overnight |
 | Q2 | "Nearest 1h swing high above entry" | Lab 2's T: the most recent confirmed 1h swing high above the signal close, looking back. Alternative: the lowest-priced confirmed 1h swing high above the close that no later 1h close has exceeded |
 | Q3 | How long may a setup wait for its trigger? | 52 15m bars (2 sessions), as Lab 2 Q8 |
-| Q4 | Which HL cancel rule? | B: Lab 2 default, a 15m **close** below the 1h HL. C: the owner wrote "trades below", so a 15m **low** below the 1h HL. Alternative: the same rule for both |
+| Q4 | Which HL cancel rule? | **Owner decision (v1.1): one rule for both setups, cancel on a 15m close below the 1h HL** (shorts: above the 1h LH). The draft default (C on a low below the HL) is not used |
 | Q5 | Can the bars that confirm L2 count as touches? | No: only bars after the line is usable (after L2's confirmation) can touch, otherwise the touch is seen before the line exists |
 | Q6 | What if R is at or below the touch bar's close? | No setup on that touch (R is not resistance above price) |
 | Q7 | A second touch while pending | Replaces the first: new touch low, new R, expiry restarts |
@@ -183,3 +183,4 @@ Lab 2 exits C (half and runner) and D (breakeven) are dropped: Lab 2 showed no d
 | Version | Date | Change | Performance numbers seen? |
 | --- | --- | --- | --- |
 | v1.0 | 2026-12-07 | First draft with Q1 to Q12 | No. No Lab 3 data loaded, no code run |
+| v1.1 | 2026-12-07 | Owner settled Q1 to Q12: defaults accepted except Q4 (C now cancels on a 15m close below the 1h HL, as B) | No. No Lab 3 data loaded, no code run |
