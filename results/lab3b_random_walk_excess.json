@@ -1,0 +1,116 @@
+{
+ "data": "SYNTHETIC random walk (no edge by construction), 4 series",
+ "checks": {
+  "B long A": {
+   "trades": 68,
+   "mean_excess_r": 0.14306275375233424,
+   "excess_ci95": [
+    -0.3617081985286878,
+    0.6434517811765686
+   ],
+   "zero_inside": true
+  },
+  "B long B5": {
+   "trades": 68,
+   "mean_excess_r": 0.10118930857730035,
+   "excess_ci95": [
+    -0.39428135407695836,
+    0.587973697326588
+   ],
+   "zero_inside": true
+  },
+  "C long A": {
+   "trades": 160,
+   "mean_excess_r": 0.016026862756590755,
+   "excess_ci95": [
+    -0.2100025660088509,
+    0.2524116154863819
+   ],
+   "zero_inside": true
+  },
+  "C long B5": {
+   "trades": 160,
+   "mean_excess_r": 0.009551670056416555,
+   "excess_ci95": [
+    -0.2222076775025048,
+    0.25317311224419625
+   ],
+   "zero_inside": true
+  },
+  "B+C long A": {
+   "trades": 224,
+   "mean_excess_r": 0.06748958673326669,
+   "excess_ci95": [
+    -0.17286433392721665,
+    0.31568395643244757
+   ],
+   "zero_inside": true
+  },
+  "B+C long B5": {
+   "trades": 224,
+   "mean_excess_r": 0.050727619153568444,
+   "excess_ci95": [
+    -0.19245202515754253,
+    0.29998543199429284
+   ],
+   "zero_inside": true
+  },
+  "B short A": {
+   "trades": 77,
+   "mean_excess_r": -0.24784128060040708,
+   "excess_ci95": [
+    -0.713884634092411,
+    0.2421182863503305
+   ],
+   "zero_inside": true
+  },
+  "B short B5": {
+   "trades": 77,
+   "mean_excess_r": -0.21620381501569685,
+   "excess_ci95": [
+    -0.69565043239066,
+    0.2900609534027449
+   ],
+   "zero_inside": true
+  },
+  "C short A": {
+   "trades": 148,
+   "mean_excess_r": 0.15210231206206107,
+   "excess_ci95": [
+    -0.10812617496990132,
+    0.40573370298205336
+   ],
+   "zero_inside": true
+  },
+  "C short B5": {
+   "trades": 148,
+   "mean_excess_r": 0.15516699612406876,
+   "excess_ci95": [
+    -0.10376656598108187,
+    0.40919181723928294
+   ],
+   "zero_inside": true
+  },
+  "B+C short A": {
+   "trades": 217,
+   "mean_excess_r": 0.00914270275537589,
+   "excess_ci95": [
+    -0.25482982022547696,
+    0.27298960178519466
+   ],
+   "zero_inside": true
+  },
+  "B+C short B5": {
+   "trades": 217,
+   "mean_excess_r": 0.021962167211268892,
+   "excess_ci95": [
+    -0.24128736995373512,
+    0.2805160629914381
+   ],
+   "zero_inside": true
+  }
+ },
+ "configs_judged": 12,
+ "pass": true,
+ "runtime_s": 121
+}

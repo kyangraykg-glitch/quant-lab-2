@@ -206,6 +206,10 @@ low rate is a finding about the rules, not a reason to loosen them.
   detector check PASS; 45 unit tests pass. Smallest primary configuration: B long, 57 trades
   (floor). No exit simulated, no performance number. **Stop for owner review of the counts and
   the 24 charts.**
+- [x] Owner approved the 24 charts and stage 3 on TRAIN only (2026-12-07). Random-walk excess check
+  PASS (12 of 12). Stage 3 run once on TRAIN; no detector change after the results. Findings in
+  `docs/lab3b_findings.md`: no edge demonstrated; C long (exits A and B5) exploratory leads, not
+  cost-fragile; B long and B+C long no edge found. **Stop at the results.** TEST locked.
 
 ## 14. Revision 2 (owner, 2026-12-07)
 Set before any Lab 3b code was run, any 5m bar was built or any data was loaded for Lab 3b.

@@ -17,6 +17,7 @@ from lab2.exits import KINDS, REASONS
 from . import detector5m
 
 EXIT_KIND = {"A": KINDS["A"], "B5": KINDS["B"]}
+LINE_GEOMETRY = {"line_i1", "line_i2", "line_p1", "line_p2", "line_t1", "line_t2", "line_at_touch"}
 
 
 def make_book5(bars: dict, symbol: str, direction: str, time_stop_sessions: int, atr_len: int) -> Book:
@@ -55,7 +56,7 @@ def run_setup5(book: Book, p, q, exit_kind: str, cost: float):
         pnl, lm, ac, reason, mfe, mae, fe, exit_ns = out[sig["signal_bar5"]]
         E, st, T = s * sig["entry_open"], s * sig["stop"], s * sig["target"]
         R = E - st
-        trades.append({**{k: v for k, v in sig.items() if not k.startswith("line_")},
+        trades.append({**{k: v for k, v in sig.items() if k not in LINE_GEOMETRY},
                        "entry": sig["entry_open"], "exit_price_avg": s * (E + pnl),
                        "exit_time": pd.Timestamp(exit_ns, tz="UTC").tz_convert(book.b15.index.tz),
                        "exit_reason": REASONS[int(reason)], "risk_usd": R, "exit_variant": exit_kind,
