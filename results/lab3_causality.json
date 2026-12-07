@@ -9,7 +9,7 @@
  "checks": 400,
  "failed": 0,
  "pass": true,
- "runtime_s": 99,
+ "runtime_s": 112,
  "rows": [
   {
    "symbol": "SPY",

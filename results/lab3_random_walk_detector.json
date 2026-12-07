@@ -6,24 +6,24 @@
    "vol_matched_to": "SPY",
    "counts": {
     "B_long": {
-     "setups_pending": 64,
-     "signals": 14,
-     "tradable": 8
+     "setups_pending": 166,
+     "signals": 30,
+     "tradable": 16
     },
     "B_short": {
-     "setups_pending": 86,
-     "signals": 9,
-     "tradable": 5
+     "setups_pending": 213,
+     "signals": 35,
+     "tradable": 13
     },
     "C_long": {
-     "setups_pending": 133,
-     "signals": 46,
-     "tradable": 12
+     "setups_pending": 326,
+     "signals": 116,
+     "tradable": 32
     },
     "C_short": {
-     "setups_pending": 101,
-     "signals": 53,
-     "tradable": 8
+     "setups_pending": 367,
+     "signals": 134,
+     "tradable": 29
     }
    },
    "causality_checks": 40,
@@ -33,24 +33,24 @@
    "vol_matched_to": "QQQ",
    "counts": {
     "B_long": {
-     "setups_pending": 64,
-     "signals": 11,
-     "tradable": 4
+     "setups_pending": 190,
+     "signals": 27,
+     "tradable": 9
     },
     "B_short": {
-     "setups_pending": 82,
-     "signals": 15,
-     "tradable": 8
+     "setups_pending": 193,
+     "signals": 36,
+     "tradable": 17
     },
     "C_long": {
-     "setups_pending": 100,
-     "signals": 32,
-     "tradable": 5
+     "setups_pending": 319,
+     "signals": 128,
+     "tradable": 33
     },
     "C_short": {
-     "setups_pending": 118,
-     "signals": 57,
-     "tradable": 13
+     "setups_pending": 301,
+     "signals": 122,
+     "tradable": 22
     }
    },
    "causality_checks": 40,
@@ -60,24 +60,24 @@
    "vol_matched_to": "IWM",
    "counts": {
     "B_long": {
-     "setups_pending": 59,
-     "signals": 6,
-     "tradable": 2
+     "setups_pending": 223,
+     "signals": 40,
+     "tradable": 15
     },
     "B_short": {
-     "setups_pending": 84,
-     "signals": 17,
-     "tradable": 8
+     "setups_pending": 206,
+     "signals": 30,
+     "tradable": 16
     },
     "C_long": {
-     "setups_pending": 106,
-     "signals": 44,
-     "tradable": 14
+     "setups_pending": 365,
+     "signals": 131,
+     "tradable": 36
     },
     "C_short": {
-     "setups_pending": 119,
-     "signals": 47,
-     "tradable": 11
+     "setups_pending": 334,
+     "signals": 134,
+     "tradable": 35
     }
    },
    "causality_checks": 40,
@@ -87,24 +87,24 @@
    "vol_matched_to": "DIA",
    "counts": {
     "B_long": {
-     "setups_pending": 65,
-     "signals": 13,
-     "tradable": 5
+     "setups_pending": 188,
+     "signals": 44,
+     "tradable": 20
     },
     "B_short": {
-     "setups_pending": 65,
-     "signals": 10,
-     "tradable": 3
-    },
-    "C_long": {
-     "setups_pending": 87,
-     "signals": 38,
+     "setups_pending": 185,
+     "signals": 32,
      "tradable": 14
     },
+    "C_long": {
+     "setups_pending": 314,
+     "signals": 124,
+     "tradable": 38
+    },
     "C_short": {
-     "setups_pending": 95,
-     "signals": 41,
-     "tradable": 11
+     "setups_pending": 291,
+     "signals": 118,
+     "tradable": 32
     }
    },
    "causality_checks": 40,

@@ -1,7 +1,7 @@
 setup,tradable_signals,one_trade_floor,per_year_floor,per_week_floor
 "A (Lab 2 E4, v1.2)",40.0,34,6.9,0.14
-B,39.0,36,7.3,0.15
-C,68.0,67,13.6,0.27
-B+C (Q12 union),,97,19.7,0.39
-A+B+C,,131,26.6,0.53
+B,104.0,98,19.9,0.39
+C,191.0,181,36.8,0.73
+B+C (Q12 union),,265,53.9,1.07
+A+B+C,,299,60.8,1.2
 Owner (2 to 3 a week),,496-745,104-156,2-3
