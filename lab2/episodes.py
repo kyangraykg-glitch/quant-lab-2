@@ -63,7 +63,7 @@ def summary(df: pd.DataFrame, ep: pd.DataFrame) -> pd.DataFrame:
         e = ep[ep["direction"] == d]
         s = df[df["direction"] == d]
         row = {"direction": d, "tradable_signals": len(s), "episodes": len(e),
-               "clusters_spy_qqq": int(e["cluster_id"].nunique()),
+               "clusters_all_symbols": int(e["cluster_id"].nunique()),
                "mean_signals_per_episode": round(len(s) / len(e), 2) if len(e) else np.nan,
                "max_signals_per_episode": int(e["signals"].max()) if len(e) else 0}
         for sym in sorted(df["symbol"].unique()):

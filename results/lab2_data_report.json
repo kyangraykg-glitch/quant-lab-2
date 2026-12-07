@@ -57,6 +57,56 @@
     "short_bars": 1241,
     "low_coverage_bars": 0
    }
+  },
+  "IWM": {
+   "minutes_all_hours": 676295,
+   "first_minute_utc": "2016-01-04 09:00:00+00:00",
+   "last_minute_utc": "2020-12-04 20:59:00+00:00",
+   "rth_minutes": 482125,
+   "rth_minutes_expected": 482190,
+   "rth_minutes_missing": 65,
+   "sessions_with_data": 1241,
+   "sessions_without_data": [],
+   "15m": {
+    "bars": 32146,
+    "short_bars": 0,
+    "low_coverage_bars": 5
+   },
+   "1h": {
+    "bars": 8657,
+    "short_bars": 1241,
+    "low_coverage_bars": 0
+   },
+   "4h": {
+    "bars": 2472,
+    "short_bars": 1241,
+    "low_coverage_bars": 0
+   }
+  },
+  "DIA": {
+   "minutes_all_hours": 567510,
+   "first_minute_utc": "2016-01-04 09:00:00+00:00",
+   "last_minute_utc": "2020-12-04 20:59:00+00:00",
+   "rth_minutes": 479060,
+   "rth_minutes_expected": 482190,
+   "rth_minutes_missing": 3130,
+   "sessions_with_data": 1241,
+   "sessions_without_data": [],
+   "15m": {
+    "bars": 32146,
+    "short_bars": 0,
+    "low_coverage_bars": 5
+   },
+   "1h": {
+    "bars": 8657,
+    "short_bars": 1241,
+    "low_coverage_bars": 0
+   },
+   "4h": {
+    "bars": 2472,
+    "short_bars": 1241,
+    "low_coverage_bars": 0
+   }
   }
  }
 }

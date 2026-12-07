@@ -50,6 +50,7 @@ def main() -> None:
     counts = pd.DataFrame(rows)
     counts.to_csv(out_dir / "lab2_detector_counts.csv", index=False)
     pd.DataFrame(q3rows).to_csv(out_dir / "lab2_q3_skips.csv", index=False)
+    no_charts = "--no-charts" in sys.argv
     print(counts.to_string(index=False))
 
     # episodes, clusters and count-based effective sample size (rules 5.1)
@@ -76,6 +77,9 @@ def main() -> None:
     epi_lookup = {(r.variant, r.symbol, r.direction, str(r.signal_time)): r.episode_id
                   for r in pd.concat(sig_rows).itertuples()}
 
+    if no_charts:
+        print("charts not rendered (--no-charts)")
+        return
     v = cfg["detector_check.variant"]
     pool = [(sym, d, s) for (vv, sym, d), r in runs.items() if vv == v for s in r["signals"] if s["skip_reason"] == ""]
     rng = np.random.default_rng(cfg["detector_check.seed"])

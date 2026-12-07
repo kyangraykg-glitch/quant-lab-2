@@ -5,7 +5,7 @@ project:
   cache_dir: data/cache
   results_dir: results
 
-symbols: ["SPY", "QQQ"]
+symbols: ["SPY", "QQQ", "IWM", "DIA"]   # IWM and DIA added at plan revision 4
 
 alpaca:
   feed: "sip"
