@@ -164,7 +164,7 @@ The journal module can be built at any stage; it touches no market data.
   2026-12-07. Stop at the results; no rule changes after seeing them.
 - [x] Stage 4 run on TRAIN once; no rule changed after the results (2026-12-07).
 - [x] Owner declined TEST (2026-12-07). TEST stays locked and unspent. The lab closes with the
-  TRAIN labels in `docs/lab2_findings.md` section 7. The example-trade check was skipped by the
+  TRAIN labels in the Verdict section at the top of `docs/lab2_findings.md`. The example-trade check was skipped by the
   owner.
 
 ## 15. Revision 3: detector-review clarifications (rules v1.2)

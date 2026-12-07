@@ -2,7 +2,30 @@
 
 Date: 2026-12-07. Data: SPY, QQQ, IWM and DIA, regular-session 1-minute bars, 2016-01-04 to
 2020-12-04. Rules v1.2, frozen before any result (hash-checked). Plan revision 4 with section 17.
-Costs: 1 cent per share per side. **TEST has not been run** and stays locked.
+Costs: 1 cent per share per side. **TEST has not been run**: the owner declined it, and it stays locked.
+
+## Verdict (owner decisions, 2026-12-07)
+- **TEST declined.** The rule-proposed spec (E4 long with exit A) was not frozen and TEST was
+  not run. TEST (2020-12-05 to 2026-12-04) stays locked and unspent; the loader still refuses
+  it without the flag and a frozen-spec hash.
+- **The lab closes on TRAIN with these labels** (plan section 16.5):
+  - Exploratory leads, unconfirmed: E2 long, E4 long, XB long, XC long, XD long. "Lead" means
+    positive mean net R and positive excess over matched random entries on at least 30 trades.
+    It proves nothing: every interval spans zero and every Holm-adjusted p-value is 1.00.
+  - Inconclusive on sample size: E1 long and E3 long (27 trades each), and every short E, XB,
+    XC and XD configuration (3 to 5 trades).
+  - No edge found on TRAIN: the ablation without the trend filter, long (137 trades) and short
+    (64 trades).
+- **Overall: no edge was demonstrated.** The trend-filtered long setup is unproven, neither
+  shown to work nor shown not to; the sample is too small to tell. The setup without the trend
+  filter did not beat random entries.
+- **Running test count:** 456 (440 from Lab 1 plus the 16 configurations here). No TEST run was
+  used.
+- **Skipped by the owner:** the check of the owner's own example trades.
+- **Kept for later:** the review pipeline (data with the TEST lock, bars, detector, causality and
+  random-walk checks, exits, matched benchmark, intervals, labels) and the trade journal
+  (`journal/`), which records real trades against the checklist and reports them descriptively.
+  Real journal trades are the main way to add evidence on this idea without spending TEST.
 
 ## The short version
 - **Nothing here proves an edge, and nothing could.** The plan said so before the run, and the
@@ -140,29 +163,6 @@ comparison; it shows the setup is not a substitute for holding the index.
   mean falls to +0.18R).
 - **Fragility:** E4 long has exactly 30 trades, the threshold for a label. One fewer and it would
   be "inconclusive on sample size".
-
-## 7. Verdict (owner decisions, 2026-12-07)
-- **TEST declined.** The rule-proposed spec (E4 long with exit A) was not frozen and TEST was
-  not run. TEST (2020-12-05 to 2026-12-04) stays locked and unspent; the loader still refuses
-  it without the flag and a frozen-spec hash.
-- **The lab closes on TRAIN with these labels** (plan section 16.5):
-  - Exploratory leads, unconfirmed: E2 long, E4 long, XB long, XC long, XD long. "Lead" means
-    positive mean net R and positive excess over matched random entries on at least 30 trades.
-    It proves nothing: every interval spans zero and every Holm-adjusted p-value is 1.00.
-  - Inconclusive on sample size: E1 long and E3 long (27 trades each), and every short E, XB,
-    XC and XD configuration (3 to 5 trades).
-  - No edge found on TRAIN: the ablation without the trend filter, long (137 trades) and short
-    (64 trades).
-- **Overall: no edge was demonstrated.** The trend-filtered long setup is unproven, neither
-  shown to work nor shown not to; the sample is too small to tell. The setup without the trend
-  filter did not beat random entries.
-- **Running test count:** 456 (440 from Lab 1 plus the 16 configurations here). No TEST run was
-  used.
-- **Skipped by the owner:** the check of the owner's own example trades.
-- **Kept for later:** the review pipeline (data with the TEST lock, bars, detector, causality and
-  random-walk checks, exits, matched benchmark, intervals, labels) and the trade journal
-  (`journal/`), which records real trades against the checklist and reports them descriptively.
-  Real journal trades are the main way to add evidence on this idea without spending TEST.
 
 Files: `results/lab2_train.json` (Lab 1 shape), `results/lab2_train_summary.csv`,
 `results/lab2_trades_train.csv` (438 trades with tags and random means),
