@@ -148,3 +148,19 @@ def test_episodes_and_clusters():
     assert len(ep) == 5
     cl = assign_clusters(ep, 2)
     assert cl["cluster_id"].nunique() == 2   # everything in Mar 4-7 joins; Mar 25 alone
+
+
+def test_time_stop_calendar():
+    from lab2.timestop import TimeStop
+    m, sess = minutes_for(["2019-11-25", "2019-11-26", "2019-11-27", "2019-11-29", "2019-12-02"])
+    b = build_all(m, sess, cfg())["15m"]
+    ts = TimeStop(b, 2)
+    tz = "America/New_York"
+    # Mon 10:00 entry -> Wed 10:00
+    assert ts.exit_ns(pd.Timestamp("2019-11-25 10:00", tz=tz)) == pd.Timestamp("2019-11-27 10:00", tz=tz).value
+    # Tue 14:00 entry -> Fri 11-29 (Thanksgiving skipped) is an early close (13:00): exit at its last close
+    assert ts.exit_ns(pd.Timestamp("2019-11-26 14:00", tz=tz)) == pd.Timestamp("2019-11-29 13:00", tz=tz).value
+    # Wed 14:00 entry -> Mon 12-02 14:00 (Wed -> Fri is one trading day, Mon is two)
+    assert ts.exit_ns(pd.Timestamp("2019-11-27 14:00", tz=tz)) == pd.Timestamp("2019-12-02 14:00", tz=tz).value
+    # Tue 10:00 entry -> Fri (Thanksgiving skipped) 10:00
+    assert ts.exit_ns(pd.Timestamp("2019-11-26 10:00", tz=tz)) == pd.Timestamp("2019-11-29 10:00", tz=tz).value

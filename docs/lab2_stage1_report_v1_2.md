@@ -18,10 +18,16 @@ report stays in `docs/lab2_stage1_report.md`; v1.1 outputs were kept with a `_v1
    episodes of the same direction within 2 sessions. Single values, no grids.
 
 ## 2. Checks
-- Unit tests: 16 pass (2 new: the arm depth and 1R minimum hold on every signal; episode and
-  cluster grouping on a hand-made case).
-- **Causality on real TRAIN data**: CAUSALITY_V12
-- **Random-walk check, detector part**: RW_V12 The excess-R half still needs stage 4.
+- Unit tests: 17 pass (3 new: the arm depth and 1R minimum hold on every signal; episode and
+  cluster grouping on a hand-made case; the time-stop calendar, including Thanksgiving and an
+  early close).
+- **Causality on real TRAIN data**: **PASS**, 500 checks (25 random cuts per symbol at
+  arbitrary minutes, 5 entry variants, 2 directions, 2 symbols), 0 failures, including the new
+  dip and arm states. File: `results/lab2_causality.json`.
+- **Random-walk check, detector part**: Synthetic minutes (volatility matched to SPY and QQQ), same
+  sessions, fixed seed: bars, detector and 200 causality checks run cleanly, 0 failures. On the
+  random walk the v1.2 E4 detector finds 5 long and 8 short tradable signals. File:
+  `results/lab2_random_walk_detector.json`. The excess-R half still needs stage 4.
 
 ## 3. Counts (pooled SPY + QQQ, raw = before the one-trade-at-a-time rule)
 | Variant | Direction | v1.1 tradable | v1.2 dips | v1.2 armed (1 ATR deep) | v1.2 raw signals | skipped: target under 1R | other skips | **v1.2 tradable** | episodes | SPY/QQQ clusters |
@@ -105,7 +111,69 @@ the entry bar, so no outcome is shown.
 | 11 | SPY | long | 2019-11-11 10:30 | 3.25R | 62-79 | 17 |
 | 12 | QQQ | long | 2020-01-23 12:15 | 2.51R | 79-100 | 18 |
 
-## 6. Next step (needs the owner)
+## 7. Attrition table (owner request) and minimum detectable effect
+
+Each column applies one more filter, in order. Counts only; no exit was simulated and no outcome
+computed. File: `results/lab2_attrition_v1_2.csv`.
+- **Raw**: signals under the v1.1 rules (no dip depth, no target minimum, no position limit).
+- **After 1.0 ATR dip**: v1.2 detector, all signals.
+- **After fill checks**: removes signals whose next open is already beyond the stop or the
+  target, or that have no next bar (these existed in v1.1 too).
+- **After 1.0R minimum target**: the v1.2 tradable signals.
+- **After one-trade-at-a-time (floor)**: the detector rerun with each trade holding its book
+  until its time stop (2 trading days, Q10), the longest any exit variant can hold. Real exits
+  end sooner, so the true count lies between this column and the one before it. It is a floor
+  and needs no exit simulation.
+- **Episodes**: same-level signals within 2 sessions grouped, on the floor list.
+
+| Variant | Symbol | Direction | Raw (v1.1 rules) | After 1.0 ATR dip | After fill checks | After 1.0R min target | After one-trade-at-a-time (floor) | Episodes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| E1 | SPY | long | 124 | 20 | 20 | 9 | 7 | 7 |
+| E1 | SPY | short | 40 | 3 | 3 | 2 | 2 | 2 |
+| E1 | QQQ | long | 122 | 21 | 20 | 11 | 7 | 7 |
+| E1 | QQQ | short | 33 | 4 | 4 | 0 | 0 | 0 |
+| E2 | SPY | long | 128 | 23 | 23 | 11 | 9 | 9 |
+| E2 | SPY | short | 41 | 4 | 4 | 2 | 2 | 2 |
+| E2 | QQQ | long | 123 | 22 | 21 | 12 | 8 | 8 |
+| E2 | QQQ | short | 33 | 4 | 4 | 0 | 0 | 0 |
+| E3 | SPY | long | 101 | 18 | 17 | 4 | 4 | 4 |
+| E3 | SPY | short | 25 | 4 | 4 | 3 | 3 | 3 |
+| E3 | QQQ | long | 89 | 18 | 18 | 11 | 8 | 8 |
+| E3 | QQQ | short | 28 | 2 | 2 | 1 | 1 | 1 |
+| E4 | SPY | long | 103 | 20 | 19 | 5 | 5 | 5 |
+| E4 | SPY | short | 25 | 4 | 4 | 3 | 3 | 3 |
+| E4 | QQQ | long | 94 | 21 | 21 | 14 | 10 | 10 |
+| E4 | QQQ | short | 28 | 2 | 2 | 1 | 1 | 1 |
+| ABL | SPY | long | 646 | 114 | 111 | 43 | 33 | 33 |
+| ABL | SPY | short | 333 | 49 | 46 | 13 | 12 | 12 |
+| ABL | QQQ | long | 626 | 119 | 118 | 44 | 32 | 31 |
+| ABL | QQQ | short | 365 | 56 | 55 | 19 | 16 | 16 |
+
+**Minimum detectable effect per pre-registered test** (tests pool SPY and QQQ), one-sided, 80
+percent power. Strict = the first Holm step (alpha 0.05 / 16, z sum 3.58); loose = the last Holm
+step (alpha 0.05, z sum 2.49). Shown with the cluster count as the sample size, the most
+conservative of the three counts. In SD units no assumption is needed. The R column uses the
+plan's pre-run assumption of SD = 1.2R per trade, **not a measured value**. Exits B, C and D
+use the E4 signals, so their sample is the E4 row. File: `results/lab2_mde_v1_2.csv` (also has
+the MDE with the trade count as n).
+
+| Test entry | Direction | Trades (floor) | Episodes | SPY/QQQ clusters | MDE in SD units, strict / loose | MDE in R if SD = 1.2R, strict / loose |
+| --- | --- | --- | --- | --- | --- | --- |
+| ABL | long | 65 | 64 | 59 | 0.37 / 0.47 | 0.32 / 0.56 |
+| ABL | short | 28 | 28 | 23 | 0.56 / 0.75 | 0.52 / 0.89 |
+| E1 | long | 14 | 14 | 13 | 0.80 / 0.99 | 0.69 / 1.19 |
+| E1 | short | 2 | 2 | 2 | 2.11 / 2.53 | 1.76 / 3.03 |
+| E2 | long | 17 | 17 | 16 | 0.72 / 0.89 | 0.62 / 1.07 |
+| E2 | short | 2 | 2 | 2 | 2.11 / 2.53 | 1.76 / 3.03 |
+| E3 | long | 12 | 12 | 11 | 0.86 / 1.08 | 0.75 / 1.29 |
+| E3 | short | 4 | 4 | 4 | 1.49 / 1.79 | 1.24 / 2.15 |
+| E4 | long | 15 | 15 | 14 | 0.77 / 0.96 | 0.66 / 1.15 |
+| E4 | short | 4 | 4 | 4 | 1.49 / 1.79 | 1.24 / 2.15 |
+
+For scale: Lab 1's best edges were about 0.06R, and a 1.2R SD means an effect of 1.0R would be
+roughly 0.8 SD. Even the ablation long (the largest sample) could only detect about 0.4 to 0.6R.
+
+## 8. Next step (needs the owner)
 Stage 4 (exits, costs, matched benchmark, bootstrap, Holm, MDE, random-walk excess R) is not
 started. Given section 4, the owner decides whether to run it as pre-registered (all tests
 would be reported but none can pass the 100-trade bar), to revise the plan again before any

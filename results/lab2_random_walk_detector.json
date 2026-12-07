@@ -1,0 +1,142 @@
+{
+ "data": "SYNTHETIC random walk, not market data",
+ "seed": 7,
+ "symbols": {
+  "RW_SPY": {
+   "vol_matched_to": "SPY",
+   "gap_sd": 0.008395115565499323,
+   "counts": {
+    "E1_long": {
+     "arms": 180,
+     "signals": 10,
+     "tradable": 3,
+     "q3_skips": 2
+    },
+    "E1_short": {
+     "arms": 133,
+     "signals": 7,
+     "tradable": 4,
+     "q3_skips": 7
+    },
+    "E2_long": {
+     "arms": 180,
+     "signals": 10,
+     "tradable": 3,
+     "q3_skips": 2
+    },
+    "E2_short": {
+     "arms": 133,
+     "signals": 8,
+     "tradable": 4,
+     "q3_skips": 7
+    },
+    "E3_long": {
+     "arms": 149,
+     "signals": 6,
+     "tradable": 2,
+     "q3_skips": 2
+    },
+    "E3_short": {
+     "arms": 130,
+     "signals": 6,
+     "tradable": 2,
+     "q3_skips": 8
+    },
+    "E4_long": {
+     "arms": 149,
+     "signals": 6,
+     "tradable": 2,
+     "q3_skips": 2
+    },
+    "E4_short": {
+     "arms": 130,
+     "signals": 6,
+     "tradable": 2,
+     "q3_skips": 8
+    },
+    "ABL_long": {
+     "arms": 1131,
+     "signals": 71,
+     "tradable": 18,
+     "q3_skips": 39
+    },
+    "ABL_short": {
+     "arms": 1155,
+     "signals": 56,
+     "tradable": 16,
+     "q3_skips": 32
+    }
+   },
+   "causality_checks": 100,
+   "causality_failed": 0
+  },
+  "RW_QQQ": {
+   "vol_matched_to": "QQQ",
+   "gap_sd": 0.008914117069930557,
+   "counts": {
+    "E1_long": {
+     "arms": 215,
+     "signals": 9,
+     "tradable": 2,
+     "q3_skips": 8
+    },
+    "E1_short": {
+     "arms": 173,
+     "signals": 5,
+     "tradable": 0,
+     "q3_skips": 7
+    },
+    "E2_long": {
+     "arms": 215,
+     "signals": 9,
+     "tradable": 2,
+     "q3_skips": 8
+    },
+    "E2_short": {
+     "arms": 173,
+     "signals": 5,
+     "tradable": 0,
+     "q3_skips": 7
+    },
+    "E3_long": {
+     "arms": 189,
+     "signals": 16,
+     "tradable": 3,
+     "q3_skips": 12
+    },
+    "E3_short": {
+     "arms": 211,
+     "signals": 18,
+     "tradable": 5,
+     "q3_skips": 2
+    },
+    "E4_long": {
+     "arms": 189,
+     "signals": 16,
+     "tradable": 3,
+     "q3_skips": 12
+    },
+    "E4_short": {
+     "arms": 211,
+     "signals": 19,
+     "tradable": 6,
+     "q3_skips": 2
+    },
+    "ABL_long": {
+     "arms": 1230,
+     "signals": 88,
+     "tradable": 20,
+     "q3_skips": 50
+    },
+    "ABL_short": {
+     "arms": 1166,
+     "signals": 81,
+     "tradable": 22,
+     "q3_skips": 10
+    }
+   },
+   "causality_checks": 100,
+   "causality_failed": 0
+  }
+ }
+}
