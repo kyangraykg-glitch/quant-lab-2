@@ -111,7 +111,7 @@ the entry bar, so no outcome is shown.
 | 11 | SPY | long | 2019-11-11 10:30 | 3.25R | 62-79 | 17 |
 | 12 | QQQ | long | 2020-01-23 12:15 | 2.51R | 79-100 | 18 |
 
-## 7. Attrition table (owner request) and minimum detectable effect
+## 6. Attrition table (owner request) and minimum detectable effect
 
 Each column applies one more filter, in order. Counts only; no exit was simulated and no outcome
 computed. File: `results/lab2_attrition_v1_2.csv`.
@@ -173,7 +173,7 @@ the MDE with the trade count as n).
 For scale: Lab 1's best edges were about 0.06R, and a 1.2R SD means an effect of 1.0R would be
 roughly 0.8 SD. Even the ablation long (the largest sample) could only detect about 0.4 to 0.6R.
 
-## 8. Next step (needs the owner)
+## 7. Next step (needs the owner)
 Stage 4 (exits, costs, matched benchmark, bootstrap, Holm, MDE, random-walk excess R) is not
 started. Given section 4, the owner decides whether to run it as pre-registered (all tests
 would be reported but none can pass the 100-trade bar), to revise the plan again before any
