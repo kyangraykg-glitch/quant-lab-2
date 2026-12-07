@@ -1,0 +1,48 @@
+{
+ "period": [
+  "2020-12-05",
+  "2026-12-04"
+ ],
+ "feed": "sip",
+ "adjustment": "all",
+ "calendar_sessions": 1506,
+ "early_closes": 12,
+ "symbols": {
+  "SPY": {
+   "first_test_rth_minute": "2020-12-07 09:30:00-05:00",
+   "last_test_rth_minute": "2026-12-04 15:59:00-05:00",
+   "rth_minutes": 585171,
+   "rth_minutes_expected": 585180,
+   "rth_minutes_missing": 9,
+   "sessions_with_data": 1506,
+   "sessions_without_data": []
+  },
+  "QQQ": {
+   "first_test_rth_minute": "2020-12-07 09:30:00-05:00",
+   "last_test_rth_minute": "2026-12-04 15:59:00-05:00",
+   "rth_minutes": 585180,
+   "rth_minutes_expected": 585180,
+   "rth_minutes_missing": 0,
+   "sessions_with_data": 1506,
+   "sessions_without_data": []
+  },
+  "IWM": {
+   "first_test_rth_minute": "2020-12-07 09:30:00-05:00",
+   "last_test_rth_minute": "2026-12-04 15:59:00-05:00",
+   "rth_minutes": 585171,
+   "rth_minutes_expected": 585180,
+   "rth_minutes_missing": 9,
+   "sessions_with_data": 1506,
+   "sessions_without_data": []
+  },
+  "DIA": {
+   "first_test_rth_minute": "2020-12-07 09:30:00-05:00",
+   "last_test_rth_minute": "2026-12-04 15:59:00-05:00",
+   "rth_minutes": 583596,
+   "rth_minutes_expected": 585180,
+   "rth_minutes_missing": 1584,
+   "sessions_with_data": 1506,
+   "sessions_without_data": []
+  }
+ }
+}

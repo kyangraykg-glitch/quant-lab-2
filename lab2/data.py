@@ -22,13 +22,14 @@ def cache_path(cfg: Config, symbol: str, year: int) -> Path:
     )
 
 
-def _download(cfg: Config, symbol: str, start: pd.Timestamp, end: pd.Timestamp) -> pd.DataFrame:
+def _download(cfg: Config, symbol: str, start: pd.Timestamp, end: pd.Timestamp,
+              unlock_test: bool = False) -> pd.DataFrame:
     from alpaca.data.enums import Adjustment, DataFeed
     from alpaca.data.historical import StockHistoricalDataClient
     from alpaca.data.requests import StockBarsRequest
     from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
 
-    check_period(cfg, end)
+    check_period(cfg, end, unlock_test)
     key, secret = alpaca_keys()
     client = StockHistoricalDataClient(key, secret)
     req = StockBarsRequest(
@@ -64,6 +65,38 @@ def load_minutes(cfg: Config, symbol: str, refresh: bool = False) -> pd.DataFram
         s = max(first, pd.Timestamp(f"{year}-01-01", tz=tz).tz_convert("UTC"))
         e = min(last, pd.Timestamp(f"{year + 1}-01-01", tz=tz).tz_convert("UTC"))
         df = _download(cfg, symbol, s, e)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        df.to_parquet(path)
+        parts.append(df)
+    out = pd.concat(parts).sort_index()
+    out.index = pd.DatetimeIndex(out.index).as_unit("ns")
+    out = out[~out.index.duplicated(keep="first")]
+    return out[out.index < last]
+
+
+def test_end_close(cfg: Config) -> pd.Timestamp:
+    """16:00 ET on the last TEST day, as UTC."""
+    d = pd.Timestamp(cfg["periods.test_end"])
+    return (d + pd.Timedelta(hours=16)).tz_localize(cfg["session.tz"]).tz_convert("UTC")
+
+
+def load_minutes_with_test(cfg: Config, symbol: str, unlock_test: bool = False) -> pd.DataFrame:
+    """TRAIN minutes (warm-up history) plus TEST minutes. Refused by the TEST lock unless
+    unlock_test is set AND the frozen spec hash matches AND the ledger has no run for it."""
+    tz = cfg["session.tz"]
+    last = test_end_close(cfg)
+    check_period(cfg, last, unlock_test)
+    train = load_minutes(cfg, symbol)
+    first = train_end_close(cfg)
+    parts = [train]
+    for year in range(first.year, last.year + 1):
+        path = cache_path(cfg, symbol, year).with_name(cache_path(cfg, symbol, year).stem + "_test.parquet")
+        if path.exists():
+            parts.append(pd.read_parquet(path))
+            continue
+        s = max(first, pd.Timestamp(f"{year}-01-01", tz=tz).tz_convert("UTC"))
+        e = min(last, pd.Timestamp(f"{year + 1}-01-01", tz=tz).tz_convert("UTC"))
+        df = _download(cfg, symbol, s, e, unlock_test)
         path.parent.mkdir(parents=True, exist_ok=True)
         df.to_parquet(path)
         parts.append(df)

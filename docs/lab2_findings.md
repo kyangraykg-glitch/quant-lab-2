@@ -1,10 +1,16 @@
-# Lab 2 findings (TRAIN only)
+# Lab 2 findings (TRAIN, plus one TEST run of E4 long with exit A)
 
 Date: 2026-12-07. Data: SPY, QQQ, IWM and DIA, regular-session 1-minute bars, 2016-01-04 to
 2020-12-04. Rules v1.2, frozen before any result (hash-checked). Plan revision 4 with section 17.
-Costs: 1 cent per share per side. **TEST has not been run**: the owner declined it, and it stays locked.
+Costs: 1 cent per share per side. **TEST has been run once** (section 7), on the frozen spec E4 long
+with exit A, after the owner reversed the earlier decline. The ledger refuses any further TEST run.
 
 ## Verdict (owner decisions, 2026-12-07)
+- **TEST run once (owner approval, later the same day), E4 long with exit A:** 24 trades,
+  label **inconclusive on sample size** (under 30). Mean net R +0.05 [-0.62, +0.84], excess over
+  matched random +0.04 [-0.63, +0.87]. TEST neither supports nor weakens the lead in any
+  meaningful way; it is about as flat as TRAIN was. Details in section 7. The entries below on
+  "TEST declined" are the earlier decision, kept for the record.
 - **TEST declined.** The rule-proposed spec (E4 long with exit A) was not frozen and TEST was
   not run. TEST (2020-12-05 to 2026-12-04) stays locked and unspent; the loader still refuses
   it without the flag and a frozen-spec hash.
@@ -19,8 +25,8 @@ Costs: 1 cent per share per side. **TEST has not been run**: the owner declined 
 - **Overall: no edge was demonstrated.** The trend-filtered long setup is unproven, neither
   shown to work nor shown not to; the sample is too small to tell. The setup without the trend
   filter did not beat random entries.
-- **Running test count:** 456 (440 from Lab 1 plus the 16 configurations here). No TEST run was
-  used.
+- **Running test count:** 456 (440 from Lab 1 plus the 16 configurations here), plus the one
+  TEST run of E4 long with exit A. TEST is now spent.
 - **Skipped by the owner:** the check of the owner's own example trades.
 - **Kept for later:** the review pipeline (data with the TEST lock, bars, detector, causality and
   random-walk checks, exits, matched benchmark, intervals, labels) and the trade journal
@@ -167,3 +173,33 @@ comparison; it shows the setup is not a substitute for holding the index.
 Files: `results/lab2_train.json` (Lab 1 shape), `results/lab2_train_summary.csv`,
 `results/lab2_trades_train.csv` (438 trades with tags and random means),
 `results/lab2_exits_side_by_side_E4.csv`, `results/lab2_random_walk_excess.json`.
+
+## 7. The TEST run (E4 long, exit A, once)
+Frozen spec: `results/frozen_spec.yaml` (hash in `results/frozen_spec.sha256`), committed before
+any TEST bar was downloaded. It was revised once for YAML syntax only, after the download and
+before any TEST detector or outcome was computed. Rules v1.2 hash checked before the run. TEST
+= 2020-12-05 to 2026-12-04; TRAIN minutes used only as indicator warm-up; only trades signalled in
+TEST count; the random pool is TEST bars only. Run recorded in `results/test_ledger.json`.
+
+Checks: TEST data complete for all four symbols (1,506 sessions; 0 to 9 minutes missing for
+SPY, QQQ and IWM; 1,584 for DIA, about 0.3%). Causality check on TEST: **PASS, 100 of 100**
+(E4 long, 25 cuts per symbol inside TEST).
+
+| Line | Trades | Clusters | Win rate [exact 95% CI] | Mean net R [95% CI] | Random mean R | Mean excess R [95% CI] | One-sided p (info) | Percentile vs random | MDE (trades / clusters) | Label |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **TEST** | 24 | 20 | 29% [13, 51] | +0.05 [-0.62, +0.84] | +0.01 | +0.04 [-0.63, +0.87] | 0.43 | 58 | 0.93 / 1.02 | **inconclusive on sample size** |
+| *Secondary: TRAIN + TEST pooled (information only, not independent: TRAIN chose the spec)* | 54 | 46 | 31% [20, 46] | +0.06 [-0.40, +0.59] | +0.03 | +0.03 [-0.42, +0.56] | 0.43 | n/a | 0.63 / 0.68 | none |
+
+- TEST: 7 targets, 17 stops; average win +2.73R, average loss -1.06R, profit factor 1.06, max
+  drawdown -7.1R, longest losing streak 7, SD of R 1.90.
+- By symbol (descriptive): QQQ 5 trades +1.46R, SPY 6 +0.71R, IWM 5 -0.45R, DIA 8 -1.02R (all
+  eight DIA trades were stopped out).
+- By year (descriptive): 2020 (December) 2 trades, 2021 5, 2022 none, 2023 1, 2024 7, 2025 5,
+  2026 4. Excess was positive in 3 of the 6 years with trades.
+- Reading: the result is in line with TRAIN (+0.07R, excess +0.03R). The setup is about as good
+  as matched random entries in both periods, which are themselves near zero. The smallest effect
+  TEST could have detected is about 1R per trade, so a real but small edge cannot be ruled out,
+  but nothing here suggests one. **No edge was demonstrated, on TRAIN or on TEST.**
+
+Files: `results/lab2_test.json`, `results/lab2_trades_test.csv`, `results/lab2_causality_test.json`,
+`results/lab2_data_report_test.json`, `results/test_ledger.json`, `scripts/run_test.py`.
