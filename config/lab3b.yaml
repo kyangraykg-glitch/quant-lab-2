@@ -1,0 +1,64 @@
+# Lab 3b configuration. Every tunable value lives here (LESSONS.md rule 4).
+# Rules: docs/rules_lab3b.md (draft v1.0). Plan: results/lab3b_plan.md.
+# Setups B and C: rules v1.2 frozen in config/lab3.yaml (block `setups`, hash in
+# results/rules_lab3.sha256). Data, sessions, bars, periods, TEST lock: config/lab2.yaml.
+
+base_config: config/lab3.yaml        # which itself sits on config/lab2.yaml
+
+trigger5m:                           # hashed in results/rules_lab3b.sha256
+  tf_5m_min: 5
+  atr5_length: 14
+  buffer_atr5: 0.15                  # trigger: 5m close beyond R (B) or L (C) + 0.15 x atr5
+  stop_atr15_source: "last_completed_15m"   # Q3
+  c_pullback_low_through: "signal_5m_bar"   # Q4
+  arm_from: "close_of_pending_15m_bar"      # Q1
+  shared_close_order: "15m_first"           # Q2
+  use_15m_trigger: false                    # Q9: 5m trigger only
+  min_target_r: 1.0
+  time_stop_sessions: 2
+  time_stop_anchor: "5m_bar_at_entry_time"  # Q7
+  runner_tf_min: 5                          # exit B: 5m close below the previous 5m low (Q8)
+  runner_from_touch_bar: true               # Q8
+  pooled_dedupe_same_entry_bar: "B"         # Q10
+  h4_aligned_mode: "subset"                 # Q5: "subset" or "filter"
+  h4_random_match: true                     # Q6
+
+exits: ["A", "B5"]
+
+primary:
+  direction: "long"                  # shorts descriptive only
+  setups: ["B", "C", "BC"]
+  h4_variants: ["any", "aligned"]
+  family_size: 12
+  tests_before: 468
+
+tags:
+  consolidation_bars_1h: 8
+  consolidation_atr_mult: 2.0
+  entry_position_buckets: [25, 50, 75]
+
+stage3:
+  cost_per_side: 0.01                # base case: labels, p-values, Holm
+  cost_per_side_sensitivity: 0.02    # reported beside, no label
+  random_draws: 1000
+  random_seed: 46
+  bootstrap_reps: 10000
+  bootstrap_seed: 6
+  min_trades_label: 30
+  min_trades_benchmark_ci: 20
+  family_alpha: 0.05
+  power: 0.80
+  lab3_measured_sd_r: [1.3, 1.8]     # Lab 3 measured, for the pre-run MDE only
+
+owner_rate_per_week: [2, 3]
+
+causality:
+  cuts: 25
+  seed: 20261209
+  cut_on_minute: true                # cuts at arbitrary minutes, so partial 5m bars are exercised
+
+detector_check:
+  charts_per_setup: 12
+  seed: 1304
+  bars_5m_before: 150
+  dpi: 150
