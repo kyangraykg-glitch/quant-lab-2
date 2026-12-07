@@ -1,0 +1,103 @@
+# Lab 2 configuration. Every tunable value lives here (LESSONS.md rule 4).
+# Rules: docs/rules.md. Plan: results/lab2_plan.md (approved 2026-12-07).
+
+project:
+  cache_dir: data/cache
+  results_dir: results
+
+symbols: ["SPY", "QQQ", "IWM", "DIA"]   # IWM and DIA added at plan revision 4
+
+alpaca:
+  feed: "sip"
+  adjustment: "all"                 # Q1: splits and dividends
+  timeframe_min: 1
+  request_start: "2016-01-04"
+  request_end_min_delay_min: 30     # free-plan delay cap on the request end
+
+periods:
+  train_start: "2016-01-04"
+  train_end: "2020-12-04"           # last TRAIN session (inclusive)
+  test_start: "2020-12-05"
+  test_end: "2026-12-04"
+
+test_lock:
+  frozen_spec: results/frozen_spec.yaml
+  frozen_hash: results/frozen_spec.sha256
+  ledger: results/test_ledger.json
+
+session:
+  calendar: "XNYS"
+  tz: "America/New_York"
+  min_coverage_flag: 0.5            # bars with fewer than this share of expected minutes are flagged
+
+bars:
+  tf_15m_min: 15
+  tf_1h_min: 60
+  tf_4h_min: 240
+
+atr:
+  length: 14
+
+detector:
+  default_swing_n: 3
+  default_cancel: "close"           # "wick" or "close" (Q7)
+  buffer_atr: 0.15                  # trigger close at least S + buffer x atr15
+  stop_atr: 1.0                     # stop = S - stop_atr x atr15
+  lock_levels_at_arm: false        # approved rule (false). true = owner question, not approved
+  arm_depth_atr: 1.0                # v1.2: arm only after a low at or below S - 1.0 x atr15
+  min_target_r: 1.0                 # v1.2: skip if (T - entry open) / (entry open - stop) < 1.0
+  time_stop_sessions: 2             # Q10: exit no later than 2 trading days after entry
+  episode_sessions: 2               # v1.2: same-level signals within 2 sessions form one episode
+  expiry_bars: 52                   # Q8: arming bar plus 51 more 15m bars
+  entry_variants:
+    E1: {swing_n: 2, cancel: "wick", trend_filter: true}
+    E2: {swing_n: 2, cancel: "close", trend_filter: true}
+    E3: {swing_n: 3, cancel: "wick", trend_filter: true}
+    E4: {swing_n: 3, cancel: "close", trend_filter: true}
+    ABL: {swing_n: 3, cancel: "close", trend_filter: false}
+
+depth_buckets: [0.382, 0.50, 0.618, 0.786, 1.0]   # edges; labels in lab2/detector.py
+
+causality:
+  cuts: 25
+  seed: 20261207
+
+random_walk:
+  seed: 7
+  substeps_per_minute: 6
+  start_price: 200.0
+
+detector_check:
+  charts: 12
+  seed: 1202                        # v1.2 chart set (v1.1 set used seed 12)
+  variant: "E4"
+  hours_1h_before: 70               # 1h bars shown before the signal
+  bars_15m_before: 80               # 15m bars shown before the signal
+  dpi: 150
+
+power:
+  family_alpha: 0.05
+  family_size: 16
+  power: 0.80
+  assumed_sd_r: 1.2                 # plan section 8 pre-run assumption, NOT a measured value
+
+stage4:
+  cost_per_side: 0.01               # base case, dollars per share per side
+  random_draws: 1000
+  random_seed: 44
+  bootstrap_reps: 10000
+  bootstrap_seed: 4
+  min_trades_label: 30              # revision 4, accepted by the owner
+  min_trades_benchmark_ci: 20       # revision 4, accepted by the owner
+  risk_per_trade: 0.01              # for the buy-and-hold comparison, no compounding
+  entry_position_buckets: [25, 50, 75]
+  configs:                          # plan section 3
+    E1: {entry: E1, exit: A}
+    E2: {entry: E2, exit: A}
+    E3: {entry: E3, exit: A}
+    E4: {entry: E4, exit: A}
+    XB: {entry: E4, exit: B}
+    XC: {entry: E4, exit: C}
+    XD: {entry: E4, exit: D}
+    ABL: {entry: ABL, exit: A}
+

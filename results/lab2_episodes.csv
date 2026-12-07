@@ -1,0 +1,11 @@
+variant,direction,tradable_signals,episodes,clusters_all_symbols,mean_signals_per_episode,max_signals_per_episode,signals_DIA,episodes_DIA,signals_IWM,episodes_IWM,signals_QQQ,episodes_QQQ,signals_SPY,episodes_SPY
+E1,long,30,25,18,1.2,2,5,5,5,5,11,8,9,7
+E1,short,3,3,3,1.0,1,1,1,0,0,0,0,2,2
+E2,long,35,30,23,1.17,2,7,7,5,5,12,9,11,9
+E2,short,3,3,3,1.0,1,1,1,0,0,0,0,2,2
+E3,long,31,27,24,1.15,2,12,10,4,4,11,9,4,4
+E3,short,5,5,5,1.0,1,1,1,0,0,1,1,3,3
+E4,long,35,30,26,1.17,2,12,10,4,4,14,11,5,5
+E4,short,5,5,5,1.0,1,1,1,0,0,1,1,3,3
+ABL,long,154,122,87,1.26,4,40,33,27,24,44,32,43,33
+ABL,short,69,59,45,1.17,3,27,22,10,9,19,16,13,12
