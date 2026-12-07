@@ -158,8 +158,10 @@ The journal module can be built at any stage; it touches no market data.
   performance number.
 - [x] Detector review done (2026-12-07); revision 3 / rules v1.2 recorded (section 15).
 - [x] Owner reviewed the v1.2 counts, attrition table and MDE (2026-12-07) and set revision 4.
-- [ ] Owner reviews the four-symbol counts (revision 4, step 1) and confirms the proposed
-  values marked [PROPOSED] in section 16. Then stage 4 may start. No performance number before.
+- [x] Owner reviewed the four-symbol counts and accepted both [PROPOSED] thresholds in section
+  16 (30 trades for a TRAIN label, 20 trades for the matched-benchmark interval), 2026-12-07.
+- [x] Owner added two descriptive tags (section 17) and approved stage 4 on TRAIN only,
+  2026-12-07. Stop at the results; no rule changes after seeing them.
 
 ## 15. Revision 3: detector-review clarifications (rules v1.2)
 Set by the owner on 2026-12-07 after reviewing 12 detector charts and the signal counts.
@@ -229,7 +231,7 @@ evidence; a negative or flat number would not show the idea is worthless.
    drawdown in R, break-even slippage.
 4. **MFE, MAE and giveback** for each of exits A, B, C and D, on the same E4 trades, side by
    side.
-5. **Matched random benchmark where the sample allows** [PROPOSED threshold]: for every
+5. **Matched random benchmark where the sample allows** [ACCEPTED by owner]: for every
    configuration with at least **20 trades**, the mean excess R over matched random entries,
    its 95 percent block-bootstrap interval (whole weeks resampled, all symbols together) and
    the percentile among random draw-sets. Below 20 trades, the trade list, win-rate interval
@@ -241,7 +243,7 @@ evidence; a negative or flat number would not show the idea is worthless.
 
 ### 16.5 Closure outcomes (replaces section 6)
 Each configuration gets exactly one label, by these rules in order:
-1. **Inconclusive on sample size** [PROPOSED threshold]: fewer than **30 trades** after
+1. **Inconclusive on sample size** [ACCEPTED by owner]: fewer than **30 trades** after
    one-trade-at-a-time. This is a valid outcome, not a failure of the method.
 2. **No edge found on TRAIN**: at least 30 trades, and mean net R at 1 cent is at or below 0,
    or mean excess over matched random is at or below 0.
@@ -264,4 +266,44 @@ The frozen spec is run once on TEST (2020-12-05 to 2026-12-04) and reported in t
 exploratory way. TEST is about as long as TRAIN, so it will also have a small sample: a TEST
 result can support or weaken a lead, and the report will state its MDE; it cannot prove an edge
 either.
+
+## 17. Stage 4 run specification (written before the run, 2026-12-07)
+Owner decisions: both revision-4 thresholds accepted; two descriptive tags added; stage 4
+approved on TRAIN only. Rules v1.2 stay frozen (hash checked by a unit test). The tags below
+are reporting fields, not rules, and change no trade.
+
+### 17.1 New descriptive tags (no extra tests)
+- **Entry position**: percent of the distance from HL to the target already covered at the
+  entry open: 100 x (entry open - HL) / (T - HL) for longs, mirrored for shorts (HL = the
+  invalidation level at the signal). Buckets: 0-25, 25-50, 50-75, 75-100 percent.
+- **Gap flag**: true if the setup armed or triggered through an overnight gap. Armed through a
+  gap = the arming bar is the first 15m bar of its session and its open is already at or below
+  the arm depth (S - 1.0 x atr15 of that bar). Triggered through a gap = the signal bar is the
+  first 15m bar of its session and its open is already at or above the trigger level (S + 0.15
+  x atr15). Shorts mirror. The two parts are also reported separately.
+Results by both tags are descriptive only: no p-values, no intervals used for decisions.
+
+### 17.2 Fixed details of the run
+- Configurations: the 16 of section 3, each pooling SPY, QQQ, IWM and DIA for one direction,
+  with one-trade-at-a-time per symbol and direction using the real exits.
+- A **win** is a trade with net R > 0 at 1 cent per side. Win-rate interval: exact
+  Clopper-Pearson, 95 percent.
+- Block bootstrap: whole calendar weeks of the signal time, all four symbols together, 10,000
+  resamples, seed 4. Intervals are percentile intervals. The one-sided p-value for mean excess
+  > 0 uses the centred bootstrap; Holm over the 16 is printed for information only.
+- Matched random benchmark: 1,000 draws per trade as in section 4, the pool being 15m bars with
+  a next bar, matched on symbol, direction, hour-of-session bucket, calendar year and trend
+  state (both 1h and 4h in the trade's direction, for configurations with the trend filter; the
+  trade's own trend state for the ablation). Seed 44. The interval on excess and its p-value
+  are shown only with 20 or more trades; the random mean R is shown for all.
+- MDE: from the measured block-bootstrap standard error of mean net R, with the z sums of the
+  strictest and loosest Holm steps (3.58 and 2.49), and scaled to the cluster count.
+- Buy-and-hold per symbol over TRAIN: first 09:30 open to last 16:00 close, daily-close max
+  drawdown. Strategy: total net R x 1 percent risk per trade, no compounding, and time in the
+  market as the share of TRAIN regular-session minutes with a position open, per book.
+- Max drawdown in R is on the cumulative net R ordered by exit time.
+- Random-walk check (section 7.2), excess part: the same pipeline (all 16 configurations) on the
+  two synthetic series of `scripts/random_walk_check.py`; it passes if, for every configuration
+  with 20 or more trades, zero lies inside the 95 percent interval of mean excess. If it fails,
+  the real results are reported but marked as not counting, as section 7 requires.
 
