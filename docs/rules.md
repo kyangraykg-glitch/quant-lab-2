@@ -1,6 +1,8 @@
 # Lab 2 rules: multi-timeframe pullback-to-support strategy
 
-Status: APPROVED by the owner on 2026-12-07 (all of Q1 to Q10 at the proposed defaults). Every number below goes into
+Status: rules **v1.2**. v1.1 approved by the owner on 2026-12-07 (all of Q1 to Q10 at the
+proposed defaults); v1.2 clarifications set by the owner after the detector review, the same
+day, before any performance number. History: section 13. Every number below goes into
 `config/lab2.yaml` when code is built; the code holds no magic numbers.
 Items marked **[Q#]** are ambiguities in the trader's description. Each has a proposed
 default; the owner confirms or changes it before the plan is approved. Defaults were chosen
@@ -115,40 +117,71 @@ All levels are evaluated at the close of each 15m bar t, from confirmed 1h pivot
 
 ## 5. Long setup and entry (a state machine on 15m bars)
 
-States: IDLE, ARMED, IN_TRADE. One position per symbol per direction at a time; signals while
-in a trade are ignored **[Q6]**. Long and short run as separate, independent books.
+Rules version **v1.2** (owner detector review, 2026-12-07; see section 13). Changes from v1.1
+are marked **[v1.2]**.
+
+States: IDLE, DIP, ARMED, IN_TRADE. One position per symbol per direction at a time; signals
+while in a trade are ignored **[Q6]**. Long and short run as separate, independent books.
 
 At the close of each 15m bar t:
 
-1. **Arm.** In IDLE, if `trend_long(t)` is true, S, T and HL all exist, the previous 15m close
-   was above S, and bar t's low is below S, the setup becomes ARMED with the current values
-   (S, T, HL) recorded. (Price was above support and has now traded below it.)
-2. **Cancel** an ARMED setup at bar t if any of these hold:
+1. **Dip start.** In IDLE, if `trend_long(t)` is true, S, T and HL all exist, the previous 15m
+   close was above S, and bar t's low is below S, a DIP starts with the current values
+   (S, T, HL) recorded. (Price was above support and has now traded below it.) The 52-bar
+   clock of Q8 starts here, on the first trade below S, as in v1.1.
+2. **Arm [v1.2].** A DIP becomes ARMED at the close of the first bar (the dip-start bar
+   included) whose low is at or below S - 1.0 x atr15 of that bar. Price must trade at least
+   1.0 x ATR(14, 15m) below S before any trigger can count.
+3. **Shallow dip ends [v1.2].** A DIP that has not armed returns to IDLE at the close of any
+   bar that closes above S. A new dip then needs a close above S followed by a low below S
+   (the dip-start rule).
+4. **Cancel** a DIP or ARMED setup at bar t if any of these hold:
    - HL break, variant `wick`: low[t] < HL. Variant `close`: close[t] < HL. A touch
      (low = HL) never cancels. The `close` variant is the "slight undercut of the prior swing
      low is allowed" variant **[Q7]**.
    - `trend_long(t)` is false.
-   - S or T, recomputed at t, differs from the armed value (the structure changed). The
-     machine returns to IDLE and may re-arm on the same bar under the new values.
-   - Expiry: no trigger within 52 15m bars (2 full sessions) of arming **[Q8]**. The arming
-     bar counts as bar 1, so a trigger can fire on the arming bar or any of the next 51 bars;
-     the setup is cancelled at the close of the 53rd bar if it has not triggered.
+   - S or T, recomputed at t, differs from the recorded value (the structure changed). The
+     machine returns to IDLE and may start a new dip on the same bar under the new values.
+   - Expiry: no trigger within 52 15m bars (2 full sessions) of the dip start **[Q8]**. The
+     dip-start bar counts as bar 1; the setup is cancelled at the close of the 53rd bar if it
+     has not triggered.
    A new confirmed 1h swing low that leaves S and T unchanged just updates HL; it does not
    cancel.
-3. **Trigger.** In ARMED (including the arming bar itself), if close[t] >= S + 0.15 x atr15[t],
-   a long signal fires at the close of bar t **[Q9]**.
-4. **Entry** at the open of the next 15m bar (the next session's 09:30 bar if t was the last
+5. **Trigger.** In ARMED (including the bar that armed it), if close[t] >= S + 0.15 x
+   atr15[t], a long signal fires at the close of bar t **[Q9]**.
+6. **Entry** at the open of the next 15m bar (the next session's 09:30 bar if t was the last
    bar of the day). Entry price = that open plus the per-side cost.
-5. **Skip** the trade (logged, not counted) if the entry open is at or below the stop, or at or
-   above T.
-6. **Stop** = S - 1.0 x atr15[t]. **1R** = entry price - stop (dollars per share).
+7. **Stop** = S - 1.0 x atr15[t]. **1R** = entry open - stop (dollars per share).
+8. **Skip** the trade (logged, not counted, does not occupy the book) if: there is no next
+   bar; the entry open is at or below the stop; the entry open is at or above T; or
+   **[v1.2]** the target is less than 1.0R from the entry, that is
+   (T - entry open) / (entry open - stop) < 1.0. Both sides of that ratio use the raw next
+   open, before costs.
 
-Order of checks on one bar: cancel checks on an existing ARMED setup, then the arm check (which
-can re-arm after a cancel), then the cancel checks on a newly armed setup (HL break on the
-arming bar itself), then the trigger check.
+Order of checks on one bar: cancel checks on an existing DIP or ARMED setup; the dip-start
+check (which can restart after a cancel); the HL-break check on a dip started on this bar; the
+arm check; the shallow-dip check; the trigger check.
 
-After any exit the machine returns to IDLE. It can re-arm on the same S only after a 15m close
-above S followed by a new low below S.
+After any exit or skip the machine returns to IDLE. It can start a new dip on the same S only
+after a 15m close above S followed by a new low below S.
+
+Note on v1.2 rule 2: the arm depth (1.0 x atr15 below S) equals the stop distance (1.0 x
+atr15 below S, using the ATR at the signal bar). So every armed setup has traded down to about
+where its stop will be placed, and under the `wick` cancel variant an armed setup also needs
+HL at least 1 ATR below S.
+
+### 5.1 Episodes and effective sample size [v1.2, descriptive]
+- An **episode** groups tradable signals of the same symbol and direction with the same
+  support level S (the same 1h pivot price). The first such signal opens the episode; later
+  signals on that S join it while their signal session is at most 2 sessions after the
+  episode's first signal session (same session, next session, or the one after). A signal on
+  that S more than 2 sessions later opens a new episode.
+- A **cluster** joins episodes of the same direction across SPY and QQQ when their session
+  spans overlap or lie within 2 sessions of each other, since the two ETFs move together.
+- **Effective sample size** is reported three ways, all from counts only (no outcomes): the
+  number of tradable signals, the number of episodes, and the number of clusters. The cluster
+  count is the conservative figure. The outcome-based design effect comes with the block
+  bootstrap in stage 4.
 
 ## 6. Shorts (exact mirror)
 
@@ -241,3 +274,11 @@ atr15, stop 1.0 x atr15, ATR length 14 and the 2-day time stop are fixed, not tu
 | Q8 | How long a setup may wait for its trigger | 2 sessions (52 15m bars) | Accepted by owner 2026-12-07 |
 | Q9 | May the bar that dips below S also be the trigger? | Yes, if it closes at least the buffer above S | Accepted by owner 2026-12-07 |
 | Q10 | Exact time stop | Same time of day, 2 trading days after entry | Accepted by owner 2026-12-07 |
+
+## 13. Revision history
+| Version | Date | Change | Performance numbers seen? |
+| --- | --- | --- | --- |
+| v1.0 | 2026-12-07 | First draft with Q1 to Q10 | No |
+| v1.1 | 2026-12-07 | Owner accepted all Q defaults; Q3 skip count added | No |
+| v1.2 | 2026-12-07 | Owner detector review: arm only after a 1.0 x atr15 dip below S; skip trades with target under 1.0R; episodes and effective sample size reported. Single values, no grids | No. Only signal counts and 12 charts that stop at the entry bar |
+

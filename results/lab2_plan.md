@@ -1,6 +1,7 @@
 # Lab 2 pre-registered test plan
 
-Revision 2, APPROVED by the owner on 2026-12-07. Written before any data was downloaded or any code was
+Revision 3 (rules v1.2), 2026-12-07. Revision 2 was approved by the owner on 2026-12-07;
+revision 3 records the owner's detector-review clarifications (section 15). Written before any data was downloaded or any code was
 run. Once approved, results never change these criteria. The mechanical rules are in
 `docs/rules.md`; the open questions there (Q1 to Q10) are settled before approval.
 
@@ -150,6 +151,30 @@ The journal module can be built at any stage; it touches no market data.
   point and the random-walk check (2026-12-07).
 - [x] Owner accepted Q3, Q5, Q6, Q7, Q9, Q10 as proposed, and asked for a descriptive count
   of Q3 skips per symbol and direction (2026-12-07).
-- [x] Owner approved this plan (2026-12-07). Approved to run: stage 1 (TRAIN data and bars),
+- [x] Owner approved revision 2 of this plan (2026-12-07). Approved to run: stage 1 (TRAIN data and bars),
   the causality test, the random-walk check, and the 12 detector charts. Stop there, before any
   performance number.
+- [x] Detector review done (2026-12-07); revision 3 / rules v1.2 recorded (section 15).
+- [ ] Owner reviews the v1.2 counts, causality check and 12 new charts, then approves stage 4.
+
+## 15. Revision 3: detector-review clarifications (rules v1.2)
+Set by the owner on 2026-12-07 after reviewing 12 detector charts and the signal counts.
+**No performance number (no exit, return, R, win rate or benchmark) had been computed.** The
+charts stopped at the entry bar.
+1. A setup arms only after price trades at least 1.0 x ATR(14, 15m) below S (above S for
+   shorts). Single value, not a variant.
+2. A trade is skipped when its target is less than 1.0R from the entry. Single value, not a
+   variant.
+3. Signals sharing the same level within 2 sessions are grouped into episodes; episode counts,
+   SPY/QQQ clusters and the effective sample size are reported (rules section 5.1).
+
+Effect on the plan:
+- The 16 primary tests, the pass bar, Holm over 16 and the closure rule are unchanged. These
+  are rule clarifications applied to every test, not new tests. Running total stays **456**.
+- The matched random benchmark applies the same skip rules, and its target distance is copied
+  from the strategy trade, so it is at least 1.0R too.
+- The minimum detectable effect (section 8) is also printed with the cluster count as the
+  sample size, beside the trade count, so the power statement does not overstate the sample.
+- Stage 4 still needs the owner's go after this revision's counts, causality check and 12 new
+  charts are reviewed.
+
