@@ -67,10 +67,11 @@ def compare(full: dict, cut: dict, cut_ns: int) -> list[str]:
     return bad
 
 
-def check(minutes: pd.DataFrame, sess: pd.DataFrame, cfg, symbol: str, variants, cuts_ns, full_bars=None) -> list[dict]:
+def check(minutes: pd.DataFrame, sess: pd.DataFrame, cfg, symbol: str, variants, cuts_ns, full_bars=None,
+          directions=("long", "short")) -> list[dict]:
     full_bars = full_bars or build_all(minutes, sess, cfg)
     fulls = {(v, d): run_on(full_bars, detector.Params.from_cfg(cfg, v), d, symbol)
-             for v in variants for d in ("long", "short")}
+             for v in variants for d in directions}
     out = []
     for c in cuts_ns:
         tb = truncated_bars(minutes, sess, cfg, int(c))
