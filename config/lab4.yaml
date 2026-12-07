@@ -1,0 +1,57 @@
+# Lab 4 configuration. Every tunable value lives here (LESSONS.md rule 4).
+# Rules: docs/rules_lab4.md (v1.0 draft). Plan: results/lab4_plan.md (revision 1 draft).
+# Setups B and C: rules v1.2 frozen (config/lab3.yaml block `setups`, results/rules_lab3.sha256).
+# 5m trigger: Lab 3b v1.1 frozen (config/lab3b.yaml block `trigger5m`, results/rules_lab3b.sha256).
+# Data, sessions, bars, periods, TEST lock: config/lab2.yaml.
+
+base_config_15m: config/lab3.yaml
+base_config_5m: config/lab3b.yaml
+
+lab4:                                 # hashed in results/rules_lab4.sha256
+  symbols_new: ["TSLA", "GLD", "PLTR", "AAPL", "NVDA"]   # primary line
+  symbols_old: ["SPY", "QQQ", "IWM", "DIA"]              # secondary lines
+  etf: ["GLD", "SPY", "QQQ", "IWM", "DIA"]
+  single_stock: ["TSLA", "PLTR", "AAPL", "NVDA"]
+  triggers: ["15m", "5m"]
+  exits: ["A"]
+  cost_basis: "per_real_share"        # Q1: cost / split factor F(d)
+  split_factor_daily_adjustments: ["raw", "split"]
+  earnings_gap:                       # Q2, Q6
+    atr_daily_length: 14
+    gap_atr_mult: 3.0
+    daily_bars_from: "regular_session_minutes"
+    atr_known_at: "previous_close"
+    window: "entry_session_through_exit_session"
+  primary:
+    direction: "long"
+    setups: ["B", "C", "BC"]
+    symbols: "new"
+    family_size: 6
+    tests_before: 474
+  bootstrap_week_blocks: "all_symbols_of_line"   # Q4
+
+stage3:
+  cost_per_side: 0.01                 # per real share
+  cost_per_side_sensitivity: 0.02
+  random_draws: 1000
+  random_seed_15m: 47
+  random_seed_5m: 48
+  bootstrap_reps: 10000
+  bootstrap_seed: 7
+  min_trades_label: 30
+  min_trades_benchmark_ci: 20
+  family_alpha: 0.05
+  power: 0.80
+  measured_sd_r: [1.3, 1.8]           # Labs 3 and 3b, long exit A, for the pre-run MDE only
+
+owner_rate_per_week: [2, 3]
+
+causality:
+  cuts: 25
+  seed: 20261210
+  cut_on_minute: true
+
+detector_check:
+  charts_per_setup: 12                # Q3: 6 from the 15m trigger, 6 from the 5m trigger
+  seed: 1405
+  dpi: 150
