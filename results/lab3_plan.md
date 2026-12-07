@@ -184,3 +184,7 @@ use). Rules re-hashed in `results/rules_lab3.sha256`; causality check and stage 
 Owner's go condition for stage 3: no setup under 10 trades and no errors. After any stage 3
 result, no detector change. The 12 tests, labels, Holm and the running total (468) are
 unchanged. TEST stays locked.
+- [x] Owner set rules v1.2 (section 12) and approved stage 3 on TRAIN only (2026-12-07). v1.2
+  counts: smallest configuration 49 trades; causality PASS 400 of 400; random-walk excess check
+  PASS. Stage 3 run once on TRAIN; no detector change after the results. Findings in
+  `docs/lab3_findings.md`. **Stop at the results.** TEST locked.
