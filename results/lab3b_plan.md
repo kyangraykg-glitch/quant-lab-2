@@ -1,16 +1,18 @@
 # Lab 3b pre-registered test plan
 
-Revision 1 (draft), 2026-12-07. Written before any Lab 3b code was run and before any 5m bar was
-built. Once approved, results never change these criteria. The mechanical rules are in
-`docs/rules_lab3b.md` (draft v1.0, hashed with `config/lab3b.yaml` block `trigger5m` in
+Revision 2, 2026-12-07. Revision 2 (owner, before any Lab 3b code was run and before any 5m bar
+was built): the 4h-aligned test variants are removed; 6 primary tests, Holm over 6, running
+total 474; the 4h trend is a tag and a descriptive split only (section 14). Revision 1 was the
+draft. Once approved, results never change these criteria. The mechanical rules are in
+`docs/rules_lab3b.md` (v1.1, hashed with `config/lab3b.yaml` block `trigger5m` in
 `results/rules_lab3b.sha256`). Setups B and C stay on rules v1.2 (`docs/rules_lab3.md`, hash in
 `results/rules_lab3.sha256`, unchanged and checked by code before every run).
 
 ## 1. Question
 Does replacing the 15m trigger of Setups B and C with a 5m trigger (and, as a second exit, a 5m
 runner) give long trades on SPY, QQQ, IWM and DIA that earn more per trade than matched random
-entries with the same stops and exits, after costs, on TRAIN? And, as an exploratory sub-question,
-do the trades aligned with the 4h trend do better? "No edge found on TRAIN" and "inconclusive on
+entries with the same stops and exits, after costs, on TRAIN? Whether trades aligned with the 4h
+trend do better is reported as a descriptive split only, not tested. "No edge found on TRAIN" and "inconclusive on
 sample size" are acceptable answers. No options, no paper trading, no live trading, no purchases
 or sign-ups.
 
@@ -28,13 +30,14 @@ over 91 trades, excess over random +0.10R [-0.18, +0.39].
 - **Limitation 2, ideas drawn from TEST.** The owner's own trades of April and May 2026, inside
   TEST, inspired Setups B and C. TEST is not independent of the design; a TEST result would be
   weaker evidence than a clean holdout and will be reported with this caveat.
-- **Limitation 3, the 4h hypothesis came from TRAIN.** In Lab 3 (15m entries, exit A, longs),
+- **Limitation 3, the 4h pattern came from TRAIN (why it is not tested).** In Lab 3 (15m entries, exit A, longs),
   trades with the 4h trend did better than those against it on B+C pooled (+0.23R on 58 trades
   vs -0.03R on 79). Split by setup the pattern is not consistent: B +0.44R aligned (20 trades) vs
   -0.32R (30); **C +0.12R aligned (38) vs +0.15R not aligned (53)**, so for C it does not hold.
-  Because the hypothesis was formed on TRAIN and the 5m trades share most of their setup
-  episodes with the Lab 3 trades, **every TRAIN result for a 4h-aligned configuration is
-  exploratory**, whatever its p-value. It is not a finding and cannot become one on TRAIN.
+  Because the pattern was found on TRAIN and the 5m trades share most of their setup episodes
+  with the Lab 3 trades, a TRAIN test of it would mostly re-read the same data. Revision 2
+  (owner): **the 4h alignment is a tag on every trade and a descriptive split only**; it is not a
+  counted test, not a filter and cannot be a finding here.
 - **Limitation 4, the same setups were already tested.** Lab 3's 12 tests used the same B and C
   structure on the same TRAIN data. Lab 3b changes the entry bar and one exit only. Its results
   are correlated with Lab 3's and are not independent confirmation of anything.
@@ -42,25 +45,26 @@ over 91 trades, excess over random +0.10R [-0.18, +0.39].
 ## 3. Test budget
 - Counted tests before this lab: **468** (440 Lab 1 + 16 Lab 2 + 12 Lab 3), plus the one Lab 2
   TEST run (Setup A).
-- New primary tests: **12**, the cap. All **long only**, all with the 5m trigger:
+- New primary tests: **6** (revision 2; the cap was 12). All **long only**, all with the 5m
+  trigger, no 4h requirement:
 
-| # | Setup | 4h requirement | Exit |
-| --- | --- | --- | --- |
-| 1-2 | B | none | A fixed, B5 (5m runner) |
-| 3-4 | B | 4h aligned (exploratory) | A, B5 |
-| 5-6 | C | none | A, B5 |
-| 7-8 | C | 4h aligned (exploratory) | A, B5 |
-| 9-10 | B+C pooled (union, Q10) | none | A, B5 |
-| 11-12 | B+C pooled | 4h aligned (exploratory) | A, B5 |
+| # | Setup | Exit |
+| --- | --- | --- |
+| 1-2 | B | A fixed, B5 (5m runner) |
+| 3-4 | C | A, B5 |
+| 5-6 | B+C pooled (union, Q10) | A, B5 |
 
-- **Running total after this lab: 468 + 12 = 480.**
+- **Running total after this lab: 468 + 6 = 474.**
 - Each test pools SPY, QQQ, IWM and DIA. Per-symbol, per-year and tag results are descriptive.
-- Holm-Bonferroni over this family of 12, family-wise alpha 0.05, one-sided, printed beside the
-  labels (information). The running total of 480 is printed beside it.
-- Shorts (B, C, B+C, both exits, both 4h variants) are run and reported **descriptively only**:
+- Holm-Bonferroni over this family of 6, family-wise alpha 0.05, one-sided, printed beside the
+  labels (information). The running total of 474 is printed beside it.
+- The 4h trend (aligned or not at the 5m signal close) is a tag on every trade, longs and
+  shorts, and is reported as a descriptive split of each configuration (trades, mean net R,
+  excess against each trade's own 1h-matched draws). No p-value, no label, not counted.
+- Shorts (B, C, B+C, both exits) are run and reported **descriptively only**:
   no p-value, no label, not counted. Lab 3 shorts lost money in a mostly rising market and are
   too few to label usefully.
-- The 2-cent cost run is a sensitivity analysis of the same 12 configurations, not a new test
+- The 2-cent cost run is a sensitivity analysis of the same 6 configurations, not a new test
   (section 5).
 - The comparison of 5m with Lab 3's 15m results on the same setups is descriptive, not a test.
 - No parameter grids: every number in rules section 8 is a single value.
@@ -69,8 +73,8 @@ over 91 trades, excess over random +0.10R [-0.18, +0.39].
 - Per trade i: net R_i at 1 cent per side.
 - **Matched random benchmark**: 1,000 random signal bars per trade from the **5m** bars with a next
   bar, matched on symbol, direction, hour-of-session bucket, calendar year and the 1h trend in the
-  trade's direction (the filter the trades use). For the 4h-aligned configurations the random
-  bars must also have the 4h trend in the trade's direction **[Q6]**. Each random entry fills at
+  trade's direction (the filter the trades use); no 4h matching **[Q6, owner v1.1]**. Each random
+  entry fills at
   the next 5m open, takes the same stop distance in atr15 units and the same target distance in R
   as trade i, the same exit (A or B5), the same time stop, skip rules and costs. RM_i = mean net R
   of the 1,000 draws. Seed 46.
@@ -80,8 +84,6 @@ over 91 trades, excess over random +0.10R [-0.18, +0.39].
   intervals. The excess interval and p-value are shown only with 20 or more trades.
 - Also reported: the percentile of the strategy's mean R among 1,000 random draw-sets.
 - Pooled configurations: each trade keeps its own matched draws.
-- 4h-aligned configurations under the default subset rule (Q5): the trades are the aligned subset
-  of the unfiltered trades; their random draws are re-drawn from the 4h-matched pool (Q6).
 
 ## 5. Costs
 - **Base case: 1 cent per share per side.** Labels, p-values and Holm use this case only.
@@ -99,8 +101,7 @@ Each configuration gets one label, in this order:
 2. **No edge found on TRAIN**: at least 30 trades, and mean net R at 1 cent is at or below 0, or
    mean excess over matched random is at or below 0.
 3. **Exploratory lead**: at least 30 trades, mean net R > 0 and mean excess > 0. This proves
-   nothing on its own. Its Holm-adjusted p-value is printed beside it. For the 4h-aligned
-   configurations the label is always followed by "(hypothesis from TRAIN)".
+   nothing on its own. Its Holm-adjusted p-value is printed beside it.
 
 Closure:
 - **If nothing beats matched random after costs, the lab closes as "no edge found on TRAIN"**
@@ -111,23 +112,21 @@ Closure:
 ## 7. Power: minimum detectable effect
 Lab 3 measured an SD of net R of **1.3 to 1.8R** (1.47R over all long exit-A trades). The 5m
 trigger enters closer to the stop on many trades (smaller 1R), which may widen the spread of R,
-so the table also shows 2.0R. MDE = (z_alpha + z_0.80) x SD / sqrt(N), z sums 3.48 at the
-strictest Holm step (alpha 0.05/12, one-sided) and 2.49 at the loosest (alpha 0.05). Before
+so the table also shows 2.0R. MDE = (z_alpha + z_0.80) x SD / sqrt(N), z sums 3.24 at the
+strictest Holm step (alpha 0.05/6, one-sided; revision 2) and 2.49 at the loosest (alpha 0.05). Before
 clustering:
 
 | Trades N | MDE at SD 1.5R (strict / loose) | MDE at SD 2.0R (strict / loose) |
 | --- | --- | --- |
-| 20 | 1.17 / 0.83 | 1.56 / 1.11 |
-| 30 | 0.95 / 0.68 | 1.27 / 0.91 |
-| 50 | 0.74 / 0.53 | 0.98 / 0.70 |
-| 90 | 0.55 / 0.39 | 0.73 / 0.52 |
-| 140 | 0.44 / 0.32 | 0.59 / 0.42 |
-| 200 | 0.37 / 0.26 | 0.49 / 0.35 |
+| 20 | 1.09 / 0.83 | 1.45 / 1.11 |
+| 30 | 0.89 / 0.68 | 1.18 / 0.91 |
+| 50 | 0.69 / 0.53 | 0.92 / 0.70 |
+| 90 | 0.51 / 0.39 | 0.68 / 0.52 |
+| 140 | 0.41 / 0.32 | 0.55 / 0.42 |
+| 200 | 0.34 / 0.26 | 0.46 / 0.35 |
 
-For orientation only: at 15m, Lab 3 had 50 B long, 91 C long and 137 B+C long trades, and 20, 38
-and 58 of them 4h-aligned. If the 5m counts are similar, **B 4h-aligned is likely to fall under
-30 trades and be "inconclusive on sample size"**, and the smallest detectable effects are about
-0.4 to 1.0R per trade, several times Lab 3's best lead (+0.14R). Stage 2 prints the MDE at the
+For orientation only: at 15m, Lab 3 had 50 B long, 91 C long and 137 B+C long trades. If the 5m
+counts are similar, the smallest detectable effects are about 0.4 to 0.9R per trade, several times Lab 3's best lead (+0.14R). Stage 2 prints the MDE at the
 real counts (trades and clusters) with the SD measured in Lab 3; stage 3 prints it from the
 measured SD and block-bootstrap standard error. A "not significant" result will be reported with
 its MDE and will not be read as "no effect".
@@ -135,18 +134,16 @@ its MDE and will not be read as "no effect".
 **Pass bar for any TRAIN label: at least 30 trades per configuration.**
 
 ## 8. TEST (at most one run, only with the owner's written approval)
-- TEST may be run **at most once in Lab 3b**, on **one** frozen specification (setup, 4h
-  requirement, exit, cost case, direction long), written to its own frozen-spec file and hashed
+- TEST may be run **at most once in Lab 3b**, on **one** frozen specification (setup, exit,
+  cost case, direction long), written to its own frozen-spec file and hashed
   **before** any TEST bar is loaded, and only after the owner approves it in writing. The ledger
   records the run and refuses a second one.
 - The specification is chosen **before the owner sees any TEST result**, from TRAIN results only.
   Proposal rule (default, owner may change it before stage 3): among the exploratory leads that
-  are not cost-fragile, the one with the most clusters; ties go to exit A, then to the
-  configuration without the 4h requirement. With no eligible lead there is no TEST run. The owner
+  are not cost-fragile, the one with the most clusters; ties go to exit A. With no eligible lead there is no TEST run. The owner
   may decline TEST in any case.
 - Disclosed with any TEST result: TEST was used once before (Lab 2, Setup A); the owner's April
-  and May 2026 trades inside TEST inspired Setups B and C; a 4h-aligned specification was formed
-  on TRAIN. Nothing is retuned after a TEST run.
+  and May 2026 trades inside TEST inspired Setups B and C. Nothing is retuned after a TEST run.
 
 ## 9. Checks that must pass before any result counts
 1. **Rules hashes**: v1.2 (`results/rules_lab3.sha256`) and Lab 3b (`results/rules_lab3b.sha256`)
@@ -198,7 +195,17 @@ low rate is a finding about the rules, not a reason to loosen them.
    pull request.
 
 ## 13. Approval
-- [ ] Owner settles Q1 to Q12 of `docs/rules_lab3b.md` (defaults apply unless changed).
-- [ ] Owner confirms the 12 primary tests, long only, running total 480 (section 3).
-- [ ] Owner confirms the TEST proposal rule and disclosures (section 8).
-- [ ] Owner approves stage 2 on TRAIN only.
+- [x] Owner settled Q1 to Q12 of `docs/rules_lab3b.md` (2026-12-07): defaults accepted except Q5
+  and Q6 (4h a tag only, no 4h matching), rules v1.1.
+- [x] Owner set the primary tests to 6, long only, Holm over 6, running total 474 (revision 2,
+  section 3).
+- [x] Owner approved stage 2 on TRAIN only (2026-12-07). Stop before any performance number.
+- [ ] TEST proposal rule and disclosures (section 8): to confirm before any TEST decision.
+
+## 14. Revision 2 (owner, 2026-12-07)
+Set before any Lab 3b code was run, any 5m bar was built or any data was loaded for Lab 3b.
+1. The 4h-aligned test variants are removed. Primary tests: long only, B, C and B+C, exits A and
+   B5: **6 tests**, Holm over 6, running total **474**.
+2. The 4h trend stays a tag on every trade and is reported as a descriptive split only (rules
+   v1.1, Q5). Random entries are matched on the 1h trend only, as in Lab 3 (Q6).
+3. Everything else in revision 1 is unchanged. Rules re-hashed in `results/rules_lab3b.sha256`.

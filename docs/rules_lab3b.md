@@ -1,7 +1,8 @@
 # Lab 3b rules: 5-minute entry and exit on top of Setups B and C (rules v1.2)
 
-Status: **draft v1.0** (2026-12-07), written before any Lab 3b code was run and before any 5m
-bar was built. Items marked **[Q#]** are gaps in the owner's description; each has a proposed
+Status: **v1.1** (2026-12-07). v1.0 was the draft. v1.1 (owner, before any Lab 3b code was run
+and before any 5m bar was built): the 4h-aligned test variants are removed; the 4h trend is a tag
+on every trade and a descriptive split only (section 4, Q5, Q6). Items marked **[Q#]** are gaps in the owner's description; each has a proposed
 default, chosen before any data was seen. The owner confirms or changes them before approval;
 they never change after results. Every number below goes into `config/lab3b.yaml` (block
 `trigger5m`, hashed with this file in `results/rules_lab3b.sha256`); the code holds no magic
@@ -9,7 +10,8 @@ numbers.
 
 Source of the idea: the owner's own practice (LAB3B_PROMPT.md): the structure (trend line,
 levels, trend) is read on the 15m and 1h charts, and the 5m chart is used to enter earlier and to
-exit if needed. The 4h-alignment question comes from Lab 3's TRAIN results (see plan section 2).
+exit if needed. The 4h-alignment pattern comes from Lab 3's TRAIN results (see plan section 2); in Lab 3b it is
+reported descriptively only.
 
 ---
 
@@ -74,13 +76,12 @@ and **which level** (R or L) the trigger must clear.
 9. **Pooled B+C [Q10]**: a B and a C trade on the same symbol and direction with the same entry
    5m bar are counted once, as B (Lab 3 Q12, on 5m entry bars).
 
-## 4. The 4h-aligned variant [Q5]
+## 4. The 4h trend: a tag only [Q5]
 - **4h aligned** = the 4h trend (Lab 2/3 definition: last two confirmed 4h swing highs and lows
   both rising; shorts mirrored) is in the trade's direction **at the 5m signal close**.
-- Default: the 4h-aligned configuration is the **subset of the unfiltered trades** whose 4h tag is
-  aligned (the same trades, same exits, same book). This tests exactly the pattern Lab 3 showed
-  (a tag split), and keeps the books identical. Alternative (owner choice): a filter in the state
-  machine, where a non-aligned 5m trigger is skipped and leaves the book free.
+- v1.1 (owner): the 4h trend is **not a filter and not a test variant**. It is recorded as a tag
+  on every trade and reported as a descriptive split (aligned or not) of the unfiltered trades.
+  It never removes a trade, never changes a book and never enters a counted test.
 
 ## 5. Exits
 Both share the structural stop and the time stop. Stops, targets and time stops are checked on
@@ -143,8 +144,8 @@ exit B trails 5m closes above the previous 5m bar's high. Shorts are run and rep
 | Q2 | 5m and 15m close at the same time | v1.2's 15m checks first (cancels, new setups, replacements), then the 5m trigger |
 | Q3 | Which atr15 for the stop offset? | The last completed 15m bar at the 5m signal close. Alternative: atr5 at the signal (would change the stop, so not proposed) |
 | Q4 | Setup C's pullback low P with a 5m signal | Lowest low from H_prev through the 5m signal bar, including the 5m bars of the unfinished 15m bar |
-| Q5 | 4h-aligned: subset or filter? | Subset of the unfiltered trades (exactly the Lab 3 tag split). Alternative: filter at the trigger (non-aligned triggers skipped, book stays free) |
-| Q6 | Random benchmark for the 4h-aligned configurations | Random entries also need the 4h trend in the trade's direction, besides the 1h trend (otherwise the excess mixes the 4h regime with the setup) |
+| Q5 | 4h alignment: subset, filter or tag? | **Owner (v1.1): tag only.** Recorded on every trade, reported as a descriptive split, no test variant, no filter |
+| Q6 | Random benchmark and the 4h trend | **Owner (v1.1): no 4h matching.** Random entries are matched on the 1h trend only, as in Lab 3. The descriptive 4h split shows each trade's excess against its own 1h-matched draws |
 | Q7 | Time stop anchor with a 5m entry | The 5m bar at the entry's time of day on the second trading day after entry (or the session's last close if shorter) |
 | Q8 | Exit B (5m runner) details | Starts with the 5m bar that touched T (included); exit at the next 5m open after the first 5m close below the previous 5m low; stop and time stop stay |
 | Q9 | Should a 15m close above R + 0.15 x atr15 also trigger if no 5m bar did? | No. 5m trigger only. Every 15m close is also a 5m close, and atr5 is normally well below atr15, so a 15m trigger without a 5m trigger should be very rare; the count of such cases is reported at stage 2 |
@@ -156,3 +157,4 @@ exit B trails 5m closes above the previous 5m bar's high. Shorts are run and rep
 | Version | Date | Change | Performance numbers seen? |
 | --- | --- | --- | --- |
 | v1.0 | 2026-12-07 | First draft with Q1 to Q12 | No Lab 3b code run, no 5m bar built. Lab 3 (15m) TRAIN results had been seen; they are the source of the 4h hypothesis (plan section 2) |
+| v1.1 | 2026-12-07 | Owner: 4h-aligned test variants removed; 4h trend a tag and descriptive split only (Q5, Q6). Other defaults (Q1-Q4, Q7-Q12) accepted | No. No Lab 3b code run, no 5m bar built |

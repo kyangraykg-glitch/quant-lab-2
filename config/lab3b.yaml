@@ -1,5 +1,5 @@
 # Lab 3b configuration. Every tunable value lives here (LESSONS.md rule 4).
-# Rules: docs/rules_lab3b.md (draft v1.0). Plan: results/lab3b_plan.md.
+# Rules: docs/rules_lab3b.md (v1.1). Plan: results/lab3b_plan.md.
 # Setups B and C: rules v1.2 frozen in config/lab3.yaml (block `setups`, hash in
 # results/rules_lab3.sha256). Data, sessions, bars, periods, TEST lock: config/lab2.yaml.
 
@@ -20,16 +20,15 @@ trigger5m:                           # hashed in results/rules_lab3b.sha256
   runner_tf_min: 5                          # exit B: 5m close below the previous 5m low (Q8)
   runner_from_touch_bar: true               # Q8
   pooled_dedupe_same_entry_bar: "B"         # Q10
-  h4_aligned_mode: "subset"                 # Q5: "subset" or "filter"
-  h4_random_match: true                     # Q6
+  h4_role: "tag"                            # Q5 (owner, v1.1): tag and descriptive split only
+  h4_random_match: false                    # Q6 (owner, v1.1): random matched on the 1h trend only
 
 exits: ["A", "B5"]
 
 primary:
   direction: "long"                  # shorts descriptive only
   setups: ["B", "C", "BC"]
-  h4_variants: ["any", "aligned"]
-  family_size: 12
+  family_size: 6
   tests_before: 468
 
 tags:
