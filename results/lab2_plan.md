@@ -1,6 +1,6 @@
 # Lab 2 pre-registered test plan
 
-Revision 1, DRAFT for owner approval. Written before any data was downloaded or any code was
+Revision 2, APPROVED by the owner on 2026-12-07. Written before any data was downloaded or any code was
 run. Once approved, results never change these criteria. The mechanical rules are in
 `docs/rules.md`; the open questions there (Q1 to Q10) are settled before approval.
 
@@ -120,7 +120,8 @@ filter (test 7-8 versus 15-16, side by side). Low-sample warning under 100 trade
 
 ## 11. Descriptive only (not tests, choose nothing)
 Depth-bucket tags, weekday, time of day, MFE/MAE, per-symbol and per-year splits,
-distance-to-target buckets. No filter or variant is chosen from these. Any idea they suggest
+distance-to-target buckets, and the count of Q3 skips (no swing high above price) per symbol,
+direction and entry variant. No filter or variant is chosen from these. Any idea they suggest
 is logged for a future, separately counted plan.
 
 ## 12. Outputs
@@ -147,5 +148,8 @@ The journal module can be built at any stage; it touches no market data.
 ## 14. Approval
 - [x] Owner accepted defaults for Q1, Q2, Q4, Q8, the 16-test family, the detector-chart stop
   point and the random-walk check (2026-12-07).
-- [ ] Owner answers Q3, Q5, Q6, Q7, Q9, Q10 in `docs/rules.md`.
-- [ ] Owner approves this plan. Until then nothing is downloaded, built or run.
+- [x] Owner accepted Q3, Q5, Q6, Q7, Q9, Q10 as proposed, and asked for a descriptive count
+  of Q3 skips per symbol and direction (2026-12-07).
+- [x] Owner approved this plan (2026-12-07). Approved to run: stage 1 (TRAIN data and bars),
+  the causality test, the random-walk check, and the 12 detector charts. Stop there, before any
+  performance number.

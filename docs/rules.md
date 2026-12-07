@@ -1,6 +1,6 @@
 # Lab 2 rules: multi-timeframe pullback-to-support strategy
 
-Status: DRAFT for owner review. Nothing here has been run. Every number below goes into
+Status: APPROVED by the owner on 2026-12-07 (all of Q1 to Q10 at the proposed defaults). Every number below goes into
 `config/lab2.yaml` when code is built; the code holds no magic numbers.
 Items marked **[Q#]** are ambiguities in the trader's description. Each has a proposed
 default; the owner confirms or changes it before the plan is approved. Defaults were chosen
@@ -92,6 +92,11 @@ All levels are evaluated at the close of each 15m bar t, from confirmed 1h pivot
   close of bar t. If the most recent confirmed swing high is below the close, look back
   through earlier confirmed swing highs, most recent first, and take the first one above the
   close. If there is none, there is no target and no long setup **[Q3]**.
+  Descriptive count (owner request): a **Q3 skip** is logged when, in IDLE with the trend
+  filter passing and HL known, there is no target, but a would-be support s exists (the highest
+  broken confirmed 1h swing high with HL < s < previous close) and the bar arms it (previous
+  close above s, low below s). Counts are reported per symbol, direction and entry variant.
+  They are information only and change nothing.
 - **Support S** = the highest price among confirmed 1h swing highs s such that:
   1. s is strictly between HL and T (HL < s < T);
   2. the pivot of s is earlier than the pivot of T;
@@ -125,7 +130,9 @@ At the close of each 15m bar t:
    - `trend_long(t)` is false.
    - S or T, recomputed at t, differs from the armed value (the structure changed). The
      machine returns to IDLE and may re-arm on the same bar under the new values.
-   - Expiry: no trigger within 52 15m bars (2 full sessions) of arming **[Q8]**.
+   - Expiry: no trigger within 52 15m bars (2 full sessions) of arming **[Q8]**. The arming
+     bar counts as bar 1, so a trigger can fire on the arming bar or any of the next 51 bars;
+     the setup is cancelled at the close of the 53rd bar if it has not triggered.
    A new confirmed 1h swing low that leaves S and T unchanged just updates HL; it does not
    cancel.
 3. **Trigger.** In ARMED (including the arming bar itself), if close[t] >= S + 0.15 x atr15[t],
@@ -135,6 +142,10 @@ At the close of each 15m bar t:
 5. **Skip** the trade (logged, not counted) if the entry open is at or below the stop, or at or
    above T.
 6. **Stop** = S - 1.0 x atr15[t]. **1R** = entry price - stop (dollars per share).
+
+Order of checks on one bar: cancel checks on an existing ARMED setup, then the arm check (which
+can re-arm after a cancel), then the cancel checks on a newly armed setup (HL break on the
+arming bar itself), then the trigger check.
 
 After any exit the machine returns to IDLE. It can re-arm on the same S only after a 15m close
 above S followed by a new low below S.
@@ -222,11 +233,11 @@ atr15, stop 1.0 x atr15, ATR length 14 and the 2-day time stop are fixed, not tu
 | --- | --- | --- | --- |
 | Q1 | Price adjustment | `all` (splits and dividends) because holds cross ex-dates | Accepted by owner 2026-12-07 |
 | Q2 | Same swing N on 1h and 4h? | Yes, same N. (N = 3 on 4h means a 4h pivot confirms 1.5 sessions late.) | Accepted by owner 2026-12-07 |
-| Q3 | No swing high above price (new highs) | No target, so no trade | Open |
+| Q3 | No swing high above price (new highs) | No target, so no trade | Accepted by owner 2026-12-07 |
 | Q4 | Consolidation areas as support | Not used; swing highs only | Accepted by owner 2026-12-07 |
-| Q5 | Support zone width | A single price, S | Open |
-| Q6 | Overlapping signals | One open trade per symbol and direction; others ignored | Open |
-| Q7 | "Slight undercut of the prior swing low" | Same as the cancel-on-close variant; no separate allowance | Open |
+| Q5 | Support zone width | A single price, S | Accepted by owner 2026-12-07 |
+| Q6 | Overlapping signals | One open trade per symbol and direction; others ignored | Accepted by owner 2026-12-07 |
+| Q7 | "Slight undercut of the prior swing low" | Same as the cancel-on-close variant; no separate allowance | Accepted by owner 2026-12-07 |
 | Q8 | How long a setup may wait for its trigger | 2 sessions (52 15m bars) | Accepted by owner 2026-12-07 |
-| Q9 | May the bar that dips below S also be the trigger? | Yes, if it closes at least the buffer above S | Open |
-| Q10 | Exact time stop | Same time of day, 2 trading days after entry | Open |
+| Q9 | May the bar that dips below S also be the trigger? | Yes, if it closes at least the buffer above S | Accepted by owner 2026-12-07 |
+| Q10 | Exact time stop | Same time of day, 2 trading days after entry | Accepted by owner 2026-12-07 |
