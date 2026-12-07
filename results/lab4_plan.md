@@ -235,6 +235,10 @@ change them.
   random-walk detector check PASS; 50 unit tests pass. Smallest primary configuration: B long 15m,
   114 trades (floor). No exit simulated, no performance number. **Stop for owner review of the
   counts and the 24 charts.**
+- [x] Owner approved the 24 charts and stage 3 on TRAIN only (2026-12-07), with conditions: all six
+  primary tests reported with their labels whatever they show; the 2-cent run with the
+  cost-fragile flag; no rule or test changed after results (anything else is a new, separate plan);
+  the 2025-2026 holdout not touched; stop at the results, no pull request yet.
 - [ ] TEST proposal rule and disclosures (section 8): to confirm before any TEST decision.
 
 ## 14. Revision 2 (owner, 2026-12-07)
