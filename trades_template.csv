@@ -1,0 +1,1 @@
+date,symbol,direction,entry,stop,target,planned_exit,actual_exit,reason,rule_followed,exit_rule_followed,confidence_1to5,chk_1h_uptrend,chk_4h_uptrend,chk_key_level,chk_dip_above_hl,chk_reclaim_close,chk_1r_room,chk_stop_before_entry,chk_exit_plan_written
