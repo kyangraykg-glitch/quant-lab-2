@@ -1,7 +1,8 @@
 # Lab 2 frozen spec for the single TEST run (rules.md section 9, plan sections 16.5, 16.6, 18).
 # Approved by the owner in writing on 2026-12-07: "one TEST run on the frozen spec: E4 long with
 # exit A, rules v1.2 as hashed in results/rules_v1_2.sha256". Written and hashed BEFORE any TEST
-# bar was downloaded. Nothing here changes after the run.
+# bar was downloaded. Nothing here changes after the run. (Revised once, YAML syntax only,
+# after the TEST download and before any TEST detector or outcome was computed.)
 
 spec:
   name: "E4 long, exit A"
@@ -33,9 +34,10 @@ procedure:
   causality_check: "before the run: E4 long detector, 25 cuts per symbol inside TEST (seed causality.seed + symbol index), full run vs truncated run must match; no outcomes computed"
 
 label_on_test:             # plan 16.5 rules, applied to TEST, in order
-  - "inconclusive on sample size: fewer than 30 trades"
-  - "no edge found on TEST: mean net R <= 0 or mean excess over matched random <= 0"
-  - "lead supported on TEST (exploratory, not proof): mean net R > 0 and mean excess > 0"
+  rules:
+    - "inconclusive on sample size: fewer than 30 trades"
+    - "no edge found on TEST: mean net R <= 0 or mean excess over matched random <= 0"
+    - "lead supported on TEST (exploratory, not proof): mean net R > 0 and mean excess > 0"
   excess_interval_min_trades: 20
 
 secondary:
