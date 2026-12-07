@@ -239,6 +239,11 @@ change them.
   primary tests reported with their labels whatever they show; the 2-cent run with the
   cost-fragile flag; no rule or test changed after results (anything else is a new, separate plan);
   the 2025-2026 holdout not touched; stop at the results, no pull request yet.
+- [x] Stage 3 run once on TRAIN 2016-01-04 to 2024-12-31 (2026-12-07). Random-walk excess check PASS
+  (12 of 12) before the real run. Findings in `docs/lab4_findings.md`: no edge demonstrated (Holm
+  1.00 on all six); C long 15m and C long 5m exploratory leads, not cost-fragile; B long and B+C
+  long no edge found. No rule, test or symbol changed after the results. Holdout not requested.
+  **Stop at the results; no pull request yet.**
 - [ ] TEST proposal rule and disclosures (section 8): to confirm before any TEST decision.
 
 ## 14. Revision 2 (owner, 2026-12-07)
