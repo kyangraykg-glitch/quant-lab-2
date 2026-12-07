@@ -1,7 +1,10 @@
 # Lab 3 rules: trend-line bounce (Setup B) and break of the last lower high (Setup C)
 
-Status: rules **v1.1, approved by the owner** (2026-12-07). Q1 to Q12 settled (section 9): all
-defaults accepted except Q4, changed by the owner before any Lab 3 data was loaded or code run. Every number below goes into `config/lab3.yaml`; the code holds no
+Status: rules **v1.2, set by the owner** (2026-12-07). Q1 to Q12 settled (section 9): all
+defaults accepted except Q4, changed by the owner before any Lab 3 data was loaded or code run.
+v1.2 (owner, after the stage 2 counts and charts, before any performance number): the trend
+filter uses the 1h only (the 4h is a tag), and Setup C needs its pullback low confirmed at least
+one 15m bar before the trigger bar (section 10). Every number below goes into `config/lab3.yaml`; the code holds no
 magic numbers. Items marked **[Q#]** are gaps in the owner's description. Each has a proposed
 default, chosen before any data was seen. The owner confirms or changes them before approval;
 they never change after results.
@@ -35,7 +38,8 @@ as written there. In short:
 - TEST lock and ledger unchanged (`lab2/safety.py`, `results/test_ledger.json`).
 
 ## 2. Common definitions for Setups B and C (longs; shorts in section 5)
-- `trend_long(t)` = 1h uptrend AND 4h uptrend, as known at the close of 15m bar t (Lab 2).
+- `trend_long(t)` = 1h uptrend, as known at the close of 15m bar t (Lab 2's 1h definition).
+  **v1.2: the 4h trend is not a filter**; it is recorded as a tag (section 7).
 - **1h HL** = the price of the most recent confirmed 1h swing low (N = 3), known at t.
 - **15m pivots**: confirmed 15m swing highs and lows with N = 3 (confirmed 3 bars after the
   pivot bar, i.e. 45 minutes later within a session).
@@ -103,7 +107,10 @@ as written there. In short:
    high is again lower than its predecessor, it becomes the new L and the setup restarts (it
    again needs a confirmed pullback low after it); if it is higher, there is no lower high and
    no setup **[Q10]**.
-5. **Trigger**: close[t] > L + 0.15 x atr15[t]. A long signal fires at the close of bar t.
+5. **Trigger**: close[t] > L + 0.15 x atr15[t] on a bar **after** the bar that confirmed the
+   pullback low (v1.2: the pullback low must be confirmed at least one 15m bar before the
+   trigger bar, so the confirming bar itself cannot trigger). A long signal fires at the close
+   of bar t.
 6. **Entry**: the next 15m open plus the per-side cost.
 7. **Stop** = P - 0.25 x atr15 at the signal bar. 1R = entry open - stop.
 8. **Target**: T (section 2), skip rules as in section 2.
@@ -114,7 +121,7 @@ as written there. In short:
 ## 5. Shorts (exact mirror)
 Shorts run the long rules on mirrored prices (every price negated, high <-> low), as Lab 2's
 detector and exit engine do, so the short rules equal the long rules by construction:
-- Trend: 1h and 4h both in downtrend. 1h LH replaces 1h HL in the cancel rules.
+- Trend: 1h in downtrend (v1.2; the 4h is a tag). 1h LH replaces 1h HL in the cancel rules.
 - Setup B: a line through the last two confirmed 15m swing highs, the newer one lower, at least
   8 bars apart (negative slope); dropped on a close more than 0.25 x atr15 above it; touch = high
   within 0.25 x atr15 of the line and close below it; R = most recent confirmed 15m swing low
@@ -133,6 +140,7 @@ Both use Lab 2's engine (`lab2/exits.py`) and share the stop and time stop:
 Lab 2 exits C (half and runner) and D (breakeven) are dropped: Lab 2 showed no difference.
 
 ## 7. Tags (descriptive only, never filters)
+- **4h trend** (v1.2): whether the 4h trend was in the trade's direction at the signal close.
 - `setup` (B or C), symbol, direction, year, weekday.
 - **Entry position**: 100 x (entry open - stop) / (T - stop), percent of the stop-to-target
   distance already covered at the entry open (shorts mirrored). Buckets 0-25, 25-50, 50-75,
@@ -184,3 +192,4 @@ Lab 2 exits C (half and runner) and D (breakeven) are dropped: Lab 2 showed no d
 | --- | --- | --- | --- |
 | v1.0 | 2026-12-07 | First draft with Q1 to Q12 | No. No Lab 3 data loaded, no code run |
 | v1.1 | 2026-12-07 | Owner settled Q1 to Q12: defaults accepted except Q4 (C now cancels on a 15m close below the 1h HL, as B) | No. No Lab 3 data loaded, no code run |
+| v1.2 | 2026-12-07 | Owner: trend filter on the 1h only, 4h as a tag; Setup C's pullback low must be confirmed at least one 15m bar before the trigger bar | No. Stage 2 counts and charts seen; no exit simulated on real data. A random-walk (synthetic) excess check had been run under v1.1 and was discarded |

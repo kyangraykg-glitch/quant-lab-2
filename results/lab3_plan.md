@@ -1,13 +1,15 @@
 # Lab 3 pre-registered test plan
 
-Revision 2, 2026-12-07. Approved by the owner (section 11). Revision 1 was the draft. Written before any Lab 3 data was loaded or
+Revision 3, 2026-12-07. Revision 3 records the owner's rules v1.2 (section 12), set after the
+stage 2 counts and charts and before any performance number. Revision 2 was approved by the owner
+(section 11). Revision 1 was the draft. Written before any Lab 3 data was loaded or
 any Lab 3 code was run. Once approved, results never change these criteria. The mechanical
 rules are in `docs/rules_lab3.md` (v1.1, hashed in `results/rules_lab3.sha256`); its open
 questions Q1 to Q12 were settled by the owner before approval.
 
 ## 1. Question
 Do the owner's Setup B (trend-line bounce) and Setup C (break of the last lower high), with the
-Lab 2 1h and 4h trend filter, on SPY, QQQ, IWM and DIA, long and short, earn more per trade than
+1h trend filter (rules v1.2; the 4h is a tag), on SPY, QQQ, IWM and DIA, long and short, earn more per trade than
 matched random entries with the same stops and exits, after costs, on TRAIN? "No edge found" and
 "inconclusive on sample size" are acceptable answers. No options, no paper trading, no live
 trading, no purchases or sign-ups.
@@ -59,8 +61,8 @@ rules and tests them on a larger sample. Setup A is not re-tested.
 ## 4. Primary statistic, benchmark and bootstrap (exactly as Lab 2, plan sections 4 and 17)
 - Per trade i: net R_i at 1 cent per side.
 - **Matched random benchmark**: 1,000 random signal bars per trade from the 15m bars with a next
-  bar, matched on symbol, direction, hour-of-session bucket, calendar year and trend state (1h
-  and 4h both in the trade's direction). Each random entry fills at the next 15m open, takes the
+  bar, matched on symbol, direction, hour-of-session bucket, calendar year and trend state (rules
+  v1.2: the 1h trend in the trade's direction, the same filter the trades use). Each random entry fills at the next 15m open, takes the
   same stop distance in atr15 units and the same target distance in R as trade i, the same exit
   (A or B), the same time stop, skip rules and costs. RM_i = mean net R of the 1,000 draws.
   Seed 45.
@@ -167,3 +169,18 @@ the descriptive splits; any idea they suggest is logged for a future, separately
   comparison with the owner's rate and 12 charts per setup in `docs/lab3_counts.md`. Causality
   PASS (400 of 400), random-walk detector check PASS. No exit simulated, no performance number.
   **Stop for owner review of the counts and the 24 charts.**
+
+## 12. Revision 3: rules v1.2 (owner, 2026-12-07)
+Set after the stage 2 counts and the 24 detector charts. **No performance number on real data had
+been computed**: stage 3 had been started once and was stopped by the owner before it wrote any
+result; no result file existed and none was read. A random-walk excess check (synthetic data, no
+edge by construction) had been run under v1.1; it is discarded and rerun under v1.2.
+1. **Trend filter on the 1h only.** `trend_long` = 1h uptrend (shorts: 1h downtrend). The 4h
+   trend at the signal is recorded as a tag and reported descriptively.
+2. **Setup C**: the pullback low must be confirmed at least one 15m bar before the trigger bar
+   (the confirming bar cannot trigger).
+Consequences: the matched random benchmark matches on the 1h trend state (the filter the trades
+use). Rules re-hashed in `results/rules_lab3.sha256`; causality check and stage 2 counts rerun.
+Owner's go condition for stage 3: no setup under 10 trades and no errors. After any stage 3
+result, no detector change. The 12 tests, labels, Holm and the running total (468) are
+unchanged. TEST stays locked.

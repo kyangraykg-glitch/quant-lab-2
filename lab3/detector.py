@@ -37,6 +37,8 @@ class Params:
     replace_on_new_touch: bool
     consolidation_bars_1h: int
     consolidation_atr_mult: float
+    trend_timeframes: tuple = ("1h",)      # v1.2: 1h only; the 4h is a tag
+    c_min_bars_after_confirm: int = 1      # v1.2: C cannot trigger on the confirming bar
 
     @classmethod
     def from_cfg(cls, cfg, setup: str) -> "Params":
@@ -45,7 +47,8 @@ class Params:
                    cfg[s + "line_min_gap_bars"], cfg[s + "touch_atr"], cfg[s + "buffer_atr"],
                    cfg[s + "stop_offset_atr"], cfg[s + "min_target_r"], cfg[s + "expiry_bars"],
                    cfg["atr.length"], bool(cfg[s + "replace_on_new_touch"]),
-                   cfg["lab3.tags.consolidation_bars_1h"], cfg["lab3.tags.consolidation_atr_mult"])
+                   cfg["lab3.tags.consolidation_bars_1h"], cfg["lab3.tags.consolidation_atr_mult"],
+                   tuple(cfg[s + "trend_timeframes"]), int(cfg[s + "c_min_bars_after_pullback_confirm"]))
 
 
 def _line_value(line, t):
@@ -88,7 +91,7 @@ def run(b15: pd.DataFrame, b1h: pd.DataFrame, b4h: pd.DataFrame, p: Params, dire
     signals, setups = [], []
     notes = {"touch_no_resistance_above": 0, "touch_ignored_while_pending_other_line": 0,
              "touch_ignored_no_trend_or_hl": 0, "c_pullback_ignored_no_trend_or_hl": 0,
-             "c_pullback_ignored_reentry_rule": 0, "trigger_on_pending_bar": 0}
+             "c_pullback_ignored_reentry_rule": 0, "c_trigger_blocked_on_confirm_bar": 0}
     state, pend = IDLE, None
     busy_until = -1
     cur_line, cur_dead = None, False
@@ -98,7 +101,8 @@ def run(b15: pd.DataFrame, b1h: pd.DataFrame, b4h: pd.DataFrame, p: Params, dire
         e, c, A = end[t], cl[t], a15[t]
         t1, t4 = trend_up(h1, l1, e), trend_up(h4, l4, e)
         st_t1[t], st_t4[t] = t1, t4
-        trend_ok = (t1 and t4) if p.trend_filter else True
+        tf_ok = {"1h": t1, "4h": t4}
+        trend_ok = all(tf_ok[k] for k in p.trend_timeframes) if p.trend_filter else True
         kl1 = l1.known(e)
         HL = l1.price[kl1 - 1] if kl1 else NONE
         st_HL[t] = HL
@@ -198,10 +202,11 @@ def run(b15: pd.DataFrame, b1h: pd.DataFrame, b4h: pd.DataFrame, p: Params, dire
                     notes["c_pullback_ignored_no_trend_or_hl"] += 1
 
         # 3. trigger
+        if state == PENDING and np.isfinite(A) and c > pend["level"] + buf * A and p.setup == "C" \
+                and t - pend["bar"] < p.c_min_bars_after_confirm:
+            notes["c_trigger_blocked_on_confirm_bar"] += 1
         if state == PENDING and np.isfinite(A) and c > pend["level"] + buf * A and \
-                (p.setup == "C" or t > pend["touch_bar"]):
-            if p.setup == "C" and t == pend["bar"]:
-                notes["trigger_on_pending_bar"] += 1
+                (t > pend["touch_bar"] if p.setup == "B" else t - pend["bar"] >= p.c_min_bars_after_confirm):
             sig = _signal(t, pend, A, p, real15, b15, o, lo, cl, first, h1, end1h, hi1h, lo1h, a1h, sign,
                           direction, symbol, t1, t4, HL, e, a15)
             signals.append(sig)

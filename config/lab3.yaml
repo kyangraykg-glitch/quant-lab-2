@@ -6,7 +6,8 @@ base_config: config/lab2.yaml
 
 setups:                              # hashed in results/rules_lab3.sha256
   swing_n: 3                         # 15m, 1h and 4h pivots
-  trend_filter: true                 # 1h AND 4h trend (Lab 2 definition)
+  trend_filter: true                 # v1.2: 1h trend only
+  trend_timeframes: ["1h"]          # v1.2 (owner): the 4h is a tag, not a filter
   hl_cancel:                         # Q4 (owner, v1.1): one rule for both setups
     B: "close"
     C: "close"
@@ -20,6 +21,7 @@ setups:                              # hashed in results/rules_lab3.sha256
   target_rule: "lab2_T"              # Q2: most recent confirmed 1h swing high above the signal close
   replace_on_new_touch: true         # Q7
   c_needs_confirmed_pullback_low: true   # Q9
+  c_min_bars_after_pullback_confirm: 1   # v1.2 (owner): the confirming bar cannot trigger
   pooled_dedupe_same_entry_bar: "B"  # Q12
 
 exits: ["A", "B"]

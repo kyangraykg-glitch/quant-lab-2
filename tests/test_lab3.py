@@ -63,7 +63,9 @@ def test_signals_fill_next_open_and_levels_hold():
                     assert sg * (x["trigger_level"] - x["stop"]) > 0
                     assert sg * (x["stop_extreme"] - x["stop"]) > 0
                     if tf:
-                        assert x["trend_1h"] and x["trend_4h"]
+                        assert x["trend_1h"]                        # v1.2: 1h only; 4h is a tag
+                    if s == "C":
+                        assert x["signal_time"] > x["pending_time"]  # v1.2: not on the confirming bar
                     if s == "B":
                         assert x["touch_bar"] > x["line_i2"] + p.swing_n     # Q5: after L2 is confirmed
                         assert x["line_i2"] - x["line_i1"] >= p.line_min_gap_bars
@@ -177,3 +179,18 @@ def test_setup_b_dropped_line_never_returns():
     assert np.isfinite(line[18]) and np.isnan(line[19]) and np.isnan(line[20]) and np.isnan(line[21])
     b2, _ = _b_case(False)
     assert len(detector.run(b2, b2, b2, p, "long", "HAND")["signals"]) == 1   # control: alive line fires
+
+
+def test_v12_trend_1h_only_and_4h_is_a_tag():
+    c = l3config.load()
+    assert list(c["lab3.setups.trend_timeframes"]) == ["1h"]
+    assert c["lab3.setups.c_min_bars_after_pullback_confirm"] == 1
+    m, sess = _data(4)
+    b = build_all(m, sess, c)
+    seen_4h_false = False
+    for s in "BC":
+        for d in ("long", "short"):
+            for x in detector.run(b["15m"], b["1h"], b["4h"], _p(s), d, "SYN")["signals"]:
+                assert x["trend_1h"]
+                seen_4h_false |= not x["trend_4h"]
+    assert seen_4h_false        # signals occur against the 4h trend, so the 4h is not filtering
