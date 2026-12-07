@@ -1,0 +1,231 @@
+"""Setup detector: the long state machine of docs/rules.md sections 4 and 5.
+
+Shorts are run as the exact mirror: every price is negated (high <-> -low), the long rules
+run on the mirrored bars, and prices are negated back. That makes the short rules the long
+rules by construction (section 6), including the pivot tie rule.
+
+Everything is evaluated at the close of a 15m bar using only bars whose `end` is at or
+before that close. The detector stops at the signal and the next-open entry price; exits,
+costs and benchmarks are stage 4 and are not computed here.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import numpy as np
+import pandas as pd
+
+from .config import ns
+from .indicators import atr
+from .pivots import Pivots, break_times, find_pivots, trend_up
+
+IDLE, ARMED, IN_TRADE = 0, 1, 2
+NONE = np.nan
+DEPTH_LABELS = ["<38", "38-50", "50-62", "62-79", "79-100", ">100"]
+
+
+@dataclass
+class Params:
+    swing_n: int
+    cancel: str            # "wick" or "close"
+    trend_filter: bool
+    buffer_atr: float
+    stop_atr: float
+    expiry_bars: int
+    atr_length: int
+    depth_edges: list = field(default_factory=list)
+    lock_levels_at_arm: bool = False   # approved rule: False (S and T recomputed every bar)
+
+    @classmethod
+    def from_cfg(cls, cfg, variant: str) -> "Params":
+        v = cfg[f"detector.entry_variants.{variant}"]
+        return cls(v["swing_n"], v["cancel"], bool(v["trend_filter"]), cfg["detector.buffer_atr"],
+                   cfg["detector.stop_atr"], cfg["detector.expiry_bars"], cfg["atr.length"],
+                   list(cfg["depth_buckets"]), bool(cfg["detector.lock_levels_at_arm"]))
+
+
+def mirror(bars: pd.DataFrame) -> pd.DataFrame:
+    out = bars.copy()
+    out["open"], out["close"] = -bars["open"], -bars["close"]
+    out["high"], out["low"] = -bars["low"], -bars["high"]
+    return out
+
+
+def depth_bucket(d: float, edges: list) -> str:
+    if not np.isfinite(d):
+        return "none"
+    return DEPTH_LABELS[int(np.searchsorted(np.asarray(edges), d, side="right"))]
+
+
+def _hour_bucket(ts: pd.Timestamp, sess_open: pd.Timestamp) -> str:
+    k = int((ts - sess_open) // pd.Timedelta(hours=1))
+    return (sess_open + pd.Timedelta(hours=k)).strftime("%H:%M")
+
+
+def run(b15: pd.DataFrame, b1h: pd.DataFrame, b4h: pd.DataFrame, p: Params, direction: str,
+        symbol: str = "", exit_ns_fn=None) -> dict:
+    """Run the detector for one symbol and direction ('long' or 'short').
+
+    exit_ns_fn(signal_dict) -> exit time (ns) is the stage-4 hook for 'one trade at a time'
+    (Q6). With None, every signal returns the machine to IDLE (a raw signal list).
+    Returns dict with 'signals', 'arms', 'q3_skips' (lists of dicts) and 'state' (per-bar frame).
+    """
+    sign = 1.0 if direction == "long" else -1.0
+    if direction == "short":
+        b15, b1h, b4h = mirror(b15), mirror(b1h), mirror(b4h)
+
+    h1, l1 = find_pivots(b1h, p.swing_n)
+    h4, l4 = find_pivots(b4h, p.swing_n)
+    brk = break_times(h1, b1h)
+    h1_start = h1.start_ns
+
+    o = b15["open"].to_numpy(float)
+    hi = b15["high"].to_numpy(float)
+    lo = b15["low"].to_numpy(float)
+    cl = b15["close"].to_numpy(float)
+    end = ns(b15["end"])
+    start = ns(b15.index)
+    a15 = atr(b15, p.atr_length)
+    n = len(cl)
+
+    st_trend1 = np.zeros(n, bool); st_trend4 = np.zeros(n, bool)
+    st_HL = np.full(n, NONE); st_S = np.full(n, NONE); st_T = np.full(n, NONE)
+    st_state = np.zeros(n, np.int8)
+
+    signals, arms, q3 = [], [], []
+    state = IDLE
+    arm = None
+    busy_until = -1
+
+    for t in range(n):
+        e = end[t]
+        c = cl[t]
+        t1 = trend_up(h1, l1, e)
+        t4 = trend_up(h4, l4, e)
+        st_trend1[t], st_trend4[t] = t1, t4
+        trend_ok = (t1 and t4) if p.trend_filter else True
+        kh, kl = h1.known(e), l1.known(e)
+        HL = l1.price[kl - 1] if kl else NONE
+        T = S = NONE
+        jT = -1
+        if kh:
+            above = np.flatnonzero(h1.price[:kh] > c)
+            if len(above):
+                jT = int(above[-1])
+                T = h1.price[jT]
+                if kl:
+                    pr = h1.price[:kh]
+                    m = (pr > HL) & (pr < T) & (h1.idx[:kh] < h1.idx[jT]) & (brk[:kh] <= e)
+                    if m.any():
+                        S = pr[m].max()
+        st_HL[t], st_S[t], st_T[t] = HL, S, T
+        pc = cl[t - 1] if t else NONE
+
+        if state == IN_TRADE:
+            if e >= busy_until:
+                state = IDLE
+            else:
+                st_state[t] = state
+                continue
+
+        def hl_broken(HLv):
+            return (lo[t] < HLv) if p.cancel == "wick" else (c < HLv)
+
+        # 1. cancel checks on an existing ARMED setup
+        if state == ARMED:
+            reason = None
+            if not np.isfinite(HL) or hl_broken(HL):
+                reason = "hl_break"
+            elif not trend_ok:
+                reason = "trend_lost"
+            elif not p.lock_levels_at_arm and not (S == arm["S"] and T == arm["T"]):
+                reason = "levels_changed"
+            elif t - arm["bar"] >= p.expiry_bars:
+                reason = "expired"
+            if reason:
+                arm["cancel_reason"], arm["cancel_time"] = reason, e
+                arm["S_at_cancel"], arm["T_at_cancel"] = S, T
+                state, arm = IDLE, None
+            else:
+                arm["HL"] = HL
+
+        # 2. arm check (may re-arm on the same bar after a cancel)
+        if state == IDLE and t > 0 and trend_ok and np.isfinite(HL):
+            if np.isfinite(S) and np.isfinite(T):
+                if pc > S and lo[t] < S:
+                    arm = {"bar": t, "arm_ns": e, "S": S, "T": T, "HL": HL, "jT": jT,
+                           "cancel_reason": None, "cancel_time": None}
+                    arms.append(arm)
+                    state = ARMED
+                    # 3. cancel checks on the arming bar itself (HL break only)
+                    if hl_broken(HL):
+                        arm["cancel_reason"], arm["cancel_time"] = "hl_break", e
+                        state, arm = IDLE, None
+            elif not np.isfinite(T):
+                # Q3 skip count: no swing high above price, but a would-be support is armed
+                pr = h1.price[:kh]
+                m = (pr > HL) & (pr < pc) & (brk[:kh] <= e) if kh else np.zeros(0, bool)
+                if m.any():
+                    s_alt = pr[m].max()
+                    if pc > s_alt and lo[t] < s_alt:
+                        q3.append({"symbol": symbol, "direction": direction, "time": pd.Timestamp(e, tz="UTC"),
+                                   "would_be_support": sign * s_alt})
+
+        # 4. trigger check
+        if state == ARMED and np.isfinite(a15[t]) and c >= arm["S"] + p.buffer_atr * a15[t]:
+            if t + 1 < n:
+                sig = _signal(t, arm, a15[t], p, b15, start, lo, o, h1, l1, h1_start, kl, sign,
+                              direction, symbol, t1, t4)
+                signals.append(sig)
+                arm["triggered"] = e
+                if exit_ns_fn is not None:
+                    busy_until = exit_ns_fn(sig)
+                    state = IN_TRADE
+                else:
+                    state = IDLE
+                arm = None
+        st_state[t] = state
+
+    frame = pd.DataFrame({"trend_1h": st_trend1, "trend_4h": st_trend4, "HL": sign * st_HL,
+                          "S": sign * st_S, "T": sign * st_T, "state": st_state},
+                         index=pd.DatetimeIndex(end, tz="UTC").tz_convert(b15["end"].dt.tz))
+    for a in arms:
+        for k in ("S", "T", "HL", "S_at_cancel", "T_at_cancel"):
+            if k in a:
+                a[k] = sign * a[k]
+    return {"signals": signals, "arms": arms, "q3_skips": q3, "state": frame,
+            "pivots_1h": (h1, l1), "pivots_4h": (h4, l4), "sign": sign}
+
+
+def _signal(t, arm, a, p, b15, start, lo, o, h1, l1, h1_start, kl, sign, direction, symbol, t1, t4):
+    S, T, jT = arm["S"], arm["T"], arm["jT"]
+    stop = S - p.stop_atr * a
+    # depth tag: leg low = last confirmed 1h swing low with pivot before T's pivot
+    prior = np.flatnonzero(l1.idx[:kl] < h1.idx[jT])
+    leg_low = l1.price[prior[-1]] if len(prior) else NONE
+    i0 = int(np.searchsorted(start, h1_start[jT], side="left"))
+    pb_low = lo[i0:t + 1].min()
+    depth = (T - pb_low) / (T - leg_low) if np.isfinite(leg_low) and T > leg_low else NONE
+    sig_end = b15["end"].iloc[t]
+    entry_ts = b15.index[t + 1]
+    sess_open = entry_ts.normalize() + pd.Timedelta(hours=9, minutes=30)
+    sig_open = sig_end.normalize() + pd.Timedelta(hours=9, minutes=30)
+    return {
+        "symbol": symbol, "direction": direction,
+        "arm_time": pd.Timestamp(arm["arm_ns"], tz="UTC").tz_convert(sig_end.tz),
+        "signal_time": sig_end, "signal_bar": t, "entry_time": entry_ts,
+        "entry_open": sign * o[t + 1],
+        "support": sign * S, "target": sign * T, "invalidation": sign * arm["HL"],
+        "atr15": a, "stop": sign * stop, "buffer": p.buffer_atr * a,
+        "risk_at_open": (o[t + 1] - stop),
+        "target_r_at_open": (T - o[t + 1]) / (o[t + 1] - stop) if o[t + 1] > stop else NONE,
+        "skip_reason": ("open_beyond_stop" if o[t + 1] <= stop else "open_beyond_target" if o[t + 1] >= T else ""),
+        "target_pivot_time": pd.Timestamp(h1_start[jT], tz="UTC").tz_convert(sig_end.tz),
+        "leg_low": sign * leg_low if np.isfinite(leg_low) else NONE,
+        "pullback_extreme": sign * pb_low,
+        "depth": depth, "depth_bucket": depth_bucket(depth, p.depth_edges),
+        "trend_1h": bool(t1), "trend_4h": bool(t4),
+        "weekday": sig_end.day_name(), "signal_slot": (sig_end - pd.Timedelta(minutes=15)).strftime("%H:%M"),
+        "hour_bucket": _hour_bucket(sig_end - pd.Timedelta(minutes=1), sig_open),
+        "year": sig_end.year,
+    }
