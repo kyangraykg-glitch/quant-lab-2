@@ -18,7 +18,9 @@ but only 5 of its 15m bars fall under half coverage.
 ## 2. Checks
 - Unit tests: 18 pass (new: a test that fails if `docs/rules.md` or the detector config
   changes from the frozen v1.2 hash).
-- Causality on real TRAIN data, all four symbols: CAUSALITY4
+- Causality on real TRAIN data, all four symbols: **PASS**, 1,000 checks (25 random cuts per
+  symbol at arbitrary minutes, 5 entry variants, 2 directions, 4 symbols), 0 failures. File:
+  `results/lab2_causality.json`.
 
 ## 3. Attrition per symbol and direction
 Same filters in the same order as before. "After one-trade (floor)" holds every trade to its
