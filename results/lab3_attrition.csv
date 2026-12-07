@@ -1,0 +1,17 @@
+setup,symbol,direction,setups_pending,end_hl_break,end_trend_lost,end_line_drop,end_new_swing_high,end_expired,end_replaced,end_signal,end_open_at_end,raw_signals,skip_no_next_bar,skip_no_target,skip_open_beyond_stop,skip_open_beyond_target,skip_target_under_min_r,tradable,one_trade_floor,note_touch_no_resistance_above,note_touch_ignored_while_pending_other_line,note_touch_ignored_no_trend_or_hl,note_c_pullback_ignored_no_trend_or_hl,note_c_pullback_ignored_reentry_rule,note_trigger_on_pending_bar
+B,SPY,long,102,5,3,46,0,0,33,15,0,15,0,4,1,0,5,5,4,190,5,515,0,0,0
+B,SPY,short,60,3,4,21,0,0,23,9,0,9,0,0,0,0,4,5,5,115,2,737,0,0,0
+B,QQQ,long,80,4,8,31,0,0,28,9,0,9,0,1,0,0,3,5,5,173,4,551,0,0,0
+B,QQQ,short,56,1,3,19,0,0,21,12,0,12,0,0,0,1,5,6,6,103,2,692,0,0,0
+B,IWM,long,73,0,4,27,0,0,27,15,0,15,0,5,0,0,3,7,5,170,1,544,0,0,0
+B,IWM,short,85,0,5,35,0,0,40,5,0,5,0,0,0,0,1,4,4,102,0,660,0,0,0
+B,DIA,long,111,3,3,37,0,0,43,25,0,25,0,11,1,1,6,6,6,170,4,534,0,0,0
+B,DIA,short,59,2,7,14,0,0,29,7,0,7,0,0,0,0,6,1,1,108,1,665,0,0,0
+C,SPY,long,166,17,11,0,75,0,0,63,0,63,0,12,0,1,42,8,8,0,0,0,1259,6,30
+C,SPY,short,65,6,3,0,30,0,0,26,0,26,0,0,0,0,20,6,6,0,0,0,1594,0,15
+C,QQQ,long,150,13,13,0,57,0,0,67,0,67,0,9,0,3,48,7,7,0,0,0,1206,4,26
+C,QQQ,short,70,3,3,0,39,0,0,25,0,25,0,0,1,0,20,4,4,0,0,0,1633,0,12
+C,IWM,long,137,15,11,0,66,0,0,45,0,45,0,5,0,1,30,9,8,0,0,0,1329,5,20
+C,IWM,short,69,2,3,0,27,0,0,37,0,37,0,0,0,0,27,10,10,0,0,0,1568,2,17
+C,DIA,long,177,16,8,0,74,0,0,79,0,79,0,18,1,1,43,16,16,0,0,0,1246,7,44
+C,DIA,short,65,4,3,0,33,0,0,25,0,25,0,0,0,0,17,8,8,0,0,0,1587,0,13

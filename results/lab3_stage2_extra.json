@@ -1,0 +1,29 @@
+{
+ "years": 4.92,
+ "weeks": 248.2,
+ "sessions": 1241,
+ "tradable_by_tag": {
+  "B": {
+   "gap_flag": 3,
+   "consolidation": 4,
+   "median_target_r_at_open": 1.7521651889009007,
+   "median_risk_atr15": 1.937118932992148,
+   "line_touches": {
+    "3.0": 1,
+    "4.0": 13,
+    "5.0": 5,
+    "6.0": 11,
+    "7.0": 3,
+    "8.0": 2,
+    "9.0": 1
+   }
+  },
+  "C": {
+   "gap_flag": 7,
+   "consolidation": 4,
+   "median_target_r_at_open": 1.7385963990370215,
+   "median_risk_atr15": 3.154117873833691,
+   "line_touches": null
+  }
+ }
+}

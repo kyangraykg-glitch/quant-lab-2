@@ -1,0 +1,7 @@
+config,direction,trades_floor,episodes,clusters,floor_SPY,floor_QQQ,floor_IWM,floor_DIA,mde_R_sd1.7_strict_n=trades_floor,mde_R_sd1.7_loose_n=trades_floor,mde_R_sd1.7_strict_n=clusters,mde_R_sd1.7_loose_n=clusters,mde_R_sd2.2_strict_n=trades_floor,mde_R_sd2.2_loose_n=trades_floor,mde_R_sd2.2_strict_n=clusters,mde_R_sd2.2_loose_n=clusters,label_possible_(>=30)
+B,long,20,20,18,4,5,5,6,1.32,0.95,1.39,1.0,1.71,1.22,1.8,1.29,False
+B,short,16,16,11,5,6,4,1,1.48,1.06,1.78,1.27,1.91,1.37,2.31,1.65,False
+C,long,39,39,32,8,7,8,16,0.95,0.68,1.05,0.75,1.23,0.88,1.35,0.97,True
+C,short,28,28,23,6,4,10,8,1.12,0.8,1.23,0.88,1.45,1.03,1.6,1.14,False
+B+C,long,56,56,43,12,12,13,19,0.79,0.56,0.9,0.64,1.02,0.73,1.17,0.83,True
+B+C,short,41,41,28,9,10,13,9,0.92,0.66,1.12,0.8,1.2,0.85,1.45,1.03,True

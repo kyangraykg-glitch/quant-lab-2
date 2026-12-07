@@ -163,3 +163,7 @@ the descriptive splits; any idea they suggest is logged for a future, separately
   re-hashed in `results/rules_lab3.sha256`.
 - [x] Owner approved stage 2 on TRAIN only (2026-12-07). Stop at the counts, the comparison with
   the owner's 2 to 3 trades a week and the 12 charts per setup, before any performance number.
+- [x] Stage 2 run on TRAIN only (2026-12-07): counts, attrition, episodes, clusters, MDE, the
+  comparison with the owner's rate and 12 charts per setup in `docs/lab3_counts.md`. Causality
+  PASS (400 of 400), random-walk detector check PASS. No exit simulated, no performance number.
+  **Stop for owner review of the counts and the 24 charts.**

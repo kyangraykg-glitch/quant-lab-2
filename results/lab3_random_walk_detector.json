@@ -1,0 +1,114 @@
+{
+ "data": "SYNTHETIC random walk, not market data",
+ "seed": 7,
+ "symbols": {
+  "RW_SPY": {
+   "vol_matched_to": "SPY",
+   "counts": {
+    "B_long": {
+     "setups_pending": 64,
+     "signals": 14,
+     "tradable": 8
+    },
+    "B_short": {
+     "setups_pending": 86,
+     "signals": 9,
+     "tradable": 5
+    },
+    "C_long": {
+     "setups_pending": 133,
+     "signals": 46,
+     "tradable": 12
+    },
+    "C_short": {
+     "setups_pending": 101,
+     "signals": 53,
+     "tradable": 8
+    }
+   },
+   "causality_checks": 40,
+   "causality_failed": 0
+  },
+  "RW_QQQ": {
+   "vol_matched_to": "QQQ",
+   "counts": {
+    "B_long": {
+     "setups_pending": 64,
+     "signals": 11,
+     "tradable": 4
+    },
+    "B_short": {
+     "setups_pending": 82,
+     "signals": 15,
+     "tradable": 8
+    },
+    "C_long": {
+     "setups_pending": 100,
+     "signals": 32,
+     "tradable": 5
+    },
+    "C_short": {
+     "setups_pending": 118,
+     "signals": 57,
+     "tradable": 13
+    }
+   },
+   "causality_checks": 40,
+   "causality_failed": 0
+  },
+  "RW_IWM": {
+   "vol_matched_to": "IWM",
+   "counts": {
+    "B_long": {
+     "setups_pending": 59,
+     "signals": 6,
+     "tradable": 2
+    },
+    "B_short": {
+     "setups_pending": 84,
+     "signals": 17,
+     "tradable": 8
+    },
+    "C_long": {
+     "setups_pending": 106,
+     "signals": 44,
+     "tradable": 14
+    },
+    "C_short": {
+     "setups_pending": 119,
+     "signals": 47,
+     "tradable": 11
+    }
+   },
+   "causality_checks": 40,
+   "causality_failed": 0
+  },
+  "RW_DIA": {
+   "vol_matched_to": "DIA",
+   "counts": {
+    "B_long": {
+     "setups_pending": 65,
+     "signals": 13,
+     "tradable": 5
+    },
+    "B_short": {
+     "setups_pending": 65,
+     "signals": 10,
+     "tradable": 3
+    },
+    "C_long": {
+     "setups_pending": 87,
+     "signals": 38,
+     "tradable": 14
+    },
+    "C_short": {
+     "setups_pending": 95,
+     "signals": 41,
+     "tradable": 11
+    }
+   },
+   "causality_checks": 40,
+   "causality_failed": 0
+  }
+ }
+}
