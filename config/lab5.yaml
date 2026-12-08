@@ -1,0 +1,298 @@
+# Lab 5 configuration: market structure and price action discovery. Every number lives here
+# (LESSONS.md rule 4); the code holds none. Rules: docs/rules_lab5.md (v1.0, awaiting approval).
+# Plan: results/lab5_plan.md. Design: docs/lab5_proposal_rev2.md. The whole file is hashed in
+# results/rules_lab5.sha256 (scripts/lab5_hash.py); any change needs a recorded re-hash.
+# YAML trap: an unquoted off/on/yes/no is read as a boolean. Every such word below is quoted.
+# [Qn] marks a default for a gap in the proposal (docs/rules_lab5.md section 14).
+
+lab: "lab5"
+rules_version: "1.0"
+base_config: config/lab2.yaml          # calendar, session time zone, Alpaca feed (read-only)
+
+periods:
+  dev_start: "2016-01-04"              # development sample, first session
+  dev_end: "2024-12-31"                # development sample, last session (inclusive)
+  dev_end_close: "16:00"               # lock boundary: 2024-12-31 16:00 ET
+  legacy_holdout_start: "2025-01-01"   # locked, not opened in Lab 5
+  legacy_holdout_end: "2026-12-04"
+  buffer_start: "2026-12-05"           # embargo, unused
+  buffer_end: "2026-12-31"
+  p1_start: "2027-01-01"               # behavior confirmation, does not exist yet
+  stability_years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+  stability_min_events_per_year: 30    # [Q25]
+  stability_same_sign_fraction: [2, 3] # numerator, denominator: at least 2/3 of eligible years
+
+lock:
+  tz: "America/New_York"
+  unlock_flag: "--unlock-holdout"
+  frozen_spec: results/lab5_frozen_spec.yaml
+  frozen_hash: results/lab5_frozen_spec.sha256
+  spec_lab_tag: "lab5"                 # the frozen spec must carry lab: "lab5"
+  ledger: results/lab5_ledger.json
+  running_ledger: results/test_ledger.json   # read-only history, never written by Lab 5
+  rules_hash: results/rules_lab5.sha256
+  allowed_symbols: ["SPY", "QQQ", "IWM", "DIA"]
+
+data:
+  source: "alpaca"
+  feed: "sip"
+  adjustment: "all"                    # as Labs 2 to 4 [Q31]
+  timeframe_min: 1
+  cache_dir: data/cache/lab5
+  futures_downloads: "free_sample_only"
+
+instruments:
+  primary: ["SPY", "QQQ"]
+  descriptive: ["IWM", "DIA"]
+  futures_feasibility: ["NQ", "MNQ", "ES", "MES", "GC", "MGC"]
+  futures_tests: []
+
+bars:
+  anchor: "09:30"
+  tf_min:
+    "5m": 5
+    "15m": 15
+    "1h": 60
+    "4h": 240
+  decision_tf: "15m"
+  internal_tf: "15m"
+  major_tf: "1h"
+  context_tf: "4h"
+  execution_tf: "5m"
+
+atr:
+  length: 14
+  method: "wilder"
+  tf: "15m"
+
+structure:
+  carried_forward_max: 3               # one primary and two robustness per hypothesis [Q3]
+  revisions_allowed: 1                 # each definition may be revised once (v2)
+  trend_swings: 2                      # last two major highs and last two major lows
+  timeframes: ["1h", "15m", "4h"]      # major, internal, context panel [Q6]
+  definitions:                         # [Q1] S1, S3, S4, S6 not specified in revision 2
+    S0:
+      name: "fractal pivot"
+      n_bars: [3]
+      default: {n_bars: 3}
+    S1:
+      name: "fractal pivot with ATR amplitude filter"
+      n_bars: [3]
+      min_amplitude_atr: [1.0, 1.5]
+      default: {n_bars: 3, min_amplitude_atr: 1.0}
+    S2:
+      name: "ATR zigzag"
+      k_atr: [1.5, 2.0, 3.0]
+      default: {k_atr: 2.0}
+    S3:
+      name: "close-through confirmation"
+      close_buffer_atr: [0.0, 0.15]
+      default: {close_buffer_atr: 0.0}
+    S4:
+      name: "swing chart (consecutive bars, inside bars ignored)"
+      reversal_bars: [2, 3]
+      default: {reversal_bars: 2}
+    S5:
+      name: "nested 1h / 15m"
+      major_n_bars: [2, 3]
+      internal_n_bars: [3]
+      default: {major_n_bars: 2, internal_n_bars: 3}
+    S6:
+      name: "retracement swing"
+      retrace_fraction: [0.382, 0.5]
+      min_leg_atr: [1.0]
+      default: {retrace_fraction: 0.5, min_leg_atr: 1.0}
+
+events:
+  break_buffer_atr: 0.15               # first 15m close beyond the level by at least this
+  touch_tolerance_atr: 0.25            # bar extreme within this of the level, from the acting side
+  in_flight_min: 60                    # one event per type, instrument and definition per window
+  neutral_state: "log_only"            # neutral-state events are logged, never tested
+  H2:
+    min_age_bars: 8                    # first touch at least 8 15m bars after confirmation
+  H4:
+    near_miss_atr: 0.15                # control: close within this short of the level
+  H6:
+    retest_window_bars: 24             # 6 hours of 15m bars
+    cap_at_session_close: true
+  H8:
+    min_leg_atr: 3.0
+    correction_trigger: 0.25
+
+outcomes:
+  price: "close_15m"
+  primary_horizon_min: 60
+  secondary_horizons_min: [15, 30, 180]
+  window_inside_session: true          # session cut-off [Q16]
+  delay_curve_bars: [1, 2, 3]
+
+controls:
+  per_event: 20
+  with_replacement: true
+  balance_smd_max: 0.1
+  exact: ["instrument", "tod_bucket", "weekday", "year", "trend_state", "gap_state"]
+  tod_bucket_min: 30
+  atr_pct_lookback_sessions: 20        # [Q18]
+  atr_pct_bin: 20                      # percentile points per coarsened bin
+  level_distance_bin_atr: 0.25
+  gap:                                 # [Q18]
+    atrd_length: 14
+    threshold_atrd: 0.5
+  H1:
+    break_size_bin_atr: 0.05
+    prior_move_min: 60
+    prior_move_bin_atr: 0.5
+  H2:
+    placebo_offset_atr: 0.75
+    placebo_clear_atr: 0.25
+    age_bin_edges_bars: [8, 16, 32, 64]
+  H3:
+    age_bin_edges_bars: [8, 16, 32, 64]
+    distance_bin_atr: 0.25
+  H6:
+    depth_tolerance_atr: 0.25
+    level_clear_atr: 0.5
+  H8:
+    extreme_distance_bin_atr: 0.25
+  permutation_null:
+    block: ["year", "weekday"]
+    keep_intraday_time: true
+    reps: 1000                         # [Q35]
+    seed: 20261211
+
+stats:
+  cluster: "trading_date"              # SPY and QQQ on one date form one cluster
+  sides: 2
+  bootstrap:
+    reps: 10000
+    seed: 20261208
+    block: "calendar_week"
+    statistic: "studentized"
+  tier1:
+    fwer: 0.05
+    family_alpha:
+      P: 0.035
+      I: 0.015
+    procedure: "holm"
+  tier2:
+    fdr: 0.10
+    procedure: "benjamini_yekutieli"
+  maxt:
+    reps: 10000                        # [Q30]
+    seed: 20261209
+    null_model: "date_shuffle"
+  earlier_tests:
+    mode: "not_added"                  # owner default; stricter option recorded, not selected
+    prior_counted: 480
+    stricter_alternative_added_to_P: 22   # Lab 1 Track R
+    repeats_flagged: ["H4", "H6"]      # [Q28]
+
+budget:
+  tier1_P: 14
+  tier1_I: 28
+  tier2_robustness: 28
+  tier2_regime: 14
+  total: 84
+  running_total_after: 564
+
+regime:
+  daily_sma_sessions: 200
+  known_at: "previous_close"
+  daily_bars_from: "regular_session_minutes"
+
+power:
+  target_power: 0.80
+  delta_cost_multiple: 2.0             # delta = 2 x measured stress round-trip cost
+  planning_delta_atr: 0.15
+  planning_deff: 1.3
+  planning_sigma_atr: 1.5
+  level_denominators: "stage0_family_sizes"   # [Q23]
+
+costs:
+  etf:
+    basis: "per_real_share"            # Lab 4 Q1 split factor; F = 1 expected for these ETFs
+    base_per_share_side: 0.01
+    stress_per_share_side: 0.02
+    gate_case: "stress"
+  futures:
+    commission_per_side: null          # left blank until the owner supplies a broker fee schedule
+    slippage_ticks_base: 1
+    slippage_ticks_stress: 2
+    specs_verified: false
+
+chart_review:
+  charts: 24
+  bullish: 12
+  bearish: 12
+  min_per_year: 2
+  years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+  window_start: "10:30"
+  window_end: "14:30"
+  alternate_symbols: ["SPY", "QQQ"]
+  seed: 20261210
+  state_vote_min: 4                    # [Q27] at least 4 of 7 default definitions agree
+  panels:
+    "4h_bars": 30
+    "1h_bars": 60
+    "15m_sessions": 3
+    "5m_sessions": 1
+  match_bars: 2                        # extreme within 2 bars of the structure timeframe
+  match_atr: 0.25
+  thresholds_status: "awaiting_owner_approval"
+  thresholds:
+    major_recall: 0.70
+    major_precision: 0.70
+    trend_state_agreement: 0.75
+    protected_level_agreement: 0.60
+    late_lag_multiple: 2.0
+  revision_charts: 12
+
+event_charts:
+  per_hypothesis: 12                   # stage 2 truncated event charts
+
+prospective:
+  first_month_end_on_or_after: "2027-12-31"
+  deadline: "2029-12-31"
+  effect_shrink: 0.5
+  target_power: 0.80
+  allowed_look: "event_counts_only"
+  snapshot_schedule: "none"            # needs owner approval in January 2027
+
+tests:                                 # the 84-test list is generated from this block
+  horizon_min: 60
+  definition_slots: ["primary", "robust1", "robust2"]
+  pooled_group: "SPY+QQQ"
+  single_groups: ["SPY", "QQQ"]
+  hypotheses:
+    H1:
+      control: "matched internal breaks"
+      events:
+        - {key: "UP", event: "upward break of a major swing high", direction: 1}
+        - {key: "DN", event: "downward break of a major swing low", direction: -1}
+    H2:
+      control: "placebo level touches"
+      events:
+        - {key: "RES", event: "first touch of a major swing high (resistance)", direction: -1}
+        - {key: "SUP", event: "first touch of a major swing low (support)", direction: 1}
+    H3:
+      control: "matched non-protected swing touches"
+      events:
+        - {key: "PL", event: "first touch of the protected low, bullish state", direction: 1}
+        - {key: "PH", event: "first touch of the protected high, bearish state", direction: -1}
+    H4:
+      control: "near-misses"
+      events:
+        - {key: "BOSU", event: "BOS up, bullish state", direction: 1}
+        - {key: "BOSD", event: "BOS down, bearish state", direction: -1}
+        - {key: "CHU", event: "CHoCH up, bearish state", direction: 1}
+        - {key: "CHD", event: "CHoCH down, bullish state", direction: -1}
+    H6:
+      control: "level-free pullbacks"
+      events:
+        - {key: "UP", event: "retest of a level broken upward", direction: 1}
+        - {key: "DN", event: "retest of a level broken downward", direction: -1}
+    H8:
+      control: "matched trend-state times with no correction"
+      events:
+        - {key: "UP", event: "25% correction in a bullish leg", direction: 1}
+        - {key: "DN", event: "25% correction in a bearish leg", direction: -1}
