@@ -35,8 +35,10 @@ REQUIRED = (
     "bars.anchor", "bars.tf_min.5m", "bars.tf_min.15m", "bars.tf_min.1h", "bars.tf_min.4h",
     "bars.decision_tf", "bars.internal_tf", "bars.major_tf", "bars.context_tf", "bars.execution_tf",
     "atr.length", "atr.method", "atr.tf",
-    "structure.carried_forward_max", "structure.revisions_allowed", "structure.trend_swings",
-    "structure.timeframes", "structure.definitions",
+    "structure.source", "structure.carried_forward_max", "structure.revisions_allowed",
+    "structure.stage1a_values", "structure.timeframes", "structure.trend_readings",
+    "structure.trend_default", "structure.trend_pivots.last_two_pivots",
+    "structure.trend_pivots.last_three_pivots", "structure.definitions",
     "events.break_buffer_atr", "events.touch_tolerance_atr", "events.in_flight_min",
     "events.neutral_state", "events.H2.min_age_bars", "events.H4.near_miss_atr",
     "events.H6.retest_window_bars", "events.H6.cap_at_session_close",
@@ -121,6 +123,8 @@ def validate(d: dict) -> None:
             grid = spec.get(param)
             if not isinstance(grid, list) or value not in grid:
                 raise ConfigError(f"definition {sid}: default {param}={value} is not on its grid")
+    if _get(d, "structure.trend_default") not in _get(d, "structure.trend_readings"):
+        raise ConfigError("structure.trend_default must be one of structure.trend_readings")
     hyps = _get(d, "tests.hypotheses")
     if tuple(hyps) != HYPOTHESIS_IDS:
         raise ConfigError(f"tests.hypotheses must be exactly {HYPOTHESIS_IDS}, in that order")

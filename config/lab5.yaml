@@ -66,42 +66,54 @@ atr:
   tf: "15m"
 
 structure:
+  source: "proposal revision 1 (owner approved 2026-12-08)"
   carried_forward_max: 3               # one primary and two robustness per hypothesis [Q3]
   revisions_allowed: 1                 # each definition may be revised once (v2)
-  trend_swings: 2                      # last two major highs and last two major lows
-  timeframes: ["1h", "15m", "4h"]      # major, internal, context panel [Q6]
-  definitions:                         # [Q1] S1, S3, S4, S6 not specified in revision 2
+  stage1a_values: "defaults_only"      # grids are used only in a v2 revision [Q2]
+  timeframes: ["1h", "15m", "4h"]      # major, internal, context panel [Q6] [Q39]
+  trend_readings: ["last_two_pivots", "last_three_pivots", "dominant_leg"]
+  trend_default: "last_two_pivots"     # [Q42]
+  trend_pivots:
+    last_two_pivots: 2
+    last_three_pivots: 3
+  definitions:                         # Revision 1; grids = "parameters to compare" (v2 only)
     S0:
-      name: "fractal pivot"
+      name: "N-bar fractal pivot (baseline)"
       n_bars: [3]
       default: {n_bars: 3}
     S1:
-      name: "fractal pivot with ATR amplitude filter"
-      n_bars: [3]
-      min_amplitude_atr: [1.0, 1.5]
-      default: {n_bars: 3, min_amplitude_atr: 1.0}
+      name: "N-bar fractal at larger scales"
+      n_bars: [5, 8, 13]
+      default: {n_bars: 5}
     S2:
       name: "ATR zigzag"
-      k_atr: [1.5, 2.0, 3.0]
+      k_atr: [1.0, 2.0, 3.0]
       default: {k_atr: 2.0}
     S3:
-      name: "close-through confirmation"
-      close_buffer_atr: [0.0, 0.15]
-      default: {close_buffer_atr: 0.0}
+      name: "prominence"
+      base_n_bars: [3]                 # [Q36]
+      k_atr: [1.0, 2.0]
+      window_bars: [20, 50]
+      default: {base_n_bars: 3, k_atr: 1.0, window_bars: 20}
     S4:
-      name: "swing chart (consecutive bars, inside bars ignored)"
-      reversal_bars: [2, 3]
-      default: {reversal_bars: 2}
+      name: "rank by lookback (Donchian style)"
+      base_n_bars: [3]                 # [Q37]
+      lookback_bars: [20, 50, 100]
+      default: {base_n_bars: 3, lookback_bars: 50}
     S5:
-      name: "nested 1h / 15m"
-      major_n_bars: [2, 3]
-      internal_n_bars: [3]
-      default: {major_n_bars: 2, internal_n_bars: 3}
+      name: "nested structure"
+      pair: ["4h/1h", "1h/15m", "15m/5m"]
+      pivot_n_bars: [3]                # [Q41]
+      default: {pair: "1h/15m", pivot_n_bars: 3}
     S6:
-      name: "retracement swing"
-      retrace_fraction: [0.382, 0.5]
-      min_leg_atr: [1.0]
-      default: {retrace_fraction: 0.5, min_leg_atr: 1.0}
+      name: "leg-size rank"
+      base_n_bars: [3]                 # [Q38]
+      base_tf: ["15m"]
+      quartile: [3, 4]                 # 4 = top quartile (>= 75th percentile); 3 = >= 50th [Q40]
+      rank_by: ["size", "duration"]
+      window_sessions: [60]
+      min_legs_in_window: [20]         # [Q40]
+      default: {base_n_bars: 3, base_tf: "15m", quartile: 4, rank_by: "size", window_sessions: 60, min_legs_in_window: 20}
 
 events:
   break_buffer_atr: 0.15               # first 15m close beyond the level by at least this
