@@ -166,6 +166,13 @@ outcomes:
   secondary_horizons_min: [15, 30, 180]
   window_inside_session: true          # session cut-off [Q16]
   delay_curve_bars: [1, 2, 3]
+  multi_session:                       # Stage 1B, Revision 3: Ledger B outcome
+    max_sessions: 5                    # [Q65] counting the entry session
+    ambiguous_bar: "stop_first"        # both touched in one 1m bar: stop, flagged
+    gap_fill: "open"                   # a bar opening beyond a level fills at its open
+    open_at_end: "unresolved"
+replay_exclusion:
+  buffer_sessions: 5                   # before and after each drawn episode
 
 controls:
   per_event: 20

@@ -1,0 +1,48 @@
+{
+ "basis": "planning values (sigma 1.5 ATR15, delta 0.15 ATR15, DEFF 1.3, power 0.80); all of a ceiling's tests placed in one ledger (worst case)",
+ "status": "proposed_pending_power_analysis_and_owner_approval",
+ "rows": [
+  {
+   "ceiling": 96,
+   "ledger": "A",
+   "ledger_alpha": 0.04,
+   "alpha_per_test": 0.0004166666666666667,
+   "events_required": 2484
+  },
+  {
+   "ceiling": 96,
+   "ledger": "B",
+   "ledger_alpha": 0.01,
+   "alpha_per_test": 0.00010416666666666667,
+   "events_required": 2900
+  },
+  {
+   "ceiling": 120,
+   "ledger": "A",
+   "ledger_alpha": 0.04,
+   "alpha_per_test": 0.0003333333333333333,
+   "events_required": 2551
+  },
+  {
+   "ceiling": 120,
+   "ledger": "B",
+   "ledger_alpha": 0.01,
+   "alpha_per_test": 8.333333333333333e-05,
+   "events_required": 2966
+  },
+  {
+   "ceiling": 144,
+   "ledger": "A",
+   "ledger_alpha": 0.04,
+   "alpha_per_test": 0.0002777777777777778,
+   "events_required": 2606
+  },
+  {
+   "ceiling": 144,
+   "ledger": "B",
+   "ledger_alpha": 0.01,
+   "alpha_per_test": 6.944444444444444e-05,
+   "events_required": 3020
+  }
+ ]
+}

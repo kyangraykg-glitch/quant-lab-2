@@ -27,6 +27,8 @@ REQUIRED = (
     "ledgers.status", "ledgers.fwer_combined", "ledgers.A.name", "ledgers.A.fwer", "ledgers.A.holm_split.P",
     "ledgers.A.holm_split.I", "ledgers.B.name", "ledgers.B.fwer", "ledgers.exploratory_fdr", "ledgers.test_ceiling",
     "ledgers.power_ceilings", "ledgers.replay_hypotheses_max",
+    "outcomes.multi_session.max_sessions", "outcomes.multi_session.ambiguous_bar", "outcomes.multi_session.gap_fill",
+    "outcomes.multi_session.open_at_end", "replay_exclusion.buffer_sessions",
     "periods.dev_start", "periods.dev_end", "periods.dev_end_close",
     "periods.legacy_holdout_start", "periods.legacy_holdout_end",
     "periods.buffer_start", "periods.buffer_end", "periods.p1_start",
