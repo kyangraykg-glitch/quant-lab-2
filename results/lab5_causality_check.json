@@ -1,0 +1,16 @@
+{
+ "t_per_symbol": 200,
+ "seed": 20261212,
+ "symbols": {
+  "SPY": {
+   "checked": 200,
+   "failed": 0,
+   "failures": []
+  },
+  "QQQ": {
+   "checked": 200,
+   "failed": 0,
+   "failures": []
+  }
+ }
+}
