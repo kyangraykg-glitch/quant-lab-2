@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'">
+<title>Lab 5 replay (official)</title>
+<meta name="claude:search" content="A chart replay practice tool for price action. Four synchronized candlestick charts (4h, 1h, 15m, 5m) on one clock with future candles hidden; draw lines, zones and trendlines, place long or short orders with stops and targets, and record a reason for every decision. Looks like a dark TradingView-style bar replay for an iPad. Also known as a trading simulator or bar replay.">
+<style>:root { --bg:#131722; --panel:#131722; --line:#2a2e39; --text:#d1d4dc; --muted:#787b86; --up:#26a69a; --down:#ef5350;
+  --accent:#2962ff; --warn:#f0a020; --btn:#1e222d; --btn2:#2a2e39; }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--text); overflow:hidden;
+  font:13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+body { display:flex; flex-direction:column; padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+header#top { height:44px; flex:none; display:flex; align-items:center; gap:8px; padding:0 8px; border-bottom:1px solid var(--line); }
+.spacer { flex:1; }
+.pill { padding:4px 10px; border-radius:6px; background:var(--btn); white-space:nowrap; font-variant-numeric:tabular-nums; }
+#cp:empty, #pos:empty { display:none; }
+#cp.pending { background:var(--warn); color:#111; font-weight:600; }
+select, button, .button { font:inherit; color:var(--text); background:var(--btn); border:1px solid var(--line); border-radius:6px;
+  min-height:36px; padding:0 12px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+button:active, .button:active { background:var(--btn2); }
+button:disabled { opacity:.35; }
+.ghost { background:transparent; }
+main#grid { flex:1; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:1px; background:var(--line); min-height:0; }
+main#grid.single { grid-template-columns:1fr; grid-template-rows:1fr; }
+main#grid.single .panel:not(.big) { display:none; }
+.panel { position:relative; background:var(--panel); min-height:0; min-width:0; overflow:hidden; }
+.panel canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; display:block; }
+.ptitle { position:absolute; left:8px; top:6px; font-weight:600; color:var(--muted); pointer-events:none; }
+.expand { position:absolute; right:66px; top:4px; min-height:30px; padding:0 8px; background:rgba(30,34,45,.85); }
+footer#bar { flex:none; display:flex; gap:10px; align-items:center; padding:6px 8px calc(6px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); overflow-x:auto; }
+.group { display:flex; gap:4px; }
+#tools button { min-width:40px; padding:0 8px; }
+.tool.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+.long { color:var(--up); } .short { color:var(--down); }
+.adv { color:#fff; background:#2a3a5e; min-width:54px; }
+#toast { position:fixed; left:10px; bottom:70px; max-width:420px; pointer-events:none; z-index:4; }
+#toast div { background:rgba(30,34,45,.92); border:1px solid var(--line); padding:6px 10px; border-radius:6px; margin-top:4px; font-size:12px; }
+#toast div.err { border-color:var(--down); }
+#drawer { position:fixed; right:0; top:44px; bottom:0; width:380px; background:#181c27; border-left:1px solid var(--line); display:flex; flex-direction:column; z-index:5; }
+.dhead { display:flex; justify-content:space-between; align-items:center; padding:6px 10px; border-bottom:1px solid var(--line); font-weight:600; }
+#logbody { overflow:auto; padding:8px 10px; font:12px ui-monospace, Menlo, monospace; white-space:pre-wrap; -webkit-user-select:text; user-select:text; }
+#modal { position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; z-index:10; }
+.card { background:#1e222d; border:1px solid var(--line); border-radius:10px; padding:14px 16px; width:min(720px, 94vw); max-height:92vh; overflow:auto; }
+.card h3 { margin:0 0 10px; font-size:15px; }
+.row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; }
+.row > .lab { width:110px; color:var(--muted); }
+.chip { min-height:34px; padding:0 10px; }
+.chip.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+input[type=text], input[type=number] { font:inherit; color:var(--text); background:#131722; border:1px solid var(--line); border-radius:6px; min-height:36px; padding:0 10px; -webkit-user-select:text; user-select:text; }
+input[type=text] { flex:1; min-width:240px; }
+input[type=number] { width:120px; }
+.actions { display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
+.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+.flag { color:var(--warn); }
+#pickhint { position:fixed; top:52px; left:50%; transform:translateX(-50%); background:var(--warn); color:#111; padding:6px 12px; border-radius:6px; z-index:8; font-weight:600; display:flex; gap:10px; align-items:center; }
+#pickhint[hidden], #drawer[hidden], #modal[hidden] { display:none; }
+</style>
+</head>
+<body>
+<header id="top">
+  <select id="episode" title="Episode"></select>
+  <div id="clock" class="pill">D1 09:30</div>
+  <div id="cp" class="pill"></div>
+  <div id="pos" class="pill"></div>
+  <div class="spacer"></div>
+  <button id="btn-log" class="ghost">Log</button>
+  <button id="btn-export" class="ghost">Export</button>
+  <button id="btn-paste" class="ghost">Paste</button>
+  <label class="ghost button" id="lbl-import">Import<input id="file-import" type="file" accept=".json,application/json" hidden></label>
+</header>
+<main id="grid">
+  <section class="panel" data-tf="4h"><canvas></canvas><div class="ptitle">4h</div><button class="expand" title="Expand">&#x2922;</button></section>
+  <section class="panel" data-tf="1h"><canvas></canvas><div class="ptitle">1h</div><button class="expand" title="Expand">&#x2922;</button></section>
+  <section class="panel" data-tf="15m"><canvas></canvas><div class="ptitle">15m</div><button class="expand" title="Expand">&#x2922;</button></section>
+  <section class="panel" data-tf="5m"><canvas></canvas><div class="ptitle">5m</div><button class="expand" title="Expand">&#x2922;</button></section>
+</main>
+<footer id="bar">
+  <div class="group" id="tools">
+    <button data-mode="cursor" class="tool on" title="Cursor: pan, pinch, select">&#x2196;</button>
+    <button data-mode="hline" class="tool" title="Horizontal line">&#x2015;</button>
+    <button data-mode="zone" class="tool" title="Zone">&#x25AD;</button>
+    <button data-mode="trend" class="tool" title="Trendline">&#x2571;</button>
+    <button id="btn-snap" class="tool" title="Snap to highs and lows">Snap</button>
+    <button id="btn-undo" title="Undo">&#x21B6;</button>
+    <button id="btn-redo" title="Redo">&#x21B7;</button>
+    <button id="btn-del" title="Delete selected drawing">&#x2715;</button>
+  </div>
+  <div class="group" id="trade">
+    <button id="btn-long" class="long">Long</button>
+    <button id="btn-short" class="short">Short</button>
+    <button id="btn-add">Add</button>
+    <button id="btn-exit">Exit</button>
+    <button id="btn-modify">SL / TP</button>
+    <button id="btn-wait">Wait</button>
+    <button id="btn-skip">Skip</button>
+    <button id="btn-hold">Hold</button>
+  </div>
+  <div class="group" id="adv">
+    <button data-adv="5m" class="adv">+5m</button>
+    <button data-adv="15m" class="adv">+15m</button>
+    <button data-adv="1h" class="adv">+1h</button>
+  </div>
+</footer>
+<div id="toast"></div>
+<div id="drawer" hidden><div class="dhead">Execution log <button id="btn-close-log" class="ghost">Close</button></div><div id="logbody"></div></div>
+<div id="modal" hidden><div class="card" id="card"></div></div>
+<div id="pickhint" hidden>Tap a chart to set the price <button id="btn-cancel-pick" class="ghost">Cancel</button></div>
+<script>window.LAB5_TAGS = {"intent":["intraday","swing"],"entry_type":["close_beyond_structure","break_and_retest","other"],"context":["continuation","potential_reversal","countertrend_correction","range_breakout","other"],"reason":["trendline_break","range_break","level_reclaim","internal_choch","momentum","sweep","target_room","other"],"modify_reason":["structure_shift","new_level","time","volatility","reduce_risk","other"],"confidence":[1,2,3,4,5]};</script>
+<script>window.LAB5_EPISODES = window.LAB5_EPISODES = null; window.LAB5_EPISODES_SHA256 = "f799cf9f7fbf6c65868b1ce13e26601acbec5123338cb4731a8f1795b51d135f"; window.LAB5_EPISODES_FILE = "episodes_official.json";;</script>
+<script>/* Lab 5 replay engine (tool R1). Pure JavaScript, no DOM: the browser UI and the Node tests use the
+   same code. Rules: docs/lab5_replay_protocol.md section 7.
+   - The clock is a minute ordinal; a bar is visible only once its end <= clock.
+   - Fills are simulated on 1-minute bars: market orders at the next 1-minute open, stops are
+     stop-market and targets limits, a bar opening beyond a level fills at its open, both touched in
+     one bar = stop first (ambiguous_bar), the entry bar counts, modifications apply from the next
+     1-minute bar.
+   - Advancing halts at the requested step, the next required checkpoint, a stop or target fill
+     (at the close of the 5m bar holding it) or the session close. A pending checkpoint blocks it.
+   - Every action is appended to a hash-chained log before any later bar is revealed. No profit,
+     loss or aggregate is computed or shown anywhere. */
+(function (root) {
+  "use strict";
+
+  // ------------------------------------------------------------------ SHA-256 (sync, UTF-8)
+  const K = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+
+  function utf8(str) {
+    if (typeof TextEncoder !== "undefined") return new TextEncoder().encode(str);
+    return Buffer.from(str, "utf8");
+  }
+
+  function sha256(str) {
+    const msg = utf8(str);
+    const len = msg.length;
+    const total = ((len + 9 + 63) >> 6) << 6;
+    const buf = new Uint8Array(total);
+    buf.set(msg);
+    buf[len] = 0x80;
+    const bits = len * 8;
+    const view = new DataView(buf.buffer);
+    view.setUint32(total - 4, bits >>> 0);
+    view.setUint32(total - 8, Math.floor(bits / 0x100000000));
+    const H = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+      0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+    const W = new Uint32Array(64);
+    for (let off = 0; off < total; off += 64) {
+      for (let i = 0; i < 16; i++) W[i] = view.getUint32(off + 4 * i);
+      for (let i = 16; i < 64; i++) {
+        const a = W[i - 15], b = W[i - 2];
+        const s0 = ((a >>> 7) | (a << 25)) ^ ((a >>> 18) | (a << 14)) ^ (a >>> 3);
+        const s1 = ((b >>> 17) | (b << 15)) ^ ((b >>> 19) | (b << 13)) ^ (b >>> 10);
+        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+        const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        const mj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + mj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    return Array.from(H, (x) => x.toString(16).padStart(8, "0")).join("");
+  }
+
+  // Canonical JSON: keys sorted, no spaces (scripts/lab5_replay_verify.py reproduces it).
+  function canon(x) {
+    if (x === null || typeof x !== "object") return JSON.stringify(x === undefined ? null : x);
+    if (Array.isArray(x)) return "[" + x.map(canon).join(",") + "]";
+    return "{" + Object.keys(x).sort().filter((k) => x[k] !== undefined)
+      .map((k) => JSON.stringify(k) + ":" + canon(x[k])).join(",") + "}";
+  }
+
+  const GENESIS = "0".repeat(64);
+  function chainHash(prev, content) { return sha256(prev + canon(content)); }
+
+  function verifyChain(records) {
+    let prev = GENESIS;
+    for (let i = 0; i < records.length; i++) {
+      const r = records[i];
+      const { hash, prev: p, ...content } = r;
+      if (r.seq !== i) return { ok: false, at: i, why: "sequence" };
+      if (p !== prev) return { ok: false, at: i, why: "previous hash" };
+      if (chainHash(prev, content) !== hash) return { ok: false, at: i, why: "content hash" };
+      prev = hash;
+    }
+    return { ok: true, head: prev, n: records.length };
+  }
+
+  // ------------------------------------------------------------------ time
+  const DAY = 1440, OFFSET = 64;            // session numbers run from about -31 to 3
+  const G = (s, m) => (s + OFFSET) * DAY + m;
+  const sessOf = (g) => Math.floor(g / DAY) - OFFSET;
+  const minOf = (g) => g - (sessOf(g) + OFFSET) * DAY;
+  function fmtTime(g) {
+    const s = sessOf(g), m = minOf(g);
+    const hh = String(Math.floor(m / 60)).padStart(2, "0"), mm = String(m % 60).padStart(2, "0");
+    return (s > 0 ? "D" + s : "D" + s) + " " + hh + ":" + mm;
+  }
+  const px = (p) => (Math.round(p * 100) / 100).toFixed(2);
+
+  const ACTIONS_USER = new Set(["start", "decide", "enter", "add", "exit", "modify", "advance",
+    "draw_create", "draw_edit", "draw_delete", "undo", "redo", "marker", "note"]);
+
+  function prepare(ep) {
+    const bars = {};
+    for (const tf of Object.keys(ep.bars)) {
+      const b = ep.bars[tf];
+      const n = b.s.length;
+      const out = { gs: new Array(n), ge: new Array(n), o: b.o, h: b.h, l: b.l, c: b.c, s: b.s };
+      for (let i = 0; i < n; i++) { out.gs[i] = G(b.s[i], b.t[i]); out.ge[i] = G(b.s[i], b.e[i]); }
+      bars[tf] = out;
+    }
+    const m = ep.m1, n1 = m.s.length;
+    const m1 = { gs: new Array(n1), o: m.o, h: m.h, l: m.l, c: m.c };
+    for (let i = 0; i < n1; i++) m1.gs[i] = G(m.s[i], m.t[i]);
+    const epiSessions = ep.sessions.filter((x) => x.n > 0);
+    const checkpoints = [];
+    for (const s of epiSessions) {
+      const list = [["first_bar", s.open + 5], ["10:00", 600], ["14:00", 840], ["last_bar", s.close]];
+      const seen = new Set();
+      for (const [name, t] of list) {
+        if (t < s.open + 5 || t > s.close || seen.has(t)) continue;
+        seen.add(t);
+        checkpoints.push({ id: "S" + s.n + "-" + name, g: G(s.n, t), session: s.n, name: name,
+          last: name === "last_bar" });
+      }
+    }
+    checkpoints.sort((a, b) => a.g - b.g);
+    return { bars, m1, epiSessions, checkpoints,
+      start: G(epiSessions[0].n, epiSessions[0].open),
+      end: G(epiSessions[epiSessions.length - 1].n, epiSessions[epiSessions.length - 1].close),
+      closes: epiSessions.map((s) => G(s.n, s.close)) };
+  }
+
+  // ------------------------------------------------------------------ engine
+  class Engine {
+    constructor(episode, opts) {
+      opts = opts || {};
+      this.ep = episode;
+      this.P = prepare(episode);
+      this.wall = opts.wall || (() => new Date().toISOString());
+      this.records = [];
+      this.clock = this.P.start;
+      this.decided = new Set();
+      this.position = null;            // {dir, qty, avg, stop, target, noStop, intent}
+      this.queue = [];                 // market orders waiting for the next 1-minute open
+      this.drawings = {};
+      this.undoStack = [];
+      this.redoStack = [];
+      this.nextId = 1;
+      this.ended = false;
+      this.messages = [];
+      this.status = null;              // "unresolved" | "flat" at the end
+      this._wallNow = null;
+      this.log("start", { episode: episode.id, kind: episode.kind, schema: episode.schema });
+    }
+
+    // ---------------- records
+    snapshot() {
+      return { position: this.position ? { ...this.position } : null,
+        queue: this.queue.map((q) => ({ ...q })), ended: this.ended };
+    }
+    log(action, params, wall) {
+      const prev = this.records.length ? this.records[this.records.length - 1].hash : GENESIS;
+      const content = { seq: this.records.length, clock: this.clock, clock_label: fmtTime(this.clock),
+        wall: wall || this._wallNow || this.wall(), action: action, params: params || {},
+        snapshot: this.snapshot() };
+      const rec = { ...content, prev: prev, hash: chainHash(prev, content) };
+      this.records.push(rec);
+      return rec;
+    }
+    say(text) { this.messages.push(fmtTime(this.clock) + "  " + text); }
+    _user(wall, fn) {               // wrap a user action so its system records share its wall time
+      this._wallNow = wall || this.wall();
+      try { return fn(); } finally { this._wallNow = null; }
+    }
+
+    // ---------------- views
+    visible(tf) {
+      const b = this.P.bars[tf];
+      let n = 0;
+      while (n < b.ge.length && b.ge[n] <= this.clock) n++;
+      return { gs: b.gs.slice(0, n), ge: b.ge.slice(0, n), o: b.o.slice(0, n), h: b.h.slice(0, n),
+        l: b.l.slice(0, n), c: b.c.slice(0, n), s: b.s.slice(0, n) };
+    }
+    lastClose() {
+      const b = this.visible("5m");
+      return b.c.length ? b.c[b.c.length - 1] : null;
+    }
+    pendingCheckpoint() {
+      for (const cp of this.P.checkpoints) if (cp.g <= this.clock && !this.decided.has(cp.id)) return cp;
+      return null;
+    }
+    nextCheckpoint() {
+      for (const cp of this.P.checkpoints) if (cp.g > this.clock) return cp;
+      return null;
+    }
+    state() {
+      return { clock: this.clock, clock_label: fmtTime(this.clock), position: this.position ? { ...this.position } : null,
+        queue: this.queue.map((q) => ({ ...q })), drawings: JSON.parse(JSON.stringify(this.drawings)),
+        decided: Array.from(this.decided).sort(), ended: this.ended, status: this.status,
+        pending: (this.pendingCheckpoint() || {}).id || null, head: this.records[this.records.length - 1].hash,
+        n: this.records.length, messages: this.messages.slice() };
+    }
+
+    // ---------------- decisions and orders
+    _refuseIfEnded() { if (this.ended) throw new Error("The episode has ended."); }
+    decide(d, wall) {
+      return this._user(wall, () => {
+        this._refuseIfEnded();
+        const cp = this.pendingCheckpoint();
+        if (!d || !["wait", "skip", "hold"].includes(d.kind)) throw new Error("A decision is wait, skip or hold.");
+        if (!d.text || !String(d.text).trim()) throw new Error("A decision needs a one-line reason.");
+        if (d.kind === "hold" && !this.position) throw new Error("Hold needs an open position.");
+        const rec = this.log("decide", { checkpoint: cp ? cp.id : null, kind: d.kind, tags: d.tags || [], text: d.text });
+        if (cp) this._clear(cp);
+        return rec;
+      });
+    }
+    _clear(cp) {
+      this.decided.add(cp.id);
+      if (cp.g === this.P.end && cp.last) this._end();
+    }
+    _validateEntry(t, isAdd) {
+      const T = (this.ep.tags || {});
+      const need = ["intent", "entryType", "context", "confidence", "text"];
+      for (const k of need) if (t[k] === undefined || t[k] === null || t[k] === "") throw new Error("Entry needs " + k + ".");
+      if (!t.reasons || !t.reasons.length) throw new Error("Entry needs at least one reason tag.");
+      if (!String(t.text).trim()) throw new Error("Entry needs one line of reasoning.");
+      if (![1, 2, 3, 4, 5].includes(Number(t.confidence))) throw new Error("Confidence is 1 to 5.");
+      if (T.intent && !T.intent.includes(t.intent)) throw new Error("Unknown intent tag.");
+      if (T.entry_type && !T.entry_type.includes(t.entryType)) throw new Error("Unknown entry-type tag.");
+      if (T.context && !T.context.includes(t.context)) throw new Error("Unknown context tag.");
+      if (T.reason) for (const r of t.reasons) if (!T.reason.includes(r)) throw new Error("Unknown reason tag " + r + ".");
+      if (!isAdd && (t.stop === undefined || t.stop === null) && !t.noStop) throw new Error("Set a stop, or tick 'no stop'.");
+    }
+    enter(t, wall) {
+      return this._user(wall, () => {
+        this._refuseIfEnded();
+        if (t.dir !== 1 && t.dir !== -1) throw new Error("Direction is long (1) or short (-1).");
+        if (this.position || this.queue.some((q) => q.kind !== "exit")) throw new Error("Already in a position; use add.");
+        this._validateEntry(t, false);
+        if (t.stop !== undefined && t.stop !== null && t.target !== undefined && t.target !== null) {
+          if (t.dir === 1 && !(t.stop < t.target)) throw new Error("A long's stop must be below its target.");
+          if (t.dir === -1 && !(t.stop > t.target)) throw new Error("A short's stop must be above its target.");
+        }
+        const cp = this.pendingCheckpoint();
+        const p = { dir: t.dir, qty: t.qty || 1, intent: t.intent, entryType: t.entryType, context: t.context,
+          reasons: t.reasons, confidence: Number(t.confidence), text: t.text,
+          stop: t.stop === undefined ? null : t.stop, target: t.target === undefined ? null : t.target,
+          noStop: !!t.noStop && (t.stop === undefined || t.stop === null), plannedEntry: t.plannedEntry ?? null,
+          reenter: !!t.reenter, checkpoint: cp ? cp.id : null };
+        const rec = this.log(t.reenter ? "enter" : "enter", p);
+        this.queue.push({ kind: "entry", dir: p.dir, qty: p.qty, stop: p.stop, target: p.target, noStop: p.noStop,
+          intent: p.intent, at: this.clock, seq: rec.seq });
+        this.say((p.dir === 1 ? "buy" : "sell short") + " market order placed; fills at the next 1-minute open"
+          + (p.noStop ? " (NO STOP, flagged)" : ""));
+        if (cp) this._clear(cp);
+        return rec;
+      });
+    }
+    add(t, wall) {
+      return this._user(wall, () => {
+        this._refuseIfEnded();
+        if (!this.position) throw new Error("No open position to add to.");
+        this._validateEntry(t, true);
+        const cp = this.pendingCheckpoint();
+        const p = { dir: this.position.dir, qty: t.qty || 1, intent: t.intent, entryType: t.entryType, context: t.context,
+          reasons: t.reasons, confidence: Number(t.confidence), text: t.text, checkpoint: cp ? cp.id : null };
+        const rec = this.log("add", p);
+        this.queue.push({ kind: "add", dir: p.dir, qty: p.qty, at: this.clock, seq: rec.seq });
+        this.say("add order placed; fills at the next 1-minute open");
+        if (cp) this._clear(cp);
+        return rec;
+      });
+    }
+    exit(t, wall) {
+      return this._user(wall, () => {
+        this._refuseIfEnded();
+        if (!this.position && !this.queue.length) throw new Error("No position to exit.");
+        if (!t || !t.text || !String(t.text).trim()) throw new Error("An exit needs a one-line reason.");
+        const cp = this.pendingCheckpoint();
+        const rec = this.log("exit", { tags: t.tags || [], text: t.text, checkpoint: cp ? cp.id : null });
+        this.queue.push({ kind: "exit", at: this.clock, seq: rec.seq });
+        this.say("exit market order placed; fills at the next 1-minute open");
+        if (cp) this._clear(cp);
+        return rec;
+      });
+    }
+    modify(t, wall) {
+      return this._user(wall, () => {
+        this._refuseIfEnded();
+        const pos = this.position || this.queue.find((q) => q.kind === "entry");
+        if (!pos) throw new Error("No position or entry order to modify.");
+        if (!t || !t.tags || !t.tags.length || !t.text || !String(t.text).trim())
+          throw new Error("A modification needs a reason tag and one line of text.");
+        const ch = {};
+        if ("stop" in t) ch.stop = t.stop;
+        if ("target" in t) ch.target = t.target;
+        if (!Object.keys(ch).length) throw new Error("Nothing to modify.");
+        const rec = this.log("modify", { ...ch, tags: t.tags, text: t.text, effective: "next 1-minute bar" });
+        Object.assign(pos, ch);
+        if ("stop" in ch && ch.stop !== null) pos.noStop = false;
+        this.say("order modified (" + Object.keys(ch).join(", ") + "); effective from the next 1-minute bar");
+        return rec;
+      });
+    }
+    marker(t, wall) {               // a planned entry / stop / target marker placed by tap
+      return this._user(wall, () => this.log("marker", { kind: t.kind, price: t.price, g: t.g ?? this.clock }));
+    }
+    note(text, wall) { return this._user(wall, () => this.log("note", { text: String(text) })); }
+
+    // ---------------- drawings (time and price; shown on every panel)
+    _applyDraw(op) {
+      if (op.type === "create") this.drawings[op.id] = { id: op.id, kind: op.kind, points: op.points, tf: op.tf, deleted: false };
+      else if (op.type === "edit") this.drawings[op.id].points = op.after;
+      else if (op.type === "delete") this.drawings[op.id].deleted = true;
+    }
+    _revertDraw(op) {
+      if (op.type === "create") this.drawings[op.id].deleted = true;
+      else if (op.type === "edit") this.drawings[op.id].points = op.before;
+      else if (op.type === "delete") this.drawings[op.id].deleted = false;
+    }
+    _checkPoints(kind, pts) {
+      const n = { hline: 1, zone: 2, trend: 2 }[kind];
+      if (!n) throw new Error("Drawing kinds: hline, zone, trend.");
+      if (!Array.isArray(pts) || pts.length !== n) throw new Error(kind + " needs " + n + " point(s).");
+      for (const p of pts) {
+        if (typeof p.p !== "number" || typeof p.g !== "number") throw new Error("A point has g (time) and p (price).");
+        if (p.g > this.clock) throw new Error("A point cannot be later than the replay clock.");
+      }
+    }
+    drawCreate(kind, points, tf, wall) {
+      return this._user(wall, () => {
+        this._checkPoints(kind, points);
+        const id = "d" + this.nextId++;
+        const op = { type: "create", id: id, kind: kind, points: points, tf: tf || null };
+        const rec = this.log("draw_create", { id: id, kind: kind, points: points, tf: tf || null });
+        this._applyDraw(op); op.seq = rec.seq; this.undoStack.push(op); this.redoStack = [];
+        return id;
+      });
+    }
+    drawEdit(id, points, wall) {
+      return this._user(wall, () => {
+        const d = this.drawings[id];
+        if (!d || d.deleted) throw new Error("No such drawing.");
+        this._checkPoints(d.kind, points);
+        const op = { type: "edit", id: id, before: d.points, after: points };
+        const rec = this.log("draw_edit", { id: id, before: d.points, after: points });
+        this._applyDraw(op); op.seq = rec.seq; this.undoStack.push(op); this.redoStack = [];
+        return rec;
+      });
+    }
+    drawDelete(id, wall) {
+      return this._user(wall, () => {
+        const d = this.drawings[id];
+        if (!d || d.deleted) throw new Error("No such drawing.");
+        const op = { type: "delete", id: id };
+        const rec = this.log("draw_delete", { id: id });
+        this._applyDraw(op); op.seq = rec.seq; this.undoStack.push(op); this.redoStack = [];
+        return rec;
+      });
+    }
+    undo(wall) {
+      return this._user(wall, () => {
+        const op = this.undoStack.pop();
+        if (!op) throw new Error("Nothing to undo.");
+        const rec = this.log("undo", { target_seq: op.seq, id: op.id, type: op.type });
+        this._revertDraw(op); this.redoStack.push(op);
+        return rec;
+      });
+    }
+    redo(wall) {
+      return this._user(wall, () => {
+        const op = this.redoStack.pop();
+        if (!op) throw new Error("Nothing to redo.");
+        const rec = this.log("redo", { target_seq: op.seq, id: op.id, type: op.type });
+        this._applyDraw(op); this.undoStack.push(op);
+        return rec;
+      });
+    }
+
+    // ---------------- advancing and the 1-minute simulation
+    advance(tf, wall) {
+      return this._user(wall, () => {
+        this._refuseIfEnded();
+        const cp = this.pendingCheckpoint();
+        if (cp) throw new Error("Checkpoint " + cp.id + " needs a decision (wait, skip or an action) first.");
+        const b = this.P.bars[tf];
+        if (!b || !["5m", "15m", "1h"].includes(tf)) throw new Error("Advance by 5m, 15m or 1h.");
+        let target = null;
+        for (let i = 0; i < b.ge.length; i++) if (b.ge[i] > this.clock && b.s[i] > 0) { target = b.ge[i]; break; }
+        if (target === null) throw new Error("No later bar in this episode.");
+        let stop = target, why = "step";
+        const ncp = this.nextCheckpoint();
+        if (ncp && ncp.g < stop) { stop = ncp.g; why = "checkpoint " + ncp.id; }
+        for (const c of this.P.closes) if (c > this.clock && c < stop) { stop = c; why = "session close"; break; }
+        this.log("advance", { tf: tf, from: this.clock, requested: target });
+        const m = this.P.m1, b5 = this.P.bars["5m"];
+        let j = 0;
+        while (j < m.gs.length && m.gs[j] < this.clock) j++;
+        for (; j < m.gs.length && m.gs[j] + 1 <= stop; j++) {
+          const hit = this._minute(j);
+          if (hit) {
+            for (let k = 0; k < b5.gs.length; k++) {
+              if (b5.gs[k] <= m.gs[j] && m.gs[j] < b5.ge[k]) {
+                if (b5.ge[k] < stop) { stop = b5.ge[k]; why = hit; }
+                break;
+              }
+            }
+          }
+        }
+        const from = this.clock;
+        this.clock = stop;
+        const at = this.pendingCheckpoint();
+        this.log("reveal", { from: from, to: stop, halted: why, checkpoint: at ? at.id : null });
+        return { halted: why, clock: stop, checkpoint: at ? at.id : null };
+      });
+    }
+
+    _fill(kind, price, extra) {
+      this.log("fill", { kind: kind, price: price, ...(extra || {}) });
+    }
+
+    _minute(j) {
+      const m = this.P.m1, g = m.gs[j], o = m.o[j], h = m.h[j], l = m.l[j];
+      let enteredNow = false, halt = null;
+      // market orders queued at or before this minute fill at its open
+      const ready = this.queue.filter((q) => q.at <= g);
+      this.queue = this.queue.filter((q) => q.at > g);
+      const saveClock = this.clock;
+      this.clock = g;
+      for (const q of ready) {
+        if (q.kind === "entry") {
+          this.position = { dir: q.dir, qty: q.qty, avg: o, stop: q.stop, target: q.target, noStop: q.noStop, intent: q.intent };
+          enteredNow = true;
+          this._fill("entry", o, { dir: q.dir, qty: q.qty, order_seq: q.seq });
+          this.say((q.dir === 1 ? "buy" : "sell short") + " filled at " + px(o));
+        } else if (q.kind === "add" && this.position) {
+          const p = this.position, nq = p.qty + q.qty;
+          p.avg = (p.avg * p.qty + o * q.qty) / nq; p.qty = nq;
+          this._fill("add", o, { qty: q.qty, order_seq: q.seq });
+          this.say("add filled at " + px(o));
+        } else if (q.kind === "exit" && this.position) {
+          this._fill("exit", o, { qty: this.position.qty, order_seq: q.seq });
+          this.say("exit filled at " + px(o));
+          this.position = null;
+        }
+      }
+      const p = this.position;
+      if (p) {
+        const long = p.dir === 1;
+        const sOpen = p.stop !== null && (long ? o <= p.stop : o >= p.stop);
+        const tOpen = p.target !== null && (long ? o >= p.target : o <= p.target);
+        if (sOpen || tOpen) {
+          const kind = sOpen ? "stop" : "target";
+          this._fill(kind, o, { gap: true, ambiguous_bar: false, qty: p.qty });
+          this.say("gap through " + kind + ": filled at the open " + px(o));
+          this.position = null; halt = kind + " fill";
+        } else {
+          const sT = p.stop !== null && (long ? l <= p.stop : h >= p.stop);
+          const tT = p.target !== null && (long ? h >= p.target : l <= p.target);
+          if (sT) {
+            this._fill("stop", p.stop, { gap: false, ambiguous_bar: tT, qty: p.qty, entry_bar: enteredNow });
+            this.say("stop filled at " + px(p.stop) + (tT ? " (stop and target in one bar: stop taken first, flagged)" : ""));
+            this.position = null; halt = "stop fill";
+          } else if (tT) {
+            this._fill("target", p.target, { gap: false, ambiguous_bar: false, qty: p.qty, entry_bar: enteredNow });
+            this.say("target filled at " + px(p.target));
+            this.position = null; halt = "target fill";
+          }
+        }
+      }
+      this.clock = saveClock;
+      return halt;
+    }
+
+    _end() {
+      this.ended = true;
+      this.status = this.position ? "unresolved" : "flat";
+      const pendingExit = this.queue.some((q) => q.kind === "exit");
+      this.log("episode_end", { status: this.status, position: this.position ? { ...this.position } : null,
+        exit_order_unfilled: pendingExit });
+      this.say(this.status === "unresolved" ? "episode ended with an open position: recorded as unresolved"
+        : "episode ended");
+    }
+
+    // ---------------- export / import
+    exportLog() {
+      return { schema: "lab5-replay-log-1", episode: this.ep.id, kind: this.ep.kind,
+        head: this.records[this.records.length - 1].hash, records: this.records };
+    }
+
+    static fromLog(episode, log) {
+      const v = verifyChain(log.records);
+      if (!v.ok) throw new Error("The log's hash chain is broken at record " + v.at + " (" + v.why + ").");
+      if (log.episode !== episode.id) throw new Error("This log belongs to another episode.");
+      const first = log.records[0];
+      const e = new Engine(episode, { wall: () => first.wall });
+      for (const r of log.records.slice(1)) {
+        if (!ACTIONS_USER.has(r.action) || r.action === "start") continue;
+        const a = r.params, w = r.wall;
+        if (r.action === "decide") e.decide({ kind: a.kind, tags: a.tags, text: a.text }, w);
+        else if (r.action === "enter") e.enter({ ...a }, w);
+        else if (r.action === "add") e.add({ ...a }, w);
+        else if (r.action === "exit") e.exit({ tags: a.tags, text: a.text }, w);
+        else if (r.action === "modify") {
+          const t = { tags: a.tags, text: a.text };
+          if ("stop" in a) t.stop = a.stop;
+          if ("target" in a) t.target = a.target;
+          e.modify(t, w);
+        } else if (r.action === "advance") e.advance(a.tf, w);
+        else if (r.action === "draw_create") e.drawCreate(a.kind, a.points, a.tf, w);
+        else if (r.action === "draw_edit") e.drawEdit(a.id, a.after, w);
+        else if (r.action === "draw_delete") e.drawDelete(a.id, w);
+        else if (r.action === "undo") e.undo(w);
+        else if (r.action === "redo") e.redo(w);
+        else if (r.action === "marker") e.marker({ kind: a.kind, price: a.price, g: a.g }, w);
+        else if (r.action === "note") e.note(a.text, w);
+      }
+      const head = e.records[e.records.length - 1].hash;
+      if (e.records.length !== log.records.length || head !== log.head)
+        throw new Error("Replaying the log did not reproduce it exactly; refused.");
+      return e;
+    }
+  }
+
+  const api = { Engine, sha256, canon, verifyChain, chainHash, GENESIS, G, sessOf, minOf, fmtTime, prepare };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.ReplayEngine = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script>window.LAB5_START_UI = function () {
+/* Lab 5 replay UI (tool R1): four synchronized canvas panels on one replay clock, touch gestures,
+   drawings stored in time and price, order tickets, checkpoint dialogs, export / import, autosave.
+   All logic that decides anything lives in engine.js; this file only draws and collects input.
+   It shows execution events only: no profit, loss, R-multiple or running total anywhere. */
+(function () {
+  "use strict";
+  const R = window.ReplayEngine;
+  const TAGS = window.LAB5_TAGS;
+  const EPISODES = window.LAB5_EPISODES;
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const COL = { cup: "#ff7eb6", cdown: "#8a8f9c", up: "#26a69a", down: "#ef5350", grid: "#1f2430", axis: "#787b86", text: "#d1d4dc",
+    draw: "#f0b90b", sel: "#2962ff", stop: "#ef5350", target: "#26a69a", entry: "#2962ff", plan: "#b39ddb" };
+  const AXIS_W = 60, TIME_H = 20, HANDLE = 9;
+
+  let engine = null, episode = null;
+  let mode = "cursor", snap = false, selected = null;
+  let pick = null;                   // {field, resolve} while waiting for a price tap
+  let plan = {};                     // planned entry / stop / target markers (prices) for the open ticket
+  const panels = [];
+
+  // ------------------------------------------------------------------ helpers
+  function toast(msg, err) {
+    const d = document.createElement("div");
+    d.textContent = msg; if (err) d.className = "err";
+    const box = $("#toast");
+    box.appendChild(d);
+    while (box.children.length > 3) box.firstChild.remove();
+    setTimeout(() => d.remove(), err ? 5000 : 2500);
+  }
+  function guard(fn) {
+    try { const r = fn(); afterAction(); return r; } catch (e) { toast(e.message, true); return null; }
+  }
+  const fmt = (p) => (p === null || p === undefined) ? "-" : (Math.round(p * 100) / 100).toFixed(2);
+
+  function bsearch(arr, g) {          // last index with arr[i] <= g, or -1
+    let lo = 0, hi = arr.length - 1, ans = -1;
+    while (lo <= hi) { const m = (lo + hi) >> 1; if (arr[m] <= g) { ans = m; lo = m + 1; } else hi = m - 1; }
+    return ans;
+  }
+
+  // ------------------------------------------------------------------ panel
+  class Panel {
+    constructor(el) {
+      this.el = el; this.tf = el.dataset.tf; this.cv = el.querySelector("canvas"); this.ctx = this.cv.getContext("2d");
+      this.reset(); this.pointers = new Map(); this.draft = null; this.drag = null; this.lastTap = 0;
+      this.cv.addEventListener("pointerdown", (e) => this.down(e));
+      this.cv.addEventListener("pointermove", (e) => this.move(e));
+      this.cv.addEventListener("pointerup", (e) => this.up(e));
+      this.cv.addEventListener("pointercancel", (e) => this.up(e));
+      this.cv.addEventListener("wheel", (e) => this.wheel(e), { passive: false });
+      el.querySelector(".expand").addEventListener("click", () => toggleExpand(this));
+    }
+    reset() { this.spacing = { "4h": 9, "1h": 7, "15m": 6, "5m": 6 }[this.tf]; this.offset = 0; this.auto = true; this.pmin = 0; this.pmax = 1; }
+    size() {
+      const r = this.cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+      if (this.cv.width !== Math.round(r.width * d) || this.cv.height !== Math.round(r.height * d)) {
+        this.cv.width = Math.round(r.width * d); this.cv.height = Math.round(r.height * d);
+      }
+      this.W = r.width; this.H = r.height; this.dpr = d; this.pw = this.W - AXIS_W; this.ph = this.H - TIME_H;
+    }
+    // index <-> x
+    right() { return this.n - 1 + 4 - this.offset; }
+    x(i) { return this.pw - (this.right() - i) * this.spacing - this.spacing / 2; }
+    idx(x) { return this.right() - (this.pw - x - this.spacing / 2) / this.spacing; }
+    y(p) { return 22 + (this.pmax - p) / (this.pmax - this.pmin) * (this.ph - 30); }
+    price(y) { return this.pmax - (y - 22) / (this.ph - 30) * (this.pmax - this.pmin); }
+    gx(g) {                            // a drawing time on this panel's x axis
+      const b = this.b, n = this.n;
+      if (!n) return null;
+      const i = bsearch(b.gs, g);
+      if (i < 0) return this.x(0) - this.spacing / 2;
+      const left = this.x(i) - this.spacing / 2;
+      if (g >= b.ge[i]) return i + 1 < n ? this.x(i + 1) - this.spacing / 2 : left + this.spacing;
+      return left + (g - b.gs[i]) / (b.ge[i] - b.gs[i]) * this.spacing;
+    }
+    xg(x) {                            // x -> a time no later than the clock
+      const f = this.idx(x), i = Math.max(0, Math.min(this.n - 1, Math.floor(f + 0.5)));
+      const frac = Math.max(0, Math.min(1, f + 0.5 - i));
+      const g = Math.round(this.b.gs[i] + frac * (this.b.ge[i] - this.b.gs[i]));
+      return Math.min(g, engine.clock);
+    }
+    snapPoint(x, y) {
+      let p = this.price(y), g = this.xg(x);
+      if (snap && this.n) {
+        const i = Math.max(0, Math.min(this.n - 1, Math.round(this.idx(x))));
+        const yh = this.y(this.b.h[i]), yl = this.y(this.b.l[i]);
+        const dh = Math.abs(y - yh), dl = Math.abs(y - yl);
+        if (Math.min(dh, dl) < 28) {
+          p = dh <= dl ? this.b.h[i] : this.b.l[i];
+          g = Math.min(Math.floor((this.b.gs[i] + this.b.ge[i]) / 2), engine.clock);
+        }
+      }
+      return { g: g, p: Math.round(p * 10000) / 10000 };
+    }
+
+    // ---------------- drawing
+    render() {
+      this.size();
+      const c = this.ctx, d = this.dpr;
+      c.setTransform(d, 0, 0, d, 0, 0);
+      c.fillStyle = "#131722"; c.fillRect(0, 0, this.W, this.H);
+      this.b = engine.visible(this.tf); this.n = this.b.gs.length;
+      if (!this.n) return;
+      const i0 = Math.max(0, Math.floor(this.idx(0))), i1 = Math.min(this.n - 1, Math.ceil(this.idx(this.pw)));
+      if (this.auto) {
+        let lo = Infinity, hi = -Infinity;
+        for (let i = i0; i <= i1; i++) { lo = Math.min(lo, this.b.l[i]); hi = Math.max(hi, this.b.h[i]); }
+        if (!isFinite(lo)) { lo = this.b.l[this.n - 1]; hi = this.b.h[this.n - 1]; }
+        const pad = Math.max((hi - lo) * 0.08, 0.01);
+        this.pmin = lo - pad; this.pmax = hi + pad;
+      }
+      this.grid(c, i0, i1);
+      c.save(); c.beginPath(); c.rect(0, 0, this.pw, this.ph); c.clip();
+      this.sessions(c, i0, i1);
+      this.candles(c, i0, i1);
+      this.drawings(c);
+      this.orders(c);
+      if (this.draft) this.drawDraft(c);
+      c.restore();
+      this.axis(c);
+    }
+    grid(c, i0, i1) {
+      const span = this.pmax - this.pmin, raw = span / 8, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+      const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw) || raw;
+      c.strokeStyle = COL.grid; c.lineWidth = 1; c.fillStyle = COL.axis; c.font = "11px -apple-system, sans-serif";
+      c.textBaseline = "middle"; c.textAlign = "left";
+      for (let p = Math.ceil(this.pmin / step) * step; p < this.pmax; p += step) {
+        const y = Math.round(this.y(p)) + 0.5;
+        c.beginPath(); c.moveTo(0, y); c.lineTo(this.pw, y); c.stroke();
+        c.fillText(p.toFixed(step < 0.1 ? 2 : (step < 1 ? 2 : 1)), this.pw + 6, y);
+      }
+      // time labels: every k bars
+      const every = Math.max(1, Math.ceil(70 / this.spacing));
+      c.textAlign = "center"; c.textBaseline = "top";
+      for (let i = i0; i <= i1; i++) {
+        if (i % every) continue;
+        const x = Math.round(this.x(i)) + 0.5;
+        c.strokeStyle = COL.grid; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, this.ph); c.stroke();
+        c.fillStyle = COL.axis; c.fillText(R.fmtTime(this.b.gs[i]), x, this.ph + 4);
+      }
+    }
+    sessions(c, i0, i1) {
+      c.fillStyle = "rgba(120,123,134,.9)"; c.font = "11px -apple-system, sans-serif"; c.textAlign = "left"; c.textBaseline = "top";
+      let lastLabel = -Infinity;
+      for (let i = Math.max(1, i0); i <= i1; i++) {
+        if (this.b.s[i] !== this.b.s[i - 1]) {
+          const x = Math.round(this.x(i) - this.spacing / 2) + 0.5;
+          c.strokeStyle = this.b.s[i] > 0 ? "rgba(41,98,255,.55)" : "rgba(120,123,134,.35)";
+          c.setLineDash([3, 3]); c.beginPath(); c.moveTo(x, 0); c.lineTo(x, this.ph); c.stroke(); c.setLineDash([]);
+          if (x - lastLabel > 34 || this.b.s[i] > 0) { c.fillText("D" + this.b.s[i], x + 3, 24); lastLabel = x; }
+        }
+      }
+    }
+    candles(c, i0, i1) {
+      const w = Math.max(1, this.spacing * 0.7);
+      for (let i = i0; i <= i1; i++) {
+        const o = this.b.o[i], h = this.b.h[i], l = this.b.l[i], cl = this.b.c[i], x = this.x(i);
+        const up = cl >= o; c.strokeStyle = c.fillStyle = up ? COL.cup : COL.cdown;
+        c.beginPath(); c.moveTo(Math.round(x) + 0.5, this.y(h)); c.lineTo(Math.round(x) + 0.5, this.y(l)); c.stroke();
+        const y1 = this.y(Math.max(o, cl)), y2 = this.y(Math.min(o, cl));
+        c.fillRect(Math.round(x - w / 2), Math.round(y1), Math.max(1, Math.round(w)), Math.max(1, Math.round(y2 - y1)));
+      }
+      const last = this.b.c[this.n - 1], yl = this.y(last);
+      c.strokeStyle = "rgba(209,212,220,.35)"; c.setLineDash([2, 3]);
+      c.beginPath(); c.moveTo(0, yl); c.lineTo(this.pw, yl); c.stroke(); c.setLineDash([]);
+      this.lastY = yl; this.last = last;
+    }
+    hitDrawing(x, y) {
+      let best = null, bd = 14;
+      for (const d of Object.values(engine.drawings)) {
+        if (d.deleted) continue;
+        const pts = d.points.map((p) => ({ x: this.gx(p.g), y: this.y(p.p) }));
+        let dist = Infinity;
+        if (d.kind === "hline") dist = Math.abs(y - pts[0].y);
+        else if (d.kind === "zone") {
+          const top = Math.min(pts[0].y, pts[1].y), bot = Math.max(pts[0].y, pts[1].y);
+          if (x >= pts[0].x - 6) dist = (y >= top && y <= bot) ? 0 : Math.min(Math.abs(y - top), Math.abs(y - bot));
+        } else {
+          const [a, b] = pts, vx = b.x - a.x, vy = b.y - a.y, L = vx * vx + vy * vy || 1;
+          const t = Math.max(0, Math.min(1, ((x - a.x) * vx + (y - a.y) * vy) / L));
+          dist = Math.hypot(x - (a.x + t * vx), y - (a.y + t * vy));
+        }
+        if (dist < bd) { bd = dist; best = d.id; }
+      }
+      return best;
+    }
+    drawShape(c, d, pts, color, sel) {
+      c.strokeStyle = color; c.fillStyle = color; c.lineWidth = sel ? 2 : 1.5;
+      if (d.kind === "hline") {
+        c.beginPath(); c.moveTo(0, pts[0].y); c.lineTo(this.pw, pts[0].y); c.stroke();
+      } else if (d.kind === "zone") {
+        const top = Math.min(pts[0].y, pts[1].y), h = Math.abs(pts[1].y - pts[0].y);
+        c.globalAlpha = 0.16; c.fillRect(pts[0].x, top, this.pw - pts[0].x, h); c.globalAlpha = 1;
+        c.strokeRect(pts[0].x, top, this.pw - pts[0].x, h);
+      } else {
+        c.beginPath(); c.moveTo(pts[0].x, pts[0].y); c.lineTo(pts[1].x, pts[1].y); c.stroke();
+      }
+      if (sel) for (const p of pts) { c.fillStyle = "#131722"; c.beginPath(); c.arc(p.x, p.y, HANDLE - 2, 0, 7); c.fill(); c.strokeStyle = COL.sel; c.stroke(); }
+      c.lineWidth = 1;
+    }
+    drawings(c) {
+      for (const d of Object.values(engine.drawings)) {
+        if (d.deleted) continue;
+        const pts = d.points.map((p) => ({ x: this.gx(p.g), y: this.y(p.p) }));
+        if (this.drag && this.drag.id === d.id) pts[this.drag.k] = { x: this.drag.x, y: this.drag.y };
+        this.drawShape(c, d, pts, d.id === selected ? COL.sel : COL.draw, d.id === selected);
+      }
+    }
+    drawDraft(c) {
+      const d = this.draft, pts = d.points.map((p) => ({ x: this.gx(p.g), y: this.y(p.p) }));
+      if (d.hover) pts.push({ x: d.hover.x, y: d.hover.y });
+      if (d.kind !== "hline" && pts.length < 2) { c.fillStyle = COL.draw; c.beginPath(); c.arc(pts[0].x, pts[0].y, 4, 0, 7); c.fill(); return; }
+      this.drawShape(c, d, pts, COL.draw, false);
+    }
+    level(c, p, color, label, dash) {
+      if (p === null || p === undefined) return;
+      const y = this.y(p);
+      c.strokeStyle = color; c.setLineDash(dash || []); c.beginPath(); c.moveTo(0, y); c.lineTo(this.pw, y); c.stroke(); c.setLineDash([]);
+      c.font = "11px -apple-system, sans-serif"; c.textAlign = "left"; c.textBaseline = "bottom"; c.fillStyle = color;
+      c.fillText(label + " " + fmt(p), 6, y - 2);
+    }
+    orders(c) {
+      const p = engine.position;
+      if (p) {
+        this.level(c, p.avg, COL.entry, (p.dir === 1 ? "LONG" : "SHORT") + " x" + p.qty);
+        this.level(c, p.stop, COL.stop, "STOP", [6, 4]);
+        this.level(c, p.target, COL.target, "TARGET", [6, 4]);
+      }
+      for (const q of engine.queue) {
+        if (q.kind === "entry") { this.level(c, q.stop, COL.stop, "STOP (pending)", [2, 4]); this.level(c, q.target, COL.target, "TARGET (pending)", [2, 4]); }
+      }
+      this.level(c, plan.entry, COL.plan, "plan entry", [2, 3]);
+      this.level(c, plan.stop, COL.plan, "plan stop", [2, 3]);
+      this.level(c, plan.target, COL.plan, "plan target", [2, 3]);
+    }
+    axis(c) {
+      c.strokeStyle = "#2a2e39"; c.beginPath(); c.moveTo(this.pw + 0.5, 0); c.lineTo(this.pw + 0.5, this.H); c.moveTo(0, this.ph + 0.5); c.lineTo(this.W, this.ph + 0.5); c.stroke();
+      if (this.lastY !== undefined) {
+        const up = this.b.c[this.n - 1] >= this.b.o[this.n - 1];
+        c.fillStyle = up ? COL.cup : COL.cdown; c.fillRect(this.pw + 1, this.lastY - 8, AXIS_W - 1, 16);
+        c.fillStyle = "#fff"; c.textAlign = "left"; c.textBaseline = "middle"; c.font = "11px -apple-system, sans-serif";
+        c.fillText(fmt(this.last), this.pw + 6, this.lastY);
+      }
+      if (this.draft && this.draft.hover) {
+        const y = this.draft.hover.y; c.fillStyle = COL.draw; c.fillRect(this.pw + 1, y - 8, AXIS_W - 1, 16);
+        c.fillStyle = "#111"; c.fillText(fmt(this.draft.hover.p), this.pw + 6, y);
+      }
+    }
+
+    // ---------------- input
+    local(e) { const r = this.cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+    down(e) {
+      this.cv.setPointerCapture(e.pointerId);
+      const pt = this.local(e);
+      this.pointers.set(e.pointerId, pt);
+      if (this.pointers.size === 2) {
+        const [a, b] = Array.from(this.pointers.values());
+        this.pinch = { d0: Math.hypot(a.x - b.x, a.y - b.y), s0: this.spacing, mid: (a.x + b.x) / 2, f: this.idx((a.x + b.x) / 2) };
+        this.pan = null; this.drag = null; return;
+      }
+      if (pick) { const sp = this.snapPoint(pt.x, pt.y); finishPick(sp.p, sp.g); return; }
+      const now = Date.now();
+      if (mode === "cursor" && now - this.lastTap < 300 && Math.hypot(pt.x - (this.tapPt || pt).x, pt.y - (this.tapPt || pt).y) < 20) {
+        this.reset(); this.lastTap = 0; renderAll(); return;
+      }
+      this.lastTap = now; this.tapPt = pt;
+      if (mode !== "cursor") {
+        if (pt.x > this.pw) return;
+        const sp = this.snapPoint(pt.x, pt.y);
+        if (!this.draft) this.draft = { kind: mode, points: [sp] };
+        else this.draft.points.push(sp);
+        const need = mode === "hline" ? 1 : 2;
+        if (this.draft.points.length >= need) {
+          const d = this.draft; this.draft = null;
+          guard(() => { selected = engine.drawCreate(d.kind, d.points, this.tf); });
+          setMode("cursor");
+        }
+        renderAll(); return;
+      }
+      if (selected) {
+        const d = engine.drawings[selected];
+        if (d && !d.deleted) {
+          for (let k = 0; k < d.points.length; k++) {
+            const hx = this.gx(d.points[k].g), hy = this.y(d.points[k].p);
+            if (Math.hypot(pt.x - hx, pt.y - hy) < HANDLE + 8) { this.drag = { id: selected, k: k, x: hx, y: hy }; return; }
+          }
+        }
+      }
+      const hit = this.hitDrawing(pt.x, pt.y);
+      if (hit) { selected = hit; renderAll(); return; }
+      if (selected) { selected = null; renderAll(); }
+      this.pan = { x: pt.x, y: pt.y, off: this.offset, pmin: this.pmin, pmax: this.pmax, axis: pt.x > this.pw };
+    }
+    move(e) {
+      const pt = this.local(e);
+      if (this.pointers.has(e.pointerId)) this.pointers.set(e.pointerId, pt);
+      if (this.pinch && this.pointers.size === 2) {
+        const [a, b] = Array.from(this.pointers.values());
+        const d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        this.spacing = Math.max(1.5, Math.min(40, this.pinch.s0 * d / this.pinch.d0));
+        // keep the bar under the pinch midpoint in place
+        const mid = (a.x + b.x) / 2;
+        this.offset = (this.n - 1 + 4) - this.pinch.f - (this.pw - mid - this.spacing / 2) / this.spacing;
+        this.clampOffset(); this.render(); return;
+      }
+      if (this.drag) { this.drag.x = pt.x; this.drag.y = pt.y; this.render(); return; }
+      if (this.draft) { const sp = this.snapPoint(pt.x, pt.y); this.draft.hover = { x: this.gx(sp.g), y: this.y(sp.p), p: sp.p }; this.render(); return; }
+      if (this.pan) {
+        const dx = pt.x - this.pan.x, dy = pt.y - this.pan.y;
+        if (this.pan.axis) {
+          const f = Math.exp(dy / 150), mid = (this.pan.pmin + this.pan.pmax) / 2, half = (this.pan.pmax - this.pan.pmin) / 2 * f;
+          this.auto = false; this.pmin = mid - half; this.pmax = mid + half;
+        } else {
+          this.offset = this.pan.off + dx / this.spacing; this.clampOffset();
+          if (!this.auto) { const per = (this.pan.pmax - this.pan.pmin) / (this.ph - 30); this.pmin = this.pan.pmin + dy * per; this.pmax = this.pan.pmax + dy * per; }
+        }
+        this.render();
+      }
+    }
+    up(e) {
+      this.pointers.delete(e.pointerId);
+      if (this.pointers.size < 2) this.pinch = null;
+      if (this.drag) {
+        const dr = this.drag; this.drag = null;
+        const d = engine.drawings[dr.id], sp = this.snapPoint(dr.x, dr.y);
+        const pts = d.points.map((p, k) => (k === dr.k ? sp : p));
+        if (d.kind === "hline") pts[0] = { g: d.points[0].g, p: sp.p };
+        guard(() => engine.drawEdit(dr.id, pts));
+      }
+      this.pan = null;
+    }
+    clampOffset() { this.offset = Math.max(-(this.pw / this.spacing) * 0.5, Math.min(this.n + 4, this.offset)); }
+    wheel(e) {
+      e.preventDefault();
+      if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { this.offset += (e.deltaX || e.deltaY) / this.spacing; }
+      else {
+        const pt = this.local(e), f = this.idx(pt.x);
+        this.spacing = Math.max(1.5, Math.min(40, this.spacing * Math.exp(-e.deltaY / 400)));
+        this.offset = (this.n - 1 + 4) - f - (this.pw - pt.x - this.spacing / 2) / this.spacing;
+      }
+      this.clampOffset(); this.render();
+    }
+  }
+
+  function toggleExpand(p) {
+    const grid = $("#grid");
+    if (grid.classList.contains("single")) { grid.classList.remove("single"); panels.forEach((q) => q.el.classList.remove("big")); }
+    else { grid.classList.add("single"); p.el.classList.add("big"); }
+    $$(".expand").forEach((b) => { b.innerHTML = grid.classList.contains("single") ? "&#x2921;" : "&#x2922;"; b.title = grid.classList.contains("single") ? "Back to four panels" : "Expand"; });
+    requestAnimationFrame(renderAll);
+  }
+
+  function renderAll() { for (const p of panels) if (p.el.offsetParent !== null) p.render(); status(); }
+
+  // ------------------------------------------------------------------ status, buttons
+  function status() {
+    $("#clock").textContent = R.fmtTime(engine.clock) + (engine.ended ? "  (ended)" : "");
+    const cp = engine.pendingCheckpoint();
+    const el = $("#cp");
+    if (engine.ended) { el.textContent = engine.status === "unresolved" ? "Episode ended: position unresolved" : "Episode ended"; el.className = "pill"; }
+    else if (cp) { el.textContent = "Checkpoint " + cp.id + ": wait, skip or act"; el.className = "pill pending"; }
+    else { const n = engine.nextCheckpoint(); el.textContent = n ? "next checkpoint " + n.id : ""; el.className = "pill"; }
+    const p = engine.position, q = engine.queue;
+    let s = p ? (p.dir === 1 ? "Long " : "Short ") + p.qty + " @ " + fmt(p.avg) + " | stop " + (p.stop === null ? "none" : fmt(p.stop)) + " | target " + fmt(p.target) : "Flat";
+    if (q.length) s += " | pending: " + q.map((x) => x.kind).join(", ");
+    $("#pos").textContent = s;
+    const blocked = !!cp || engine.ended;
+    $$(".adv").forEach((b) => (b.disabled = blocked));
+    $("#btn-long").disabled = $("#btn-short").disabled = engine.ended || !!p || q.some((x) => x.kind === "entry");
+    $("#btn-add").disabled = engine.ended || !p;
+    $("#btn-exit").disabled = engine.ended || (!p && !q.length);
+    $("#btn-modify").disabled = engine.ended || (!p && !q.some((x) => x.kind === "entry"));
+    $("#btn-hold").disabled = engine.ended || !p || !cp;
+    $("#btn-wait").disabled = $("#btn-skip").disabled = engine.ended;
+    $("#btn-undo").disabled = !engine.undoStack.length; $("#btn-redo").disabled = !engine.redoStack.length;
+    $("#btn-del").disabled = !selected;
+    $("#logbody").textContent = engine.messages.slice().reverse().join("\n") + "\n\nrecords: " + engine.records.length +
+      "\nchain head: " + engine.records[engine.records.length - 1].hash.slice(0, 16) + "...";
+  }
+
+  let shown = 0;
+  function afterAction() {
+    while (shown < engine.messages.length) toast(engine.messages[shown++].replace(/^\S+ \S+\s+/, ""));
+    autosave(); renderAll();
+    if (engine.ended && !engine._exportPrompted) { engine._exportPrompted = true; setTimeout(forceExport, 0); }  // after the decision dialog closes
+  }
+
+  function setMode(m) {
+    mode = m; panels.forEach((p) => (p.draft = null));
+    $$("#tools [data-mode]").forEach((b) => b.classList.toggle("on", b.dataset.mode === m));
+  }
+
+  // ------------------------------------------------------------------ dialogs
+  function open(html, bind) { $("#card").innerHTML = html; $("#modal").hidden = false; bind && bind($("#card")); }
+  function close() { $("#modal").hidden = true; $("#card").innerHTML = ""; }
+  const chips = (name, list, multi, sel) => list.map((v) => `<button type="button" class="chip${(multi ? (sel || []).includes(v) : sel === v) ? " on" : ""}" data-g="${name}" data-v="${v}">${String(v).replace(/_/g, " ")}</button>`).join("");
+  function chipBind(card, multi) {
+    card.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
+      const g = b.dataset.g;
+      if (multi.includes(g)) b.classList.toggle("on");
+      else card.querySelectorAll(`.chip[data-g="${g}"]`).forEach((x) => x.classList.toggle("on", x === b));
+    }));
+  }
+  const chosen = (card, g) => Array.from(card.querySelectorAll(`.chip.on[data-g="${g}"]`)).map((b) => b.dataset.v);
+  const num = (v) => (v === "" || v === null || v === undefined || isNaN(Number(v))) ? null : Number(v);
+
+  function startPick(field, reopen) {
+    close(); $("#pickhint").hidden = false;
+    pick = { field: field, reopen: reopen };
+  }
+  function finishPick(p, g) {
+    $("#pickhint").hidden = true;
+    const k = pick; pick = null;
+    plan[k.field] = Math.round(p * 100) / 100;
+    guard(() => engine.marker({ kind: k.field, price: plan[k.field], g: g }));
+    k.reopen();
+  }
+  $("#btn-cancel-pick").addEventListener("click", () => { const k = pick; pick = null; $("#pickhint").hidden = true; if (k) k.reopen(); });
+
+  function ticket(kind, dir, keep) {
+    keep = keep || {};
+    const isAdd = kind === "add";
+    const title = isAdd ? "Add to position" : (dir === 1 ? "Long entry" : "Short entry") + (keep.reenter ? " (re-enter)" : "");
+    const html = `<h3>${title} <span class="flag">market order: fills at the next 1-minute open</span></h3>
+      <div class="row"><span class="lab">Intent</span>${chips("intent", TAGS.intent, false, keep.intent)}</div>
+      <div class="row"><span class="lab">Entry type</span>${chips("entryType", TAGS.entry_type, false, keep.entryType)}</div>
+      <div class="row"><span class="lab">Context</span>${chips("context", TAGS.context, false, keep.context)}</div>
+      <div class="row"><span class="lab">Reasons</span>${chips("reasons", TAGS.reason, true, keep.reasons)}</div>
+      <div class="row"><span class="lab">Confidence</span>${chips("confidence", TAGS.confidence, false, keep.confidence)}</div>
+      ${isAdd ? "" : `<div class="row"><span class="lab">Stop</span><input type="number" step="0.01" id="t-stop" value="${plan.stop ?? ""}"><button type="button" id="pk-stop">Tap chart</button>
+        <label><input type="checkbox" id="t-nostop"${keep.noStop ? " checked" : ""}> no stop <span class="flag">(flagged)</span></label></div>
+      <div class="row"><span class="lab">Target</span><input type="number" step="0.01" id="t-target" value="${plan.target ?? ""}"><button type="button" id="pk-target">Tap chart</button></div>
+      <div class="row"><span class="lab">Planned entry</span><input type="number" step="0.01" id="t-entry" value="${plan.entry ?? ""}"><button type="button" id="pk-entry">Tap chart</button></div>`}
+      <div class="row"><span class="lab">Size (units)</span><input type="number" min="1" step="1" id="t-qty" value="${keep.qty || 1}"></div>
+      <div class="row"><span class="lab">Reasoning</span><input type="text" id="t-text" maxlength="200" placeholder="one line" value="${(keep.text || "").replace(/"/g, "&quot;")}"></div>
+      <div class="actions"><button type="button" id="t-cancel">Cancel</button><button type="button" class="primary" id="t-ok">Place order</button></div>`;
+    open(html, (card) => {
+      chipBind(card, ["reasons"]);
+      const read = () => ({ dir: dir, intent: chosen(card, "intent")[0], entryType: chosen(card, "entryType")[0],
+        context: chosen(card, "context")[0], reasons: chosen(card, "reasons"), confidence: num(chosen(card, "confidence")[0]),
+        text: card.querySelector("#t-text").value, qty: Math.max(1, Math.round(num(card.querySelector("#t-qty").value) || 1)),
+        stop: isAdd ? undefined : num(card.querySelector("#t-stop").value), target: isAdd ? undefined : num(card.querySelector("#t-target").value),
+        plannedEntry: isAdd ? undefined : num(card.querySelector("#t-entry").value), noStop: !isAdd && card.querySelector("#t-nostop").checked,
+        reenter: keep.reenter });
+      for (const f of ["stop", "target", "entry"]) {
+        const b = card.querySelector("#pk-" + f);
+        if (b) b.addEventListener("click", () => { const st = read(); startPick(f, () => ticket(kind, dir, st)); });
+      }
+      card.querySelector("#t-cancel").addEventListener("click", () => { plan = {}; close(); renderAll(); });
+      card.querySelector("#t-ok").addEventListener("click", () => {
+        const t = read();
+        const ok = guard(() => (isAdd ? engine.add(t) : engine.enter(t)));
+        if (ok) { plan = {}; close(); renderAll(); }
+      });
+    });
+  }
+
+  function reasonDialog(kind) {
+    const lab = { wait: "Wait", skip: "Skip", hold: "Hold the position", exit: "Exit (market order at the next 1-minute open)" }[kind];
+    open(`<h3>${lab}</h3>
+      <div class="row"><span class="lab">Tags (optional)</span>${chips("tags", TAGS.reason, true, [])}</div>
+      <div class="row"><span class="lab">Reason</span><input type="text" id="r-text" maxlength="200" placeholder="one line (required)"></div>
+      <div class="actions"><button type="button" id="r-cancel">Cancel</button><button type="button" class="primary" id="r-ok">Record</button></div>`, (card) => {
+      chipBind(card, ["tags"]);
+      card.querySelector("#r-cancel").addEventListener("click", close);
+      card.querySelector("#r-ok").addEventListener("click", () => {
+        const t = { kind: kind, tags: chosen(card, "tags"), text: card.querySelector("#r-text").value };
+        const ok = guard(() => (kind === "exit" ? engine.exit(t) : engine.decide(t)));
+        if (ok) close();
+      });
+      setTimeout(() => { const t = card.querySelector("#r-text"); if (t) t.focus(); }, 50);
+    });
+  }
+
+  function modifyDialog(keep) {
+    keep = keep || {};
+    const pos = engine.position || engine.queue.find((q) => q.kind === "entry");
+    const cur = { stop: keep.stop ?? pos.stop, target: keep.target ?? pos.target };
+    open(`<h3>Modify stop / target <span class="flag">effective from the next 1-minute bar</span></h3>
+      <div class="row"><span class="lab">Stop</span><input type="number" step="0.01" id="m-stop" value="${cur.stop ?? ""}"><button type="button" id="mk-stop">Tap chart</button></div>
+      <div class="row"><span class="lab">Target</span><input type="number" step="0.01" id="m-target" value="${cur.target ?? ""}"><button type="button" id="mk-target">Tap chart</button></div>
+      <div class="row"><span class="lab">Reason tags</span>${chips("tags", TAGS.modify_reason, true, keep.tags || [])}</div>
+      <div class="row"><span class="lab">Reason</span><input type="text" id="m-text" maxlength="200" placeholder="one line (required)" value="${(keep.text || "").replace(/"/g, "&quot;")}"></div>
+      <div class="actions"><button type="button" id="m-cancel">Cancel</button><button type="button" class="primary" id="m-ok">Modify</button></div>`, (card) => {
+      chipBind(card, ["tags"]);
+      const read = () => ({ stop: num(card.querySelector("#m-stop").value), target: num(card.querySelector("#m-target").value),
+        tags: chosen(card, "tags"), text: card.querySelector("#m-text").value });
+      for (const f of ["stop", "target"]) card.querySelector("#mk-" + f).addEventListener("click", () => {
+        const st = read(); startPick(f, () => { st[f] = plan[f]; plan = {}; modifyDialog(st); });
+      });
+      card.querySelector("#m-cancel").addEventListener("click", close);
+      card.querySelector("#m-ok").addEventListener("click", () => {
+        const r = read(), t = { tags: r.tags, text: r.text };
+        if (r.stop !== pos.stop) t.stop = r.stop;
+        if (r.target !== pos.target) t.target = r.target;
+        const ok = guard(() => engine.modify(t));
+        if (ok) close();
+      });
+    });
+  }
+
+  // ------------------------------------------------------------------ export, import, autosave
+  const TA = 'style="width:100%;font:11px ui-monospace,Menlo,monospace;background:#131722;color:#d1d4dc;border:1px solid #2a2e39;border-radius:6px;padding:6px;-webkit-user-select:text;user-select:text"';
+  function showExport(force) {
+    const log = engine.exportLog(), text = JSON.stringify(log);
+    open(`<h3>${force ? "Episode finished: save the log" : "Export the log"}</h3>
+      <p>${force && engine.status === "unresolved" ? "The open position is recorded as unresolved. " : ""}Downloads are blocked in this viewer. Tap Copy log, then paste the text into a note or into the chat. If Copy is refused, tap the text, select all and copy it by hand.</p>
+      <div class="row"><textarea id="x-text" readonly rows="8" ${TA}></textarea></div>
+      <div class="actions"><button type="button" id="x-close">Close</button><button type="button" class="primary" id="x-copy">Copy log</button></div>`, (card) => {
+      const ta = card.querySelector("#x-text"); ta.value = text;
+      ta.addEventListener("focus", () => ta.select());
+      const refused = () => { ta.focus(); ta.select(); toast("Copy refused: select all and copy by hand", true); };
+      card.querySelector("#x-copy").addEventListener("click", () => {
+        try { navigator.clipboard.writeText(text).then(() => toast("log copied (" + log.records.length + " records)"), refused); }
+        catch (e) { refused(); }
+      });
+      card.querySelector("#x-close").addEventListener("click", close);
+    });
+  }
+  function download() { showExport(false); }
+  function forceExport() { showExport(true); }
+  function pasteDialog() {
+    open(`<h3>Resume from a pasted log</h3><p>Paste the full log text you copied earlier.</p>
+      <div class="row"><textarea id="p-text" rows="8" ${TA}></textarea></div>
+      <div class="actions"><button type="button" id="p-cancel">Cancel</button><button type="button" class="primary" id="p-ok">Resume</button></div>`, (card) => {
+      card.querySelector("#p-cancel").addEventListener("click", close);
+      card.querySelector("#p-ok").addEventListener("click", () => {
+        try {
+          const log = JSON.parse(card.querySelector("#p-text").value);
+          const ep = EPISODES.find((x) => x.id === log.episode);
+          if (!ep) throw new Error("This log is for an episode not in this build.");
+          const e = R.Engine.fromLog(withTags(ep), log);
+          close(); load(ep, e); toast("resumed " + ep.id + " at " + R.fmtTime(e.clock) + " (" + e.records.length + " records)");
+        } catch (err) { toast("Import refused: " + err.message, true); }
+      });
+    });
+  }
+  function autosave() {
+    try { localStorage.setItem("lab5_replay_" + episode.id, JSON.stringify(engine.exportLog())); } catch (e) { /* convenience only */ }
+  }
+  function importFile(file) {
+    const fr = new FileReader();
+    fr.onload = () => {
+      try {
+        const log = JSON.parse(fr.result);
+        const ep = EPISODES.find((x) => x.id === log.episode);
+        if (!ep) throw new Error("This log is for an episode not in this build.");
+        const e = R.Engine.fromLog(withTags(ep), log);
+        load(ep, e); toast("resumed " + ep.id + " at " + R.fmtTime(e.clock) + " (" + e.records.length + " records)");
+      } catch (err) { toast("Import refused: " + err.message, true); }
+    };
+    fr.readAsText(file);
+  }
+  const withTags = (ep) => Object.assign({}, ep, { tags: TAGS });
+
+  function load(ep, e) {
+    episode = ep; engine = e || new R.Engine(withTags(ep));
+    shown = engine.messages.length; selected = null; plan = {};
+    $("#episode").value = ep.id;
+    panels.forEach((p) => p.reset());
+    renderAll();
+  }
+
+  function startEpisode(ep) {
+    let saved = null;
+    try { saved = localStorage.getItem("lab5_replay_" + ep.id); } catch (e) { saved = null; }
+    load(ep);
+    if (saved) {
+      try {
+        const log = JSON.parse(saved);
+        if (log.records.length > 1) {
+          open(`<h3>Resume ${ep.id}?</h3><p>An autosaved state exists (${log.records.length} records).</p>
+            <div class="actions"><button type="button" id="a-new">Start fresh</button><button type="button" class="primary" id="a-yes">Resume</button></div>`, (card) => {
+            card.querySelector("#a-new").addEventListener("click", close);
+            card.querySelector("#a-yes").addEventListener("click", () => {
+              try { load(ep, R.Engine.fromLog(withTags(ep), log)); } catch (e) { toast("Autosave refused: " + e.message, true); }
+              close();
+            });
+          });
+        }
+      } catch (e) { /* ignore a bad autosave */ }
+    }
+  }
+
+  // ------------------------------------------------------------------ wiring
+  function init() {
+    for (const el of $$(".panel")) panels.push(new Panel(el));
+    const sel = $("#episode");
+    for (const ep of EPISODES) { const o = document.createElement("option"); o.value = ep.id; o.textContent = (ep.kind === "practice" ? "Practice " : "Episode ") + ep.id; sel.appendChild(o); }
+    sel.addEventListener("change", () => {
+      const ep = EPISODES.find((x) => x.id === sel.value);
+      if (engine && engine.records.length > 1) {
+        sel.value = episode.id;
+        open(`<h3>Switch episode?</h3><p>Use Export first if you want to keep this episode's log.</p>
+          <div class="actions"><button type="button" id="s-no">Stay</button><button type="button" class="primary" id="s-yes">Switch</button></div>`, (card) => {
+          card.querySelector("#s-no").addEventListener("click", close);
+          card.querySelector("#s-yes").addEventListener("click", () => { close(); startEpisode(ep); });
+        });
+        return;
+      }
+      startEpisode(ep);
+    });
+    $$("#tools [data-mode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
+    $("#btn-snap").addEventListener("click", () => { snap = !snap; $("#btn-snap").classList.toggle("on", snap); });
+    $("#btn-undo").addEventListener("click", () => guard(() => engine.undo()));
+    $("#btn-redo").addEventListener("click", () => guard(() => engine.redo()));
+    $("#btn-del").addEventListener("click", () => { if (selected) guard(() => { engine.drawDelete(selected); selected = null; }); });
+    $("#btn-long").addEventListener("click", () => ticket("enter", 1, { reenter: lastDir() !== null }));
+    $("#btn-short").addEventListener("click", () => ticket("enter", -1, { reenter: lastDir() !== null }));
+    $("#btn-add").addEventListener("click", () => ticket("add", engine.position.dir));
+    $("#btn-exit").addEventListener("click", () => reasonDialog("exit"));
+    $("#btn-wait").addEventListener("click", () => reasonDialog("wait"));
+    $("#btn-skip").addEventListener("click", () => reasonDialog("skip"));
+    $("#btn-hold").addEventListener("click", () => reasonDialog("hold"));
+    $("#btn-modify").addEventListener("click", () => modifyDialog());
+    $$(".adv").forEach((b) => b.addEventListener("click", () => guard(() => {
+      const r = engine.advance(b.dataset.adv);
+      if (r.halted !== "step") toast("halted: " + r.halted);
+    })));
+    $("#btn-export").addEventListener("click", download);
+    $("#btn-paste").addEventListener("click", pasteDialog);
+    $("#file-import").addEventListener("change", (e) => { if (e.target.files[0]) importFile(e.target.files[0]); e.target.value = ""; });
+    $("#btn-log").addEventListener("click", () => { $("#drawer").hidden = !$("#drawer").hidden; });
+    $("#btn-close-log").addEventListener("click", () => { $("#drawer").hidden = true; });
+    window.addEventListener("resize", () => requestAnimationFrame(renderAll));
+    document.addEventListener("gesturestart", (e) => e.preventDefault());
+    startEpisode(EPISODES[0]);
+  }
+  function lastDir() {
+    const f = engine.records.filter((r) => r.action === "fill" && r.params.kind === "entry");
+    return f.length ? f[f.length - 1].params.dir : null;
+  }
+
+  window.LAB5_UI = { get engine() { return engine; }, panels, renderAll };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+
+};
+/* Lab 5 replay, split build loader (Q77). The page holds code only. The owner picks
+   episodes_official.json with the file picker (no network: CSP connect-src 'none'); the loader
+   checks its SHA-256 against the value built into the page, then starts the approved UI. */
+(function () {
+  "use strict";
+  const R = window.ReplayEngine;
+  const box = document.createElement("div");
+  box.id = "loader";
+  box.style.cssText = "position:fixed;inset:0;z-index:20;background:#131722;color:#d1d4dc;display:flex;flex-direction:column;" +
+    "align-items:center;justify-content:center;gap:14px;font:14px -apple-system,BlinkMacSystemFont,sans-serif;text-align:center;padding:20px";
+  box.innerHTML = '<div style="font-size:17px;font-weight:600">Lab 5 replay</div>' +
+    '<div>Choose the episodes file <b id="ld-name"></b> to start. Nothing is sent anywhere.</div>' +
+    '<label class="button primary" id="ld-pick">Choose file<input id="ld-file" type="file" accept=".json,application/json" hidden></label>' +
+    '<div id="ld-status" style="color:#787b86;min-height:18px"></div>';
+  document.body.appendChild(box);
+  box.querySelector("#ld-name").textContent = window.LAB5_EPISODES_FILE;
+  const status = (t, err) => { const s = box.querySelector("#ld-status"); s.textContent = t; s.style.color = err ? "#ef5350" : "#787b86"; };
+  box.querySelector("#ld-file").addEventListener("change", (e) => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    status("checking the file...");
+    const fr = new FileReader();
+    fr.onload = () => setTimeout(() => {
+      try {
+        if (R.sha256(fr.result) !== window.LAB5_EPISODES_SHA256) throw new Error("this is not the episodes file built for this page (SHA-256 differs)");
+        const eps = JSON.parse(fr.result);
+        if (!Array.isArray(eps) || !eps.length) throw new Error("the file holds no episodes");
+        window.LAB5_EPISODES = eps;
+        box.remove();
+        window.LAB5_START_UI();
+      } catch (err) { status("Refused: " + err.message, true); }
+    }, 20);
+    fr.onerror = () => status("Refused: the file could not be read", true);
+    fr.readAsText(f);
+  });
+})();
+</script>
+</body>
+</html>

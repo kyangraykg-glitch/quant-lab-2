@@ -5,3 +5,5 @@ __pycache__/
 .pytest_cache/
 data/replay/
 node_modules/
+tools/lab5_replay/dist/replay_official.html
+tools/lab5_replay/dist_split/episodes_official.json

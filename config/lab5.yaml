@@ -320,6 +320,17 @@ replay:                                # sequential replay (Revision 3; docs/lab
   agreement_baseline:                  # Q74: the simple direction baseline
     trend_1h_lookback_bars: 3
   agreement_completed_flag: "official_replay_completed"   # ledger replay key that must be true before Part 5 runs
+  official_build:                      # Q75 to Q78: the delivered official replay (owner approved the interface 2026-12-08)
+    id_prefix: "E"                     # neutral ids E01..E20; the order is a permutation from its own seed stream
+    id_seed_stream: 4                  # SeedSequence(seed).spawn index, after the four sampling streams
+    map: results/lab5_replay_official_map.json   # SEALED: E id -> manifest id
+    strip_fields: ["scale", "price_note"]        # the scale factor would reveal the real price level
+    single: tools/lab5_replay/dist/replay_official.html
+    split_dir: tools/lab5_replay/dist_split
+    split_code: replay.html
+    split_episodes: episodes_official.json
+    code_max_bytes: 153600             # 150 KB target for the split code file
+    publish_max_bytes: 16777216        # the artifact page limit (16 MiB)
 
 budget:
   tier1_P: 14

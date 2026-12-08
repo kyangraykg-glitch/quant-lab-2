@@ -264,6 +264,50 @@
   "split_recorded_before_any_rule_fitted": true,
   "excluded_fraction": 0.1700530035335689,
   "excluded_fraction_if_history_reserved": 0.5764134275618374,
-  "official_replay_started": false
+  "official_replay_started": false,
+  "replay_interface_approved": {
+   "date": "2026-12-08",
+   "by": "owner, on the iPad with practice episodes P1 and P2 (published practice page)",
+   "approved_port_sha256": "ebc1c89b4e1521f28862a876aac3fd05c66cc468232efaa08fe35520510edd93",
+   "approved_port_bytes": 515166,
+   "file": "tools/lab5_replay/dist/replay_practice.html",
+   "file_sha256": "1c5f7b4b01a363170beea89551571143216d98417a075ca33331b5833995ba82",
+   "file_bytes": 515216,
+   "difference_from_approved_port": "one line: the end-of-episode export dialog opens on the next tick (setTimeout) so the decision dialog's close no longer hides it",
+   "engine_block_sha256": "c43d04159e377781335e597ae02f36ff807479db2f62d2b588c343ddee7b01a9",
+   "engine_js_sha256": "ee6c0d8e5c5c8e3164a38ca62bec56f00617b9c1e08842bcfcf3e6c0d2f16526"
+  },
+  "official_build": {
+   "date": "2026-12-08",
+   "single": {
+    "path": "tools/lab5_replay/dist/replay_official.html",
+    "sha256": "76c09f084110c52877821f67ead5810309f8675c6fc28e472ec35317ee788b03",
+    "bytes": 4857101
+   },
+   "split_code": {
+    "path": "tools/lab5_replay/dist_split/replay.html",
+    "sha256": "5f86a6f4d204cbcd3ea4c71dc7349e0fae56b679548d1eaa17e7b2903d2670c7",
+    "bytes": 76038
+   },
+   "split_episodes": {
+    "path": "tools/lab5_replay/dist_split/episodes_official.json",
+    "sha256": "f799cf9f7fbf6c65868b1ce13e26601acbec5123338cb4731a8f1795b51d135f",
+    "bytes": 4783420
+   },
+   "official_map_sha256": "4c50adf99966acf15956ad11ab2bdfc909496b44c950f8fed805277084bbf57b",
+   "episodes_per_stratum": {
+    "high_volatility": 5,
+    "trending": 5,
+    "ranging": 5,
+    "ambiguous": 5
+   },
+   "official_episodes": 20,
+   "practice_warmups": [
+    "P1",
+    "P2"
+   ],
+   "redrawn": false,
+   "official_replay_started": false
+  }
  }
 }

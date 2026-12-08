@@ -192,7 +192,23 @@ def test_cli_end_to_end_on_synthetic(tmp_path):
         (ld / f"{k}.json").write_text(json.dumps(make_log(k, ["wait", "enter_long"])))
         (ed / f"{k}.json").write_text(json.dumps(EPS[k]))
     out = cli.run(CFG, ledger, ld, Copycat({}), ed)
-    assert out["n_decisions"] == 4 and out["agreement"] == 0.5
+    assert out["n_decisions"] == 4 and out["agreement"] == 0.5 and out["excluded_practice_logs"] == []
+
+
+def test_cli_maps_neutral_ids_and_excludes_practice(tmp_path):
+    ledger = {"replay": {CFG["replay.agreement_completed_flag"]: True, "holdout_split_by_id": SPLIT}}
+    ld, ed = tmp_path / "logs", tmp_path / "eps"
+    ld.mkdir(); ed.mkdir()
+    id_map = {"E01": "A", "E02": "B", "E03": "C", "E04": "D"}
+    for e, k in id_map.items():
+        (ld / f"{e}.json").write_text(json.dumps(make_log(e, ["wait", "enter_long"])))
+        (ed / f"{k}.json").write_text(json.dumps(EPS[k]))
+    pr = make_log("P1", ["enter_long", "enter_long"]); pr["kind"] = "practice"
+    (ld / "P1.json").write_text(json.dumps(pr))
+    rule = Copycat({})
+    out = cli.run(CFG, ledger, ld, rule, ed, id_map)
+    assert out["excluded_practice_logs"] == ["P1"] and rule.seen == ["A", "B"]
+    assert out["held_out_episodes"] == ["C", "D"] and out["n_decisions"] == 4
 
 
 def test_cli_refuses_tampered_and_foreign_logs(tmp_path):

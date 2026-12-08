@@ -38,26 +38,35 @@ def gate(cfg, ledger: dict) -> dict:
     return rep["holdout_split_by_id"]
 
 
-def load_logs(d: Path, split: dict) -> dict:
-    logs = {}
+def load_logs(d: Path, split: dict, id_map: dict | None = None) -> tuple[dict, list[str]]:
+    """Verified logs keyed by manifest id. A practice log is excluded and listed (Q78); an E-id log
+    is mapped to its manifest id through the sealed official map before the split is applied."""
+    logs, excluded = {}, []
+    id_map = id_map or {}
     for p in sorted(d.glob("*.json")):
         log = json.loads(p.read_text(encoding="utf-8"))
         v = verify(log)
         if not v["ok"]:
             raise Refused(f"Refused: {p.name} fails the hash-chain check ({v['why']} at record {v['at']}).")
-        if log["episode"] not in split:
+        if log.get("kind") == "practice":
+            excluded.append(log["episode"])
+            continue
+        rid = id_map.get(log["episode"], log["episode"])
+        if rid not in split:
             raise Refused(f"Refused: {p.name} is for {log['episode']}, not an official episode.")
-        if log["episode"] in logs:
+        if rid in logs:
             raise Refused(f"Refused: two logs for {log['episode']}.")
-        logs[log["episode"]] = log
-    return logs
+        logs[rid] = {**log, "episode": rid}
+    return logs, excluded
 
 
-def run(cfg, ledger: dict, logs_dir: Path, rule, episode_dir: Path) -> dict:
+def run(cfg, ledger: dict, logs_dir: Path, rule, episode_dir: Path, id_map: dict | None = None) -> dict:
     split = gate(cfg, ledger)
-    logs = load_logs(logs_dir, split)
+    logs, excluded = load_logs(logs_dir, split, id_map)
     episodes = {k: json.loads((episode_dir / f"{k}.json").read_text(encoding="utf-8")) for k in split}
-    return ra.evaluate(cfg, logs, episodes, split, rule)
+    out = ra.evaluate(cfg, logs, episodes, split, rule)
+    out["excluded_practice_logs"] = sorted(excluded)
+    return out
 
 
 def main(argv=None) -> int:
@@ -72,7 +81,8 @@ def main(argv=None) -> int:
     gate(cfg, ledger)                       # before anything else is read
     mod, obj = a.rule.split(":")
     rule = getattr(importlib.import_module(mod), obj)
-    out = run(cfg, ledger, Path(a.logs), rule, c5.ROOT / cfg["replay.episode_dir"])
+    id_map = json.loads((c5.ROOT / cfg["replay.official_build.map"]).read_text(encoding="utf-8"))["map"]
+    out = run(cfg, ledger, Path(a.logs), rule, c5.ROOT / cfg["replay.episode_dir"] / "official", id_map)
     text = json.dumps(out, indent=1, sort_keys=True)
     if a.out:
         Path(a.out).write_text(text + "\n", encoding="utf-8")
