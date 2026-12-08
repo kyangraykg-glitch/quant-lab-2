@@ -171,3 +171,101 @@ docs/lab5_futures_feasibility.md:
 1. You test `replay_practice.html` on the iPad with P1 and P2, and send back any interface changes.
 2. Once you approve the interface, the official replay starts: 20 episodes, logs exported from the tool.
 3. When all 20 logs are in, `official_replay_completed` is set and Part 5 runs on the held-out half.
+
+---
+
+# Approved-interface port and official build: report at gate G-R2
+
+Date 2026-12-08. The owner tested P1 and P2 on the iPad and approved the interface. The official replay has **not** started.
+
+## 1. Part 1: port of the approved interface
+
+The five approved changes are now in `tools/lab5_replay/src`:
+
+1. Pink and gray candles. `COL.cup` / `COL.cdown` are used for the candles and the last-price tag. Stop and target keep red and green.
+2. Export is a read-only text dialog with a Copy log button. The clipboard write happens in the click handler, with a select-all fallback. The same dialog is forced at the end of an episode.
+3. A Paste button resumes a log through `Engine.fromLog`. File Import is kept.
+4. No `confirm()`. The autosave and switch-episode prompts are in-page dialogs: Resume / Start fresh and Stay / Switch.
+5. The `claude:search` meta tag after `<title>`.
+
+**Engine:** byte-identical. `src/engine.js` SHA-256 is `ee6c0d8e…`. The engine `<script>` block is `c43d0415…`, the same in the R1 build (16d3f604), the practice build and both official builds. A test asserts this.
+
+**One deviation from the approved page.**
+
+- **The defect.** On the approved page the forced end-of-episode export never stays visible. An episode ends on a checkpoint answer given through a dialog. That dialog's `close()` runs right after the forced export opens, so the export is hidden at once.
+- **Evidence.** `tools/lab5_replay/test/dialogs.playwright.js` shows this. It fails on the exact port (`ebc1c89b…`) and passes on the delivered build.
+- **The fix.** One line: the dialog opens on the next tick (`setTimeout(forceExport, 0)`). Nothing else differs, and a test checks that reverting that one line reproduces `ebc1c89b…` exactly.
+- **Comparison method.** I read the published page through the artifact tool; its bytes cannot be downloaded from here. It has the same line structure as the port (1396 lines in the viewer's count). These regions were read and match the port: the head and style, the header buttons, the engine boundaries, the UI from line 1 to line 284, and the export, import, autosave and wiring code to the end. The engine body and UI lines 285 to 480 were not read line by line. The prompt states that those regions are unchanged.
+
+**Tests:**
+
+- `tests/test_lab5_replay_official.py`, 13 tests:
+  - engine hash unchanged in every build;
+  - the practice build equals the approved port plus the one fix;
+  - no `confirm(`, `a.download`, `.download =` or `new Blob(` in any build;
+  - the approved changes are present;
+  - the browser dialog test on the practice and official single builds: export text equals the log, the clipboard equals the log, a pasted log resumes with an identical head hash and state, a tampered paste is refused, the autosave dialog and the switch dialog work, the forced export is shown and stays open until Close, and there are no native dialogs, console errors or network requests;
+  - the official browser test.
+- **Full suite: 159 passed** (the 145 earlier tests, plus one new agreement test, plus the 13 above). All browser tests run in Chromium at 1180×820 with touch emulation, not real Safari.
+
+**Approved-interface hashes** (in `results/lab5_ledger.json` as `replay.replay_interface_approved`):
+
+| Build | SHA-256 | Bytes |
+|---|---|---|
+| Exact port of the approved page | ebc1c89b4e1521f28862a876aac3fd05c66cc468232efaa08fe35520510edd93 | 515,166 |
+| Delivered `dist/replay_practice.html` (port plus the forced-export fix) | 1c5f7b4b01a363170beea89551571143216d98417a075ca33331b5833995ba82 | 515,216 |
+
+## 2. Part 2: official build
+
+**Source.** The sealed manifest and the 20 official episode files already drawn. Nothing was re-drawn. Each file's SHA-256 matches the manifest.
+
+**Episodes.**
+
+- 5 per stratum. Each has 31 history sessions and 3 episode sessions, with no bar after the third session.
+- Prices are rescaled as in the practice episodes.
+- The neutral ids E01..E20 are a permutation drawn from seed stream 4.
+- P1 and P2 stay as warm-ups, labelled "Practice" in the menu. Their logs are excluded from the agreement analysis (Q78).
+
+| Build | Path | Bytes | SHA-256 |
+|---|---|---|---|
+| Single file | tools/lab5_replay/dist/replay_official.html | 4,857,101 | 76c09f084110c52877821f67ead5810309f8675c6fc28e472ec35317ee788b03 |
+| Split, code only | tools/lab5_replay/dist_split/replay.html | 76,038 (under the 150 KB target) | 5f86a6f4d204cbcd3ea4c71dc7349e0fae56b679548d1eaa17e7b2903d2670c7 |
+| Split, episodes | tools/lab5_replay/dist_split/episodes_official.json | 4,783,420 | f799cf9f7fbf6c65868b1ce13e26601acbec5123338cb4731a8f1795b51d135f |
+
+Notes on the builds:
+
+- **Publishing.** The single file is under the 16 MiB page limit. It is published as a private page, "Lab 5 replay (official)".
+- **Split build.** It opens the episodes file through a file picker and checks its SHA-256 against the value built into the page. A wrong file is refused (tested).
+- **CSP.** Both builds are CSP-locked (`connect-src 'none'`) and make no network requests (tested).
+- **What is in git.** The episode data files are gitignored, like data/replay/. The code-only split file is committed.
+
+**Official map (SEALED).** `results/lab5_replay_official_map.json` links each E id to its manifest id. Its SHA-256 is 4c50adf99966acf15956ad11ab2bdfc909496b44c950f8fed805277084bbf57b. Rebuilding is deterministic, and the build refuses if the map on disk would change. Its contents are not printed here.
+
+**Not in the delivered files** (a leak check refuses the build otherwise, and a test probes the check):
+
+- manifest ids (R..);
+- stratum labels;
+- symbols;
+- ISO dates;
+- the scale factor and price note;
+- network URLs.
+
+## 3. Deviations from the protocol
+
+1. **Scale factor removed (Q75).** It is removed from the delivered episode files, because it reveals the real price level and so the instrument and era. Protocol section 6 lists it in the episode file. It stays in data/replay/ and the sealed manifest.
+2. **Early-close sessions kept (Q76).** 6 of the 20 official episodes include a session with non-standard open or close minutes. They are needed for the checkpoints and the session-close halt. A shortened session is a weak date clue, so it is reported rather than hidden.
+3. **Build-time relabelling (Q77).** The episode menu shows "Episode E01" for official episodes. This is a text substitution at build time, and `ui.js` is unchanged. For the split build, the UI is wrapped in a start function that the loader calls.
+4. **The forced-export fix** described in section 1.
+
+## 4. Gate G-R2: **pass**
+
+- Part 1 tests pass, and the engine is unchanged.
+- The official builds use the sealed sample without re-drawing, meet the size target, carry no ids, labels, dates or scale factors, and make no network calls.
+- The full suite passes (159).
+
+Two items need the owner's acknowledgement before the replay starts:
+
+- the forced-export fix, which is beyond the approved bytes;
+- the early-close clue (Q76).
+
+No analysis was run on the official episodes. The answer key and the legacy holdout were not opened.
