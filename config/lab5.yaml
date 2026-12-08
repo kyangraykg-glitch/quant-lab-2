@@ -245,9 +245,12 @@ costs:
 
 chart_review:
   charts: 24
-  bullish: 12
-  bearish: 12
-  min_per_year: 2
+  strata:                              # [Q27] revised by owner review (2026-12-08)
+    bullish: 10
+    bearish: 10
+    no_majority: 4                     # neither side reaches state_vote_min; reported separately
+  thresholds_on: "clear_charts_only"   # [Q47] the 20 bullish and bearish charts
+  min_per_year: 2                      # where possible
   years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
   window_start: "10:30"
   window_end: "14:30"
@@ -269,6 +272,10 @@ chart_review:
     protected_level_agreement: 0.60
     late_lag_multiple: 2.0
   revision_charts: 12
+  revision_strata:                     # [Q48]
+    bullish: 5
+    bearish: 5
+    no_majority: 2
 
 event_charts:
   per_hypothesis: 12                   # stage 2 truncated event charts

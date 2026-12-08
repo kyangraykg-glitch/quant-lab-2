@@ -338,10 +338,16 @@ H2 and H6 is a major (1h) swing under that definition.
 
 ## 11. Stage 1 chart review
 - **Sample [Q27].** 24 decision times at 15m closes between 10:30 and 14:30 ET, drawn with the
-  config seed from 2016 to 2024: 12 in a bullish and 12 in a bearish major state, at least 2 per
-  year, alternating SPY and QQQ. The state for drawing is the majority of the seven definitions'
-  default points under the default trend reading (at least 4 of 7 agree); times without a majority are redrawn. The rule uses only
-  the state at t.
+  config seed from 2016 to 2024, in three strata by the vote of the seven definitions at their
+  defaults under the default trend reading: **10 bullish** (at least 4 of 7 read bullish), **10
+  bearish** (at least 4 of 7 read bearish) and **4 with no majority** (neither bullish nor bearish
+  reaches 4 of 7; neutral readings count for neither). At least 2 per year where possible,
+  alternating SPY and QQQ. The rule uses only the states at t. The no-majority stratum keeps the
+  hard cases in the review (owner review, 2026-12-08).
+- **Reporting [Q47].** The 4 no-majority charts are reported separately from the 20 clear ones. The
+  pass thresholds are evaluated on the 20 clear charts; the 4 no-majority charts are reported with
+  the same metrics beside them, descriptively. A v2 revision set of 12 charts **[Q48]** is drawn the
+  same way: 5 bullish, 5 bearish, 2 no-majority.
 - **Charts.** Truncated at t: 4h panel (30 bars), 1h panel (60 bars), 15m panel (last three
   sessions), 5m panel (last session). Calendar date hidden; no bar after t exists in the file.
 - **Order.** The owner marks blank charts first (major and internal swings, recognition times,
@@ -402,7 +408,7 @@ H2 and H6 is a major (1h) swing under that definition.
 | Q24 | How delta is measured | Mean stress round-trip cost in ATR15 over Stage 2 SPY and QQQ events (primary definitions), x 2 |
 | Q25 | Years and "enough events" for stability | 2018 to 2024, at least 30 events per year, ceil(2/3) rule |
 | Q26 | Economic value cost per event | 2c / (F x ATR15(t)) per event; gate at the stress cost |
-| Q27 | Trend state for drawing chart times | Majority (4 of 7) of the default points; no majority, redraw |
+| Q27 | Trend state for drawing chart times | **Revised by owner review (2026-12-08).** Old default: 12 bullish and 12 bearish by the majority (4 of 7) of the default definitions; no majority, redraw. New default: 10 bullish, 10 bearish (4 of 7 majority) and 4 with no majority (neither side reaches 4 of 7); fixed seed, at least 2 per year where possible, 10:30 to 14:30 ET, alternating SPY and QQQ, date hidden, truncated at t, as before |
 | Q28 | Which tests are repeats of earlier labs | H4 (proposal) and H6 (Lab 1 breakout-retest and retests) |
 | Q29 | Warm-up and missing covariates | Section 2 warm-up; missing exact covariate drops the event from that test, counted |
 | Q30 | Max-T resamples | 10,000 date shuffles, seed in config |
@@ -422,6 +428,8 @@ H2 and H6 is a major (1h) swing under that definition.
 | Q44 | How a v2 grid value is chosen | By the owner from the chart-review disagreement types, never from outcomes; logged and checked on 12 new charts |
 | Q45 | ATR on 1h, 4h and 5m bars (new with the revised Q4 and Q36) | Wilder ATR(14) on the session-anchored bars of that timeframe, continuous across sessions (true range uses the previous bar's close across the overnight gap, as ATR15); the shorter last 4h bar and early-close bars enter as they are; no swing on a timeframe before its ATR has 14 bars |
 | Q46 | Units of move before usable, the dominant-leg trend reading and chart-review matching (new with the revised Q4 and Q36) | Stay in ATR15 (they are measurements, not definition thresholds); move before usable also gets an ATR_tf column |
+| Q47 | Which charts the pass thresholds use, once a no-majority stratum exists (new with the revised Q27) | The 20 clear charts; the 4 no-majority charts are reported separately with the same metrics, descriptively |
+| Q48 | Strata of a v2 revision set of 12 charts (new with the revised Q27) | 5 bullish, 5 bearish, 2 no-majority, same drawing rule |
 
 ## 15. Revision history
 | Version | Date | Change | Outcomes seen? |

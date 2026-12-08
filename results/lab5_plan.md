@@ -32,8 +32,11 @@ accounts or sign-ups, no options.
    on outcomes, strict walk-forward is reinstated for it.
 5. **Instruments.** SPY and QQQ primary; IWM and DIA descriptive evidence only; futures free-sample
    feasibility only, no futures tests.
-6. **Chart review:** 24 charts, suggested thresholds as in the proposal (**awaiting owner
-   approval**, rules section 11). Stage 1A compares the **seven structure definitions of proposal
+6. **Chart review:** 24 charts in three strata by the vote of the seven default definitions: 10
+   where a majority (4 of 7) reads bullish, 10 where it reads bearish and 4 with no majority (owner
+   review, 2026-12-08; rules Q27). **The 4 no-majority charts are reported separately from the 20
+   clear ones**; the pass thresholds are evaluated on the 20 clear charts (rules Q47). Suggested
+   thresholds as in the proposal (rules section 11). Stage 1A compares the **seven structure definitions of proposal
    Revision 1 (S0 to S6) at their defaults only** (S0 N = 3; S1 N = 5; S2 k = 2; S3 k = 1, window
    20; S4 L = 50; S5 1h/15m; S6 top quartile by size), and the three trend readings (last two pivots,
    last three pivots, dominant leg; default last two pivots). Grid values are used only if a

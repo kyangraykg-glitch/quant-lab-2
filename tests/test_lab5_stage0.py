@@ -320,3 +320,19 @@ def test_definition_thresholds_in_own_atr(cfg):
     assert "k x ATR15" not in rules
     for q in (45, 46):
         assert f"| Q{q} |" in rules
+
+
+def test_chart_sample_strata(cfg):
+    """Q27 revised: 10 bullish, 10 bearish, 4 no-majority; v2 sets 5, 5, 2."""
+    s = cfg["chart_review.strata"]
+    assert (s["bullish"], s["bearish"], s["no_majority"]) == (10, 10, 4)
+    assert sum(s.values()) == cfg["chart_review.charts"] == 24
+    r = cfg["chart_review.revision_strata"]
+    assert (r["bullish"], r["bearish"], r["no_majority"]) == (5, 5, 2)
+    assert sum(r.values()) == cfg["chart_review.revision_charts"]
+    assert cfg["chart_review.state_vote_min"] == 4 and len(cfg["structure.definitions"]) == 7
+    assert cfg["chart_review.thresholds_on"] == "clear_charts_only"
+    assert (cfg["chart_review.window_start"], cfg["chart_review.window_end"]) == ("10:30", "14:30")
+    assert cfg["chart_review.alternate_symbols"] == ["SPY", "QQQ"]
+    plan = (ROOT / "results" / "lab5_plan.md").read_text(encoding="utf-8")
+    assert "reported separately from the 20\n   clear ones" in plan
