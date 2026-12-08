@@ -317,6 +317,9 @@ replay:                                # sequential replay (Revision 3; docs/lab
     stop_target_atr15: 0.50
     decision_window_5m_bars: 3
     holdout_fraction: 0.5
+  agreement_baseline:                  # Q74: the simple direction baseline
+    trend_1h_lookback_bars: 3
+  agreement_completed_flag: "official_replay_completed"   # ledger replay key that must be true before Part 5 runs
 
 budget:
   tier1_P: 14

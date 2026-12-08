@@ -87,6 +87,8 @@ REQUIRED = (
     "replay.agreement.stop_target_atr15",
     "replay.agreement.decision_window_5m_bars",
     "replay.agreement.holdout_fraction",
+    "replay.agreement_baseline.trend_1h_lookback_bars",
+    "replay.agreement_completed_flag",
     "periods.dev_start", "periods.dev_end", "periods.dev_end_close",
     "periods.legacy_holdout_start", "periods.legacy_holdout_end",
     "periods.buffer_start", "periods.buffer_end", "periods.p1_start",
