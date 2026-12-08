@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'">
+<title>Lab 5 replay (practice)</title>
+<style>/*__STYLE__*/</style>
+</head>
+<body>
+<header id="top">
+  <select id="episode" title="Episode"></select>
+  <div id="clock" class="pill">D1 09:30</div>
+  <div id="cp" class="pill"></div>
+  <div id="pos" class="pill"></div>
+  <div class="spacer"></div>
+  <button id="btn-log" class="ghost">Log</button>
+  <button id="btn-export" class="ghost">Export</button>
+  <label class="ghost button" id="lbl-import">Import<input id="file-import" type="file" accept=".json,application/json" hidden></label>
+</header>
+<main id="grid">
+  <section class="panel" data-tf="4h"><canvas></canvas><div class="ptitle">4h</div><button class="expand" title="Expand">&#x2922;</button></section>
+  <section class="panel" data-tf="1h"><canvas></canvas><div class="ptitle">1h</div><button class="expand" title="Expand">&#x2922;</button></section>
+  <section class="panel" data-tf="15m"><canvas></canvas><div class="ptitle">15m</div><button class="expand" title="Expand">&#x2922;</button></section>
+  <section class="panel" data-tf="5m"><canvas></canvas><div class="ptitle">5m</div><button class="expand" title="Expand">&#x2922;</button></section>
+</main>
+<footer id="bar">
+  <div class="group" id="tools">
+    <button data-mode="cursor" class="tool on" title="Cursor: pan, pinch, select">&#x2196;</button>
+    <button data-mode="hline" class="tool" title="Horizontal line">&#x2015;</button>
+    <button data-mode="zone" class="tool" title="Zone">&#x25AD;</button>
+    <button data-mode="trend" class="tool" title="Trendline">&#x2571;</button>
+    <button id="btn-snap" class="tool" title="Snap to highs and lows">Snap</button>
+    <button id="btn-undo" title="Undo">&#x21B6;</button>
+    <button id="btn-redo" title="Redo">&#x21B7;</button>
+    <button id="btn-del" title="Delete selected drawing">&#x2715;</button>
+  </div>
+  <div class="group" id="trade">
+    <button id="btn-long" class="long">Long</button>
+    <button id="btn-short" class="short">Short</button>
+    <button id="btn-add">Add</button>
+    <button id="btn-exit">Exit</button>
+    <button id="btn-modify">SL / TP</button>
+    <button id="btn-wait">Wait</button>
+    <button id="btn-skip">Skip</button>
+    <button id="btn-hold">Hold</button>
+  </div>
+  <div class="group" id="adv">
+    <button data-adv="5m" class="adv">+5m</button>
+    <button data-adv="15m" class="adv">+15m</button>
+    <button data-adv="1h" class="adv">+1h</button>
+  </div>
+</footer>
+<div id="toast"></div>
+<div id="drawer" hidden><div class="dhead">Execution log <button id="btn-close-log" class="ghost">Close</button></div><div id="logbody"></div></div>
+<div id="modal" hidden><div class="card" id="card"></div></div>
+<div id="pickhint" hidden>Tap a chart to set the price <button id="btn-cancel-pick" class="ghost">Cancel</button></div>
+<script>window.LAB5_TAGS = /*__TAGS__*/;</script>
+<script>window.LAB5_EPISODES = /*__EPISODES__*/;</script>
+<script>/*__ENGINE__*/</script>
+<script>/*__UI__*/</script>
+</body>
+</html>

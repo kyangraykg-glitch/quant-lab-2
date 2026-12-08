@@ -542,6 +542,9 @@ The price itself does not enter the cost (costs are per share, not a percentage)
 | Q68 | Window of the replay strata (replay protocol) | Efficiency ratio and 20-session change both over the 20 daily changes ending at the close before the start (21 closes); daily bars from regular-session minutes; Wilder ATR(14) |
 | Q69 | Are the history sessions shown before an episode reserved for discovery (replay protocol) | No: the reservation is each episode plus 5 sessions either side, as the owner specified; the history is seen only as completed bars. The fraction if history were reserved too is reported for the owner's decision |
 | Q70 | Practice episodes and the held-out split (replay protocol) | Practice episodes from any stratum, drawn last from their own seed stream; the 20 official episodes are split by a fourth stream into fitting and held-out halves, 3 / 2 alternately within each stratum, recorded by id before any rule is fitted |
+| Q71 | Where an advance halts on a stop or target fill (replay tool) | The fill is simulated at its 1-minute bar; the clock stops at the close of the 5m bar holding it, so the panels still show completed 5m bars only |
+| Q72 | Exit ordered at the episode's last checkpoint (replay tool) | It cannot fill inside the episode (no later 1-minute open): the position is recorded `unresolved` with `exit_order_unfilled`; an exit at an earlier session's last bar fills at the next session's first open, gap-aware |
+| Q73 | Volume and the scale factor in the replay (replay tool) | Volume is not shown or stored (it could identify the instrument and era); the scale factor is stored in each episode file for the analysis but never displayed |
 
 ## 15. Revision history
 | Version | Date | Change | Outcomes seen? |
@@ -554,3 +557,4 @@ The price itself does not enter the cost (costs are per share, not a percentage)
 | v1.0, Amendment A1 | 2026-12-08 | Owner: Amendment A1 (Q63) and the Revision 3 decisions recorded (section 11); Q64 added. No earlier rule text changed; the pass thresholds stay on record, unused | No. No outcome computed; sealed files not opened |
 | v1.0, Stage 1B continuation | 2026-12-08 | Q65 and Q66 (multi-session outcome mechanics) and the replay-exclusion buffer added; ledger allocations recorded as proposed. Functions tested on synthetic data only | No. Outcome functions refuse real data before the freeze |
 | v1.0, replay protocol | 2026-12-08 | docs/lab5_replay_protocol.md frozen and hashed (results/lab5_replay_protocol.sha256); config `replay:` block; Q67 to Q70 | No. Protocol written before the sampler ran |
+| v1.0, replay tool R1 | 2026-12-08 | Q71 to Q73 (replay tool mechanics) | No. Practice episodes only in the tool |

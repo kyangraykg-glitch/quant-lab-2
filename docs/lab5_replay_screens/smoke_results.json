@@ -1,0 +1,14 @@
+{
+ "start_clock": "D1 09:30",
+ "cp_after_first": "Checkpoint S1-first_bar: wait, skip or act",
+ "cp_second": "Checkpoint S1-10:00: wait, skip or act",
+ "drawings": [
+  "hline",
+  "trend"
+ ],
+ "picked_stop": "99.24",
+ "position": "Long 1 @ 99.41 | stop 98.91 | target 100.41",
+ "import_identical": true,
+ "console_errors": [],
+ "network_requests": []
+}

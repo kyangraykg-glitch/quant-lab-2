@@ -380,6 +380,6 @@ def test_cost_formulas_hand_example(cfg):
 def test_revised_q_rows_marked():
     rules = (ROOT / "docs" / "rules_lab5.md").read_text(encoding="utf-8")
     rows = {int(m.group(1)): m.group(0) for m in re.finditer(r"^\| Q(\d+) \|.*$", rules, re.M)}
-    assert sorted(rows) == list(range(1, 71))
+    assert sorted(rows) == list(range(1, 74))
     for q in (4, 5, 26, 27, 31, 36):
         assert "Revised by owner review (2026-12-08)" in rows[q] and "Old default" in rows[q], q

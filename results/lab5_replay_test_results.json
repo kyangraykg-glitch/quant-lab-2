@@ -1,0 +1,143 @@
+{
+ "node": {
+  "passed": 19,
+  "failed": 0,
+  "tests": [
+   {
+    "name": "sha256 matches known vectors",
+    "ok": true
+   },
+   {
+    "name": "no bar later than the clock is visible, on every panel (practice episodes)",
+    "ok": true
+   },
+   {
+    "name": "history is shown before the start and meets the minimum bar counts",
+    "ok": true
+   },
+   {
+    "name": "advancing halts at every checkpoint and cannot pass one",
+    "ok": true
+   },
+   {
+    "name": "a decision without a reason is refused",
+    "ok": true
+   },
+   {
+    "name": "advance halts at the session close and never runs into the next session",
+    "ok": true
+   },
+   {
+    "name": "market entry fills at the next 1-minute open",
+    "ok": true
+   },
+   {
+    "name": "stop and target fill at their price; halt at the close of the 5m bar holding the fill",
+    "ok": true
+   },
+   {
+    "name": "gap through a stop or a target fills at the open (overnight and intraday)",
+    "ok": true
+   },
+   {
+    "name": "both touched in one bar: stop first, flagged ambiguous",
+    "ok": true
+   },
+   {
+    "name": "the entry bar counts",
+    "ok": true
+   },
+   {
+    "name": "modifications take effect from the next 1-minute bar, with a reason",
+    "ok": true
+   },
+   {
+    "name": "entries need every tag; no stop is allowed only when ticked, and flagged",
+    "ok": true
+   },
+   {
+    "name": "add and exit; re-enter after exit",
+    "ok": true
+   },
+   {
+    "name": "an open position at the episode end is unresolved",
+    "ok": true
+   },
+   {
+    "name": "hash chain detects an edit, a deletion and a reorder",
+    "ok": true
+   },
+   {
+    "name": "undo and redo preserve the history",
+    "ok": true
+   },
+   {
+    "name": "export then import reproduces the identical state",
+    "ok": true
+   },
+   {
+    "name": "no profit, loss or aggregate appears in any message or record",
+    "ok": true
+   }
+  ],
+  "node_version": "v22.23.5"
+ },
+ "pytest": {
+  "summary": "8 passed in 4.88s",
+  "tests": [
+   [
+    "PASSED",
+    "test_engine_tests_pass"
+   ],
+   [
+    "PASSED",
+    "test_python_verifies_the_javascript_chain"
+   ],
+   [
+    "PASSED",
+    "test_tampering_is_detected"
+   ],
+   [
+    "PASSED",
+    "test_build_holds_practice_episodes_only"
+   ],
+   [
+    "PASSED",
+    "test_build_is_self_contained_and_current"
+   ],
+   [
+    "PASSED",
+    "test_practice_and_official_sessions_disjoint_and_spaced"
+   ],
+   [
+    "PASSED",
+    "test_replay_exclusion_fraction_recorded"
+   ],
+   [
+    "PASSED",
+    "test_ipad_smoke"
+   ]
+  ]
+ },
+ "ipad_smoke": {
+  "start_clock": "D1 09:30",
+  "cp_after_first": "Checkpoint S1-first_bar: wait, skip or act",
+  "cp_second": "Checkpoint S1-10:00: wait, skip or act",
+  "drawings": [
+   "hline",
+   "trend"
+  ],
+  "picked_stop": "99.24",
+  "position": "Long 1 @ 99.41 | stop 98.91 | target 100.41",
+  "import_identical": true,
+  "console_errors": [],
+  "network_requests": []
+ },
+ "ipad_smoke_viewport": "1180 x 820 CSS px, touch, Chromium (Playwright); not Safari",
+ "build": {
+  "path": "tools/lab5_replay/dist/replay_practice.html",
+  "bytes": 512132,
+  "sha256": "16d3f6048b94d4323e73694008ba2f1b57463977816222a871f24986004a4ea8"
+ },
+ "all_passed": true
+}
