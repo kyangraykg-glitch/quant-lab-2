@@ -64,6 +64,12 @@ accounts or sign-ups, no options.
   approved; Revision 1 itself is not in the repository, and its seven rows are recorded verbatim in
   rules section 4 from the owner's Stage 0 revision prompt (2026-12-08). Details the rows leave open
   are rules Q36 to Q44.
+- **D6. The H6 control does not follow a break** (rules Q14, recorded by the owner's review on
+  2026-12-08, default unchanged). H6's level-free control is a pullback after a new 24-bar extreme,
+  of the same depth, with its low away from every known level; it is not required to follow a level
+  break. It therefore answers "does touching the broken level matter compared with an ordinary
+  pullback of the same depth", which is the intended question, and not "does a pullback after a
+  break differ from one without a break".
 
 ## 4. Test budget
 | Item | Count |

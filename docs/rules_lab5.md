@@ -423,7 +423,7 @@ The price itself does not enter the cost (costs are per share, not a percentage)
 | Q11 | "Significant swing level" (H2, H6) | A major (1h) swing under the definition in use |
 | Q12 | H1-UP and H4-BOSU share events | Allowed and disclosed; separate tests |
 | Q13 | H4 near-miss "same level" | Same level kind and state at t', unbroken; closes in [L, L + 0.15) excluded; literal same-level subset descriptive |
-| Q14 | H6 level-free pullback construction | Section 7 table: within 24 bars of a new 24-bar extreme, depth within 0.25 ATR15, low more than 0.5 ATR15 from any known level |
+| Q14 | H6 level-free pullback construction | Section 7 table: within 24 bars of a new 24-bar extreme, depth within 0.25 ATR15, low more than 0.5 ATR15 from any known level. **Recorded by owner review (2026-12-08), default unchanged:** the control is not required to follow a break; it answers whether touching the broken level matters compared with an ordinary pullback of the same depth (plan disclosure D6) |
 | Q15 | H8 leg start and repeat events | Leg from the protected (or last major) low to the running extreme; one event per extreme |
 | Q16 | Session cut-off and secondary horizons | Window must end by the close (early closes included); each horizon uses its own window |
 | Q17 | One-event-in-flight scope; controls | Per test key, instrument and definition; controls not thinned; event bars excluded from their own pool |
