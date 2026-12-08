@@ -92,7 +92,7 @@ REQUIRED = (
     "chart_review.thresholds.protected_level_agreement",
     "chart_review.thresholds.late_lag_multiple", "chart_review.revision_charts",
     "event_charts.per_hypothesis",
-    "stage1a.s6_quartile_percentile", "stage1a.truncation_test.t_per_symbol",
+    "stage1a.s6_quartile_percentile.3", "stage1a.s6_quartile_percentile.4", "stage1a.truncation_test.t_per_symbol",
     "stage1a.truncation_test.seed", "stage1a.selection.one_chart_per_session",
     "stage1a.selection.min_context_bars", "stage1a.selection.min_major_bars",
     "stage1a.selection.fallback", "stage1a.chart.page_in", "stage1a.chart.dpi",

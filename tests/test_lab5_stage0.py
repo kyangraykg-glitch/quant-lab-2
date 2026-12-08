@@ -198,7 +198,8 @@ def test_config_nulls_and_booleans():
     bools = {k for k, v in flat.items() if isinstance(v, bool)}
     assert bools == {"events.H6.cap_at_session_close", "outcomes.window_inside_session",
                      "controls.with_replacement", "controls.permutation_null.keep_intraday_time",
-                     "costs.futures.specs_verified"}
+                     "costs.futures.specs_verified", "stage1a.selection.one_chart_per_session",
+                     "stage1a.chart.show_symbol", "stage1a.chart.show_dates", "stage1a.chart.prior_day_levels"}
     d = copy.deepcopy(raw)
     d["events"]["break_buffer_atr"] = None
     with pytest.raises(c5.ConfigError):
