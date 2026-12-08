@@ -1,0 +1,575 @@
+{
+ "SEALED": "Do not open. Episode dates and symbols; owner must not see them before the replay.",
+ "protocol_sha256": "2f81e3322be11e3f77af1c0564ca774052c356fd4c7dd86e5cb0a22521690f78",
+ "seed": 20261213,
+ "seed_streams": {
+  "official": 0,
+  "reserve": 1,
+  "practice": 2,
+  "holdout_split": 3
+ },
+ "candidate_counts": {
+  "high_volatility": 922,
+  "trending": 824,
+  "ranging": 1395,
+  "ambiguous": 1317
+ },
+ "candidate_counts_by_symbol": {
+  "SPY": {
+   "high_volatility": 433,
+   "trending": 394,
+   "ranging": 706,
+   "ambiguous": 696
+  },
+  "QQQ": {
+   "high_volatility": 489,
+   "trending": 430,
+   "ranging": 689,
+   "ambiguous": 621
+  }
+ },
+ "practice": [
+  {
+   "symbol": "SPY",
+   "pos": 1678,
+   "stratum": "ambiguous",
+   "id": "P1",
+   "first_session": "2022-09-01",
+   "last_session": "2022-09-06"
+  },
+  {
+   "symbol": "QQQ",
+   "pos": 386,
+   "stratum": "high_volatility",
+   "id": "P2",
+   "first_session": "2017-07-17",
+   "last_session": "2017-07-19"
+  }
+ ],
+ "official": [
+  {
+   "symbol": "SPY",
+   "pos": 559,
+   "stratum": "high_volatility",
+   "id": "R02",
+   "first_session": "2018-03-23",
+   "last_session": "2018-03-27"
+  },
+  {
+   "symbol": "QQQ",
+   "pos": 1491,
+   "stratum": "high_volatility",
+   "id": "R14",
+   "first_session": "2021-12-03",
+   "last_session": "2021-12-07"
+  },
+  {
+   "symbol": "SPY",
+   "pos": 1585,
+   "stratum": "high_volatility",
+   "id": "R09",
+   "first_session": "2022-04-20",
+   "last_session": "2022-04-22"
+  },
+  {
+   "symbol": "QQQ",
+   "pos": 735,
+   "stratum": "high_volatility",
+   "id": "R13",
+   "first_session": "2018-12-03",
+   "last_session": "2018-12-06"
+  },
+  {
+   "symbol": "SPY",
+   "pos": 2157,
+   "stratum": "high_volatility",
+   "id": "R15",
+   "first_session": "2024-07-31",
+   "last_session": "2024-08-02"
+  },
+  {
+   "symbol": "QQQ",
+   "pos": 788,
+   "stratum": "trending",
+   "id": "R16",
+   "first_session": "2019-02-21",
+   "last_session": "2019-02-25"
+  },
+  {
+   "symbol": "SPY",
+   "pos": 983,
+   "stratum": "trending",
+   "id": "R10",
+   "first_session": "2019-11-27",
+   "last_session": "2019-12-02"
+  },
+  {
+   "symbol": "QQQ",
+   "pos": 619,
+   "stratum": "trending",
+   "id": "R08",
+   "first_session": "2018-06-19",
+   "last_session": "2018-06-21"
+  },
+  {
+   "symbol": "SPY",
+   "pos": 56,
+   "stratum": "trending",
+   "id": "R01",
+   "first_session": "2016-03-24",
+   "last_session": "2016-03-29"
+  },
+  {
+   "symbol": "QQQ",
+   "pos": 1370,
+   "stratum": "trending",
+   "id": "R20",
+   "first_session": "2021-06-14",
+   "last_session": "2021-06-16"
+  },
+  {
+   "symbol": "SPY",
+   "pos": 2261,
+   "stratum": "ranging",
+   "id": "R17",
+   "first_session": "2024-12-27",
+   "last_session": "2024-12-31"
+  },
+  {
+   "symbol": "QQQ",
+   "pos": 313,
+   "stratum": "ranging",
+   "id": "R19",
+   "first_session": "2017-03-31",
+   "last_session": "2017-04-04"
+  },
+  {
+   "symbol": "SPY",
+   "pos": 200,
+   "stratum": "ranging",
+   "id": "R07",
+   "first_session": "2016-10-18",
+   "last_session": "2016-10-20"
+  },
+  {
+   "symbol": "QQQ",
+   "pos": 929,
+   "stratum": "ranging",
+   "id": "R04",
+   "first_session": "2019-09-12",
+   "last_session": "2019-09-16"
+  },
+  {
+   "symbol": "SPY",
+   "pos": 1931,
+   "stratum": "ranging",
+   "id": "R11",
+   "first_session": "2023-09-06",
+   "last_session": "2023-09-08"
+  },
+  {
+   "symbol": "QQQ",
+   "pos": 2067,
+   "stratum": "ambiguous",
+   "id": "R03",
+   "first_session": "2024-03-21",
+   "last_session": "2024-03-25"
+  },
+  {
+   "symbol": "SPY",
+   "pos": 672,
+   "stratum": "ambiguous",
+   "id": "R12",
+   "first_session": "2018-09-04",
+   "last_session": "2018-09-06"
+  },
+  {
+   "symbol": "QQQ",
+   "pos": 2028,
+   "stratum": "ambiguous",
+   "id": "R05",
+   "first_session": "2024-01-25",
+   "last_session": "2024-01-29"
+  },
+  {
+   "symbol": "SPY",
+   "pos": 2207,
+   "stratum": "ambiguous",
+   "id": "R06",
+   "first_session": "2024-10-10",
+   "last_session": "2024-10-14"
+  },
+  {
+   "symbol": "QQQ",
+   "pos": 1823,
+   "stratum": "ambiguous",
+   "id": "R18",
+   "first_session": "2023-03-31",
+   "last_session": "2023-04-04"
+  }
+ ],
+ "reserve": [
+  {
+   "symbol": "SPY",
+   "pos": 1089,
+   "stratum": "high_volatility",
+   "id": "X01",
+   "first_session": "2020-05-01",
+   "last_session": "2020-05-05"
+  },
+  {
+   "symbol": "QQQ",
+   "pos": 1239,
+   "stratum": "trending",
+   "id": "X02",
+   "first_session": "2020-12-03",
+   "last_session": "2020-12-07"
+  },
+  {
+   "symbol": "SPY",
+   "pos": 1291,
+   "stratum": "ranging",
+   "id": "X03",
+   "first_session": "2021-02-19",
+   "last_session": "2021-02-23"
+  },
+  {
+   "symbol": "QQQ",
+   "pos": 846,
+   "stratum": "ambiguous",
+   "id": "X04",
+   "first_session": "2019-05-15",
+   "last_session": "2019-05-17"
+  },
+  {
+   "symbol": "SPY",
+   "pos": 1728,
+   "stratum": "high_volatility",
+   "id": "X05",
+   "first_session": "2022-11-11",
+   "last_session": "2022-11-15"
+  },
+  {
+   "symbol": "QQQ",
+   "pos": 479,
+   "stratum": "trending",
+   "id": "X06",
+   "first_session": "2017-11-27",
+   "last_session": "2017-11-29"
+  },
+  {
+   "symbol": "SPY",
+   "pos": 425,
+   "stratum": "ranging",
+   "id": "X07",
+   "first_session": "2017-09-11",
+   "last_session": "2017-09-13"
+  },
+  {
+   "symbol": "QQQ",
+   "pos": 263,
+   "stratum": "ambiguous",
+   "id": "X08",
+   "first_session": "2017-01-19",
+   "last_session": "2017-01-23"
+  }
+ ],
+ "holdout_split": {
+  "R09": "fit",
+  "R14": "fit",
+  "R15": "fit",
+  "R02": "held_out",
+  "R13": "held_out",
+  "R01": "fit",
+  "R20": "fit",
+  "R10": "held_out",
+  "R08": "held_out",
+  "R16": "held_out",
+  "R19": "fit",
+  "R04": "fit",
+  "R17": "fit",
+  "R11": "held_out",
+  "R07": "held_out",
+  "R03": "fit",
+  "R18": "fit",
+  "R12": "held_out",
+  "R05": "held_out",
+  "R06": "held_out"
+ },
+ "files": {
+  "P1": {
+   "path": "tools/lab5_replay/episodes/P1.json",
+   "sha256": "0be3b0011acec7d7effb63f51f2902910b76d2a956fa0fe1d825ebd9b8dbda4c"
+  },
+  "P2": {
+   "path": "tools/lab5_replay/episodes/P2.json",
+   "sha256": "4aba74ddd781b06b92205ecc06ffe2c6a5eebb433517bfae064599717f43d57d"
+  },
+  "R02": {
+   "path": "data/replay/official/R02.json",
+   "sha256": "fc4dba241c6512544158c38e7648f0361633b6a618970968aac3b45396c431e9"
+  },
+  "R14": {
+   "path": "data/replay/official/R14.json",
+   "sha256": "6ea5f96323aa98e38423d7a810ec3819020a14a1b54d295157307e38f422fb26"
+  },
+  "R09": {
+   "path": "data/replay/official/R09.json",
+   "sha256": "e0537401711a62c570b4d5740931e3a7b821389df5d07279fb47ebd6f7160794"
+  },
+  "R13": {
+   "path": "data/replay/official/R13.json",
+   "sha256": "4689f83730db3685f7ff932aa140daa32f111967cc7fb0b35d874d93a64e5db8"
+  },
+  "R15": {
+   "path": "data/replay/official/R15.json",
+   "sha256": "276a4d413e6a8b8e3851bbdc0b873d20b26f615ad0549bd3a44dbab824e9a9a2"
+  },
+  "R16": {
+   "path": "data/replay/official/R16.json",
+   "sha256": "9a2216743ed5c3d0ae0896d3734b5e11428089743f916b05be0e87e81089b15c"
+  },
+  "R10": {
+   "path": "data/replay/official/R10.json",
+   "sha256": "2ccecc46e12eed95844be8ac7600ff23c2c5047ed337d8b427a3e9349135c41c"
+  },
+  "R08": {
+   "path": "data/replay/official/R08.json",
+   "sha256": "d073a518d38e55822c7082084e2ae98606523637330dc3663a64dd1ce57a02a1"
+  },
+  "R01": {
+   "path": "data/replay/official/R01.json",
+   "sha256": "4e5cc53d34a4efbb268203f2edd27407b9029fec126e2f2e37c6aa77cc1d9ad2"
+  },
+  "R20": {
+   "path": "data/replay/official/R20.json",
+   "sha256": "8ff6fc763dd26389eeda60c646cd73c0aafb92aa6b90f3ade1f8f163c7996e2b"
+  },
+  "R17": {
+   "path": "data/replay/official/R17.json",
+   "sha256": "2e11bdcb9361123781a3ef140810a64325f6113c2e4f3cdd5d2712a75b8284f6"
+  },
+  "R19": {
+   "path": "data/replay/official/R19.json",
+   "sha256": "57b531d0ad5f44b52f53b12f89aa52eb146f804e4a5bc10bf2b05db779358941"
+  },
+  "R07": {
+   "path": "data/replay/official/R07.json",
+   "sha256": "19871cdde5ec6b459a41ac021e60dbd86dcc77e46a55d1d4a02eecf0ba7fe596"
+  },
+  "R04": {
+   "path": "data/replay/official/R04.json",
+   "sha256": "f3409d75ff6ee841a7ffb9266a84462b047d1cdb322bb9e6aeac8dc982f05a7b"
+  },
+  "R11": {
+   "path": "data/replay/official/R11.json",
+   "sha256": "edef35de14986988df2844ef5f2afe5852351182c31c225376e7755032bf2904"
+  },
+  "R03": {
+   "path": "data/replay/official/R03.json",
+   "sha256": "3bf6f79cb049d3f6022730d25f7b95a19c5636ee4a64f085a2d4b3ce5a54695e"
+  },
+  "R12": {
+   "path": "data/replay/official/R12.json",
+   "sha256": "9c4aca61d48ec848b19dbf4161c41935a38998ab135dafec0ab8d2a647cff458"
+  },
+  "R05": {
+   "path": "data/replay/official/R05.json",
+   "sha256": "ee43f9755072224d4aa497f3d8408d8e26a876441b254bd84fe4c1d8b5866edc"
+  },
+  "R06": {
+   "path": "data/replay/official/R06.json",
+   "sha256": "95fa768f4e0787fd93abc4a9026932dafb8e0473e3dac593bb6ae9e558f2d779"
+  },
+  "R18": {
+   "path": "data/replay/official/R18.json",
+   "sha256": "2ac3050847a4183ba378955a1e5a48e0f4d4d80c7cf11e6e69fd8cb83923f497"
+  },
+  "X01": {
+   "path": "data/replay/reserve/X01.json",
+   "sha256": "0a753b344d4f7cce26f1ce6e1fe09ff81e415ff27c2bc08b2a3a4aaff9df0a03"
+  },
+  "X02": {
+   "path": "data/replay/reserve/X02.json",
+   "sha256": "5a53218afc9075d3d28634ae145b44a34de9b12ff05769e80982b13e15d41c2c"
+  },
+  "X03": {
+   "path": "data/replay/reserve/X03.json",
+   "sha256": "4c40276a6db66b66b1c5dbcff27f7ebfcfa564f4d21d4c8abc1f98438f92213f"
+  },
+  "X04": {
+   "path": "data/replay/reserve/X04.json",
+   "sha256": "7965b5630906804b5119088db2d2b16f37328323900a7a819912da68b83d198a"
+  },
+  "X05": {
+   "path": "data/replay/reserve/X05.json",
+   "sha256": "dc79287b526bc92775ba66dbe303e25da673ab9f5a4a682ebe48b56b30fe1675"
+  },
+  "X06": {
+   "path": "data/replay/reserve/X06.json",
+   "sha256": "d9ad998c1f9f0de6cf3a91571dd8e7b5553ed15263f128eac48294591a8dd8a9"
+  },
+  "X07": {
+   "path": "data/replay/reserve/X07.json",
+   "sha256": "95ce06ec59e623896c8409dae219a8c23ac6ae955db710ecb63f516fac932bda"
+  },
+  "X08": {
+   "path": "data/replay/reserve/X08.json",
+   "sha256": "58bb18d68b14dfd8938e522ecfd87dacc2bc12149280ac54460af1f15272716c"
+  }
+ },
+ "draw_log": [
+  {
+   "stream": "official",
+   "stratum": "high_volatility",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "high_volatility",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "high_volatility",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "high_volatility",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "high_volatility",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "trending",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "trending",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "trending",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "trending",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "trending",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "ranging",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "ranging",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "ranging",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "ranging",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "ranging",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "ambiguous",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "ambiguous",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "ambiguous",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "ambiguous",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "official",
+   "stratum": "ambiguous",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "reserve",
+   "stratum": "high_volatility",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "reserve",
+   "stratum": "trending",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "reserve",
+   "stratum": "ranging",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "reserve",
+   "stratum": "ambiguous",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "reserve",
+   "stratum": "high_volatility",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "reserve",
+   "stratum": "trending",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "reserve",
+   "stratum": "ranging",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "reserve",
+   "stratum": "ambiguous",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "practice",
+   "stratum": "ambiguous",
+   "symbol_fallback": false
+  },
+  {
+   "stream": "practice",
+   "stratum": "high_volatility",
+   "symbol_fallback": false
+  }
+ ],
+ "excluded_fraction": 0.1700530035335689,
+ "excluded_fraction_if_history_reserved": 0.5764134275618374
+}

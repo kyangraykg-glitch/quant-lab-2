@@ -224,5 +224,46 @@
    "results/lab5_chartreview/key_charts.pdf": "8d6b5f5e75c6265ec10f54e54c68e66fb0d64ea70bbe2a2d96e7feeda326b458",
    "results/lab5_chartreview/selection_detail.json": "7b6491053bbdc1931dddf3305da37011ece9983b279bdec5927caf351fecb689"
   }
+ },
+ "replay": {
+  "protocol_sha256": "2f81e3322be11e3f77af1c0564ca774052c356fd4c7dd86e5cb0a22521690f78",
+  "manifest_sha256": "20a9929c19cd99667874402945c04a5af0c9c2667ac7626ffdad9640e0d3fb2a",
+  "candidate_counts": {
+   "high_volatility": 922,
+   "trending": 824,
+   "ranging": 1395,
+   "ambiguous": 1317
+  },
+  "episodes": {
+   "official": 20,
+   "reserve": 8,
+   "practice": 2
+  },
+  "holdout_split_by_id": {
+   "R09": "fit",
+   "R14": "fit",
+   "R15": "fit",
+   "R02": "held_out",
+   "R13": "held_out",
+   "R01": "fit",
+   "R20": "fit",
+   "R10": "held_out",
+   "R08": "held_out",
+   "R16": "held_out",
+   "R19": "fit",
+   "R04": "fit",
+   "R17": "fit",
+   "R11": "held_out",
+   "R07": "held_out",
+   "R03": "fit",
+   "R18": "fit",
+   "R12": "held_out",
+   "R05": "held_out",
+   "R06": "held_out"
+  },
+  "split_recorded_before_any_rule_fitted": true,
+  "excluded_fraction": 0.1700530035335689,
+  "excluded_fraction_if_history_reserved": 0.5764134275618374,
+  "official_replay_started": false
  }
 }
