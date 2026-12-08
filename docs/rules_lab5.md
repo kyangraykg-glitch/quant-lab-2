@@ -242,10 +242,29 @@ H2 and H6 is a major (1h) swing under that definition.
 - **Predictive effect** for event i with matched controls j = 1..20: Delta_i = O_i(60) - mean_j
   O_ij(60). Delta = mean over events of Delta_i. Costs are not subtracted (controls face the same
   costs).
-- **Economic value [Q26]:** V = mean over events of [O_i(60) - 2 x c / (F x ATR15(t_i))], with c the
-  cost per real share per side (base 0.01, stress 0.02 dollars) and F the Lab 4 split factor (1 for
-  these ETFs unless the data show a split). V is reported at both costs; the gate uses the stress
-  cost (twice the base).
+- **Economic value [Q26]:** V = mean over events of [O_i(60) - the event's round-trip cost in ATR15
+  units], reported at the base cost and at twice the base cost (= the stress cost); the gate needs
+  the second to stay positive. Formulas and units:
+
+**Cost formulas, with units [Q26] [Q24]** (owner review, 2026-12-08; `lab5/costs.py`):
+
+| Quantity | Formula | Units |
+| --- | --- | --- |
+| Cost per side, base case | 1 cent | cents per real share per side |
+| Cost per side, stress case | 2 cents | cents per real share per side |
+| Round-trip base cost | 2 sides x 1 cent = 2 cents | cents per real share |
+| Round-trip stress cost | 2 sides x 2 cents = 4 cents | cents per real share |
+| Cost of one event in ATR15 units | round-trip cents / (F x ATR15(t) in cents) | ATR15 (unitless ratio) |
+| delta (power gate, Q24) | 2 x the mean stress round-trip cost in ATR15 units over the Stage 2 events | ATR15 |
+| V (economic value) | mean over events of [O_i(60) - round-trip base cost of event i in ATR15] | ATR15 |
+| V at twice the cost (the 2x check) | mean over events of [O_i(60) - 2 x round-trip base cost of event i in ATR15] = the stress round trip | ATR15 |
+
+F is the split factor at the trade time (Lab 4 Q1; 1 unless a split is found). The economic gate
+subtracts the round-trip cost once (V, reported) and again at twice the cost (the 2x check, which
+must stay positive). "Twice the cost" is twice the base case, which equals the stress case (4 cents
+round trip); it is not twice the stress case. Worked example: price 400, ATR15(t) = 0.60 dollars =
+60 cents, F = 1: stress round trip = 4 / 60 = 0.0667 ATR15; base round trip = 2 / 60 = 0.0333 ATR15.
+The price itself does not enter the cost (costs are per share, not a percentage).
 - **Reverse sign:** if Delta is significantly negative, the finding is reported as reverse-sign and
   the economic gate uses -d.
 - If an event and its controls face different costs, matching on time of day removes it; any
@@ -319,9 +338,10 @@ H2 and H6 is a major (1h) swing under that definition.
   Lab 1's 22 Track R tests to family P (denominator 36).
 
 ## 9. Power gate (Stage 2, before the freeze; counts and blind variances only)
-- **Target effect.** delta = 2 x the measured stress-case round-trip cost. **[Q24]** Measured as the
-  mean of 2 x 0.02 / (F x ATR15(t)) over all SPY and QQQ events counted at Stage 2 under the primary
-  definitions. Planning value 0.15 ATR15.
+- **Target effect.** delta = 2 x the measured stress-case round-trip cost. **[Q24]** Measured as 2 x
+  the mean, over all SPY and QQQ events counted at Stage 2 under the primary definitions, of the
+  event's stress round-trip cost in ATR15 units, 4 cents / (F x ATR15(t) in cents) (section 6 cost
+  table). Planning value 0.15 ATR15.
 - **Design effect.** DEFF = 1 + (m - 1) x rho, m = average events per trading date (SPY and QQQ on a
   date are one cluster), rho = intraclass correlation of O(60) within dates, both measured on the
   control pool without event labels. Planning value 1.3.
@@ -413,9 +433,9 @@ H2 and H6 is a major (1h) swing under that definition.
 | Q21 | Bootstrap details | Week blocks, both instruments together, studentized, controls stay attached |
 | Q22 | 200-day trend definition and warm-up | Previous close above its 200-session SMA of regular-session closes; events before the 201st session excluded from regime tests only |
 | Q23 | sigma for the power gate; per-test level after shrinking | Control-pool SD x sqrt(1 + 1/20); Stage 0 family sizes |
-| Q24 | How delta is measured | Mean stress round-trip cost in ATR15 over Stage 2 SPY and QQQ events (primary definitions), x 2 |
+| Q24 | How delta is measured | 2 x the mean stress round-trip cost in ATR15 units, 4 cents / (F x ATR15(t) in cents), over Stage 2 SPY and QQQ events (primary definitions). Units written out with the revised Q26; value unchanged |
 | Q25 | Years and "enough events" for stability | 2018 to 2024, at least 30 events per year, ceil(2/3) rule |
-| Q26 | Economic value cost per event | 2c / (F x ATR15(t)) per event; gate at the stress cost |
+| Q26 | Economic value cost per event | **Revised by owner review (2026-12-08): units stated explicitly.** Old default: 2c / (F x ATR15(t)) per event; gate at the stress cost. New default: cost per side 1 cent (base) or 2 cents (stress) per real share; round trip 2 x 1 = 2 cents (base) and 2 x 2 = 4 cents (stress) per real share; one event's cost in ATR15 = round-trip cents / (F x ATR15(t) in cents), F the split factor at the trade time; V subtracts the round-trip cost once, and the 2x check subtracts twice the base round trip (= the stress round trip), which must stay positive; delta (Q24) = 2 x the mean stress round-trip cost in ATR15. Example: ATR15 = 0.60, F = 1: stress 0.0667, base 0.0333 ATR15 |
 | Q27 | Trend state for drawing chart times | **Revised by owner review (2026-12-08).** Old default: 12 bullish and 12 bearish by the majority (4 of 7) of the default definitions; no majority, redraw. New default: 10 bullish, 10 bearish (4 of 7 majority) and 4 with no majority (neither side reaches 4 of 7); fixed seed, at least 2 per year where possible, 10:30 to 14:30 ET, alternating SPY and QQQ, date hidden, truncated at t, as before |
 | Q28 | Which tests are repeats of earlier labs | H4 (proposal) and H6 (Lab 1 breakout-retest and retests) |
 | Q29 | Warm-up and missing covariates | Section 2 warm-up; missing exact covariate drops the event from that test, counted |

@@ -240,9 +240,12 @@ power:
 costs:
   etf:
     basis: "per_real_share"            # Lab 4 Q1 split factor; F = 1 expected for these ETFs
+    units: "dollars_per_real_share_per_side"   # [Q26] 0.01 = 1 cent
     base_per_share_side: 0.01
     stress_per_share_side: 0.02
+    sides_per_round_trip: 2
     gate_case: "stress"
+    gate_multiple_of_base: 2.0         # the 2x check: twice the base round trip = the stress round trip
   futures:
     commission_per_side: null          # left blank until the owner supplies a broker fee schedule
     slippage_ticks_base: 1

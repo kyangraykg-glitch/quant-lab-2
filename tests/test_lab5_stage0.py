@@ -348,3 +348,28 @@ def test_extreme_time_is_the_minute(cfg):
     rules = (ROOT / "docs" / "rules_lab5.md").read_text(encoding="utf-8")
     assert "1-minute bar that contains the swing's extreme price" in rules
     assert "| Q49 |" in rules
+
+
+def test_cost_formulas_hand_example(cfg):
+    """Q26 revised: price 400, ATR15 = 0.60 dollars (60 cents), F = 1. Stress round trip = 2 x 2 =
+    4 cents = 4/60 = 0.0667 ATR15; base round trip = 2 x 1 = 2 cents = 0.0333 ATR15."""
+    from lab5 import costs
+    price, atr15, f = 400.0, 0.60, 1.0                                 # price does not enter a per-share cost
+    assert costs.round_trip(cfg, "stress") == pytest.approx(0.04)      # dollars per real share
+    assert costs.round_trip(cfg, "base") == pytest.approx(0.02)
+    stress = costs.cost_atr15(cfg, "stress", atr15, f)
+    base = costs.cost_atr15(cfg, "base", atr15, f)
+    assert stress == pytest.approx(4 / 60) and round(float(stress), 4) == 0.0667
+    assert base == pytest.approx(2 / 60) and round(float(base), 4) == 0.0333
+    assert price > 0
+    # twice the base round trip is the stress round trip, not twice the stress
+    assert costs.cost_atr15(cfg, "base", atr15, f, cfg["costs.etf.gate_multiple_of_base"]) == pytest.approx(stress)
+    # delta = 2 x the mean stress round-trip cost in ATR15 units
+    assert costs.target_delta(cfg, [0.60, 0.40], 1.0) == pytest.approx(2 * (4 / 60 + 4 / 40) / 2)
+    # a split factor of 4 makes each adjusted share a quarter of a real share's cost
+    assert costs.cost_atr15(cfg, "stress", atr15, 4.0) == pytest.approx(1 / 60)
+    # economic value: outcome 0.20 ATR15 -> V = 0.20 - 0.0333, 2x check = 0.20 - 0.0667
+    v = costs.economic_value(cfg, [0.20], [atr15], f)
+    assert v["V"] == pytest.approx(0.20 - 2 / 60) and v["V_2x"] == pytest.approx(0.20 - 4 / 60)
+    assert v["gate_2x_positive"]
+    assert not costs.economic_value(cfg, [0.05], [atr15], f)["gate_2x_positive"]

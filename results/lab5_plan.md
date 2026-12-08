@@ -182,9 +182,15 @@ which definitions fill the slots. Neutral-state events are never tested.
 ## 6. Decision rules
 - **Predictive gate (Tier 1):** Delta > 0 with a Holm-adjusted p-value below the family's alpha
   (P: 0.035 over its confirmatory tests; I: 0.015 over its confirmatory tests).
-- **Economic gate:** V = mean event outcome minus one round-trip cost stays positive at the stress
-  cost (2 cents per real share per side, twice the base), and Delta > 0. A positive V with Delta near
-  zero is drift and does not count.
+- **Economic gate:** V = mean event outcome minus one round-trip cost, reported at the base cost and
+  at twice it; the 2x value must stay positive, and Delta > 0. A positive V with Delta near zero is
+  drift and does not count. **Costs with units** (rules section 6, Q26): cost per side 1 cent (base)
+  or 2 cents (stress) per real share; round trip 2 sides x 1 cent = 2 cents (base) and 2 sides x 2
+  cents = 4 cents (stress) per real share; one event's cost in ATR15 units = round-trip cents / (F x
+  ATR15(t) in cents), F the split factor at the trade time; "twice the cost" = twice the base = the
+  stress round trip (4 cents); delta (Q24) = 2 x the mean stress round-trip cost in ATR15 units over
+  the Stage 2 events. Example: ATR15 = 0.60 (60 cents), F = 1: stress 4/60 = 0.0667 ATR15, base 2/60
+  = 0.0333 ATR15.
 - **Reverse sign:** a significantly negative Delta is reported as a reverse-sign finding; the
   economic gate then uses -d.
 - **Stability:** same sign as the full-sample Delta in at least two thirds of the eligible years
