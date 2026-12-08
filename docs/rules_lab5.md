@@ -20,8 +20,16 @@ exists, no chart was drawn, no statistic was computed.
 - **Instruments:** SPY and QQQ are the primary group (all tests). IWM and DIA are descriptive
   evidence only (intervals, no tests). Futures (NQ, MNQ, ES, MES, GC, MGC) are free-sample
   feasibility work only; no futures test exists in Lab 5.
-- **Data:** Alpaca SIP 1-minute bars, adjustment `all`, regular session only, as Labs 2 to 4
-  **[Q31]**. No purchase, account or sign-up. Keys only from `ALPACA_API_KEY` and
+- **Data [Q31]:** Alpaca SIP 1-minute bars, regular session only, **adjustment `split`** (split
+  adjustment only, no dividend adjustment). Lab 5 is about price levels: dividend adjustment
+  rescales every bar before each ex-dividend date (roughly 0.3% for SPY, several ATR15), which would
+  put a swing or prior-day level formed before an ex-date at the wrong distance from the current
+  price. Levels therefore use traded prices. Outcomes are price moves, not total return, so an
+  ex-dividend price drop is part of the outcome, as it would be for a trader or an options buyer.
+  Splits are still adjusted; none are expected in SPY, QQQ, IWM or DIA in 2016 to 2024, but the
+  split check (raw against split-adjusted daily bars, Lab 4's split factor F) is kept and any split
+  found is reported. **Labs 2 to 4 used adjustment `all`, so Lab 5 data must never be mixed with
+  their caches**: Lab 5 has its own cache folder (`data/cache/lab5`). No purchase, account or sign-up. Keys only from `ALPACA_API_KEY` and
   `ALPACA_API_SECRET`, never printed or committed.
 - **Development sample:** 2016-01-04 to 2024-12-31. Every Lab 5 data request must start on or
   after 2016-01-04 and end at or before **2024-12-31 16:00 ET**.
@@ -387,7 +395,7 @@ H2 and H6 is a major (1h) swing under that definition.
 | Q28 | Which tests are repeats of earlier labs | H4 (proposal) and H6 (Lab 1 breakout-retest and retests) |
 | Q29 | Warm-up and missing covariates | Section 2 warm-up; missing exact covariate drops the event from that test, counted |
 | Q30 | Max-T resamples | 10,000 date shuffles, seed in config |
-| Q31 | Price adjustment | `all` (splits and dividends), as Labs 2 to 4 |
+| Q31 | Price adjustment | **Revised by owner review (2026-12-08).** Old default: `all` (splits and dividends), as Labs 2 to 4. New default: `split` only (levels at traded prices; outcomes are price moves; split check kept; never mixed with Labs 2 to 4 caches) |
 | Q32 | ATR across sessions | Continuous Wilder ATR over 15m bars, as Labs 2 to 4 |
 | Q33 | Delay-curve scale and window | ATR15(t), same horizon, shifted window must end by the close |
 | Q34 | Pooled clusters | SPY and QQQ on the same date form one cluster (stated in the proposal; recorded for the code) |

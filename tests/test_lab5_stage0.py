@@ -295,3 +295,13 @@ def test_rules_carry_revision_1_and_open_questions():
         assert phrase in rules
     for q in range(1, 45):
         assert f"| Q{q} |" in rules, q
+
+
+# ---------------------------------------------------------------- Stage 0 revision 2 (owner review)
+def test_adjustment_is_split_only(cfg):
+    """Q31 revised: traded prices for levels; Labs 2 to 4 used 'all', so caches never mix."""
+    assert cfg["data.adjustment"] == "split"
+    lab2 = yaml.safe_load((ROOT / "config" / "lab2.yaml").read_text())
+    assert lab2["alpaca"]["adjustment"] == "all"
+    lab4 = yaml.safe_load((ROOT / "config" / "lab4.yaml").read_text())
+    assert cfg["data.cache_dir"] not in (lab2["project"]["cache_dir"], lab4["lab4"]["cache_dir"])

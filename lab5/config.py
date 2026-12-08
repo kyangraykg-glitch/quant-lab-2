@@ -29,6 +29,7 @@ REQUIRED = (
     "lock.tz", "lock.unlock_flag", "lock.frozen_spec", "lock.frozen_hash", "lock.spec_lab_tag",
     "lock.ledger", "lock.running_ledger", "lock.rules_hash", "lock.allowed_symbols",
     "data.source", "data.feed", "data.adjustment", "data.timeframe_min", "data.cache_dir",
+    "data.split_check",
     "data.futures_downloads",
     "instruments.primary", "instruments.descriptive", "instruments.futures_feasibility",
     "instruments.futures_tests",

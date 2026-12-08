@@ -36,9 +36,10 @@ lock:
 data:
   source: "alpaca"
   feed: "sip"
-  adjustment: "all"                    # as Labs 2 to 4 [Q31]
+  adjustment: "split"                  # [Q31] revised: split only, no dividends (Labs 2 to 4: "all")
   timeframe_min: 1
-  cache_dir: data/cache/lab5
+  cache_dir: data/cache/lab5           # never shared with Labs 2 to 4 (adjustment "all")
+  split_check: "raw_vs_split_daily"    # Lab 4 split factor F; any split found is reported
   futures_downloads: "free_sample_only"
 
 instruments:
