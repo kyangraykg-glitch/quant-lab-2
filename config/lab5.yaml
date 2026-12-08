@@ -64,7 +64,17 @@ bars:
 atr:
   length: 14
   method: "wilder"
-  tf: "15m"
+  tf: "15m"                            # scale of every distance, buffer, control and outcome
+  threshold:                           # definition thresholds (S2 k, S3 k, S6 size) [Q4] [Q36] [Q45]
+    length: 14
+    method: "wilder"
+    tf_rule: "own_timeframe"           # ATR of the bars the definition runs on
+    timeframes: ["4h", "1h", "15m", "5m"]
+    taken_at: "confirming_bar_close"
+    across_sessions: "continuous"
+  move_before_usable:                  # [Q46]
+    primary: "atr15"
+    secondary: "own_timeframe"
 
 structure:
   source: "proposal revision 1 (owner approved 2026-12-08)"

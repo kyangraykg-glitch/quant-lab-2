@@ -305,3 +305,18 @@ def test_adjustment_is_split_only(cfg):
     assert lab2["alpaca"]["adjustment"] == "all"
     lab4 = yaml.safe_load((ROOT / "config" / "lab4.yaml").read_text())
     assert cfg["data.cache_dir"] not in (lab2["project"]["cache_dir"], lab4["lab4"]["cache_dir"])
+
+
+def test_definition_thresholds_in_own_atr(cfg):
+    """Q4, Q36 revised: S2 k, S3 k and S6 size in the ATR of the definition's own bars; everything
+    else (buffers, touch, H8 leg, controls, outcomes, economic value) stays in ATR15."""
+    assert cfg["atr.threshold.tf_rule"] == "own_timeframe"
+    assert cfg["atr.threshold.length"] == cfg["atr.length"] == 14
+    assert set(cfg["atr.threshold.timeframes"]) == set(cfg["bars.tf_min"])
+    assert cfg["atr.threshold.taken_at"] == "confirming_bar_close"
+    assert cfg["atr.tf"] == "15m" and cfg["atr.move_before_usable.primary"] == "atr15"
+    rules = (ROOT / "docs" / "rules_lab5.md").read_text(encoding="utf-8")
+    assert "running high - k x ATR_tf" in rules and ">= k x ATR_tf(c)" in rules
+    assert "k x ATR15" not in rules
+    for q in (45, 46):
+        assert f"| Q{q} |" in rules

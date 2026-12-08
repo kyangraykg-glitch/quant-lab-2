@@ -61,9 +61,19 @@ exists, no chart was drawn, no statistic was computed.
   zero.
 - **Scale.** ATR15(t) = Wilder ATR(14) on 15m bars at the close of the 15m bar ending at t,
   computed continuously across sessions, as Labs 2 to 4 **[Q32]**. Every distance, buffer, tolerance and
-  outcome is in ATR15(t) units, whatever the structure timeframe. For a swing confirmed at the close
-  of a 1h or 4h bar, the ATR used is ATR15 at the 15m close that coincides with that close.
-- **Warm-up [Q29].** No event, control or chart decision time is taken before ATR15 has 14 bars and
+  outcome is in ATR15(t) units, whatever the structure timeframe: the break buffer (0.15), the touch
+  tolerance (0.25), the H8 leg minimum, every control distance and bin, the outcome scale and the
+  economic value. For a swing confirmed at the close of a 1h or 4h bar, any such distance uses ATR15
+  at the 15m close that coincides with that close. **The one exception is a structure definition's
+  own thresholds (section 4):** they are measured in the ATR of the bars the definition runs on.
+- **Definition thresholds [Q4] [Q36] [Q45].** A definition's significance thresholds (S2's k, S3's k,
+  S6's leg size, and any size filter added in a v2 revision) are measured in ATR_tf = Wilder ATR(14)
+  of the bars that definition runs on: ATR1h for major swings on 1h bars, ATR15 for internal swings
+  on 15m bars, ATR5 on 5m bars and ATR4h on 4h bars, each taken at the close of the confirming bar.
+  A 2 x ATR15 reversal is only about 1 x ATR1h, too small to make a 1h swing major; that is the
+  reason for the rule (owner review, 2026-12-08).
+- **Warm-up [Q29].** A definition forms no swing on a timeframe before that timeframe's ATR has 14
+  bars. No event, control or chart decision time is taken before ATR15 has 14 bars and
   the structure definition has produced at least two major highs and two major lows (so the trend
   state can be read). Covariates that need more history (ATR percentile: 20 sessions; gap state:
   14 daily bars; the 200-day trend: 200 sessions) are missing until available; a missing exact
@@ -110,7 +120,8 @@ involved:
 - **Lag** = elapsed trading minutes from e to c.
 - **Move before usable** = (swing price - close at c) / ATR15(c) for a swing high, and (close at c -
   swing price) / ATR15(c) for a swing low, so a positive value is the part of the reversal already
-  gone before the level could be used.
+  gone before the level could be used. **[Q46]** ATR15 keeps it comparable across timeframes and
+  definitions; the same move in ATR_tf(c) of the swing's own timeframe is a secondary column.
 - **Delay curve:** for every event family, the outcome of section 6 measured from the close of the
   1st, 2nd and 3rd 15m bar after t (same horizon, ATR15(t) as the scale, same session cut-off on the
   shifted window) **[Q33]**. Descriptive only.
@@ -126,11 +137,11 @@ confirmation time c. Where the rows leave a detail open, it is marked [Q#] (Q1, 
 | --- | --- | --- | --- | --- |
 | S0 | Baseline: N-bar fractal pivot; the last two pivots set the trend | Bar i's high is strictly above the highs of the N bars before it and at least as high as the N bars after it (ties go to the first bar), as Lab 2's `find_pivots`. c = close of bar i + N | N = 3 (Labs 2 to 4) | N = 3 |
 | S1 | N-bar fractal at larger scales | The S0 rule with a larger N; c = close of bar i + N **[Q43]** | N = 5, 8, 13 (N = 3 is S0) | N = 5 |
-| S2 | ATR zigzag: a swing is confirmed once price reverses by k ATR from the running extreme | Track the running highest high since the last confirmed swing low. It is confirmed as a swing high at the close of the first later bar whose low is <= running high - k x ATR15 (ATR at that bar's close) **[Q4]**. The extreme is the bar holding the running high | k = 1, 2, 3 | k = 2 |
-| S3 | Prominence: a pivot counts only if it stands out by at least k ATR from the highest and lowest points within a window | An N = 3 fractal pivot high at bar i (S0 rule, c = close of bar i + 3) counts only if its high minus the lowest low among the W bars before bar i and the bars from i up to c is >= k x ATR15(c) **[Q36]** | k = 1, 2; window W = 20 or 50 bars | k = 1, W = 20 |
+| S2 | ATR zigzag: a swing is confirmed once price reverses by k ATR from the running extreme | Track the running highest high since the last confirmed swing low. It is confirmed as a swing high at the close of the first later bar whose low is <= running high - k x ATR_tf, the ATR(14) of the bars the definition runs on at that bar's close (ATR1h for 1h swings, ATR15 for 15m swings) **[Q4]**. The extreme is the bar holding the running high | k = 1, 2, 3 | k = 2 |
+| S3 | Prominence: a pivot counts only if it stands out by at least k ATR from the highest and lowest points within a window | An N = 3 fractal pivot high at bar i (S0 rule, c = close of bar i + 3) counts only if its high minus the lowest low among the W bars before bar i and the bars from i up to c is >= k x ATR_tf(c), the ATR(14) of the bars the definition runs on **[Q36]** | k = 1, 2; window W = 20 or 50 bars | k = 1, W = 20 |
 | S4 | Rank by lookback: a high or low is significant if it is the extreme of the last L bars (Donchian style) | An N = 3 fractal pivot high at bar i (S0 rule, c = close of bar i + 3) counts only if its high is the highest high of the L bars ending at bar i (bar i and the L - 1 bars before it) **[Q37]** | L = 20, 50, 100 | L = 50 |
 | S5 | Nested structure: major = 1h or 4h pivots, internal = 15m or 5m pivots inside the current major leg | Major swings are N = 3 fractal pivots on the pair's higher timeframe; internal swings are N = 3 fractal pivots on its lower timeframe that lie inside the current major leg (section 2) **[Q41]** | Pairs 4h/1h, 1h/15m, 15m/5m | 1h/15m |
-| S6 | Leg-size rank: a swing is major if its leg is in the top quartile of the last 60 days of legs by size or duration | Base swings are N = 3 fractal pivots on 15m bars **[Q38]**. A swing's leg runs from the previous opposite base swing to it. At c the swing is major if its leg's size ranks at or above the quartile threshold among all base legs completed (c inside) the previous 60 sessions **[Q40]**; the other base swings are internal when inside the current major leg | Quartile 3 or 4; size or duration | Top quartile (4), by size |
+| S6 | Leg-size rank: a swing is major if its leg is in the top quartile of the last 60 days of legs by size or duration | Base swings are N = 3 fractal pivots on 15m bars **[Q38]**. A swing's leg runs from the previous opposite base swing to it. At c the swing is major if its leg's size (in ATR_tf(c) of the base bars, so ATR15) ranks at or above the quartile threshold among all base legs completed (c inside) the previous 60 sessions **[Q40]**; the other base swings are internal when inside the current major leg | Quartile 3 or 4; size or duration | Top quartile (4), by size |
 
 - **Major and internal for the other definitions [Q39].** S0 to S4 are not nested. For them, major
   swings are the definition applied on 1h bars, and internal swings are the definition applied on
@@ -368,7 +379,7 @@ H2 and H6 is a major (1h) swing under that definition.
 | Q1 | S1, S3, S4, S6 not defined in Revision 2 | **Resolved by the owner (2026-12-08):** Revision 1's seven definitions, section 4 |
 | Q2 | Grid points against "at most three definitions" | **Resolved by the owner (2026-12-08):** Stage 1A compares the seven defaults only; grid values only in a v2 revision |
 | Q3 | Robustness definitions global or per hypothesis | Per hypothesis, chosen at G1 with the primary and the trend reading |
-| Q4 | S2 reversal measured on closes or extremes | Bar low (high) of the structure timeframe against ATR15 at that bar's close |
+| Q4 | S2 reversal measured on closes or extremes; ATR unit | **Revised by owner review (2026-12-08).** Old default: bar low (high) of the structure timeframe against ATR15 at that bar's close. New default: bar low (high) of the structure timeframe against ATR_tf, the Wilder ATR(14) of the bars the definition runs on (ATR1h for 1h, ATR15 for 15m, ATR5 for 5m), at that bar's close |
 | Q5 | Extreme time e and lag units | e = close of the extreme bar; lag in elapsed regular-session minutes |
 | Q6 | "Strictly inside the current major leg"; role of 4h | Time after the leg's start and price strictly between the last major low and high; 4h is chart context only |
 | Q7 | Equal highs or lows; too few swings | Neutral |
@@ -400,15 +411,17 @@ H2 and H6 is a major (1h) swing under that definition.
 | Q33 | Delay-curve scale and window | ATR15(t), same horizon, shifted window must end by the close |
 | Q34 | Pooled clusters | SPY and QQQ on the same date form one cluster (stated in the proposal; recorded for the code) |
 | Q35 | Permutation-null details and count | Shuffle dates within year x weekday, keep time, redraw controls; 1,000 shuffles |
-| Q36 | S3: how prominence is measured causally | Pivot price minus the extreme opposite point (lowest low for a high) among the W bars before the pivot and the bars from the pivot up to its confirmation, in ATR15 at c; base pivots are N = 3 fractals |
+| Q36 | S3: how prominence is measured causally; ATR unit | **Revised by owner review (2026-12-08).** Old default: pivot price minus the extreme opposite point (lowest low for a high) among the W bars before the pivot and the bars from the pivot up to its confirmation, in ATR15 at c; base pivots N = 3 fractals. New default: the same measure in ATR_tf at c, the ATR(14) of the bars the definition runs on (ATR1h for major swings on 1h bars, ATR15 for internal swings on 15m bars) |
 | Q37 | S4: confirmation rule | N = 3 fractal confirmation plus the lookback rank (highest of the L bars ending at the pivot bar), so nothing is used before c |
 | Q38 | S6: base swings | N = 3 fractal swings on 15m bars |
 | Q39 | Major and internal for non-nested definitions (S0 to S4) | Major = the definition on 1h bars; internal = on 15m bars inside the current major leg |
-| Q40 | S6 details: units, window, quartile | Size = leg price range in ATR15 at c; duration = elapsed trading minutes from extreme to extreme; window = base legs whose c falls in the previous 60 sessions; "top quartile" = at or above the 75th percentile (quartile 4), quartile 3 = at or above the 50th; major legs need at least 20 legs in the window, otherwise no major swing is formed (warm-up) |
+| Q40 | S6 details: units, window, quartile | Size = leg price range in ATR_tf at c of the base bars (ATR15 for the 15m base; wording aligned with the revised Q4 and Q36, value unchanged); duration = elapsed trading minutes from extreme to extreme; window = base legs whose c falls in the previous 60 sessions; "top quartile" = at or above the 75th percentile (quartile 4), quartile 3 = at or above the 50th; major legs need at least 20 legs in the window, otherwise no major swing is formed (warm-up) |
 | Q41 | S5: pivot rule on each timeframe; pairs other than 1h/15m | N = 3 fractals on both timeframes; 4h/1h and 15m/5m used only in a v2 revision; the event rules keep the decision time at 15m closes whatever the pair |
 | Q42 | Trend readings: which one the tests use; exact rules for "last three" and "dominant leg" | All three scored in the chart review; the owner picks one per hypothesis at G1 (default: last two pivots); rules in section 4 |
 | Q43 | S1: same fractal rule as S0, ties | Identical to S0 except N; ties go to the first bar |
 | Q44 | How a v2 grid value is chosen | By the owner from the chart-review disagreement types, never from outcomes; logged and checked on 12 new charts |
+| Q45 | ATR on 1h, 4h and 5m bars (new with the revised Q4 and Q36) | Wilder ATR(14) on the session-anchored bars of that timeframe, continuous across sessions (true range uses the previous bar's close across the overnight gap, as ATR15); the shorter last 4h bar and early-close bars enter as they are; no swing on a timeframe before its ATR has 14 bars |
+| Q46 | Units of move before usable, the dominant-leg trend reading and chart-review matching (new with the revised Q4 and Q36) | Stay in ATR15 (they are measurements, not definition thresholds); move before usable also gets an ATR_tf column |
 
 ## 15. Revision history
 | Version | Date | Change | Outcomes seen? |
