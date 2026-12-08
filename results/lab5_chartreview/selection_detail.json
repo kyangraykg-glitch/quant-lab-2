@@ -1,0 +1,414 @@
+{
+ "charts": [
+  {
+   "chart_id": "C01",
+   "symbol": "SPY",
+   "t": "2020-11-19 14:00:00-05:00",
+   "stratum": "bearish",
+   "year_slot": 2020,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C02",
+   "symbol": "QQQ",
+   "t": "2022-06-23 13:15:00-04:00",
+   "stratum": "bullish",
+   "year_slot": 2022,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C03",
+   "symbol": "SPY",
+   "t": "2024-11-07 10:45:00-05:00",
+   "stratum": "bearish",
+   "year_slot": 2024,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C04",
+   "symbol": "QQQ",
+   "t": "2017-09-25 14:30:00-04:00",
+   "stratum": "bearish",
+   "year_slot": 2017,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C05",
+   "symbol": "SPY",
+   "t": "2021-06-10 12:30:00-04:00",
+   "stratum": "bullish",
+   "year_slot": 2021,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C06",
+   "symbol": "QQQ",
+   "t": "2017-05-01 14:15:00-04:00",
+   "stratum": "bullish",
+   "year_slot": 2017,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C07",
+   "symbol": "SPY",
+   "t": "2016-09-13 11:45:00-04:00",
+   "stratum": "bearish",
+   "year_slot": 2016,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C08",
+   "symbol": "QQQ",
+   "t": "2023-01-10 12:00:00-05:00",
+   "stratum": "no_majority",
+   "year_slot": 2023,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C09",
+   "symbol": "SPY",
+   "t": "2018-04-30 14:00:00-04:00",
+   "stratum": "no_majority",
+   "year_slot": 2018,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C10",
+   "symbol": "QQQ",
+   "t": "2021-11-16 12:15:00-05:00",
+   "stratum": "bullish",
+   "year_slot": 2021,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C11",
+   "symbol": "SPY",
+   "t": "2016-11-03 11:15:00-04:00",
+   "stratum": "bearish",
+   "year_slot": 2016,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C12",
+   "symbol": "QQQ",
+   "t": "2024-11-14 14:15:00-05:00",
+   "stratum": "bullish",
+   "year_slot": 2024,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C13",
+   "symbol": "SPY",
+   "t": "2022-10-04 13:30:00-04:00",
+   "stratum": "bearish",
+   "year_slot": 2022,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C14",
+   "symbol": "QQQ",
+   "t": "2023-05-09 14:30:00-04:00",
+   "stratum": "bullish",
+   "year_slot": 2023,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C15",
+   "symbol": "SPY",
+   "t": "2023-03-09 13:15:00-05:00",
+   "stratum": "bullish",
+   "year_slot": 2023,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C16",
+   "symbol": "QQQ",
+   "t": "2024-08-19 11:15:00-04:00",
+   "stratum": "bullish",
+   "year_slot": 2024,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C17",
+   "symbol": "SPY",
+   "t": "2018-10-24 12:45:00-04:00",
+   "stratum": "bearish",
+   "year_slot": 2018,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C18",
+   "symbol": "QQQ",
+   "t": "2020-10-28 13:15:00-04:00",
+   "stratum": "bearish",
+   "year_slot": 2020,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C19",
+   "symbol": "SPY",
+   "t": "2019-05-02 12:30:00-04:00",
+   "stratum": "bullish",
+   "year_slot": 2019,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C20",
+   "symbol": "QQQ",
+   "t": "2017-03-15 12:15:00-04:00",
+   "stratum": "no_majority",
+   "year_slot": 2017,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C21",
+   "symbol": "SPY",
+   "t": "2021-04-13 12:45:00-04:00",
+   "stratum": "bullish",
+   "year_slot": 2021,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C22",
+   "symbol": "QQQ",
+   "t": "2016-05-19 14:00:00-04:00",
+   "stratum": "bearish",
+   "year_slot": 2016,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C23",
+   "symbol": "SPY",
+   "t": "2019-01-24 12:15:00-05:00",
+   "stratum": "bearish",
+   "year_slot": 2019,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C24",
+   "symbol": "QQQ",
+   "t": "2022-07-06 13:15:00-04:00",
+   "stratum": "no_majority",
+   "year_slot": 2022,
+   "fell_back": false
+  }
+ ],
+ "slots": [
+  {
+   "chart_id": "C01",
+   "slot": 0,
+   "symbol": "SPY",
+   "year_slot": 2020,
+   "stratum": "bearish",
+   "cell_size": 875,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C02",
+   "slot": 1,
+   "symbol": "QQQ",
+   "year_slot": 2022,
+   "stratum": "bullish",
+   "cell_size": 1335,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C03",
+   "slot": 2,
+   "symbol": "SPY",
+   "year_slot": 2024,
+   "stratum": "bearish",
+   "cell_size": 810,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C04",
+   "slot": 3,
+   "symbol": "QQQ",
+   "year_slot": 2017,
+   "stratum": "bearish",
+   "cell_size": 723,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C05",
+   "slot": 4,
+   "symbol": "SPY",
+   "year_slot": 2021,
+   "stratum": "bullish",
+   "cell_size": 1613,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C06",
+   "slot": 5,
+   "symbol": "QQQ",
+   "year_slot": 2017,
+   "stratum": "bullish",
+   "cell_size": 1970,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C07",
+   "slot": 6,
+   "symbol": "SPY",
+   "year_slot": 2016,
+   "stratum": "bearish",
+   "cell_size": 913,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C08",
+   "slot": 7,
+   "symbol": "QQQ",
+   "year_slot": 2023,
+   "stratum": "no_majority",
+   "cell_size": 1414,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C09",
+   "slot": 8,
+   "symbol": "SPY",
+   "year_slot": 2018,
+   "stratum": "no_majority",
+   "cell_size": 1819,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C10",
+   "slot": 9,
+   "symbol": "QQQ",
+   "year_slot": 2021,
+   "stratum": "bullish",
+   "cell_size": 1764,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C11",
+   "slot": 10,
+   "symbol": "SPY",
+   "year_slot": 2016,
+   "stratum": "bearish",
+   "cell_size": 896,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C12",
+   "slot": 11,
+   "symbol": "QQQ",
+   "year_slot": 2024,
+   "stratum": "bullish",
+   "cell_size": 1584,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C13",
+   "slot": 12,
+   "symbol": "SPY",
+   "year_slot": 2022,
+   "stratum": "bearish",
+   "cell_size": 1391,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C14",
+   "slot": 13,
+   "symbol": "QQQ",
+   "year_slot": 2023,
+   "stratum": "bullish",
+   "cell_size": 1618,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C15",
+   "slot": 14,
+   "symbol": "SPY",
+   "year_slot": 2023,
+   "stratum": "bullish",
+   "cell_size": 1463,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C16",
+   "slot": 15,
+   "symbol": "QQQ",
+   "year_slot": 2024,
+   "stratum": "bullish",
+   "cell_size": 1567,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C17",
+   "slot": 16,
+   "symbol": "SPY",
+   "year_slot": 2018,
+   "stratum": "bearish",
+   "cell_size": 999,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C18",
+   "slot": 17,
+   "symbol": "QQQ",
+   "year_slot": 2020,
+   "stratum": "bearish",
+   "cell_size": 969,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C19",
+   "slot": 18,
+   "symbol": "SPY",
+   "year_slot": 2019,
+   "stratum": "bullish",
+   "cell_size": 1625,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C20",
+   "slot": 19,
+   "symbol": "QQQ",
+   "year_slot": 2017,
+   "stratum": "no_majority",
+   "cell_size": 1562,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C21",
+   "slot": 20,
+   "symbol": "SPY",
+   "year_slot": 2021,
+   "stratum": "bullish",
+   "cell_size": 1601,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C22",
+   "slot": 21,
+   "symbol": "QQQ",
+   "year_slot": 2016,
+   "stratum": "bearish",
+   "cell_size": 840,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C23",
+   "slot": 22,
+   "symbol": "SPY",
+   "year_slot": 2019,
+   "stratum": "bearish",
+   "cell_size": 769,
+   "fell_back": false
+  },
+  {
+   "chart_id": "C24",
+   "slot": 23,
+   "symbol": "QQQ",
+   "year_slot": 2022,
+   "stratum": "no_majority",
+   "cell_size": 1369,
+   "fell_back": false
+  }
+ ]
+}

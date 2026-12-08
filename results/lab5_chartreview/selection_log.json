@@ -1,0 +1,35 @@
+{
+ "seed": 20261210,
+ "rule": "rules section 11, Q27 (revised), Q59",
+ "procedure": "Q59: slots alternate SPY and QQQ; years = every year twice plus extra years drawn without\nreplacement; strata 10 / 10 / 4 shuffled; one uniform draw per slot from its (symbol, year,\nstratum) cell, never reusing a session for a symbol; an empty cell falls back to the same\nsymbol and stratum in any year (logged).",
+ "strata": {
+  "bullish": 10,
+  "bearish": 10,
+  "no_majority": 4
+ },
+ "vote_min": 4,
+ "candidates": {
+  "SPY": {
+   "no_majority": 15373,
+   "bullish": 14035,
+   "bearish": 8717
+  },
+  "QQQ": {
+   "bullish": 15133,
+   "no_majority": 13681,
+   "bearish": 9309
+  }
+ },
+ "charts": 24,
+ "fell_back": 0,
+ "sealed_files": [
+  "answer_key.json",
+  "key_charts.pdf",
+  "selection_detail.json"
+ ],
+ "packet_sha256": "64c2bd2a042dddff5fd8d142c2bf186c2b99c7470f78906127b2807fac39a56b",
+ "form_sha256": "036489d2172dffbed73616d3aea9474a0ddac251836efa021f083cde30c83e4f",
+ "answer_key_sha256": "d5522911cfbec6dd8645c606d226293948223e52f048c2ac059140d230dcf7ff",
+ "key_charts_sha256": "8d6b5f5e75c6265ec10f54e54c68e66fb0d64ea70bbe2a2d96e7feeda326b458",
+ "selection_detail_sha256": "7b6491053bbdc1931dddf3305da37011ece9983b279bdec5927caf351fecb689"
+}
