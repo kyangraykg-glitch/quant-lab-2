@@ -393,6 +393,12 @@ The price itself does not enter the cost (costs are per share, not a percentage)
   70%, trend-state agreement >= 75%, protected-level agreement >= 60%. A definition whose median lag
   is more than twice the owner's recognition lag is flagged "late" (no pass mark on lag).
 
+- **Stage 1A build details (Q50 to Q62).** Data: the split check compares raw and split-adjusted
+  daily closes (Q50). Detectors: same-confirmation ordering (Q51), S2's zigzag mechanics (Q52), S3
+  and S4 windows (Q53), S5 equal to S0 at its default (Q54), S6 legs and window (Q55), e as the
+  start of the extreme minute (Q56). State: protected levels and break markers (Q57). Charts,
+  selection, form and scoring: Q58 to Q61. Causality test: Q62.
+
 ## 12. Prospective layers
 - **P1 analysis date:** the first month-end on or after 2027-12-31 at which each supported test's
   forward events reach the count for 80% power at half its development-sample effect; if not
@@ -462,6 +468,19 @@ The price itself does not enter the cost (costs are per share, not a percentage)
 | Q47 | Which charts the pass thresholds use, once a no-majority stratum exists (new with the revised Q27) | The 20 clear charts; the 4 no-majority charts are reported separately with the same metrics, descriptively |
 | Q48 | Strata of a v2 revision set of 12 charts (new with the revised Q27) | 5 bullish, 5 bearish, 2 no-majority, same drawing rule |
 | Q49 | Which time the chart-review matching and price rules use once e is a minute (new with the revised Q5) | The extreme bar (bar-level ties to the first bar); the minute is used only to time the extreme for the lag |
+| Q50 | Split check tolerance (Stage 1A) | A session whose raw over split-adjusted daily close differs from 1 by more than 0.001 is reported as a split; none is expected |
+| Q51 | Order of swings confirmed at the same bar close (Stage 1A) | Earlier extreme first; if the same bar is both a high and a low pivot, the high first |
+| Q52 | S2 zigzag mechanics (Stage 1A) | Tracking starts at the first bar with its ATR; the bar that sets a running extreme cannot confirm it (the order of a bar's high and low is unknown); before the first swing both extremes are tracked and, if both reverse on one bar, the older extreme is confirmed first; after a swing, the new running extreme is taken from the bars after the confirmed extreme through the confirming bar; equal prices keep the first bar |
+| Q53 | S3 and S4 windows (Stage 1A) | Both need a full window (S3: W bars before the pivot; S4: the L - 1 bars before it); S4's pivot must be strictly above (below) those bars |
+| Q54 | S5 at its default is the same computation as S0 (Stage 1A finding) | Both stay, as the rules define them, and each counts as one of the 7 votes. Reported. S3 at its default (k = 1, W = 20) also keeps nearly every S0 pivot, so three of the seven votes nearly always agree |
+| Q55 | S6 legs and window (Stage 1A) | Legs are read from the alternated base sequence as known at each c; the window holds the legs confirmed earlier within the 60 sessions ending with c's session; the threshold is the linear-interpolation percentile (75th for quartile 4); major swings are alternated like any other; internal swings are the non-major base swings |
+| Q56 | Which instant of the extreme minute e is (Stage 1A) | The minute's start time (Alpaca's bar timestamp) |
+| Q57 | Protected levels and break markers in the code (Stage 1A) | Walked over 15m closes with the major swings known at each close; a major level breaks once, in any state (a break in a neutral state uses the level up); BOS only in the matching state; on a BOS the protected level is the last known opposite major swing whose extreme is before the BOS bar; it is cleared when broken (CHoCH) or when the state changes away from the one it was set in |
+| Q58 | Chart content (Stage 1A) | Four panels: 4h (30 bars), 1h (60 bars), 15m (the session of t and the two before), 5m (the session of t); only completed bars (a forming 1h or 4h bar is not drawn); prices as traded on a price grid; symbol and dates not shown; the prior session's regular-session high and low (PDH, PDL) on every panel; bar numbers 0 = last closed bar, labelled every 5 bars |
+| Q59 | Chart selection procedure (Stage 1A) | Candidates are 15m closes from 10:30 to 14:30 ET with 30 closed 4h bars, 60 closed 1h bars and ATR15; the stratum is the 4-of-7 vote of the default trend reading at t; 24 slots alternate SPY and QQQ; years = each year twice plus 6 extra years drawn without replacement, shuffled; strata 10 / 10 / 4 shuffled; one uniform draw per slot from its (symbol, year, stratum) cell, one chart per session per symbol; an empty cell falls back to the same symbol and stratum in any year (logged). All draws from one generator with the config seed |
+| Q60 | Form fields beyond the Stage 1A prompt's list (Stage 1A) | Optional recognition bar per swing (`H-12@-9`), which the rules' recognition-lag comparison needs; optional latest break (`BOS up 15m-3`), which the rules' break agreement needs. 1h-panel swings are scored against the major swings, 15m-panel swings against the definition's 15m swings |
+| Q61 | Scoring details (Stage 1A) | A mark matches a swing of the same type whose extreme minute lies in a panel bar within 2 bars of the marked bar, with price within 0.25 ATR15(t) of the marked bar's high (low); one-to-one, closest first; windows = swings whose extreme lies on the displayed panel; trend agreement on the default reading (the other two readings reported); protected agreement = both none, or same type and matching; owner lag = regular-session minutes from the marked bar's extreme minute to the close of the recognition bar; late flag on the 1h swings that have a recognition mark; break agreement descriptive |
+| Q62 | Causality test design (Stage 1A) | Cut the 1-minute data at t (minutes closed by t), rebuild every bar and ATR, rerun the detector; the raw swings, the alternated lists and the trend and protected state at t must equal the full-data results with c <= t; t = 200 random 15m closes per symbol, seed in config |
 
 ## 15. Revision history
 | Version | Date | Change | Outcomes seen? |
@@ -470,3 +489,4 @@ The price itself does not enter the cost (costs are per share, not a percentage)
 | v1.0, Stage 0 revision 1 | 2026-12-08 | Owner: section 4 replaced with Revision 1's seven definitions (S1, S3, S4, S6 replace the draft's proposals; S2's grid becomes k = 1, 2, 3; S5's draft 15m-break confirmation removed, S5 is now plain nested pivots; S0 unchanged except wording); three trend readings added; Stage 1A at defaults only (Q1, Q2 resolved); new gaps Q36 to Q44. Still awaiting approval | No. Nothing run |
 | v1.0, Stage 0 revision 2 | 2026-12-08 | Owner approved rules v1.0, the plan, the pass thresholds and every Q default except five, revised: Q31 adjustment `split` only; Q4 and Q36 definition thresholds in the ATR of the definition's own bars; Q27 chart strata 10 / 10 / 4 no-majority; Q5 extreme time = the minute of the extreme; Q26 cost formulas with units. Q14 recorded (unchanged). New gaps Q45 to Q49 | No. Nothing run |
 | v1.0, Stage 1A go-ahead | 2026-12-08 | Owner approved rules v1.0, the plan, the pass thresholds and Q45 to Q49 as proposed, and gave the Stage 1A go-ahead. No rule changed | No. Nothing run |
+| v1.0, Stage 1A build | 2026-12-08 | Gaps found while building Stage 1A, with defaults: Q50 to Q62 (no earlier rule changed). Detectors run at their defaults; no outcome computed | No. Only detector output and lags |

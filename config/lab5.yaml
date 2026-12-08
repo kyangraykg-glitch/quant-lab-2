@@ -47,6 +47,8 @@ data:
   timeframe_min: 1
   cache_dir: data/cache/lab5           # never shared with Labs 2 to 4 (adjustment "all")
   split_check: "raw_vs_split_daily"    # Lab 4 split factor F; any split found is reported
+  daily_adjustments: ["raw", "split"]  # for the split check only
+  split_ratio_tolerance: 0.001         # raw / split close further than this from 1 = a split [Q50]
   futures_downloads: "free_sample_only"
 
 instruments:
@@ -292,6 +294,30 @@ chart_review:
     bullish: 5
     bearish: 5
     no_majority: 2
+
+stage1a:                               # Stage 1A build settings (rules Q50 to Q62)
+  s6_quartile_percentile:              # Q40: quartile 4 = at or above the 75th percentile
+    "3": 50
+    "4": 75
+  truncation_test:
+    t_per_symbol: 200
+    seed: 20261212
+  selection:                           # Q59
+    one_chart_per_session: true
+    min_context_bars: 30               # 4h bars before t (the 4h panel)
+    min_major_bars: 60                 # 1h bars before t (the 1h panel)
+    fallback: "same_symbol_same_stratum_any_year"
+  chart:                               # Q58
+    page_in: [11.69, 8.27]             # A4 landscape, one chart per page
+    dpi: 150
+    bar_label_every: 5
+    font_size: 9
+    prices: "traded"
+    show_symbol: false
+    show_dates: false
+    prior_day_levels: true
+  scoring:                             # Q61
+    one_to_one: "closest_first"
 
 event_charts:
   per_hypothesis: 12                   # stage 2 truncated event charts
