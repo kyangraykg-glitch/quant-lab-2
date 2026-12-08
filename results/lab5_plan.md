@@ -1,9 +1,9 @@
 # Lab 5 pre-registered plan: market structure and price action discovery
 
-Plan v1.0, 2026-12-08, **awaiting the owner's approval (gate G0)**. Written before any Lab 5 data
+Plan v1.0 (Stage 0 revision 1: structure definitions from proposal Revision 1), 2026-12-08, **awaiting the owner's approval (gate G0)**. Written before any Lab 5 data
 was downloaded or loaded, before any detector existed and before any outcome was computed. Design:
-`docs/lab5_proposal_rev2.md` (Revision 2). Rules: `docs/rules_lab5.md` v1.0, with gaps Q1 to Q35
-and their defaults in its section 14. Numbers: `config/lab5.yaml`. The three files are hashed in
+`docs/lab5_proposal_rev2.md` (Revision 2). Rules: `docs/rules_lab5.md` v1.0, with gaps Q1 to Q44 (Q1 and Q2
+resolved by the owner) and their defaults in its section 14. Numbers: `config/lab5.yaml`. The three files are hashed in
 `results/rules_lab5.sha256` by `scripts/lab5_hash.py`; every Lab 5 script checks the hash and
 refuses to run on a mismatch. Ledger: `results/lab5_ledger.json` (the running ledger
 `results/test_ledger.json` is not edited).
@@ -33,7 +33,11 @@ accounts or sign-ups, no options.
 5. **Instruments.** SPY and QQQ primary; IWM and DIA descriptive evidence only; futures free-sample
    feasibility only, no futures tests.
 6. **Chart review:** 24 charts, suggested thresholds as in the proposal (**awaiting owner
-   approval**, rules section 11).
+   approval**, rules section 11). Stage 1A compares the **seven structure definitions of proposal
+   Revision 1 (S0 to S6) at their defaults only** (S0 N = 3; S1 N = 5; S2 k = 2; S3 k = 1, window
+   20; S4 L = 50; S5 1h/15m; S6 top quartile by size), and the three trend readings (last two pivots,
+   last three pivots, dominant leg; default last two pivots). Grid values are used only if a
+   definition is revised once (v2) after the review, on 12 new charts.
 7. **Prospective layers P1 and P2 and the analysis-date rule** as in the proposal (rules section
    12). Nothing is scheduled.
 
@@ -53,8 +57,10 @@ accounts or sign-ups, no options.
 - **D4. Repeats.** H4 repeats Lab 1 Track R (break of structure, change of character); H6 overlaps
   Lab 1's breakout-retest and retest variants (rules Q28). H1-UP shares events with H4-BOSU (rules
   Q12). Repeats are flagged in every report line.
-- **D5. Structure definitions S1, S3, S4 and S6 are proposed defaults** (rules Q1): Revision 1,
-  which described them, is not in the repository.
+- **D5. The structure definitions come from proposal Revision 1**, which the owner reviewed and
+  approved; Revision 1 itself is not in the repository, and its seven rows are recorded verbatim in
+  rules section 4 from the owner's Stage 0 revision prompt (2026-12-08). Details the rows leave open
+  are rules Q36 to Q44.
 
 ## 4. Test budget
 | Item | Count |
@@ -79,7 +85,9 @@ Every test: horizon 60 elapsed trading minutes; statistic Delta = mean over even
 outcome minus the mean of its 20 matched controls), outcome O(60) = d x (P(t + 60) - P(t)) /
 ATR15(t); two-sided p-value from the week-block bootstrap of the studentized statistic (10,000
 resamples). Definition slot "primary", "robust1" and "robust2" are filled per hypothesis at gate G1
-(rules Q3), from chart agreement and lag only. Neutral-state events are never tested.
+(rules Q3), from chart agreement and lag only: each slot holds one of S0 to S6 at its default (or
+its v2 value if revised), with one trend reading per hypothesis. The test IDs do not depend on
+which definitions fill the slots. Neutral-state events are never tested.
 
 | # | Test ID | Tier | Family | Hypothesis | Event | d | Definition slot | Instrument group | Horizon | Primary control | Statistic |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -201,8 +209,8 @@ section 9.
 ## 9. Gates
 | Gate | Stage | Passes when | Who |
 | --- | --- | --- | --- |
-| G0 | Stage 0: pre-registration | The owner approves this plan, the rules, Q1 to Q35 (or changes them) and the chart-review thresholds. Re-hash after any change | Owner |
-| G1 | Stage 1A: detectors and 24-chart review (no outcomes) | The owner picks the primary and two robustness definitions per hypothesis from chart agreement and lag; failing definitions dropped; each may be revised once on 12 new charts. Re-hash with the choices | Owner |
+| G0 | Stage 0: pre-registration | The owner approves this plan, the rules, Q3 to Q44 (or changes them) and the chart-review thresholds. Re-hash after any change | Owner |
+| G1 | Stage 1A: detectors for S0 to S6 at their defaults and 24-chart review (no outcomes) | The owner picks the primary and two robustness definitions and the trend reading per hypothesis from chart agreement and lag; failing definitions dropped; each may be revised once (v2, a grid value) on 12 new charts. Re-hash with the choices | Owner |
 | G2 | Stage 1B: event infrastructure and null calibration (no outcomes) | Unit, causality (cut and recompute) and lock tests pass; random-walk and date-shuffled runs show false-positive rates near nominal; futures sample audited if one is available | Checks |
 | G3 | Stage 2: counts, power, balance (no outcomes) | Counts, blind sigma and DEFF, measured delta, balance feasibility, power gate, 12 event charts per hypothesis. **The final 84-test list and labels are hashed. Nothing changes after this hash** | Owner |
 | G4 | Stage 3: the single analysis run on 2016 to 2024 | Tier 1 and Tier 2 results, gross and net, Delta and V separately, intervals, stability, delay curves and lags; verdict first; independent review | Owner and reviewer |
@@ -222,8 +230,8 @@ H5, H7, H9 to H12; swing holds of days; futures tests; options; any request afte
 ET; any scheduled task; any purchase or sign-up.
 
 ## 12. Approval
-- [ ] Owner approves rules v1.0 and Q1 to Q35 (or changes them).
+- [ ] Owner approves rules v1.0 and Q3 to Q44 (or changes them).
 - [ ] Owner approves this plan, the 84-test list and the error budget.
 - [ ] Owner approves or changes the chart-review pass thresholds (rules section 11).
-- [ ] Owner supplies Revision 1's definitions of S1, S3, S4, S6 or accepts the defaults (Q1).
+- [x] Owner supplied Revision 1's seven structure definitions (2026-12-08); Q1 and Q2 resolved; rules section 4 replaced (Stage 0 revision 1).
 - [ ] Stage 1A go-ahead (not started).
