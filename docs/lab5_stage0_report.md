@@ -1,13 +1,21 @@
 # Lab 5, Stage 0 report: pre-registration
 
-2026-12-08, branch `lab5`. **Stopped at gate G0: awaiting the owner's approval of the plan and the
-Q1 to Q35 defaults.** Stage 1A has not started.
+2026-12-08, branch `lab5`. Updated for **Stage 0 revision 1** (same day). **Stopped at gate G0:
+awaiting the owner's approval of rules v1.0, the plan and the Q3 to Q44 defaults.** Stage 1A has not
+started.
+
+**Stage 0 revision 1: S1, S3, S4 and S6 now come from proposal Revision 1** (the owner-approved
+version), replacing the draft's proposals. S0 is unchanged apart from wording; S2's grid is now
+k = 1, 2, 3 (the draft had 1.5, 2, 3); S5 is now plain nested pivots (the draft's 15m-break
+confirmation is removed). Three trend readings were added (default: last two pivots). Stage 1A
+compares the seven definitions at their defaults only. Q1 and Q2 are resolved; new gaps Q36 to Q44.
+The 84-test list is unchanged.
 
 ## Files written
 | File | What it is |
 | --- | --- |
 | `docs/lab5_proposal_rev2.md` | The approved proposal, moved unchanged from the repository root (the Stage 0 prompt names this path) |
-| `docs/rules_lab5.md` | Rules v1.0 draft: conventions, S0 to S6 with grids, the six event families, outcome, controls and matching, lag and move before usable, statistics, power gate, stability, chart review, prospective layers, costs; Q1 to Q35 |
+| `docs/rules_lab5.md` | Rules v1.0 draft: conventions, S0 to S6 from proposal Revision 1 with grids and Stage 1A defaults, three trend readings, the six event families, outcome, controls and matching, lag and move before usable, statistics, power gate, stability, chart review, prospective layers, costs; Q1 to Q44 |
 | `config/lab5.yaml` | Every Lab 5 number; futures commission `null`; YAML trap words quoted |
 | `results/lab5_plan.md` | Pre-registered plan v1.0: decisions, disclosures D1 to D5, budget, the 84 tests (one row each), decision rules, label ladder, gates G0 to G5, freeze rule, approval box |
 | `results/lab5_ledger.json` | New ledger: 480 prior counted tests by lab, Lab 2's holdout run, earlier-tests policy and the unselected stricter option, budget 84 (running total 564), data layers, lock, `runs: []` |
@@ -19,23 +27,20 @@ Q1 to Q35 defaults.** Stage 1A has not started.
 
 ## Hashes (`results/rules_lab5.sha256`)
 ```
-9fec5b072dd1f4b34ddd1de2714581fb3fcc515d69bc44dc06b651473eb44522  docs/rules_lab5.md
-8e0306c69d7fbd458242e805fe8f9f75b1e882f95dedc4dd5b9e876601e95a42  config/lab5.yaml
-a05aae2426cb9923eb17156287d1a63a6fc98bf586c5331ed66ef0849d4f3d72  results/lab5_plan.md
+8fa4bace8a66c16c5bcb035c458359e3c9fd958898428885fdf049ec587db20a  docs/rules_lab5.md
+84aad259c72c43ef2df67238329912b4ccfb0ceec6a1f0732649bc360164d33e  config/lab5.yaml
+8a49650294dc32d6e2e929f1571a8ec0f964536a84a44f45a7fe44378ae9a51f  results/lab5_plan.md
 ```
-Lab 5 hashes the whole config file (Lab 4 hashed one block).
+Lab 5 hashes the whole config file (Lab 4 hashed one block). Stage 0's first hashes (rules 9fec5b07..., config 8e0306c6..., plan a05aae24...) are superseded.
 
 ## Open questions (defaults apply unless changed; full text in rules section 14)
-**The one that matters most is Q1.** Revision 2 names seven structure definitions but describes only
-S0 (3-bar fractal), S2 (ATR zigzag, k = 2) and S5 (nested 1h / 15m). Revision 1 is not in the
-repository. S1, S3, S4 and S6 are therefore my proposals. If Revision 1 defines them differently,
-please send its text before approval.
+Q1 and Q2 are resolved by the owner. Q36 to Q44 are new gaps in the Revision 1 definitions.
 
 | # | Default |
 | --- | --- |
-| Q1 | S1 fractal with ATR amplitude filter (m 1.0, 1.5); S3 close-through confirmation (b 0, 0.15 ATR); S4 swing chart ignoring inside bars (2 or 3 bars); S6 retracement swing (r 0.382, 0.5; leg at least 1 ATR). S0 N = 3; S2 k 1.5, 2, 3; S5 1h fractal (N 2, 3) confirmed by a 15m break of the last internal low |
-| Q2 | Every grid point (14 in all) is scored at Stage 1; overlays show one default point; "definition" means definition plus grid point |
-| Q3 | Primary and two robustness definitions chosen per hypothesis at G1 |
+| Q1 | Resolved: Revision 1's seven definitions (rules section 4) |
+| Q2 | Resolved: Stage 1A compares the seven defaults only; grid values only in a v2 revision |
+| Q3 | Primary and two robustness definitions, and the trend reading, chosen per hypothesis at G1 |
 | Q4 | S2 reversal on bar lows and highs, ATR15 at that bar's close |
 | Q5 | e = close of the extreme bar; lag in elapsed regular-session minutes |
 | Q6 | Internal swing in the leg: after the leg start and strictly between the last major low and high; 4h is chart context only |
@@ -59,7 +64,7 @@ please send its text before approval.
 | Q24 | delta = 2 x mean stress round-trip cost in ATR over Stage 2 SPY and QQQ events |
 | Q25 | Stability years 2018 to 2024, at least 30 events per year, ceil(2/3) rule |
 | Q26 | Economic value cost per event 2c / (F x ATR15); gate at 2 cents |
-| Q27 | Chart-time trend state: majority (4 of 7) of default points |
+| Q27 | Chart-time trend state: majority (4 of 7) of default definitions, default trend reading |
 | Q28 | Repeats: H4 (as proposed) and also H6 (Lab 1 breakout-retest and retests) |
 | Q29 | Warm-up rules; a missing exact covariate drops the event, counted |
 | Q30 | Max-T: 10,000 date shuffles |
@@ -68,12 +73,21 @@ please send its text before approval.
 | Q33 | Delay curve uses ATR15(t) and the same horizon; shifted window inside the session |
 | Q34 | Pooled clusters: SPY and QQQ on one date are one cluster |
 | Q35 | Permutation null: shuffle dates within year x weekday, keep time, redraw controls; 1,000 shuffles |
+| Q36 | S3 prominence: pivot price minus the extreme opposite point among the W bars before the pivot and the bars up to its confirmation, in ATR15 at c; base pivots N = 3 fractals |
+| Q37 | S4: N = 3 fractal confirmation plus the lookback rank (highest of the L bars ending at the pivot bar) |
+| Q38 | S6 base swings: N = 3 fractals on 15m bars |
+| Q39 | S0 to S4: major = the definition on 1h bars; internal = on 15m bars inside the current major leg |
+| Q40 | S6: size in ATR15 at c, duration in elapsed trading minutes; window = legs confirmed in the previous 60 sessions; quartile 4 = at or above the 75th percentile, 3 = at or above the 50th; at least 20 legs in the window |
+| Q41 | S5: N = 3 fractals on both timeframes; 4h/1h and 15m/5m only in v2; decisions stay at 15m closes |
+| Q42 | Trend readings: all three scored in the chart review; the owner picks one per hypothesis at G1 (default last two pivots); "last three" = three strictly rising highs and lows; "dominant leg" = larger of the last up and down leg in ATR15 |
+| Q43 | S1: identical to S0 except N; ties to the first bar |
+| Q44 | A v2 grid value is chosen by the owner from chart-review disagreements, never outcomes; checked on 12 new charts |
 
 Also awaiting approval: the chart-review pass thresholds (70% recall and precision, 75% trend state,
 60% protected level, late flag at 2x).
 
 ## Test results
-- `tests/test_lab5_stage0.py`: **23 passed**. The lock refuses 2025 to 2027 ends with and without
+- `tests/test_lab5_stage0.py`: **26 passed** (23 from Stage 0, plus checks that the config holds Revision 1's grids and defaults, the three trend readings, and that the rules carry the Revision 1 text and Q1 to Q44). The lock refuses 2025 to 2027 ends with and without
   the flag, refuses 2024-12-31 16:01 ET and accepts 16:00 ET; Lab 2's and Lab 4's frozen specs at
   their own paths, a Lab 4 spec copied to Lab 5's path, and a spec claiming Lab 5 with the wrong rules
   hash all fail to unlock; a proper Lab 5 spec unlocks once and then fails if either ledger records
@@ -81,7 +95,7 @@ Also awaiting approval: the chart-review pass thresholds (70% recall and precisi
   the three files and on a missing hash file. The config holds exactly the required keys, fails on
   each one removed and has no YAML-trap booleans. The test list has 84 unique IDs (Tier 1: 14 P and
   28 I; Tier 2: 28 robustness and 14 regime), matching the plan table row by row.
-- **Whole suite: 73 passed** (50 earlier-lab tests plus 23 new), 1 existing warning.
+- **Whole suite: 76 passed** (50 earlier-lab tests plus 26 Lab 5), 1 existing warning.
   `scripts/lab5_hash.py` reports a match.
 
 ## Confirmation
@@ -90,6 +104,6 @@ Also awaiting approval: the chart-review pass thresholds (70% recall and precisi
 - **No earlier file changed.** `git diff --stat lab4 -- lab2 lab3 lab3b lab4 config/lab2.yaml
   config/lab3.yaml config/lab3b.yaml config/lab4.yaml docs/rules.md docs/rules_lab3.md
   docs/rules_lab3b.md docs/rules_lab4.md results/test_ledger.json` prints nothing (empty). The full
-  diff against `lab4` adds only the 11 Lab 5 files listed above (including the moved proposal).
+  diff against `lab4` adds only the 12 Lab 5 files listed above (including the moved proposal and this report).
   The Lab 3, 3b and 4 hash checks still pass.
 - No frozen spec, no scheduled task, no purchase, account or sign-up.
