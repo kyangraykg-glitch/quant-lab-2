@@ -1,0 +1,253 @@
+"""Lab 5 stage 0: holdout lock, rules hash, config completeness and the 84-test list.
+No price data is loaded by any test here."""
+import copy
+import hashlib
+import re
+import shutil
+import subprocess
+import sys
+
+import pandas as pd
+import pytest
+import yaml
+
+from lab2.config import ROOT
+from lab5 import config as c5
+from lab5 import safety as s5
+
+ET = "America/New_York"
+
+
+@pytest.fixture
+def cfg():
+    return c5.load()
+
+
+def _et(s):
+    return pd.Timestamp(s, tz=ET)
+
+
+# ---------------------------------------------------------------- lock
+def test_lock_boundary(cfg):
+    assert s5.dev_end_close(cfg) == _et("2024-12-31 16:00")
+    s5.check_period(cfg, _et("2024-12-31 16:00"))                      # ends at the close: allowed
+    s5.check_period(cfg, pd.Timestamp("2024-12-31 21:00", tz="UTC"))   # same instant in UTC
+    s5.check_period(cfg, _et("2020-06-01 12:00"))
+    with pytest.raises(s5.HoldoutLocked):                              # one minute after the close
+        s5.check_period(cfg, _et("2024-12-31 16:01"))
+
+
+@pytest.mark.parametrize("end", ["2025-01-02 10:00", "2025-06-02 15:00", "2026-12-04 16:00",
+                                 "2026-12-20 12:00", "2027-03-01 12:00"])
+def test_lock_refuses_2025_and_later(cfg, end):
+    with pytest.raises(s5.HoldoutLocked):
+        s5.check_period(cfg, _et(end))
+    with pytest.raises(s5.HoldoutLocked):                              # no Lab 5 frozen spec exists
+        s5.check_period(cfg, _et(end), unlock=True)
+
+
+def test_lock_is_the_lab2_exception_family(cfg):
+    from lab2.safety import TestPeriodLocked
+    with pytest.raises(TestPeriodLocked):
+        s5.check_period(cfg, _et("2025-01-02 10:00"))
+
+
+def test_request_guard(cfg):
+    s5.check_request(cfg, "SPY", _et("2016-01-04 09:30"), _et("2024-12-31 16:00"))
+    for sym in ("SPY", "QQQ", "IWM", "DIA"):
+        s5.check_request(cfg, sym, _et("2018-01-02 09:30"), _et("2018-12-31 16:00"))
+    with pytest.raises(s5.HoldoutLocked):
+        s5.check_request(cfg, "SPY", _et("2024-12-02 09:30"), _et("2025-01-03 16:00"))
+    with pytest.raises(s5.HoldoutLocked):
+        s5.check_request(cfg, "SPY", _et("2015-12-31 09:30"), _et("2016-03-01 16:00"))
+    with pytest.raises(s5.HoldoutLocked):
+        s5.check_request(cfg, "NVDA", _et("2018-01-02 09:30"), _et("2018-12-31 16:00"))
+    with pytest.raises(s5.HoldoutLocked):
+        s5.check_request(cfg, "SPY", _et("2019-01-02 09:30"), _et("2018-12-31 16:00"))
+
+
+def _fake_root(tmp_path, monkeypatch):
+    """A copy of the hash file in an empty root, so no real file is ever written."""
+    (tmp_path / "results").mkdir()
+    shutil.copy(ROOT / "results" / "rules_lab5.sha256", tmp_path / "results" / "rules_lab5.sha256")
+    monkeypatch.setattr(s5, "ROOT", tmp_path)
+    return tmp_path
+
+
+def _write_spec(path, hpath, body: str):
+    path.write_text(body)
+    hpath.write_text(hashlib.sha256(path.read_bytes()).hexdigest() + "\n")
+
+
+def test_lab2_and_lab4_specs_cannot_unlock(cfg, tmp_path, monkeypatch):
+    root = _fake_root(tmp_path, monkeypatch)
+    end = _et("2025-03-03 12:00")
+    lab2_cfg = yaml.safe_load((ROOT / "config" / "lab2.yaml").read_text())["test_lock"]
+    lab4_cfg = yaml.safe_load((ROOT / "config" / "lab4.yaml").read_text())["lab4"]["test_lock"]
+    # Lab 2's and Lab 4's frozen specs, valid against their own hash files, at their own paths.
+    for lk in (lab2_cfg, lab4_cfg):
+        _write_spec(root / lk["frozen_spec"], root / lk["frozen_hash"], "variant: E4\nexit: A\n")
+        with pytest.raises(s5.HoldoutLocked):
+            s5.check_period(cfg, end, unlock=True)
+    # The same spec copied to Lab 5's path with a valid hash: not a Lab 5 spec.
+    spec, hpath = root / cfg["lock.frozen_spec"], root / cfg["lock.frozen_hash"]
+    _write_spec(spec, hpath, (root / lab4_cfg["frozen_spec"]).read_text())
+    with pytest.raises(s5.HoldoutLocked):
+        s5.check_period(cfg, end, unlock=True)
+    # A spec claiming lab5 but naming the wrong rules hash.
+    _write_spec(spec, hpath, 'lab: "lab5"\nrules_sha256: "deadbeef"\n')
+    with pytest.raises(s5.HoldoutLocked):
+        s5.check_period(cfg, end, unlock=True)
+
+
+def test_lab5_spec_unlocks_once(cfg, tmp_path, monkeypatch):
+    """Positive control: only a proper Lab 5 spec with the unlock flag passes, and only once."""
+    root = _fake_root(tmp_path, monkeypatch)
+    end = _et("2025-03-03 12:00")
+    rules_digest = hashlib.sha256((root / cfg["lock.rules_hash"]).read_bytes()).hexdigest()
+    spec, hpath = root / cfg["lock.frozen_spec"], root / cfg["lock.frozen_hash"]
+    _write_spec(spec, hpath, f'lab: "lab5"\nrules_sha256: "{rules_digest}"\ntest: "T1P-H1-UP"\n')
+    with pytest.raises(s5.HoldoutLocked):
+        s5.check_period(cfg, end, unlock=False)
+    s5.check_period(cfg, end, unlock=True)
+    hpath.write_text("0" * 64 + "\n")                                  # hash no longer matches
+    with pytest.raises(s5.HoldoutLocked):
+        s5.check_period(cfg, end, unlock=True)
+    _write_spec(spec, hpath, spec.read_text())
+    digest = hashlib.sha256(spec.read_bytes()).hexdigest()
+    for ledger in (cfg["lock.ledger"], cfg["lock.running_ledger"]):
+        (root / ledger).write_text('{"runs": [{"spec_sha256": "%s"}]}' % digest)
+        with pytest.raises(s5.HoldoutLocked):
+            s5.check_period(cfg, end, unlock=True)
+        (root / ledger).unlink()
+
+
+def test_no_frozen_spec_in_repo(cfg):
+    assert not (ROOT / cfg["lock.frozen_spec"]).exists()
+    assert not (ROOT / cfg["lock.frozen_hash"]).exists()
+
+
+# ---------------------------------------------------------------- hash
+def test_hashes_match():
+    c5.check_rules_hash()
+    out = subprocess.run([sys.executable, str(ROOT / "scripts" / "lab5_hash.py")], capture_output=True)
+    assert out.returncode == 0
+
+
+@pytest.mark.parametrize("target", c5.HASHED)
+def test_hash_fails_on_one_changed_byte(tmp_path, target):
+    for p in (*c5.HASHED, "results/rules_lab5.sha256"):
+        (tmp_path / p).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / p, tmp_path / p)
+    c5.check_rules_hash(tmp_path)                                      # the copy matches
+    b = bytearray((tmp_path / target).read_bytes())
+    b[-1] = ord(" ") if b[-1] != ord(" ") else ord("\n")               # change the last byte only
+    (tmp_path / target).write_bytes(bytes(b))
+    with pytest.raises(SystemExit, match="hash mismatch"):
+        c5.check_rules_hash(tmp_path)
+
+
+def test_hash_missing_file_refused(tmp_path):
+    (tmp_path / "config").mkdir()
+    shutil.copy(ROOT / "config" / "lab5.yaml", tmp_path / "config" / "lab5.yaml")
+    with pytest.raises(SystemExit, match="missing"):
+        c5.check_rules_hash(tmp_path)
+
+
+# ---------------------------------------------------------------- config completeness
+def _raw():
+    return yaml.safe_load((ROOT / "config" / "lab5.yaml").read_text(encoding="utf-8"))
+
+
+def _leaves(d, prefix=""):
+    for k, v in d.items():
+        assert isinstance(k, str), f"non-string key {k!r} under '{prefix}' (YAML trap)"
+        q = f"{prefix}.{k}" if prefix else k
+        if isinstance(v, dict) and q not in ("structure.definitions", "tests.hypotheses"):
+            yield from _leaves(v, q)
+        else:
+            yield q
+
+
+def test_config_keys_exactly_required():
+    assert set(_leaves(_raw())) == set(c5.REQUIRED)
+
+
+def test_config_fails_on_each_missing_key():
+    raw = _raw()
+    for key in c5.REQUIRED:
+        d = copy.deepcopy(raw)
+        node = d
+        parts = key.split(".")
+        for p in parts[:-1]:
+            node = node[p]
+        del node[parts[-1]]
+        with pytest.raises(c5.ConfigError):
+            c5.validate(d)
+
+
+def test_config_nulls_and_booleans():
+    raw = _raw()
+    flat = {}
+    for key in c5.REQUIRED:
+        node = raw
+        for p in key.split("."):
+            node = node[p]
+        flat[key] = node
+    assert [k for k, v in flat.items() if v is None] == list(c5.NULLABLE)
+    bools = {k for k, v in flat.items() if isinstance(v, bool)}
+    assert bools == {"events.H6.cap_at_session_close", "outcomes.window_inside_session",
+                     "controls.with_replacement", "controls.permutation_null.keep_intraday_time",
+                     "costs.futures.specs_verified"}
+    d = copy.deepcopy(raw)
+    d["events"]["break_buffer_atr"] = None
+    with pytest.raises(c5.ConfigError):
+        c5.validate(d)
+
+
+def test_config_values_from_the_prompt(cfg):
+    assert cfg["events.break_buffer_atr"] == 0.15 and cfg["events.touch_tolerance_atr"] == 0.25
+    assert cfg["events.H6.retest_window_bars"] == 24 and cfg["events.H8.min_leg_atr"] == 3.0
+    assert cfg["events.H8.correction_trigger"] == 0.25 and cfg["events.in_flight_min"] == 60
+    assert cfg["controls.per_event"] == 20 and cfg["controls.balance_smd_max"] == 0.1
+    assert cfg["stats.bootstrap.reps"] == 10000 and isinstance(cfg["stats.bootstrap.seed"], int)
+    assert cfg["outcomes.primary_horizon_min"] == 60
+    assert cfg["outcomes.secondary_horizons_min"] == [15, 30, 180]
+    a = cfg["stats.tier1.family_alpha.P"] + cfg["stats.tier1.family_alpha.I"]
+    assert a == pytest.approx(cfg["stats.tier1.fwer"])
+    assert cfg["costs.futures.commission_per_side"] is None
+    assert cfg["instruments.futures_tests"] == []
+    assert cfg["periods.dev_end"] == "2024-12-31" and cfg["periods.legacy_holdout_end"] == "2026-12-04"
+
+
+def test_definition_defaults_on_grid():
+    d = _raw()
+    d["structure"]["definitions"]["S2"]["default"]["k_atr"] = 2.5
+    with pytest.raises(c5.ConfigError):
+        c5.validate(d)
+
+
+# ---------------------------------------------------------------- the 84 tests
+def test_test_list_counts(cfg):
+    rows = c5.test_list(cfg)
+    ids = [r["id"] for r in rows]
+    assert len(ids) == 84 and len(set(ids)) == 84
+    count = lambda tier, fam: sum(r["tier"] == tier and r["family"] == fam for r in rows)
+    assert sum(r["tier"] == 1 for r in rows) == 42 and sum(r["tier"] == 2 for r in rows) == 42
+    assert count(1, "P") == 14 and count(1, "I") == 28
+    assert count(2, "D") == 28 and count(2, "R") == 14
+    assert (count(1, "P"), count(1, "I"), count(2, "D"), count(2, "R"), len(rows)) == (
+        cfg["budget.tier1_P"], cfg["budget.tier1_I"], cfg["budget.tier2_robustness"],
+        cfg["budget.tier2_regime"], cfg["budget.total"])
+    assert cfg["budget.running_total_after"] == cfg["stats.earlier_tests.prior_counted"] + len(rows)
+    assert all(r["horizon_min"] == 60 for r in rows)
+    assert {r["group"] for r in rows if r["family"] == "I"} == {"SPY", "QQQ"}
+    assert all(r["group"] == "SPY+QQQ" for r in rows if r["family"] != "I")
+    assert all(r["slot"] == "primary" for r in rows if r["family"] != "D")
+
+
+def test_plan_lists_the_same_84_ids(cfg):
+    plan = (ROOT / "results" / "lab5_plan.md").read_text(encoding="utf-8")
+    rows = re.findall(r"^\| (\d+) \| (T[12][PIDR]-[A-Z0-9-]+) \| (\d) \| ([PIDR]) \|", plan, re.M)
+    assert [r[1] for r in rows] == [r["id"] for r in c5.test_list(cfg)]
+    assert [int(r[0]) for r in rows] == list(range(1, 85))
