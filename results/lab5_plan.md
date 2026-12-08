@@ -1,9 +1,9 @@
 # Lab 5 pre-registered plan: market structure and price action discovery
 
-Plan v1.0 (Stage 0 revision 1: structure definitions from proposal Revision 1), 2026-12-08, **awaiting the owner's approval (gate G0)**. Written before any Lab 5 data
+Plan v1.0, 2026-12-08, **approved by the owner with five revised Q defaults (Stage 0 revision 2); awaiting the go-ahead for Stage 1A (gate G0)**. Structure definitions from proposal Revision 1 (Stage 0 revision 1). Written before any Lab 5 data
 was downloaded or loaded, before any detector existed and before any outcome was computed. Design:
-`docs/lab5_proposal_rev2.md` (Revision 2). Rules: `docs/rules_lab5.md` v1.0, with gaps Q1 to Q44 (Q1 and Q2
-resolved by the owner) and their defaults in its section 14. Numbers: `config/lab5.yaml`. The three files are hashed in
+`docs/lab5_proposal_rev2.md` (Revision 2). Rules: `docs/rules_lab5.md` v1.0, with gaps Q1 to Q49 (Q1 and Q2
+resolved, Q4, Q5, Q26, Q27, Q31 revised by the owner) and their defaults in its section 14. Numbers: `config/lab5.yaml`. The three files are hashed in
 `results/rules_lab5.sha256` by `scripts/lab5_hash.py`; every Lab 5 script checks the hash and
 refuses to run on a mismatch. Ledger: `results/lab5_ledger.json` (the running ledger
 `results/test_ledger.json` is not edited).
@@ -224,7 +224,7 @@ section 9.
 ## 9. Gates
 | Gate | Stage | Passes when | Who |
 | --- | --- | --- | --- |
-| G0 | Stage 0: pre-registration | The owner approves this plan, the rules, Q3 to Q44 (or changes them) and the chart-review thresholds. Re-hash after any change | Owner |
+| G0 | Stage 0: pre-registration | The owner approves this plan, the rules, the Q defaults (or changes them) and the chart-review thresholds. Re-hash after any change. **Approved 2026-12-08 with five revisions; Stage 1A go-ahead pending** | Owner |
 | G1 | Stage 1A: detectors for S0 to S6 at their defaults and 24-chart review (no outcomes) | The owner picks the primary and two robustness definitions and the trend reading per hypothesis from chart agreement and lag; failing definitions dropped; each may be revised once (v2, a grid value) on 12 new charts. Re-hash with the choices | Owner |
 | G2 | Stage 1B: event infrastructure and null calibration (no outcomes) | Unit, causality (cut and recompute) and lock tests pass; random-walk and date-shuffled runs show false-positive rates near nominal; futures sample audited if one is available | Checks |
 | G3 | Stage 2: counts, power, balance (no outcomes) | Counts, blind sigma and DEFF, measured delta, balance feasibility, power gate, 12 event charts per hypothesis. **The final 84-test list and labels are hashed. Nothing changes after this hash** | Owner |
@@ -245,8 +245,10 @@ H5, H7, H9 to H12; swing holds of days; futures tests; options; any request afte
 ET; any scheduled task; any purchase or sign-up.
 
 ## 12. Approval
-- [ ] Owner approves rules v1.0 and Q3 to Q44 (or changes them).
-- [ ] Owner approves this plan, the 84-test list and the error budget.
-- [ ] Owner approves or changes the chart-review pass thresholds (rules section 11).
+- [x] Owner approved rules v1.0 and every Q default except Q4, Q5, Q26, Q27 and Q31, which were
+  revised (2026-12-08, Stage 0 revision 2); Q14 recorded unchanged.
+- [x] Owner approved this plan, the 84-test list and the error budget (2026-12-08).
+- [x] Owner approved the chart-review pass thresholds (2026-12-08).
+- [ ] Owner confirms the defaults of the new gaps Q45 to Q49 (opened by the five revisions).
 - [x] Owner supplied Revision 1's seven structure definitions (2026-12-08); Q1 and Q2 resolved; rules section 4 replaced (Stage 0 revision 1).
 - [ ] Stage 1A go-ahead (not started).

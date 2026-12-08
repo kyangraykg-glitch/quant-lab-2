@@ -293,7 +293,7 @@ def test_rules_carry_revision_1_and_open_questions():
     for phrase in ("N-bar fractal at larger scales", "Prominence: a pivot counts only if it stands out",
                    "Rank by lookback", "Leg-size rank: a swing is major if its leg is in the top quartile"):
         assert phrase in rules
-    for q in range(1, 45):
+    for q in range(1, 50):
         assert f"| Q{q} |" in rules, q
 
 
@@ -373,3 +373,11 @@ def test_cost_formulas_hand_example(cfg):
     assert v["V"] == pytest.approx(0.20 - 2 / 60) and v["V_2x"] == pytest.approx(0.20 - 4 / 60)
     assert v["gate_2x_positive"]
     assert not costs.economic_value(cfg, [0.05], [atr15], f)["gate_2x_positive"]
+
+
+def test_revised_q_rows_marked():
+    rules = (ROOT / "docs" / "rules_lab5.md").read_text(encoding="utf-8")
+    rows = {int(m.group(1)): m.group(0) for m in re.finditer(r"^\| Q(\d+) \|.*$", rules, re.M)}
+    assert sorted(rows) == list(range(1, 50))
+    for q in (4, 5, 26, 27, 31, 36):
+        assert "Revised by owner review (2026-12-08)" in rows[q] and "Old default" in rows[q], q

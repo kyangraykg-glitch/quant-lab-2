@@ -1,5 +1,6 @@
 # Lab 5 configuration: market structure and price action discovery. Every number lives here
-# (LESSONS.md rule 4); the code holds none. Rules: docs/rules_lab5.md (v1.0, awaiting approval).
+# (LESSONS.md rule 4); the code holds none. Rules: docs/rules_lab5.md (v1.0, approved 2026-12-08
+# with five revised Q defaults, Stage 0 revision 2).
 # Plan: results/lab5_plan.md. Design: docs/lab5_proposal_rev2.md. The whole file is hashed in
 # results/rules_lab5.sha256 (scripts/lab5_hash.py); any change needs a recorded re-hash.
 # YAML trap: an unquoted off/on/yes/no is read as a boolean. Every such word below is quoted.
@@ -273,7 +274,7 @@ chart_review:
     "5m_sessions": 1
   match_bars: 2                        # extreme within 2 bars of the structure timeframe
   match_atr: 0.25
-  thresholds_status: "awaiting_owner_approval"
+  thresholds_status: "approved_by_owner_2026_12_08"
   thresholds:
     major_recall: 0.70
     major_precision: 0.70
