@@ -1,0 +1,198 @@
+{
+ "lab": "lab5",
+ "created": "2026-12-08",
+ "note": "Lab 5's own ledger. results/test_ledger.json (the running ledger of Labs 2 to 4) is read-only for Lab 5 and is not edited.",
+ "history": {
+  "counted_tests_before_lab5": 480,
+  "by_lab": {
+   "lab1": {
+    "counted": 440,
+    "parts": {
+     "phase1_configurations": 405,
+     "v2_configurations": 13,
+     "track_r_concept_tests": 22
+    },
+    "period": [
+     "2016-01-04",
+     "2020-12-04"
+    ],
+    "symbols": [
+     "SPY",
+     "QQQ"
+    ]
+   },
+   "lab2": {
+    "counted": 16,
+    "period": [
+     "2016-01-04",
+     "2020-12-04"
+    ],
+    "symbols": [
+     "SPY",
+     "QQQ",
+     "IWM",
+     "DIA"
+    ]
+   },
+   "lab3": {
+    "counted": 12,
+    "period": [
+     "2016-01-04",
+     "2020-12-04"
+    ],
+    "symbols": [
+     "SPY",
+     "QQQ",
+     "IWM",
+     "DIA"
+    ]
+   },
+   "lab3b": {
+    "counted": 6,
+    "period": [
+     "2016-01-04",
+     "2020-12-04"
+    ],
+    "symbols": [
+     "SPY",
+     "QQQ",
+     "IWM",
+     "DIA"
+    ]
+   },
+   "lab4": {
+    "counted": 6,
+    "period": [
+     "2016-01-04",
+     "2024-12-31"
+    ],
+    "symbols": [
+     "TSLA",
+     "GLD",
+     "PLTR",
+     "AAPL",
+     "NVDA",
+     "SPY",
+     "QQQ",
+     "IWM",
+     "DIA"
+    ]
+   }
+  },
+  "holdout_runs": [
+   {
+    "lab": "lab2",
+    "spec": "E4 long, exit A (Setup A)",
+    "period": [
+     "2020-12-05",
+     "2026-12-04"
+    ],
+    "symbols": [
+     "SPY",
+     "QQQ",
+     "IWM",
+     "DIA"
+    ],
+    "date": "2026-12-07",
+    "trades": 24,
+    "label": "inconclusive on sample size",
+    "source": "results/test_ledger.json"
+   }
+  ],
+  "source": "results/test_ledger.json and results/lab4_plan.md section 3 (read-only)"
+ },
+ "earlier_tests_policy": {
+  "selected": "not_added",
+  "description": "Labs 1 to 4 tests are not added to Lab 5's correction; they stay in the running total; overlapping ideas are flagged as repeats.",
+  "repeats_flagged": {
+   "H4": "Lab 1 Track R break of structure and change of character",
+   "H6": "Lab 1 Track R breakout-retest and Lab 1 retest variants (rules Q28)"
+  },
+  "unselected_alternative": "Add Lab 1's 22 Track R tests to family P (Holm denominator 36 instead of 14)"
+ },
+ "budget": {
+  "tier1": {
+   "P": 14,
+   "I": 28,
+   "fwer": 0.05,
+   "family_alpha": {
+    "P": 0.035,
+    "I": 0.015
+   },
+   "procedure": "holm within family"
+  },
+  "tier2": {
+   "definition_robustness": 28,
+   "regime_interaction": 14,
+   "fdr": 0.1,
+   "procedure": "benjamini_yekutieli over 42"
+  },
+  "total": 84,
+  "running_total_after_lab5": 564,
+  "test_ids": "results/lab5_plan.md section 5 (generated from config/lab5.yaml block tests)"
+ },
+ "data_layers": [
+  {
+   "layer": "development",
+   "dates": [
+    "2016-01-04",
+    "2024-12-31"
+   ],
+   "use": "Lab 5 tests and stability",
+   "status": "open to Lab 5; seen by Labs 1 to 4"
+  },
+  {
+   "layer": "legacy_holdout",
+   "dates": [
+    "2025-01-01",
+    "2026-12-04"
+   ],
+   "use": "not opened in Lab 5",
+   "status": "locked; seen once through Lab 2 Setup A"
+  },
+  {
+   "layer": "buffer",
+   "dates": [
+    "2026-12-05",
+    "2026-12-31"
+   ],
+   "use": "unused embargo",
+   "status": "locked"
+  },
+  {
+   "layer": "P1_behavior_confirmation",
+   "dates": [
+    "2027-01-01",
+    "analysis date (rules section 12)"
+   ],
+   "use": "confirms Lab 5 behaviors, opened once",
+   "status": "does not exist yet"
+  },
+  {
+   "layer": "P2_strategy_validation",
+   "dates": [
+    "after P1 cut-off",
+    null
+   ],
+   "use": "Lab 6 only, opened once",
+   "status": "does not exist yet"
+  },
+  {
+   "layer": "pre_2016",
+   "dates": [
+    null,
+    "2016-01-03"
+   ],
+   "use": "optional historical replication",
+   "status": "not bought; deferred"
+  }
+ ],
+ "lock": {
+  "boundary": "2024-12-31 16:00 America/New_York (2024-12-31T21:00:00Z)",
+  "code": "lab5/safety.py check_period and check_request",
+  "refuses": "any request ending after the boundary unless the unlock flag is set, results/lab5_frozen_spec.yaml exists with lab: lab5 and the current rules hash, matches results/lab5_frozen_spec.sha256, and neither ledger has a run for it; any symbol other than SPY, QQQ, IWM, DIA; any start before 2016-01-04",
+  "frozen_spec_exists": false,
+  "unlock_approved": false
+ },
+ "runs": []
+}
