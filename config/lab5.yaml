@@ -8,6 +8,12 @@
 
 lab: "lab5"
 rules_version: "1.0"
+approval:                              # recorded owner decisions
+  rules_v1_0: "approved 2026-12-08"
+  plan: "approved 2026-12-08"
+  pass_thresholds: "approved 2026-12-08"
+  q45_to_q49: "approved as proposed 2026-12-08"
+  stage1a: "go-ahead 2026-12-08"
 base_config: config/lab2.yaml          # calendar, session time zone, Alpaca feed (read-only)
 
 periods:

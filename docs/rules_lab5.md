@@ -2,7 +2,8 @@
 
 Status: **v1.0, approved by the owner on 2026-12-08** with every Q default except Q4, Q5, Q26, Q27 and
 Q31, which the owner's review revised (Stage 0 revision 2; each marked in section 14). The new gaps
-Q45 to Q49 opened by those revisions carry proposed defaults for the owner to confirm. Source of truth:
+Q45 to Q49 opened by those revisions were approved as proposed (2026-12-08, with the Stage 1A
+go-ahead). Source of truth:
 `docs/lab5_proposal_rev2.md` (Revision 2, approved design). This file restates it as rules a
 program can follow. Where the proposal is silent or ambiguous, the gap is marked **[Q#]** with a
 proposed default and listed in section 14. The defaults were written before any Lab 5 data was
@@ -468,3 +469,4 @@ The price itself does not enter the cost (costs are per share, not a percentage)
 | v1.0 | 2026-12-08 | First draft from Revision 2, with Q1 to Q35 | No. No Lab 5 data loaded, no detector, no chart, no statistic |
 | v1.0, Stage 0 revision 1 | 2026-12-08 | Owner: section 4 replaced with Revision 1's seven definitions (S1, S3, S4, S6 replace the draft's proposals; S2's grid becomes k = 1, 2, 3; S5's draft 15m-break confirmation removed, S5 is now plain nested pivots; S0 unchanged except wording); three trend readings added; Stage 1A at defaults only (Q1, Q2 resolved); new gaps Q36 to Q44. Still awaiting approval | No. Nothing run |
 | v1.0, Stage 0 revision 2 | 2026-12-08 | Owner approved rules v1.0, the plan, the pass thresholds and every Q default except five, revised: Q31 adjustment `split` only; Q4 and Q36 definition thresholds in the ATR of the definition's own bars; Q27 chart strata 10 / 10 / 4 no-majority; Q5 extreme time = the minute of the extreme; Q26 cost formulas with units. Q14 recorded (unchanged). New gaps Q45 to Q49 | No. Nothing run |
+| v1.0, Stage 1A go-ahead | 2026-12-08 | Owner approved rules v1.0, the plan, the pass thresholds and Q45 to Q49 as proposed, and gave the Stage 1A go-ahead. No rule changed | No. Nothing run |

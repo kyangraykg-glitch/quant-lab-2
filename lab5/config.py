@@ -20,7 +20,8 @@ HASHED = ("docs/rules_lab5.md", "config/lab5.yaml", "results/lab5_plan.md")
 
 # Every key the Lab 5 code may read. A missing one stops the loader.
 REQUIRED = (
-    "lab", "rules_version", "base_config",
+    "lab", "rules_version", "base_config", "approval.rules_v1_0", "approval.plan",
+    "approval.pass_thresholds", "approval.q45_to_q49", "approval.stage1a",
     "periods.dev_start", "periods.dev_end", "periods.dev_end_close",
     "periods.legacy_holdout_start", "periods.legacy_holdout_end",
     "periods.buffer_start", "periods.buffer_end", "periods.p1_start",

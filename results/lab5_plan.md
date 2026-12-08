@@ -1,6 +1,6 @@
 # Lab 5 pre-registered plan: market structure and price action discovery
 
-Plan v1.0, 2026-12-08, **approved by the owner with five revised Q defaults (Stage 0 revision 2); awaiting the go-ahead for Stage 1A (gate G0)**. Structure definitions from proposal Revision 1 (Stage 0 revision 1). Written before any Lab 5 data
+Plan v1.0, 2026-12-08, **approved by the owner with five revised Q defaults (Stage 0 revision 2); Q45 to Q49 approved and Stage 1A go-ahead given (2026-12-08)**. Structure definitions from proposal Revision 1 (Stage 0 revision 1). Written before any Lab 5 data
 was downloaded or loaded, before any detector existed and before any outcome was computed. Design:
 `docs/lab5_proposal_rev2.md` (Revision 2). Rules: `docs/rules_lab5.md` v1.0, with gaps Q1 to Q49 (Q1 and Q2
 resolved, Q4, Q5, Q26, Q27, Q31 revised by the owner) and their defaults in its section 14. Numbers: `config/lab5.yaml`. The three files are hashed in
@@ -224,7 +224,7 @@ section 9.
 ## 9. Gates
 | Gate | Stage | Passes when | Who |
 | --- | --- | --- | --- |
-| G0 | Stage 0: pre-registration | The owner approves this plan, the rules, the Q defaults (or changes them) and the chart-review thresholds. Re-hash after any change. **Approved 2026-12-08 with five revisions; Stage 1A go-ahead pending** | Owner |
+| G0 | Stage 0: pre-registration | The owner approves this plan, the rules, the Q defaults (or changes them) and the chart-review thresholds. Re-hash after any change. **Approved 2026-12-08 with five revisions; Q45 to Q49 approved and Stage 1A go-ahead given (2026-12-08)** | Owner |
 | G1 | Stage 1A: detectors for S0 to S6 at their defaults and 24-chart review (no outcomes) | The owner picks the primary and two robustness definitions and the trend reading per hypothesis from chart agreement and lag; failing definitions dropped; each may be revised once (v2, a grid value) on 12 new charts. Re-hash with the choices | Owner |
 | G2 | Stage 1B: event infrastructure and null calibration (no outcomes) | Unit, causality (cut and recompute) and lock tests pass; random-walk and date-shuffled runs show false-positive rates near nominal; futures sample audited if one is available | Checks |
 | G3 | Stage 2: counts, power, balance (no outcomes) | Counts, blind sigma and DEFF, measured delta, balance feasibility, power gate, 12 event charts per hypothesis. **The final 84-test list and labels are hashed. Nothing changes after this hash** | Owner |
@@ -249,6 +249,7 @@ ET; any scheduled task; any purchase or sign-up.
   revised (2026-12-08, Stage 0 revision 2); Q14 recorded unchanged.
 - [x] Owner approved this plan, the 84-test list and the error budget (2026-12-08).
 - [x] Owner approved the chart-review pass thresholds (2026-12-08).
-- [ ] Owner confirms the defaults of the new gaps Q45 to Q49 (opened by the five revisions).
+- [x] Owner approved the defaults of the new gaps Q45 to Q49 as proposed (2026-12-08).
 - [x] Owner supplied Revision 1's seven structure definitions (2026-12-08); Q1 and Q2 resolved; rules section 4 replaced (Stage 0 revision 1).
-- [ ] Stage 1A go-ahead (not started).
+- [x] Stage 1A go-ahead (2026-12-08): structure detectors and chart packet, outcome-blind; stop at gate G1A.
+- [ ] Owner's marked chart form returned; scoring run once (gate G1).
