@@ -22,7 +22,7 @@ HASHED = ("docs/rules_lab5.md", "config/lab5.yaml", "results/lab5_plan.md")
 REQUIRED = (
     "lab", "rules_version", "base_config", "approval.rules_v1_0", "approval.plan",
     "approval.pass_thresholds", "approval.q45_to_q49", "approval.stage1a",
-    "approval.amendment_a1", "approval.revision3_roadmap", "approval.replay_tool", "approval.official_replay",
+    "approval.amendment_a1", "approval.revision3_roadmap", "approval.replay_tool", "approval.official_replay", "approval.rule_elicitation_protocol", "approval.d1_fix",
     "chart_review.review_status", "chart_review.scoring_enabled", "chart_review.scoring_reenabled_by",
     "ledgers.status", "ledgers.fwer_combined", "ledgers.A.name", "ledgers.A.fwer", "ledgers.A.holm_split.P",
     "ledgers.A.holm_split.I", "ledgers.B.name", "ledgers.B.fwer", "ledgers.exploratory_fdr", "ledgers.test_ceiling",

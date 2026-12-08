@@ -56,7 +56,26 @@ def test_engine_unchanged_in_every_build(builds):
 def test_practice_build_is_the_approved_port_plus_one_fix(builds):
     p = builds["practice"]
     assert p.count(FIX_NEW) == 1
-    assert sha(p.replace(FIX_NEW, FIX_OLD).encode()) == APPROVED_PORT_SHA256
+    p = p.replace(FIX_NEW, FIX_OLD)
+    for before, after in json.loads((TOOL / "test" / "d1_patch.json").read_text())["pairs"]:   # the D1 fix
+        assert p.count(after) == 1
+        p = p.replace(after, before)
+    assert sha(p.encode()) == APPROVED_PORT_SHA256
+
+
+def test_d1_fix_touches_only_ui_resume_code():
+    ui = (TOOL / "src" / "ui.js").read_text()
+    assert "officialResume" in ui and ui.count('id="a-new"') == 1                  # Start fresh only in the practice dialog
+    assert 'if (saved && ep.kind !== "practice") { officialResume(ep, saved); return; }' in ui
+    assert sha((TOOL / "src" / "engine.js").read_bytes()) == ENGINE_JS_SHA256
+
+
+@pytest.mark.skipif(NODE is None, reason="node not installed")
+def test_d1_in_browser(builds):
+    if subprocess.run([NODE, "-e", "require('playwright')"], capture_output=True).returncode:
+        pytest.skip("playwright not available")
+    r = subprocess.run([NODE, str(TOOL / "test" / "d1.playwright.js")], capture_output=True, text=True, timeout=600)
+    assert r.returncode == 0 and "d1 ok" in r.stdout, r.stdout[-2000:] + r.stderr[-2000:]
 
 
 def test_no_confirm_or_download_anywhere(builds):

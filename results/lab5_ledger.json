@@ -271,9 +271,9 @@
    "approved_port_sha256": "ebc1c89b4e1521f28862a876aac3fd05c66cc468232efaa08fe35520510edd93",
    "approved_port_bytes": 515166,
    "file": "tools/lab5_replay/dist/replay_practice.html",
-   "file_sha256": "1c5f7b4b01a363170beea89551571143216d98417a075ca33331b5833995ba82",
-   "file_bytes": 515216,
-   "difference_from_approved_port": "one line: the end-of-episode export dialog opens on the next tick (setTimeout) so the decision dialog's close no longer hides it",
+   "file_sha256": "39c60df5c18764ce396298d4abcd00cb20b854f8d25fcd757bb6c8b284de2e66",
+   "file_bytes": 516513,
+   "difference_from_approved_port": "two owner-approved fixes: the forced export opens on the next tick (D0); Start fresh is disabled for official episodes with saved progress (D1, tools/lab5_replay/test/d1_patch.json)",
    "engine_block_sha256": "c43d04159e377781335e597ae02f36ff807479db2f62d2b588c343ddee7b01a9",
    "engine_js_sha256": "ee6c0d8e5c5c8e3164a38ca62bec56f00617b9c1e08842bcfcf3e6c0d2f16526"
   },
@@ -281,13 +281,13 @@
    "date": "2026-12-08",
    "single": {
     "path": "tools/lab5_replay/dist/replay_official.html",
-    "sha256": "76c09f084110c52877821f67ead5810309f8675c6fc28e472ec35317ee788b03",
-    "bytes": 4857101
+    "sha256": "78cb7dc2b60a41a65ab7cb7d35d9f66cc7f00c434410fca29f3b2a7189abbc7d",
+    "bytes": 4858398
    },
    "split_code": {
     "path": "tools/lab5_replay/dist_split/replay.html",
-    "sha256": "5f86a6f4d204cbcd3ea4c71dc7349e0fae56b679548d1eaa17e7b2903d2670c7",
-    "bytes": 76038
+    "sha256": "069f7d938292e43f4c0493ce4d47a78682f27f3f940a9ecef470d220521a5c38",
+    "bytes": 77335
    },
    "split_episodes": {
     "path": "tools/lab5_replay/dist_split/episodes_official.json",
@@ -307,7 +307,24 @@
     "P2"
    ],
    "redrawn": false,
-   "official_replay_started": false
+   "official_replay_started": false,
+   "superseded": [
+    {
+     "reason": "D1 fix",
+     "date": "2026-12-08",
+     "single": {
+      "path": "tools/lab5_replay/dist/replay_official.html",
+      "sha256": "76c09f084110c52877821f67ead5810309f8675c6fc28e472ec35317ee788b03",
+      "bytes": 4857101
+     },
+     "split_code": {
+      "path": "tools/lab5_replay/dist_split/replay.html",
+      "sha256": "5f86a6f4d204cbcd3ea4c71dc7349e0fae56b679548d1eaa17e7b2903d2670c7",
+      "bytes": 76038
+     }
+    }
+   ],
+   "episodes_unchanged": true
   },
   "holdout_split_sha256": "80e094287c3dfe4736f1786cb0e80856b962accc16469d0803f6ea5fcb535c9e",
   "gate_GR2": {
@@ -319,6 +336,18 @@
     "Q75 to Q78"
    ],
    "official_replay_approved_to_begin": "2026-12-08"
+  },
+  "d1_fix": {
+   "approved": "2026-12-08",
+   "files": [
+    "tools/lab5_replay/src/ui.js"
+   ],
+   "engine_unchanged": true,
+   "episodes_order_split_unchanged": true
+  },
+  "rule_elicitation_protocol": {
+   "approved": "2026-12-08",
+   "rules": "Q79, Q81"
   }
  }
 }

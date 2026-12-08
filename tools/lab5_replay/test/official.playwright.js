@@ -24,7 +24,6 @@ async function check(page, out, key) {
   assert.ok(menu.slice(0, 2).every((m) => m[1] === "Practice " + m[0]));
   assert.ok(menu.slice(2).every((m) => m[1] === "Episode " + m[0]));
   await page.selectOption("#episode", "E07");
-  if (!(await page.isHidden("#a-new"))) { out[key + "_autosave_prompt"] = true; await page.tap("#a-new"); }
   const st = await ui(() => { const e = window.LAB5_UI.engine; return { id: e.ep.id, kind: e.ep.kind, n: e.records.length,
     ok: ["4h", "1h", "15m", "5m"].every((tf) => e.visible(tf).ge.every((g) => g <= e.clock)) }; });
   assert.deepEqual([st.id, st.kind, st.n, st.ok], ["E07", "official", 1, true]);
@@ -49,6 +48,7 @@ async function check(page, out, key) {
 
   page = await ctx.newPage(); watch(page);
   await page.goto(SPLIT); await page.waitForTimeout(200);
+  await page.evaluate(() => localStorage.clear());                                   // the single page's autosave (shared file origin)
   assert.equal(await page.evaluate(() => window.LAB5_UI === undefined), true);        // nothing starts before the file
   const wrong = path.join(os.tmpdir(), "lab5_wrong_episodes.json");
   fs.writeFileSync(wrong, fs.readFileSync(EPS, "utf8").replace('"id":"E01"', '"id":"E00"'));

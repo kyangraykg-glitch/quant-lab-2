@@ -1,0 +1,21 @@
+{
+ "note": "D1 fix (owner-approved 2026-12-08): each pair is [before, after] in tools/lab5_replay/src/ui.js",
+ "pairs": [
+  [
+   "    load(ep);\n    if (saved) {\n",
+   "    load(ep);\n    if (saved && ep.kind !== \"practice\") { officialResume(ep, saved); return; }  // D1\n    if (saved) {\n"
+  ],
+  [
+   "",
+   "  // D1 (owner-approved fix): an official episode with saved progress can only be resumed\n  // (from its autosave or a pasted log), never restarted. Practice episodes keep Start fresh.\n  function officialResume(ep, saved) {\n    let n = null;\n    try { n = JSON.parse(saved).records.length; } catch (e) { n = null; }\n    if (n === 1) return;\n    open(`<h3>Resume ${ep.id}</h3><p>This official episode has saved progress${n ? \" (\" + n + \" records)\" : \"\"}. Start fresh is not available for official episodes.</p>\n      <p id=\"a-msg\" class=\"flag\"></p>\n      <div class=\"actions\"><button type=\"button\" id=\"a-paste\">Paste a log</button><button type=\"button\" class=\"primary\" id=\"a-yes\">Resume</button></div>`, (card) => {\n      card.querySelector(\"#a-paste\").addEventListener(\"click\", () => pasteDialog(() => officialResume(ep, saved)));\n      card.querySelector(\"#a-yes\").addEventListener(\"click\", () => {\n        try { load(ep, R.Engine.fromLog(withTags(ep), JSON.parse(saved))); close(); }\n        catch (e) { card.querySelector(\"#a-msg\").textContent = \"The autosave could not be resumed (\" + e.message + \"). Paste your last exported log instead.\"; }\n      });\n    });\n  }\n\n"
+  ],
+  [
+   "  function pasteDialog() {\n",
+   "  function pasteDialog(back) {\n"
+  ],
+  [
+   "      card.querySelector(\"#p-cancel\").addEventListener(\"click\", close);\n",
+   "      card.querySelector(\"#p-cancel\").addEventListener(\"click\", typeof back === \"function\" ? back : close);\n"
+  ]
+ ]
+}

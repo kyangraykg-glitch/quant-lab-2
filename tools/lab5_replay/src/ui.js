@@ -520,11 +520,11 @@
   }
   function download() { showExport(false); }
   function forceExport() { showExport(true); }
-  function pasteDialog() {
+  function pasteDialog(back) {
     open(`<h3>Resume from a pasted log</h3><p>Paste the full log text you copied earlier.</p>
       <div class="row"><textarea id="p-text" rows="8" ${TA}></textarea></div>
       <div class="actions"><button type="button" id="p-cancel">Cancel</button><button type="button" class="primary" id="p-ok">Resume</button></div>`, (card) => {
-      card.querySelector("#p-cancel").addEventListener("click", close);
+      card.querySelector("#p-cancel").addEventListener("click", typeof back === "function" ? back : close);
       card.querySelector("#p-ok").addEventListener("click", () => {
         try {
           const log = JSON.parse(card.querySelector("#p-text").value);
@@ -562,10 +562,28 @@
     renderAll();
   }
 
+  // D1 (owner-approved fix): an official episode with saved progress can only be resumed
+  // (from its autosave or a pasted log), never restarted. Practice episodes keep Start fresh.
+  function officialResume(ep, saved) {
+    let n = null;
+    try { n = JSON.parse(saved).records.length; } catch (e) { n = null; }
+    if (n === 1) return;
+    open(`<h3>Resume ${ep.id}</h3><p>This official episode has saved progress${n ? " (" + n + " records)" : ""}. Start fresh is not available for official episodes.</p>
+      <p id="a-msg" class="flag"></p>
+      <div class="actions"><button type="button" id="a-paste">Paste a log</button><button type="button" class="primary" id="a-yes">Resume</button></div>`, (card) => {
+      card.querySelector("#a-paste").addEventListener("click", () => pasteDialog(() => officialResume(ep, saved)));
+      card.querySelector("#a-yes").addEventListener("click", () => {
+        try { load(ep, R.Engine.fromLog(withTags(ep), JSON.parse(saved))); close(); }
+        catch (e) { card.querySelector("#a-msg").textContent = "The autosave could not be resumed (" + e.message + "). Paste your last exported log instead."; }
+      });
+    });
+  }
+
   function startEpisode(ep) {
     let saved = null;
     try { saved = localStorage.getItem("lab5_replay_" + ep.id); } catch (e) { saved = null; }
     load(ep);
+    if (saved && ep.kind !== "practice") { officialResume(ep, saved); return; }  // D1
     if (saved) {
       try {
         const log = JSON.parse(saved);

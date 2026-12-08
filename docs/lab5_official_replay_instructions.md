@@ -2,7 +2,7 @@
 
 Approved 2026-12-08 (gate G-R2).
 
-- **Page:** "Lab 5 replay (official)", SHA-256 76c09f08…
+- **Page:** "Lab 5 replay (official)", SHA-256 78cb7dc2… (with the D1 fix)
 - **Fallback:** the split build `tools/lab5_replay/dist_split/replay.html` with `episodes_official.json`.
 
 ## Before you start
@@ -24,8 +24,8 @@ Approved 2026-12-08 (gate G-R2).
 ## Saving and resuming
 
 1. At the end of each session (and whenever you stop), tap **Export → Copy log**. Paste the text into a note or a text file named after the episode, for example `E07.json`.
-2. To resume, open the page, pick the episode and tap **Resume** in the autosave dialog. If there is no autosave, tap **Paste** and paste the last copied log. The log is replayed and checked before you continue.
-3. **Never tap "Start fresh" on an official episode** (D1). Use "Start fresh" only on practice episodes.
+2. To resume, open the page, pick the episode and tap **Resume** in the dialog. If there is no autosave, tap **Paste** and paste the last copied log. The log is replayed and checked before you continue.
+3. Official episodes with saved progress can only be resumed (D1 fix): the dialog offers Resume or Paste a log, never Start fresh. If Resume fails, paste your last exported log. On another device, or after the browser storage is cleared, use Paste before doing anything else in that episode.
 4. When an episode ends, the export dialog opens by itself and stays until you tap Close. Copy the log before closing it.
 5. One log per episode. A resumed log only adds records to the earlier one.
 
@@ -46,7 +46,7 @@ Approved 2026-12-08 (gate G-R2).
 - Describe the problem with the episode id and clock (template in `docs/lab5_replay_defects.md`). It is logged before any fix.
 - You may continue other episodes meanwhile.
 
-## After the replay (Q79)
+## After the replay (Q79, Q81)
 
 1. **Behavioural analysis on the 10 fitting episodes:**
    - levels and zones, trendline anchors, internal and external structure, momentum;
@@ -56,4 +56,6 @@ Approved 2026-12-08 (gate G-R2).
 2. Candidate rules are written from it and frozen with a hash.
 3. Only then are the 10 held-out logs read, once, for the pre-registered agreement evaluation.
 4. A descriptive summary of all 20 can follow. It cannot change the frozen rules.
-5. Nothing beyond this: no detectors, outcome experiments or optimization without your separate approval.
+5. If agreement is insufficient, the reasons are documented and the rules are not retuned on the held-out episodes. If the fitting episodes don't represent your style well enough, new independent discovery episodes are proposed instead.
+6. Agreement measures how well the rules reproduce your decisions, not profitability. Both trade and no-trade decisions are evaluated, and every figure comes with its uncertainty: 10 episodes per half is a small sample.
+7. None of this starts until all 20 episodes are complete and you give separate approval. No detectors, outcome experiments or optimization without it.

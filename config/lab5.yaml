@@ -18,6 +18,8 @@ approval:                              # recorded owner decisions
   revision3_roadmap: "approved 2026-12-08 with the owner decisions in rules section 11"
   replay_tool: "approved 2026-12-08"     # official replay waits for the interface approval
   official_replay: "approved 2026-12-08"  # G-R2 passed; owner accepted the forced-export fix, Q76 and Q75 to Q78
+  rule_elicitation_protocol: "approved 2026-12-08"  # Q79, Q81: fitting half only; freeze before the held-out half; one evaluation
+  d1_fix: "approved 2026-12-08"           # Start fresh disabled for official episodes with saved progress
 base_config: config/lab2.yaml          # calendar, session time zone, Alpaca feed (read-only)
 
 periods:
