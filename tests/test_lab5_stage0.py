@@ -251,3 +251,47 @@ def test_plan_lists_the_same_84_ids(cfg):
     rows = re.findall(r"^\| (\d+) \| (T[12][PIDR]-[A-Z0-9-]+) \| (\d) \| ([PIDR]) \|", plan, re.M)
     assert [r[1] for r in rows] == [r["id"] for r in c5.test_list(cfg)]
     assert [int(r[0]) for r in rows] == list(range(1, 85))
+
+
+# ---------------------------------------------------------------- Revision 1 structure definitions
+REVISION_1 = {   # parameters to compare and Stage 1A defaults, from the owner's Stage 0 revision
+    "S0": ({"n_bars": [3]}, {"n_bars": 3}),
+    "S1": ({"n_bars": [5, 8, 13]}, {"n_bars": 5}),
+    "S2": ({"k_atr": [1.0, 2.0, 3.0]}, {"k_atr": 2.0}),
+    "S3": ({"k_atr": [1.0, 2.0], "window_bars": [20, 50]}, {"k_atr": 1.0, "window_bars": 20}),
+    "S4": ({"lookback_bars": [20, 50, 100]}, {"lookback_bars": 50}),
+    "S5": ({"pair": ["4h/1h", "1h/15m", "15m/5m"]}, {"pair": "1h/15m"}),
+    "S6": ({"quartile": [3, 4], "rank_by": ["size", "duration"]}, {"quartile": 4, "rank_by": "size"}),
+}
+
+
+def test_definitions_are_revision_1(cfg):
+    defs = cfg["structure.definitions"]
+    assert sorted(defs) == sorted(REVISION_1)
+    for sid, (grids, default) in REVISION_1.items():
+        for param, grid in grids.items():
+            assert defs[sid][param] == grid, (sid, param)
+        for param, value in default.items():
+            assert defs[sid]["default"][param] == value, (sid, param)
+    assert defs["S3"]["default"]["base_n_bars"] == 3                   # Q36
+    assert defs["S4"]["default"]["base_n_bars"] == 3                   # Q37
+    assert defs["S6"]["default"]["base_n_bars"] == 3                   # Q38
+    assert cfg["structure.stage1a_values"] == "defaults_only"
+
+
+def test_trend_readings(cfg):
+    assert cfg["structure.trend_readings"] == ["last_two_pivots", "last_three_pivots", "dominant_leg"]
+    assert cfg["structure.trend_default"] == "last_two_pivots"
+    d = _raw()
+    d["structure"]["trend_default"] = "last_four_pivots"
+    with pytest.raises(c5.ConfigError):
+        c5.validate(d)
+
+
+def test_rules_carry_revision_1_and_open_questions():
+    rules = (ROOT / "docs" / "rules_lab5.md").read_text(encoding="utf-8")
+    for phrase in ("N-bar fractal at larger scales", "Prominence: a pivot counts only if it stands out",
+                   "Rank by lookback", "Leg-size rank: a swing is major if its leg is in the top quartile"):
+        assert phrase in rules
+    for q in range(1, 45):
+        assert f"| Q{q} |" in rules, q
