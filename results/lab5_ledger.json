@@ -194,5 +194,23 @@
   "frozen_spec_exists": false,
   "unlock_approved": false
  },
- "runs": []
+ "runs": [],
+ "stage1a_detector_hashes": {
+  "status": "provisional",
+  "recorded": "2026-12-08",
+  "note": "SHA-256 of every lab5/structure/ file at the Stage 1A freeze; provisional until gate G1 (the owner's chart review) is scored and the detectors are frozen for Stage 1B. Any change to these files after this point must be recorded here with a reason.",
+  "files": {
+   "lab5/structure/__init__.py": "18d41daa44ab3555c44c4681dca0f89928678338695125e6c35559c4a37ab31e",
+   "lab5/structure/common.py": "e0737b9c62dcb7c43f44ebed95b253ccc39aa22925af3aab64bc8f281caa7b59",
+   "lab5/structure/fractal.py": "fd987e4bdcd60bbb3682a0ad0b545a62929b284b3b8c4dd5cac25b818e2c592b",
+   "lab5/structure/s0.py": "836d8e5f97ed93df6ec273f0e5dca392cd7b16ab83f8e5f5cce5125608198976",
+   "lab5/structure/s1.py": "81306a3be5e3505e947c4e091af33b5eecd9b35c7834c94e12d80983a2280cc3",
+   "lab5/structure/s2.py": "3ee2d7c272f0c0d9b5e0b3946caff60625c49ef18957bb1b32910d7315fb67f7",
+   "lab5/structure/s3.py": "abec2e399d7ac6da623c54a97be2240f96ae3756b35908f364b8f4fcb927e41a",
+   "lab5/structure/s4.py": "ca05a6e97406fe9b79adf2445275471d308b1cb4499b9d1662ebb166b98f4c58",
+   "lab5/structure/s5.py": "13948c59f9cfa02c46bcea5eb37f9006ccf2d81fa7a489fc4b9dfaad5a0ac24d",
+   "lab5/structure/s6.py": "7e9ef7529b1b11be1edc42135ba797a39fd7238644fe21bca930271a0f43cec7",
+   "lab5/structure/state.py": "dfd1abd2a34acb838f21e2f6d83da7db60505ad7fe7c5d6af9c3454d838e6fe5"
+  }
+ }
 }
