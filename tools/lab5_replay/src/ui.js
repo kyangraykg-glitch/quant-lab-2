@@ -9,7 +9,7 @@
   const EPISODES = window.LAB5_EPISODES;
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
-  const COL = { up: "#26a69a", down: "#ef5350", grid: "#1f2430", axis: "#787b86", text: "#d1d4dc",
+  const COL = { cup: "#ff7eb6", cdown: "#8a8f9c", up: "#26a69a", down: "#ef5350", grid: "#1f2430", axis: "#787b86", text: "#d1d4dc",
     draw: "#f0b90b", sel: "#2962ff", stop: "#ef5350", target: "#26a69a", entry: "#2962ff", plan: "#b39ddb" };
   const AXIS_W = 60, TIME_H = 20, HANDLE = 9;
 
@@ -156,7 +156,7 @@
       const w = Math.max(1, this.spacing * 0.7);
       for (let i = i0; i <= i1; i++) {
         const o = this.b.o[i], h = this.b.h[i], l = this.b.l[i], cl = this.b.c[i], x = this.x(i);
-        const up = cl >= o; c.strokeStyle = c.fillStyle = up ? COL.up : COL.down;
+        const up = cl >= o; c.strokeStyle = c.fillStyle = up ? COL.cup : COL.cdown;
         c.beginPath(); c.moveTo(Math.round(x) + 0.5, this.y(h)); c.lineTo(Math.round(x) + 0.5, this.y(l)); c.stroke();
         const y1 = this.y(Math.max(o, cl)), y2 = this.y(Math.min(o, cl));
         c.fillRect(Math.round(x - w / 2), Math.round(y1), Math.max(1, Math.round(w)), Math.max(1, Math.round(y2 - y1)));
@@ -238,7 +238,7 @@
       c.strokeStyle = "#2a2e39"; c.beginPath(); c.moveTo(this.pw + 0.5, 0); c.lineTo(this.pw + 0.5, this.H); c.moveTo(0, this.ph + 0.5); c.lineTo(this.W, this.ph + 0.5); c.stroke();
       if (this.lastY !== undefined) {
         const up = this.b.c[this.n - 1] >= this.b.o[this.n - 1];
-        c.fillStyle = up ? COL.up : COL.down; c.fillRect(this.pw + 1, this.lastY - 8, AXIS_W - 1, 16);
+        c.fillStyle = up ? COL.cup : COL.cdown; c.fillRect(this.pw + 1, this.lastY - 8, AXIS_W - 1, 16);
         c.fillStyle = "#fff"; c.textAlign = "left"; c.textBaseline = "middle"; c.font = "11px -apple-system, sans-serif";
         c.fillText(fmt(this.last), this.pw + 6, this.lastY);
       }
@@ -383,7 +383,7 @@
   function afterAction() {
     while (shown < engine.messages.length) toast(engine.messages[shown++].replace(/^\S+ \S+\s+/, ""));
     autosave(); renderAll();
-    if (engine.ended && !engine._exportPrompted) { engine._exportPrompted = true; forceExport(); }
+    if (engine.ended && !engine._exportPrompted) { engine._exportPrompted = true; setTimeout(forceExport, 0); }  // after the decision dialog closes
   }
 
   function setMode(m) {
@@ -501,20 +501,39 @@
   }
 
   // ------------------------------------------------------------------ export, import, autosave
-  function download() {
-    const log = engine.exportLog();
-    const name = "replay_" + log.episode + "_" + String(log.records.length).padStart(5, "0") + ".json";
-    const blob = new Blob([JSON.stringify(log)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    toast("exported " + name);
+  const TA = 'style="width:100%;font:11px ui-monospace,Menlo,monospace;background:#131722;color:#d1d4dc;border:1px solid #2a2e39;border-radius:6px;padding:6px;-webkit-user-select:text;user-select:text"';
+  function showExport(force) {
+    const log = engine.exportLog(), text = JSON.stringify(log);
+    open(`<h3>${force ? "Episode finished: save the log" : "Export the log"}</h3>
+      <p>${force && engine.status === "unresolved" ? "The open position is recorded as unresolved. " : ""}Downloads are blocked in this viewer. Tap Copy log, then paste the text into a note or into the chat. If Copy is refused, tap the text, select all and copy it by hand.</p>
+      <div class="row"><textarea id="x-text" readonly rows="8" ${TA}></textarea></div>
+      <div class="actions"><button type="button" id="x-close">Close</button><button type="button" class="primary" id="x-copy">Copy log</button></div>`, (card) => {
+      const ta = card.querySelector("#x-text"); ta.value = text;
+      ta.addEventListener("focus", () => ta.select());
+      const refused = () => { ta.focus(); ta.select(); toast("Copy refused: select all and copy by hand", true); };
+      card.querySelector("#x-copy").addEventListener("click", () => {
+        try { navigator.clipboard.writeText(text).then(() => toast("log copied (" + log.records.length + " records)"), refused); }
+        catch (e) { refused(); }
+      });
+      card.querySelector("#x-close").addEventListener("click", close);
+    });
   }
-  function forceExport() {
-    open(`<h3>Episode finished: export the log</h3><p>${engine.status === "unresolved" ? "The open position is recorded as unresolved." : ""}
-      Export the full log now. This dialog closes only after the export.</p>
-      <div class="actions"><button type="button" class="primary" id="x-ok">Export log</button></div>`, (card) => {
-      card.querySelector("#x-ok").addEventListener("click", () => { download(); close(); });
+  function download() { showExport(false); }
+  function forceExport() { showExport(true); }
+  function pasteDialog() {
+    open(`<h3>Resume from a pasted log</h3><p>Paste the full log text you copied earlier.</p>
+      <div class="row"><textarea id="p-text" rows="8" ${TA}></textarea></div>
+      <div class="actions"><button type="button" id="p-cancel">Cancel</button><button type="button" class="primary" id="p-ok">Resume</button></div>`, (card) => {
+      card.querySelector("#p-cancel").addEventListener("click", close);
+      card.querySelector("#p-ok").addEventListener("click", () => {
+        try {
+          const log = JSON.parse(card.querySelector("#p-text").value);
+          const ep = EPISODES.find((x) => x.id === log.episode);
+          if (!ep) throw new Error("This log is for an episode not in this build.");
+          const e = R.Engine.fromLog(withTags(ep), log);
+          close(); load(ep, e); toast("resumed " + ep.id + " at " + R.fmtTime(e.clock) + " (" + e.records.length + " records)");
+        } catch (err) { toast("Import refused: " + err.message, true); }
+      });
     });
   }
   function autosave() {
@@ -546,15 +565,22 @@
   function startEpisode(ep) {
     let saved = null;
     try { saved = localStorage.getItem("lab5_replay_" + ep.id); } catch (e) { saved = null; }
+    load(ep);
     if (saved) {
       try {
         const log = JSON.parse(saved);
-        if (log.records.length > 1 && confirm("Resume the autosaved state of " + ep.id + " (" + log.records.length + " records)?")) {
-          load(ep, R.Engine.fromLog(withTags(ep), log)); return;
+        if (log.records.length > 1) {
+          open(`<h3>Resume ${ep.id}?</h3><p>An autosaved state exists (${log.records.length} records).</p>
+            <div class="actions"><button type="button" id="a-new">Start fresh</button><button type="button" class="primary" id="a-yes">Resume</button></div>`, (card) => {
+            card.querySelector("#a-new").addEventListener("click", close);
+            card.querySelector("#a-yes").addEventListener("click", () => {
+              try { load(ep, R.Engine.fromLog(withTags(ep), log)); } catch (e) { toast("Autosave refused: " + e.message, true); }
+              close();
+            });
+          });
         }
       } catch (e) { /* ignore a bad autosave */ }
     }
-    load(ep);
   }
 
   // ------------------------------------------------------------------ wiring
@@ -564,7 +590,15 @@
     for (const ep of EPISODES) { const o = document.createElement("option"); o.value = ep.id; o.textContent = "Practice " + ep.id; sel.appendChild(o); }
     sel.addEventListener("change", () => {
       const ep = EPISODES.find((x) => x.id === sel.value);
-      if (engine && engine.records.length > 1 && !confirm("Switch episode? Export first if you want a file of this one.")) { sel.value = episode.id; return; }
+      if (engine && engine.records.length > 1) {
+        sel.value = episode.id;
+        open(`<h3>Switch episode?</h3><p>Use Export first if you want to keep this episode's log.</p>
+          <div class="actions"><button type="button" id="s-no">Stay</button><button type="button" class="primary" id="s-yes">Switch</button></div>`, (card) => {
+          card.querySelector("#s-no").addEventListener("click", close);
+          card.querySelector("#s-yes").addEventListener("click", () => { close(); startEpisode(ep); });
+        });
+        return;
+      }
       startEpisode(ep);
     });
     $$("#tools [data-mode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
@@ -585,6 +619,7 @@
       if (r.halted !== "step") toast("halted: " + r.halted);
     })));
     $("#btn-export").addEventListener("click", download);
+    $("#btn-paste").addEventListener("click", pasteDialog);
     $("#file-import").addEventListener("change", (e) => { if (e.target.files[0]) importFile(e.target.files[0]); e.target.value = ""; });
     $("#btn-log").addEventListener("click", () => { $("#drawer").hidden = !$("#drawer").hidden; });
     $("#btn-close-log").addEventListener("click", () => { $("#drawer").hidden = true; });

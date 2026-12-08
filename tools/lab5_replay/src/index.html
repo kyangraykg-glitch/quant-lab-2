@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'">
 <title>Lab 5 replay (practice)</title>
+<meta name="claude:search" content="A chart replay practice tool for price action. Four synchronized candlestick charts (4h, 1h, 15m, 5m) on one clock with future candles hidden; draw lines, zones and trendlines, place long or short orders with stops and targets, and record a reason for every decision. Looks like a dark TradingView-style bar replay for an iPad. Also known as a trading simulator or bar replay.">
 <style>/*__STYLE__*/</style>
 </head>
 <body>
@@ -17,6 +18,7 @@
   <div class="spacer"></div>
   <button id="btn-log" class="ghost">Log</button>
   <button id="btn-export" class="ghost">Export</button>
+  <button id="btn-paste" class="ghost">Paste</button>
   <label class="ghost button" id="lbl-import">Import<input id="file-import" type="file" accept=".json,application/json" hidden></label>
 </header>
 <main id="grid">

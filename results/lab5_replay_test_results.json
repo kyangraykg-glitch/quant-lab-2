@@ -83,7 +83,7 @@
   "node_version": "v22.23.5"
  },
  "pytest": {
-  "summary": "8 passed in 4.88s",
+  "summary": "8 passed in 4.27s",
   "tests": [
    [
     "PASSED",
@@ -136,8 +136,8 @@
  "ipad_smoke_viewport": "1180 x 820 CSS px, touch, Chromium (Playwright); not Safari",
  "build": {
   "path": "tools/lab5_replay/dist/replay_practice.html",
-  "bytes": 512132,
-  "sha256": "16d3f6048b94d4323e73694008ba2f1b57463977816222a871f24986004a4ea8"
+  "bytes": 515216,
+  "sha256": "1c5f7b4b01a363170beea89551571143216d98417a075ca33331b5833995ba82"
  },
  "all_passed": true
 }
