@@ -252,6 +252,72 @@ ledgers:                               # Revision 3 decision 7: PROPOSED, not fi
   power_ceilings: [96, 120, 144]
   replay_hypotheses_max: 4             # [Q64] inside the ceiling
 
+replay:                                # sequential replay (Revision 3; docs/lab5_replay_protocol.md)
+  protocol: docs/lab5_replay_protocol.md
+  protocol_hash: results/lab5_replay_protocol.sha256
+  manifest: results/lab5_replay_manifest.json       # SEALED: the owner does not open it
+  episode_dir: data/replay                            # gitignored episode data files
+  pool_start: "2016-02-01"
+  pool_end: "2024-12-31"
+  symbols: ["SPY", "QQQ"]
+  episode_sessions: 3
+  lookback_sessions: 31                # history shown before the episode [Q67]
+  strata:
+    lookback_sessions: 20              # efficiency ratio and return over the 20 daily changes [Q68]
+    daily_atr_length: 14
+    vol_trailing_sessions: 250
+    vol_min_history: 20                # [Q67] fewer than 250 available: use what exists, at least 20
+    vol_top_quantile: 0.75
+    er_trending_min: 0.4
+    trend_return_atr_min: 2.0
+    er_ranging_max: 0.2
+    order: ["high_volatility", "trending", "ranging", "ambiguous"]
+  min_candidates_per_stratum: 40
+  official_per_stratum: 5
+  practice_episodes: 2
+  reserve_episodes: 8
+  min_gap_sessions: 30                 # between one episode's last session and the next's first
+  seed: 20261213
+  seed_streams:                        # numpy SeedSequence(seed).spawn order
+    official: 0
+    reserve: 1
+    practice: 2
+    holdout_split: 3
+  scale_to: 100                        # last close before the episode becomes 100
+  exclusion_stop_fraction: 0.20        # stop and ask above this
+  checkpoints_et: ["10:00", "14:00"]   # plus the first and the last 5m bar of each session
+  advance_tf: ["5m", "15m", "1h"]
+  panels: ["4h", "1h", "15m", "5m"]
+  min_history_bars:
+    "4h": 60
+    "1h": 150
+    "15m": 300
+    "5m": 400
+  tags:
+    intent: ["intraday", "swing"]
+    entry_type: ["close_beyond_structure", "break_and_retest", "other"]
+    context: ["continuation", "potential_reversal", "countertrend_correction", "range_breakout", "other"]
+    reason: ["trendline_break", "range_break", "level_reclaim", "internal_choch", "momentum", "sweep", "target_room", "other"]
+    modify_reason: ["structure_shift", "new_level", "time", "volatility", "reduce_risk", "other"]
+    confidence: [1, 2, 3, 4, 5]
+  execution:
+    market_fill: "next_1m_open"
+    stop_type: "stop_market"
+    target_type: "limit"
+    gap_fill: "open"
+    ambiguous_bar: "stop_first"
+    modify_effective: "next_1m_bar"
+    open_at_end: "unresolved"
+    costs_in_tool: "none"
+  agreement:                           # Part 5 matching tolerances, fixed before any rule is fitted
+    level_atr15: 0.25
+    anchor_bars: 2
+    anchor_atr15: 0.25
+    entry_atr15: 0.25
+    stop_target_atr15: 0.50
+    decision_window_5m_bars: 3
+    holdout_fraction: 0.5
+
 budget:
   tier1_P: 14
   tier1_I: 28
