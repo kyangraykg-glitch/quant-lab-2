@@ -17,6 +17,7 @@ approval:                              # recorded owner decisions
   amendment_a1: "approved 2026-12-08"    # [Q63]
   revision3_roadmap: "approved 2026-12-08 with the owner decisions in rules section 11"
   replay_tool: "approved 2026-12-08"     # official replay waits for the interface approval
+  official_replay: "approved 2026-12-08"  # G-R2 passed; owner accepted the forced-export fix, Q76 and Q75 to Q78
 base_config: config/lab2.yaml          # calendar, session time zone, Alpaca feed (read-only)
 
 periods:

@@ -550,6 +550,8 @@ The price itself does not enter the cost (costs are per share, not a percentage)
 | Q76 | Early-close sessions in the official episodes (official build) | Kept as they are: the session open and close minutes are needed for the checkpoints and the session-close halt. A shortened session is a weak date clue; it is reported, not hidden |
 | Q77 | Split build without network (official build) | dist_split/replay.html holds code only; it reads episodes_official.json through a file picker (no fetch, CSP connect-src 'none'), checks its SHA-256 against the value built into the page, then starts the same UI. The UI and engine code are byte-identical to the approved page; the build only relabels official episodes ("Episode" in place of "Practice") and, for the split build, wraps the UI in a start function |
 | Q78 | Practice logs in the agreement analysis (official build) | Practice P1 and P2 stay in the official build as warm-ups labelled Practice; a log of kind practice is excluded from the agreement analysis and listed as excluded. An E-id log is mapped to its manifest id through the sealed map before the held-out split is applied |
+| Q79 | Which replay logs the behavioural analysis uses before rules are frozen (official replay) | The comprehensive behavioural analysis that informs rule development uses the 10 fitting-half episodes only. Candidate rules and the agreement script's inputs are frozen and hashed before the held-out half is read. The 10 held-out logs are then used once, for the pre-registered agreement evaluation. A descriptive summary of all 20 may follow, and cannot change the frozen rules. The owner is not told which episodes are held out |
+| Q80 | Receiving official logs (official replay) | Each submitted log must pass the hash chain and an exact re-run through the approved engine. A later log for the same episode must contain every stored record unchanged, in order, or it is refused. Replies to a submission report integrity, completeness and progress only: no fills, prices, outcomes, totals or suggestions until all 20 episodes are complete |
 
 ## 15. Revision history
 | Version | Date | Change | Outcomes seen? |
@@ -565,3 +567,4 @@ The price itself does not enter the cost (costs are per share, not a percentage)
 | v1.0, replay tool R1 | 2026-12-08 | Q71 to Q73 (replay tool mechanics) | No. Practice episodes only in the tool |
 | v1.0, Part 5 agreement | 2026-12-08 | Q74 (baselines, run gate) | No. Tested on synthetic logs only |
 | v1.0, official build | 2026-12-08 | Q75 to Q78 (delivered official replay; interface approved by the owner) | No. Official episodes delivered; replay not started |
+| v1.0, official replay | 2026-12-08 | G-R2 passed; owner approval to begin; Q79, Q80 | No. Log receipt and checks only |

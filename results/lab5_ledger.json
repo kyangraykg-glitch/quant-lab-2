@@ -308,6 +308,17 @@
    ],
    "redrawn": false,
    "official_replay_started": false
+  },
+  "holdout_split_sha256": "80e094287c3dfe4736f1786cb0e80856b962accc16469d0803f6ea5fcb535c9e",
+  "gate_GR2": {
+   "passed": true,
+   "owner_approved": "2026-12-08",
+   "owner_accepted": [
+    "forced-export fix",
+    "early-close date clue (Q76)",
+    "Q75 to Q78"
+   ],
+   "official_replay_approved_to_begin": "2026-12-08"
   }
  }
 }
