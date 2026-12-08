@@ -22,6 +22,11 @@ HASHED = ("docs/rules_lab5.md", "config/lab5.yaml", "results/lab5_plan.md")
 REQUIRED = (
     "lab", "rules_version", "base_config", "approval.rules_v1_0", "approval.plan",
     "approval.pass_thresholds", "approval.q45_to_q49", "approval.stage1a",
+    "approval.amendment_a1", "approval.revision3_roadmap", "approval.replay_tool",
+    "chart_review.review_status", "chart_review.scoring_enabled", "chart_review.scoring_reenabled_by",
+    "ledgers.status", "ledgers.fwer_combined", "ledgers.A.name", "ledgers.A.fwer", "ledgers.A.holm_split.P",
+    "ledgers.A.holm_split.I", "ledgers.B.name", "ledgers.B.fwer", "ledgers.exploratory_fdr", "ledgers.test_ceiling",
+    "ledgers.power_ceilings", "ledgers.replay_hypotheses_max",
     "periods.dev_start", "periods.dev_end", "periods.dev_end_close",
     "periods.legacy_holdout_start", "periods.legacy_holdout_end",
     "periods.buffer_start", "periods.buffer_end", "periods.p1_start",
@@ -107,7 +112,7 @@ REQUIRED = (
 )
 
 # Keys that may stay empty (null) until the owner supplies a value. Nothing is invented for them.
-NULLABLE = ("costs.futures.commission_per_side",)
+NULLABLE = ("chart_review.scoring_reenabled_by", "costs.futures.commission_per_side")
 
 DEFINITION_IDS = ("S0", "S1", "S2", "S3", "S4", "S5", "S6")
 HYPOTHESIS_IDS = ("H1", "H2", "H3", "H4", "H6", "H8")

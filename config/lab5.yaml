@@ -14,6 +14,9 @@ approval:                              # recorded owner decisions
   pass_thresholds: "approved 2026-12-08"
   q45_to_q49: "approved as proposed 2026-12-08"
   stage1a: "go-ahead 2026-12-08"
+  amendment_a1: "approved 2026-12-08"    # [Q63]
+  revision3_roadmap: "approved 2026-12-08 with the owner decisions in rules section 11"
+  replay_tool: "approved 2026-12-08"     # official replay waits for the interface approval
 base_config: config/lab2.yaml          # calendar, session time zone, Alpaca feed (read-only)
 
 periods:
@@ -225,6 +228,23 @@ stats:
     stricter_alternative_added_to_P: 22   # Lab 1 Track R
     repeats_flagged: ["H4", "H6"]      # [Q28]
 
+ledgers:                               # Revision 3 decision 7: PROPOSED, not final
+  status: "proposed_pending_power_analysis_and_owner_approval"
+  fwer_combined: 0.05
+  A:
+    name: "intraday"
+    fwer: 0.04
+    holm_split:                        # pooled / single-instrument, scaled from 0.035 / 0.015
+      P: 0.028
+      I: 0.012
+  B:
+    name: "multi_session"
+    fwer: 0.01
+  exploratory_fdr: 0.10                # separate from the confirmatory budget
+  test_ceiling: 144                    # a ceiling, not a target
+  power_ceilings: [96, 120, 144]
+  replay_hypotheses_max: 4             # [Q64] inside the ceiling
+
 budget:
   tier1_P: 14
   tier1_I: 28
@@ -282,7 +302,10 @@ chart_review:
     "5m_sessions": 1
   match_bars: 2                        # extreme within 2 bars of the structure timeframe
   match_atr: 0.25
-  thresholds_status: "approved_by_owner_2026_12_08"
+  thresholds_status: "approved_by_owner_2026_12_08_unused_by_amendment_a1"   # [Q63]
+  review_status: "incomplete_superseded"   # [Q63]
+  scoring_enabled: false               # [Q63] the scorer refuses until a later amendment
+  scoring_reenabled_by: null           # id of the amendment that re-enables it, if any
   thresholds:
     major_recall: 0.70
     major_precision: 0.70

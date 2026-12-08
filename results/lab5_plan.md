@@ -225,7 +225,7 @@ section 9.
 | Gate | Stage | Passes when | Who |
 | --- | --- | --- | --- |
 | G0 | Stage 0: pre-registration | The owner approves this plan, the rules, the Q defaults (or changes them) and the chart-review thresholds. Re-hash after any change. **Approved 2026-12-08 with five revisions; Q45 to Q49 approved and Stage 1A go-ahead given (2026-12-08)** | Owner |
-| G1 | Stage 1A: detectors for S0 to S6 at their defaults and 24-chart review (no outcomes) | The owner picks the primary and two robustness definitions and the trend reading per hypothesis from chart agreement and lag; failing definitions dropped; each may be revised once (v2, a grid value) on 12 new charts. Re-hash with the choices | Owner |
+| G1 | **Superseded by Amendment A1 (Q63): replaced by by-eye overlay notes and the sequential replay; no thresholds applied.** Stage 1A: detectors for S0 to S6 at their defaults and 24-chart review (no outcomes) | The owner picks the primary and two robustness definitions and the trend reading per hypothesis from chart agreement and lag; failing definitions dropped; each may be revised once (v2, a grid value) on 12 new charts. Re-hash with the choices | Owner |
 | G2 | Stage 1B: event infrastructure and null calibration (no outcomes) | Unit, causality (cut and recompute) and lock tests pass; random-walk and date-shuffled runs show false-positive rates near nominal; futures sample audited if one is available | Checks |
 | G3 | Stage 2: counts, power, balance (no outcomes) | Counts, blind sigma and DEFF, measured delta, balance feasibility, power gate, 12 event charts per hypothesis. **The final 84-test list and labels are hashed. Nothing changes after this hash** | Owner |
 | G4 | Stage 3: the single analysis run on 2016 to 2024 | Tier 1 and Tier 2 results, gross and net, Delta and V separately, intervals, stability, delay curves and lags; verdict first; independent review | Owner and reviewer |
@@ -244,6 +244,13 @@ G3, every change is logged with its reason, made without outcomes, and re-hashed
 H5, H7, H9 to H12; swing holds of days; futures tests; options; any request after 2024-12-31 16:00
 ET; any scheduled task; any purchase or sign-up.
 
+**Changed by the owner's Revision 3 decisions (2026-12-08, rules section 11):** multi-session holds
+are now in scope as a second confirmatory ledger (Ledger B, proposed 1% of the 5% family-wise
+budget; Ledger A, intraday, 4%), not restricted to countertrend corrections. Futures stay out of
+Lab 5's tests but on the roadmap (data availability investigated from public documents only). The
+84-test list below is unchanged; 144 is a ceiling, not a target. A sequential replay (20 official
+episodes, 2 practice) comes before any new detector.
+
 ## 12. Approval
 - [x] Owner approved rules v1.0 and every Q default except Q4, Q5, Q26, Q27 and Q31, which were
   revised (2026-12-08, Stage 0 revision 2); Q14 recorded unchanged.
@@ -252,4 +259,11 @@ ET; any scheduled task; any purchase or sign-up.
 - [x] Owner approved the defaults of the new gaps Q45 to Q49 as proposed (2026-12-08).
 - [x] Owner supplied Revision 1's seven structure definitions (2026-12-08); Q1 and Q2 resolved; rules section 4 replaced (Stage 0 revision 1).
 - [x] Stage 1A go-ahead (2026-12-08): structure detectors and chart packet, outcome-blind; stop at gate G1A.
-- [ ] Owner's marked chart form returned; scoring run once (gate G1).
+- [ ] ~~Owner's marked chart form returned; scoring run once (gate G1).~~ Superseded by Amendment
+  A1 (Q63, 2026-12-08): the review was not completed as specified; the thresholds stay on record,
+  unused; the scorer refuses to run; the sealed files stay closed.
+- [x] Amendment A1 (Q63) approved (2026-12-08).
+- [x] Revision 3 approved as the roadmap, with the owner's decisions in rules section 11 (2026-12-08).
+- [x] Replay tool development approved; Stage 1B may continue (2026-12-08).
+- [ ] Owner tests the practice replay build and approves the interface (gate G-R1). The official
+  replay does not start before this.

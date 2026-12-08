@@ -211,6 +211,18 @@
    "lab5/structure/s5.py": "13948c59f9cfa02c46bcea5eb37f9006ccf2d81fa7a489fc4b9dfaad5a0ac24d",
    "lab5/structure/s6.py": "7e9ef7529b1b11be1edc42135ba797a39fd7238644fe21bca930271a0f43cec7",
    "lab5/structure/state.py": "dfd1abd2a34acb838f21e2f6d83da7db60505ad7fe7c5d6af9c3454d838e6fe5"
+  },
+  "validated": false
+ },
+ "stage1a_review_status": "incomplete_superseded",
+ "amendment_a1": {
+  "q": "Q63",
+  "approved": "2026-12-08",
+  "effect": "Stage 1A blind review not completed as specified (13 of 24 charts annotated in another format). Pass thresholds unused and unchanged; sealed files (answer_key.json, key_charts.pdf, selection_detail.json) stay closed; the 13 charts are qualitative discovery only; S0 to S6 are not validated; detector hashes stay provisional; the chart-review scorer refuses to run.",
+  "sealed_files_sha256": {
+   "results/lab5_chartreview/answer_key.json": "d5522911cfbec6dd8645c606d226293948223e52f048c2ac059140d230dcf7ff",
+   "results/lab5_chartreview/key_charts.pdf": "8d6b5f5e75c6265ec10f54e54c68e66fb0d64ea70bbe2a2d96e7feeda326b458",
+   "results/lab5_chartreview/selection_detail.json": "7b6491053bbdc1931dddf3305da37011ece9983b279bdec5927caf351fecb689"
   }
  }
 }

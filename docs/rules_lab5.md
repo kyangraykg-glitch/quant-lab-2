@@ -399,6 +399,59 @@ The price itself does not enter the cost (costs are per share, not a percentage)
   start of the extreme minute (Q56). State: protected levels and break markers (Q57). Charts,
   selection, form and scoring: Q58 to Q61. Causality test: Q62.
 
+- **Amendment A1 (Q63), approved by the owner and effective 2026-12-08.**
+  1. The Stage 1A blind review was not completed as specified: 13 of the 24 charts were annotated
+     in a different format (levels, trendlines, trade marks), not on the form.
+  2. The 24-chart pass thresholds above (70% recall and precision, 75% trend state, 60% protected
+     level) are not applied to the 13 charts and are not changed. They stay on record, unused.
+  3. `answer_key.json`, `key_charts.pdf` and `selection_detail.json` stay closed, with their
+     SHA-256 on record. Opening them needs a separate approved amendment.
+  4. The 13 annotated charts are a qualitative discovery dataset: retrospective, exposed to
+     hindsight, not evidence of profitability, never used to tune a parameter.
+  5. Detector validation is replaced by the owner's by-eye notes on overlays (no thresholds) and
+     by the sequential replay. No later report may call S0 to S6 validated;
+     `stage1a_detector_hashes` stay provisional. The ledger records `stage1a_review_status:
+     incomplete_superseded`, and `scripts/lab5_chartreview_score.py` refuses to run unless a later
+     amendment re-enables it.
+
+- **Owner decisions on proposal Revision 3 (2026-12-08).** Revision 3 is the roadmap, subject to
+  these decisions (the Revision 3 text itself is not in this repository):
+  1. Replay comes before any new detector development; Stage 1B may continue.
+  2. Official replay: 20 episodes of three sessions in four strata (trending, ranging,
+     high-volatility, ambiguous), plus two separate practice episodes, excluded from the official
+     sample and from all confirmatory research.
+  3. 144 inferential tests is a maximum ceiling, not a target; tests are chosen for relevance,
+     power and economic significance. The current 84-test list is unchanged until the Stage 2
+     freeze.
+  4. Which four original hypotheses are removed is decided after the replay and before the Stage 2
+     freeze.
+  5. Stopping criteria are approved conditionally; raw decision agreement is never the sole
+     stopping criterion (rule elicitation, Part 5 of the A1 prompt: agreement against baselines,
+     long and short accuracy, enter / wait / skip separately with precision, recall and balanced
+     accuracy, and agreement on levels, anchors, entries, stops and targets, on held-out episodes
+     only). A component that cannot be reproduced as a whole may still proceed through its own
+     pre-registered gate.
+  6. The 2025 to 2026 legacy holdout stays locked. It is described as locked and seen once (Lab 2
+     Setup A), never as untouched.
+  7. Confirmatory family-wise error: 5% combined across two ledgers, proposed 4% intraday (Ledger
+     A) and 1% multi-session (Ledger B), subject to a power analysis and owner approval before any
+     outcome is examined. Inside Ledger A the pooled / single-instrument Holm split scales
+     proportionally (2.8% and 1.2%). The 10% exploratory false-discovery control is separate. A
+     sufficiently powered family is not stopped because unrelated families are underpowered.
+     Every inferential comparison counts, including replay-derived hypotheses (Q64).
+  8. Replay discovery data are excluded from confirmatory research, with the lookback and outcome
+     windows that overlap them (5 sessions before and after each drawn episode).
+  9. Multi-session research is not restricted to countertrend corrections; replay findings decide
+     which families get the swing budget. Positions still open at an episode's or window's end are
+     `unresolved`, never wins or losses.
+  10. ETF findings are not evidence of futures or options profitability. Futures (NQ / MNQ first)
+      stay on the roadmap; data availability is investigated from public documentation, with no
+      purchase and no account.
+  11. Discretionary practice and journaling are separate from formal paper trading of a frozen
+      strategy. Live evaluation of a rules-based strategy needs its paper-trading criteria and the
+      pre-registered forward confirmation (the P1 analysis date, section 12), so not before early
+      2028.
+
 ## 12. Prospective layers
 - **P1 analysis date:** the first month-end on or after 2027-12-31 at which each supported test's
   forward events reach the count for 80% power at half its development-sample effect; if not
@@ -481,6 +534,8 @@ The price itself does not enter the cost (costs are per share, not a percentage)
 | Q60 | Form fields beyond the Stage 1A prompt's list (Stage 1A) | Optional recognition bar per swing (`H-12@-9`), which the rules' recognition-lag comparison needs; optional latest break (`BOS up 15m-3`), which the rules' break agreement needs. 1h-panel swings are scored against the major swings, 15m-panel swings against the definition's 15m swings |
 | Q61 | Scoring details (Stage 1A) | A mark matches a swing of the same type whose extreme minute lies in a panel bar within 2 bars of the marked bar, with price within 0.25 ATR15(t) of the marked bar's high (low); one-to-one, closest first; windows = swings whose extreme lies on the displayed panel; trend agreement on the default reading (the other two readings reported); protected agreement = both none, or same type and matching; owner lag = regular-session minutes from the marked bar's extreme minute to the close of the recognition bar; late flag on the 1h swings that have a recognition mark; break agreement descriptive |
 | Q62 | Causality test design (Stage 1A) | Cut the 1-minute data at t (minutes closed by t), rebuild every bar and ATR, rerun the detector; the raw swings, the alternated lists and the trend and protected state at t must equal the full-data results with c <= t; t = 200 random 15m closes per symbol, seed in config |
+| Q63 | Amendment A1: the Stage 1A blind review was not completed as specified (owner, 2026-12-08) | Pass thresholds kept on record, unused; sealed files stay closed; the 13 annotated charts are qualitative discovery only; S0 to S6 never called validated; detector hashes provisional; the chart-review scorer refuses to run |
+| Q64 | How replay-derived hypotheses fit the inferential budget (new with Revision 3) | Every replay-derived hypothesis is an inferential test inside the 144 ceiling and inside its own ledger's Holm family (A or B); its slot is listed before the Stage 2 freeze. Revision 3 allows four but reserves budget for one: the default is that up to four may be listed, each displacing one slot from the ceiling, so the ceiling is never exceeded; a fifth needs a new plan |
 
 ## 15. Revision history
 | Version | Date | Change | Outcomes seen? |
@@ -490,3 +545,4 @@ The price itself does not enter the cost (costs are per share, not a percentage)
 | v1.0, Stage 0 revision 2 | 2026-12-08 | Owner approved rules v1.0, the plan, the pass thresholds and every Q default except five, revised: Q31 adjustment `split` only; Q4 and Q36 definition thresholds in the ATR of the definition's own bars; Q27 chart strata 10 / 10 / 4 no-majority; Q5 extreme time = the minute of the extreme; Q26 cost formulas with units. Q14 recorded (unchanged). New gaps Q45 to Q49 | No. Nothing run |
 | v1.0, Stage 1A go-ahead | 2026-12-08 | Owner approved rules v1.0, the plan, the pass thresholds and Q45 to Q49 as proposed, and gave the Stage 1A go-ahead. No rule changed | No. Nothing run |
 | v1.0, Stage 1A build | 2026-12-08 | Gaps found while building Stage 1A, with defaults: Q50 to Q62 (no earlier rule changed). Detectors run at their defaults; no outcome computed | No. Only detector output and lags |
+| v1.0, Amendment A1 | 2026-12-08 | Owner: Amendment A1 (Q63) and the Revision 3 decisions recorded (section 11); Q64 added. No earlier rule text changed; the pass thresholds stay on record, unused | No. No outcome computed; sealed files not opened |

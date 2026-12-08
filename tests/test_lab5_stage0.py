@@ -199,7 +199,8 @@ def test_config_nulls_and_booleans():
     assert bools == {"events.H6.cap_at_session_close", "outcomes.window_inside_session",
                      "controls.with_replacement", "controls.permutation_null.keep_intraday_time",
                      "costs.futures.specs_verified", "stage1a.selection.one_chart_per_session",
-                     "stage1a.chart.show_symbol", "stage1a.chart.show_dates", "stage1a.chart.prior_day_levels"}
+                     "stage1a.chart.show_symbol", "stage1a.chart.show_dates", "stage1a.chart.prior_day_levels",
+                     "chart_review.scoring_enabled"}
     d = copy.deepcopy(raw)
     d["events"]["break_buffer_atr"] = None
     with pytest.raises(c5.ConfigError):
@@ -379,6 +380,6 @@ def test_cost_formulas_hand_example(cfg):
 def test_revised_q_rows_marked():
     rules = (ROOT / "docs" / "rules_lab5.md").read_text(encoding="utf-8")
     rows = {int(m.group(1)): m.group(0) for m in re.finditer(r"^\| Q(\d+) \|.*$", rules, re.M)}
-    assert sorted(rows) == list(range(1, 63))
+    assert sorted(rows) == list(range(1, 65))
     for q in (4, 5, 26, 27, 31, 36):
         assert "Revised by owner review (2026-12-08)" in rows[q] and "Old default" in rows[q], q
