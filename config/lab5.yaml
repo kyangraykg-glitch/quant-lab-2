@@ -77,6 +77,12 @@ atr:
     secondary: "own_timeframe"
 
 structure:
+  extreme_time:                        # [Q5] revised by owner review (2026-12-08)
+    resolution_min: 1                  # minute of the extreme, inside the extreme bar
+    ties: "first_minute"
+    lag_primary: "c_minus_extreme_minute"
+    lag_secondary: "c_minus_extreme_bar_close"
+    lag_units: "elapsed_regular_session_minutes"
   source: "proposal revision 1 (owner approved 2026-12-08)"
   carried_forward_max: 3               # one primary and two robustness per hypothesis [Q3]
   revisions_allowed: 1                 # each definition may be revised once (v2)

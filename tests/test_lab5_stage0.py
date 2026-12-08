@@ -336,3 +336,15 @@ def test_chart_sample_strata(cfg):
     assert cfg["chart_review.alternate_symbols"] == ["SPY", "QQQ"]
     plan = (ROOT / "results" / "lab5_plan.md").read_text(encoding="utf-8")
     assert "reported separately from the 20\n   clear ones" in plan
+
+
+def test_extreme_time_is_the_minute(cfg):
+    """Q5 revised: e = the 1-minute bar holding the extreme, ties to the first minute; lag = c - e,
+    with the bar-close lag as a secondary column."""
+    assert cfg["structure.extreme_time.resolution_min"] == cfg["data.timeframe_min"] == 1
+    assert cfg["structure.extreme_time.ties"] == "first_minute"
+    assert cfg["structure.extreme_time.lag_primary"] == "c_minus_extreme_minute"
+    assert cfg["structure.extreme_time.lag_secondary"] == "c_minus_extreme_bar_close"
+    rules = (ROOT / "docs" / "rules_lab5.md").read_text(encoding="utf-8")
+    assert "1-minute bar that contains the swing's extreme price" in rules
+    assert "| Q49 |" in rules

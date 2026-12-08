@@ -79,9 +79,15 @@ exists, no chart was drawn, no statistic was computed.
   14 daily bars; the 200-day trend: 200 sessions) are missing until available; a missing exact
   covariate removes the event from that test and is counted in the attrition table.
 - **Swing record.** Each swing has type (high or low), price, extreme time e, confirmation time c,
-  timeframe and definition. A swing is known at t only if c <= t. **[Q5]** e is the close of the
-  bar that holds the extreme (on the structure timeframe); c is the close of the bar whose close
-  completes the definition's confirmation rule.
+  timeframe and definition. A swing is known at t only if c <= t. **[Q5]** e is the timestamp
+  of the **1-minute bar that contains the swing's extreme price**, inside the extreme bar (the bar
+  of the structure timeframe that holds the extreme); if the extreme price prints in more than one
+  minute of that bar, the first minute counts. c is the close of the bar whose close completes the
+  definition's confirmation rule. Taking e as the extreme bar's close would understate the lag by up
+  to one bar length (a 1h bar's high may print in its first minutes). This needs the 1-minute bars
+  at Stage 1A, not now. **[Q49]** The extreme bar itself (bar-level ties to the first bar) is what
+  the chart-review matching rule ("within 2 bars") and every price rule use; the minute only
+  times the extreme.
 - **Major and internal.** Major swings come from the 1h structure; internal swings from the 15m
   structure (S5 and S6 set this themselves; section 4, Q39). **[Q6]** An internal swing belongs to the current major leg if its extreme time is after
   the extreme time of the earlier of the last known major high and last known major low, and its
@@ -117,7 +123,9 @@ exists, no chart was drawn, no statistic was computed.
 ## 3. Confirmation lag and move before usable
 Recorded for every swing and level under every definition (at its default, and at its v2 value if revised), with no outcome
 involved:
-- **Lag** = elapsed trading minutes from e to c.
+- **Lag** = c minus e in elapsed regular-session minutes, with e the minute of the extreme (Q5).
+  **Bar-close lag** (c minus the close of the extreme bar, elapsed regular-session minutes) is
+  recorded as a secondary column.
 - **Move before usable** = (swing price - close at c) / ATR15(c) for a swing high, and (close at c -
   swing price) / ATR15(c) for a swing low, so a positive value is the part of the reversal already
   gone before the level could be used. **[Q46]** ATR15 keeps it comparable across timeframes and
@@ -386,7 +394,7 @@ H2 and H6 is a major (1h) swing under that definition.
 | Q2 | Grid points against "at most three definitions" | **Resolved by the owner (2026-12-08):** Stage 1A compares the seven defaults only; grid values only in a v2 revision |
 | Q3 | Robustness definitions global or per hypothesis | Per hypothesis, chosen at G1 with the primary and the trend reading |
 | Q4 | S2 reversal measured on closes or extremes; ATR unit | **Revised by owner review (2026-12-08).** Old default: bar low (high) of the structure timeframe against ATR15 at that bar's close. New default: bar low (high) of the structure timeframe against ATR_tf, the Wilder ATR(14) of the bars the definition runs on (ATR1h for 1h, ATR15 for 15m, ATR5 for 5m), at that bar's close |
-| Q5 | Extreme time e and lag units | e = close of the extreme bar; lag in elapsed regular-session minutes |
+| Q5 | Extreme time e and lag units | **Revised by owner review (2026-12-08).** Old default: e = close of the extreme bar; lag in elapsed regular-session minutes. New default: e = the timestamp of the 1-minute bar that contains the swing's extreme price, inside the extreme bar, ties to the first minute; lag = c minus e in elapsed regular-session minutes; the bar-close-based lag is a secondary column |
 | Q6 | "Strictly inside the current major leg"; role of 4h | Time after the leg's start and price strictly between the last major low and high; 4h is chart context only |
 | Q7 | Equal highs or lows; too few swings | Neutral |
 | Q8 | Which low "started the leg" | Last known major low with extreme before the BOS bar; kept until the next BOS or a CHoCH |
@@ -430,6 +438,7 @@ H2 and H6 is a major (1h) swing under that definition.
 | Q46 | Units of move before usable, the dominant-leg trend reading and chart-review matching (new with the revised Q4 and Q36) | Stay in ATR15 (they are measurements, not definition thresholds); move before usable also gets an ATR_tf column |
 | Q47 | Which charts the pass thresholds use, once a no-majority stratum exists (new with the revised Q27) | The 20 clear charts; the 4 no-majority charts are reported separately with the same metrics, descriptively |
 | Q48 | Strata of a v2 revision set of 12 charts (new with the revised Q27) | 5 bullish, 5 bearish, 2 no-majority, same drawing rule |
+| Q49 | Which time the chart-review matching and price rules use once e is a minute (new with the revised Q5) | The extreme bar (bar-level ties to the first bar); the minute is used only to time the extreme for the lag |
 
 ## 15. Revision history
 | Version | Date | Change | Outcomes seen? |
