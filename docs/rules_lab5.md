@@ -1,0 +1,383 @@
+# Lab 5 rules: market structure and price action discovery
+
+Status: **v1.0 draft** (2026-12-08), awaiting the owner's approval (gate G0). Source of truth:
+`docs/lab5_proposal_rev2.md` (Revision 2, approved design). This file restates it as rules a
+program can follow. Where the proposal is silent or ambiguous, the gap is marked **[Q#]** with a
+proposed default and listed in section 14. The defaults were written before any Lab 5 data was
+loaded, any detector was built or any outcome was computed; the owner confirms or changes them
+before approval, and none changes after an outcome. Every number lives in `config/lab5.yaml`
+(hashed with this file and `results/lab5_plan.md` in `results/rules_lab5.sha256`); the code holds
+none.
+
+Nothing has been run for Lab 5. No price data was downloaded or loaded, no swing or event detector
+exists, no chart was drawn, no statistic was computed.
+
+---
+
+## 1. Scope, data and periods
+- **Hypotheses:** H1, H2, H3, H4, H6, H8 (proposal, initial test matrix). H5, H7, H9 to H12 are
+  deferred.
+- **Instruments:** SPY and QQQ are the primary group (all tests). IWM and DIA are descriptive
+  evidence only (intervals, no tests). Futures (NQ, MNQ, ES, MES, GC, MGC) are free-sample
+  feasibility work only; no futures test exists in Lab 5.
+- **Data:** Alpaca SIP 1-minute bars, adjustment `all`, regular session only, as Labs 2 to 4
+  **[Q31]**. No purchase, account or sign-up. Keys only from `ALPACA_API_KEY` and
+  `ALPACA_API_SECRET`, never printed or committed.
+- **Development sample:** 2016-01-04 to 2024-12-31. Every Lab 5 data request must start on or
+  after 2016-01-04 and end at or before **2024-12-31 16:00 ET**.
+- **Lock:** `lab5/safety.py` refuses any request ending after 2024-12-31 16:00 ET unless the unlock
+  flag is set, Lab 5's own frozen spec (`results/lab5_frozen_spec.yaml`, which must say
+  `lab: "lab5"` and name the current Lab 5 rules hash) matches `results/lab5_frozen_spec.sha256`,
+  and neither `results/lab5_ledger.json` nor `results/test_ledger.json` holds a run for that spec.
+  It also refuses symbols other than SPY, QQQ, IWM and DIA and starts before 2016-01-04. No such
+  spec exists, and none may be written in Lab 5 without a later, explicitly approved stage.
+- **Data layers:**
+
+| Layer | Dates | Use in Lab 5 |
+| --- | --- | --- |
+| Development | 2016-01-04 to 2024-12-31 | All Lab 5 tests and stability checks. Seen by earlier labs |
+| Legacy holdout | 2025-01-01 to 2026-12-04 | Locked, not opened. Seen once through Lab 2 Setup A |
+| Buffer | 2026-12-05 to 2026-12-31 | Unused embargo |
+| P1, behavior confirmation | 2027-01-01 to the analysis date (section 12) | Does not exist yet; opened once |
+| P2, strategy validation | After P1's data cut-off | Lab 6 only; does not exist yet |
+| Pre-2016 history | Not bought | Deferred |
+
+## 2. Conventions that apply to every rule
+- **Bars.** Regular-session 5m, 15m, 1h and 4h bars built from 1-minute bars, anchored at 09:30 ET,
+  never spanning two sessions (the 4h bars run 09:30 to 13:30 and 13:30 to 16:00; early-close
+  sessions end with a shorter last bar). A bar is usable only after it closes. Bar construction
+  reuses Lab 2's anchoring and calendar (XNYS, `America/New_York`).
+- **Decision time t** is the close of a 15m bar. Every swing, level, trend state and covariate used
+  at t is its value known at t.
+- **Elapsed trading minutes** count regular-session minutes only; overnight and weekend time count
+  zero.
+- **Scale.** ATR15(t) = Wilder ATR(14) on 15m bars at the close of the 15m bar ending at t,
+  computed continuously across sessions, as Labs 2 to 4 **[Q32]**. Every distance, buffer, tolerance and
+  outcome is in ATR15(t) units, whatever the structure timeframe. For a swing confirmed at the close
+  of a 1h or 4h bar, the ATR used is ATR15 at the 15m close that coincides with that close.
+- **Warm-up [Q29].** No event, control or chart decision time is taken before ATR15 has 14 bars and
+  the structure definition has produced at least two major highs and two major lows (so the trend
+  state can be read). Covariates that need more history (ATR percentile: 20 sessions; gap state:
+  14 daily bars; the 200-day trend: 200 sessions) are missing until available; a missing exact
+  covariate removes the event from that test and is counted in the attrition table.
+- **Swing record.** Each swing has type (high or low), price, extreme time e, confirmation time c,
+  timeframe and definition. A swing is known at t only if c <= t. **[Q5]** e is the close of the
+  bar that holds the extreme (on the structure timeframe); c is the close of the bar whose close
+  completes the definition's confirmation rule.
+- **Major and internal.** Major swings come from the 1h structure; internal swings from the 15m
+  structure. **[Q6]** An internal swing belongs to the current major leg if its extreme time is after
+  the extreme time of the earlier of the last known major high and last known major low, and its
+  price lies strictly between that major low and that major high. 4h swings are drawn on the chart
+  review's context panel only; they enter no event.
+- **Major trend state** at t: bullish if the last two known major highs are rising and the last two
+  known major lows are rising; bearish if both pairs are falling; otherwise neutral **[Q7]**
+  (rising and falling are strict; equal prices are neutral; fewer than two known highs or lows is
+  neutral). Neutral-state events are logged and never tested.
+- **Break.** A level is broken upward at the first 15m close >= level + 0.15 x ATR15(t), and
+  downward at the first 15m close <= level - 0.15 x ATR15(t). A level can be broken once; after
+  that it is a broken level (used only by H6).
+- **Touch [Q9].** A resistance level L (a swing high, or a broken-down level acting from above) is
+  touched by a 15m bar if the previous 15m close is below L, the bar's high is >= L - 0.25 x
+  ATR15(t), and the bar is not a break. A support level is the mirror. A bar that both touches and
+  breaks is a break only. **[Q10]** Only the first qualifying touch of a level counts for H2 and H3;
+  a level stays live until it is broken.
+- **Protected levels [Q8].** In a bullish state, when a 15m close breaks the last known major high
+  upward (a BOS up), the protected low becomes the last known major swing low with extreme time
+  before the break bar (the low that started the breaking leg). It stays the protected low until the
+  next BOS up replaces it or it is broken downward (a CHoCH down). The protected high in a bearish
+  state is the mirror. Before the first BOS in a state, there is no protected level.
+- **One event in flight [Q17].** After an event of a given type (test key, for example H2-RES) on an
+  instrument and definition at time t, further events of that type on that instrument and
+  definition at times t' with t' - t < 60 elapsed trading minutes are ignored. Controls are not
+  thinned, but a bar that is an event of a type is never a control for that type.
+- **Session cut-off [Q16].** An event enters the primary test only if t + 60 elapsed trading
+  minutes is at or before its session's close (15:00 ET on a normal day, 12:00 ET on a 13:00 early
+  close). No outcome spans two sessions. Secondary horizons use the same rule with their own length,
+  so the 180-minute interval holds only events at or before 13:00 ET.
+
+## 3. Confirmation lag and move before usable
+Recorded for every swing and level under every definition and grid point, with no outcome
+involved:
+- **Lag** = elapsed trading minutes from e to c.
+- **Move before usable** = (swing price - close at c) / ATR15(c) for a swing high, and (close at c -
+  swing price) / ATR15(c) for a swing low, so a positive value is the part of the reversal already
+  gone before the level could be used.
+- **Delay curve:** for every event family, the outcome of section 6 measured from the close of the
+  1st, 2nd and 3rd 15m bar after t (same horizon, ATR15(t) as the scale, same session cut-off on the
+  shifted window) **[Q33]**. Descriptive only.
+
+## 4. The seven structure definitions, S0 to S6
+Each definition is run on the 1h bars (major swings), the 15m bars (internal swings) and the 4h bars
+(context panel only). Swings alternate high, low, high; when a rule would produce two highs in a
+row, the higher replaces the earlier one at the second's confirmation time (the mirror for lows)
+and the replacement is logged with both times.
+
+**[Q1] Revision 2 names seven definitions but describes only S0 (3-bar fractal), S2 (ATR zigzag,
+k = 2) and S5 (nested 1h / 15m); Revision 1 is not in the repository.** S1, S3, S4 and S6 below are
+proposed defaults, and the exact rules of S0, S2 and S5 are this file's reading of their names. The
+owner replaces any of them with Revision 1's text before G0 if they differ.
+
+| ID | Name | Rule (swing high; a swing low is the mirror) | Grid | Default point |
+| --- | --- | --- | --- | --- |
+| S0 | Fractal pivot | Bar i's high is strictly above the highs of the N bars before it and at least as high as the N bars after it (ties go to the first bar), as Lab 2's `find_pivots`. c = close of bar i + N | N in {3} | N = 3 |
+| S1 | Fractal pivot, ATR amplitude filter | An S0 pivot is kept only if its price minus the last kept swing low is >= m x ATR15(c). Unkept pivots are not swings | N in {3}; m in {1.0, 1.5} | N = 3, m = 1.0 |
+| S2 | ATR zigzag | Track the running highest high since the last confirmed swing low. It is confirmed as a swing high at the close of the first later bar whose low is <= running high - k x ATR15 (ATR at that bar's close) **[Q4]**. The extreme is the bar holding the running high | k in {1.5, 2.0, 3.0} | k = 2.0 |
+| S3 | Close-through confirmation | Track the running highest high since the last confirmed swing low. It is confirmed at the first later bar that closes <= the low of the extreme bar - b x ATR15 | b in {0.0, 0.15} | b = 0.0 |
+| S4 | Swing chart, inside bars ignored | An up-swing continues while bars make higher highs. Inside bars (high <= previous high and low >= previous low) are skipped. A swing high is confirmed at the close of the R-th consecutive non-inside bar with a lower low than the bar before it; the extreme is the highest high of the up-swing | R in {2, 3} | R = 2 |
+| S5 | Nested 1h / 15m | Major: an S0 pivot on 1h bars with N_major, confirmed only when, after the 1h pivot's own confirmation, a 15m close breaks the last internal 15m swing low (S0 on 15m with N_internal) that was confirmed after the 1h extreme, by the break buffer (0.15 ATR15). c = that 15m close. Internal swings are S0 on 15m with N_internal | N_major in {2, 3}; N_internal in {3} | N_major = 2, N_internal = 3 |
+| S6 | Retracement swing | Track the running highest high since the last confirmed swing low L. It is confirmed at the close of the first later bar whose close is <= running high - r x (running high - L), provided running high - L >= M x ATR15 | r in {0.382, 0.5}; M in {1.0} | r = 0.5, M = 1.0 |
+
+- **[Q2]** Each grid point is a separate candidate in the Stage 1 chart review metrics (14 grid
+  points in all). Overlays show each definition's default point; the metrics table covers every
+  grid point. "At most three carried forward" counts definition and grid point together.
+- **[Q3]** At gate G1 the owner picks, for each hypothesis, one primary definition and two
+  robustness definitions (definition plus grid point). They may differ between hypotheses. No
+  definition, grid point or threshold is chosen on outcomes.
+- Each definition may be revised once (v2), checked on a new set of 12 charts, and every revision
+  is logged.
+
+## 5. The six event families
+For every family: decision time t is a 15m close; d is +1 (up) or -1 (down); events in a neutral
+major state are logged, not tested; the one-event-in-flight and session cut-off rules apply; all
+levels are swings known at t under the definition in use. **[Q11]** A "significant swing level" in
+H2 and H6 is a major (1h) swing under that definition.
+
+### H1. Major versus internal structure
+- **Event H1-UP:** the break upward of a known, unbroken major swing high. d = +1.
+- **Event H1-DN:** the break downward of a known, unbroken major swing low. d = -1.
+- **Control:** matched breaks of internal swing levels in the same direction (section 7).
+- **[Q12]** A BOS up in a bullish state is both an H1-UP event and an H4-BOSU event. The overlap is
+  allowed and disclosed; the tests stay separate.
+
+### H2. Significant swings
+- **Event H2-RES:** the first touch (section 2) of a known, unbroken major swing high at least 8
+  15m bars after its confirmation c. d = -1 (away from the level).
+- **Event H2-SUP:** the mirror on a major swing low. d = +1.
+- **Control:** placebo level touches (section 7).
+
+### H3. Protected highs and lows
+- **Event H3-PL:** in a bullish state, the first touch of the current protected low. d = +1 (the
+  trend resumes).
+- **Event H3-PH:** in a bearish state, the first touch of the current protected high. d = -1.
+- **Control:** matched touches of non-protected swing lows (highs for H3-PH) inside the same major
+  leg (section 7).
+
+### H4. Breaks of structure and change of character
+- **H4-BOSU:** in a bullish state, the break upward of the last known major high. d = +1.
+- **H4-BOSD:** in a bearish state, the break downward of the last known major low. d = -1.
+- **H4-CHD:** in a bullish state, the break downward of the protected low. d = -1.
+- **H4-CHU:** in a bearish state, the break upward of the protected high. d = +1.
+- **Control:** near-misses (section 7).
+
+### H6. Broken level retests
+- **Event H6-UP:** after a major swing high is broken upward at time b, the first 15m bar after b
+  whose low is <= L + 0.25 x ATR15 (touch from the break side), within 24 15m bars after b and
+  before the close of b's session. d = +1. Failed retests, where the bar closes back below L, are
+  included.
+- **Event H6-DN:** the mirror after a major swing low is broken downward. d = -1.
+- **Control:** level-free pullbacks (section 7).
+
+### H8. Trend continuation
+- **Leg [Q15].** In a bullish state, the advancing leg runs from the protected low (or, before any
+  BOS, the last known major low) to the highest 15m high since that low's extreme time (the leg
+  extreme X). Leg size = X - leg low, in ATR15(t) units.
+- **Event H8-UP:** the first 15m close at which leg size >= 3 x ATR15(t), (X - close) / (X - leg
+  low) >= 0.25, and the protected low has not been broken. d = +1 (continuation). At most one event
+  per leg extreme: a new extreme X re-arms the rule.
+- **Event H8-DN:** the mirror in a bearish state. d = -1.
+- **Control:** matched trend-state times with no correction (section 7).
+
+## 6. Outcome, predictive effect and economic value
+- **Outcome** for an event or control at t with direction d and horizon h (elapsed trading
+  minutes):
+
+  O(h) = d x (P(t + h) - P(t)) / ATR15(t)
+
+  where P is the 15m close. On regular 15m bars, h = 15, 30, 60, 180 is the close of the 1st, 2nd,
+  4th and 12th 15m bar after t. **Primary horizon h = 60** for every Tier 1 and Tier 2 test.
+  15, 30 and 180 minutes are secondary (intervals only, no tests).
+- **Predictive effect** for event i with matched controls j = 1..20: Delta_i = O_i(60) - mean_j
+  O_ij(60). Delta = mean over events of Delta_i. Costs are not subtracted (controls face the same
+  costs).
+- **Economic value [Q26]:** V = mean over events of [O_i(60) - 2 x c / (F x ATR15(t_i))], with c the
+  cost per real share per side (base 0.01, stress 0.02 dollars) and F the Lab 4 split factor (1 for
+  these ETFs unless the data show a split). V is reported at both costs; the gate uses the stress
+  cost (twice the base).
+- **Reverse sign:** if Delta is significantly negative, the finding is reported as reverse-sign and
+  the economic gate uses -d.
+- If an event and its controls face different costs, matching on time of day removes it; any
+  remaining gap is reported separately.
+
+## 7. Controls and causal matching
+**General rules (every hypothesis)**
+- Every control has its own decision time t' (a 15m close), with all covariates, levels and trend
+  state measured at t' from closed bars and swings with c <= t'. Nothing after the control bar is
+  used: no outcome, no later confirmation, no later range.
+- **Exact matching** on instrument, 30-minute time-of-day bucket of t, weekday, year, major trend
+  state and gap state at the open.
+- **Coarsened matching** on the trailing ATR percentile (bins of 20 percentile points), the distance
+  to the nearest known unbroken major swing level (bins of 0.25 ATR15), and the hypothesis-specific
+  covariates below.
+- **[Q18] Covariate definitions.** ATR percentile = the rank of ATR15(t) among the ATR15 values at
+  every 15m close of the previous 20 sessions. Gap state = up, down or none: the session's opening
+  gap (first regular-session open minus the previous regular-session close) compared with 0.5 x
+  ATRd, ATRd = Wilder ATR(14) on daily bars built from regular-session minutes, known at the
+  previous close (as Lab 4's earnings-gap proxy).
+- **20 controls per event**, drawn with replacement from the event's matching cell with the
+  matching seed. **[Q19]** An event whose cell holds no control is dropped from the test and counted
+  in the attrition table.
+- **Balance:** every covariate (continuous covariates as used before coarsening, and each level of
+  the categorical ones **[Q20]**) must have a standardized mean difference below 0.1 between events
+  and their weighted controls. Otherwise the test is reported as "not testable: controls not
+  balanced". The tolerance is never loosened.
+- **Pools:** the control pool for a test is drawn from the same instrument and the development
+  sample, under the same definition as the event. A bar that is an event of the test's type is never
+  in its pool.
+
+| Test | Primary control pool (each control at its own t') | Hypothesis-specific matched covariates |
+| --- | --- | --- |
+| H1 | Breaks of internal swing levels (section 2 break rule) in the same direction | Break size beyond the level (close minus level, bins of 0.05 ATR15); move over the prior 60 elapsed minutes in direction d (bins of 0.5 ATR15) |
+| H2 | Touches of placebo levels. For each real level L first touched at t, two placebo levels L +/- 0.75 x ATR15(t), each kept only if no swing known at t lies within 0.25 x ATR15(t) of it. A placebo becomes live at the real level's c; its first touch (same touch rule, same approach side, at least 8 15m bars after c, before it is broken) is a control. Placebos never look at later prices | Age (15m bars since c, bins with edges 8, 16, 32, 64); approach side (exact) |
+| H3 | First touches of non-protected internal or major swing lows (highs for H3-PH) inside the same major leg, in the same state | Age (bins as H2); distance from the leg extreme (bins of 0.25 ATR15) |
+| H4 **[Q13]** | Near-misses: 15m closes in [L - 0.15 x ATR15, L) for an upward level (the mirror downward), where L is, at t', the current level of the same kind (last major high in a bullish state for BOSU; protected low in a bullish state for CHD; and so on) and is still unbroken. Closes in [L, L + 0.15 x ATR15) are neither events nor controls. A same-level subset is reported descriptively | As general |
+| H6 **[Q14]** | Level-free pullbacks: 15m bars t' within 24 bars after any 15m close that made a new 24-bar high (low for H6-DN) in the same state, at which the pullback depth (that high minus the bar's low, ATR15 units) is within 0.25 ATR15 of the event's depth (post-break extreme minus retest low), and the bar's low is more than 0.5 ATR15 from every known swing level (broken or not). The first such bar per extreme is used | Depth (exact within the tolerance) |
+| H8 | 15m closes in the same state, with an advancing leg of at least 3 ATR15 and a correction under 25% of the leg, the protected level intact | Distance from the leg extreme in ATR15 (bins of 0.25) |
+
+- **Permutation null [Q35]** (Stage 1B calibration and Max-T): event dates are shuffled within
+  year x weekday blocks, intraday time kept; each shuffled event takes the outcome and covariates of
+  its new date and time; controls are redrawn by the same matching rule. 1,000 shuffles for the
+  calibration (seed in config); a test's false-positive rate must be near its nominal level.
+
+## 8. Statistics
+- **Statistic.** t = Delta / SE(Delta), SE clustered by trading date. **[Q34]** In pooled tests, SPY and QQQ
+  events on the same date are one cluster.
+- **p-value [Q21].** Two-sided, from a week-block bootstrap of the studentized statistic: resample
+  whole calendar weeks (both instruments together in pooled tests) with replacement, 10,000
+  resamples, seed in config; t* = (Delta* - Delta) / SE*; p = share of |t*| >= |t|. Controls stay
+  attached to their events.
+- **Tier 1 (family-wise 5%).** Family P (14 pooled tests): alpha 0.035, Holm within the family.
+  Family I (28 single-instrument tests): alpha 0.015, Holm within the family. Bonferroni across the
+  two families bounds the Tier 1 family-wise error at 5%.
+- **Tier 2 (exploratory).** Benjamini-Yekutieli at false discovery rate 10% over all 42 Tier 2
+  tests. Passing results are labelled "exploratory" and stay so.
+- **Regime interaction [Q22].** For each pooled test: Delta(200-day up) - Delta(200-day down), where
+  the 200-day state at t is up if the previous session's regular-session close is above the simple
+  average of the last 200 regular-session closes ending that session, else down. Alpaca's SPY and
+  QQQ history starts 2016-01-04, so events before the 201st session have no state and are excluded
+  from these 14 tests only (attrition reported). SE and p-value by the same clustering and bootstrap.
+- **Max-T.** Only when a report names a "best of the three definitions" for a hypothesis and
+  direction: the permutation Max-T p-value from the largest absolute studentized statistic across
+  the three definitions, under the date-shuffle null, 10,000 shuffles **[Q30]**. It never promotes a
+  Tier 2 result.
+- **Earlier tests.** The 480 counted tests of Labs 1 to 4 are not added to Lab 5's correction
+  (owner default). They stay in the running ledger (564 after Lab 5). Overlapping ideas are flagged
+  as repeats: H4 (Lab 1 Track R break of structure and change of character) and **[Q28]** H6 (Lab 1
+  Track R breakout-retest and Lab 1's retest variants). Stricter alternative, **not selected**: add
+  Lab 1's 22 Track R tests to family P (denominator 36).
+
+## 9. Power gate (Stage 2, before the freeze; counts and blind variances only)
+- **Target effect.** delta = 2 x the measured stress-case round-trip cost. **[Q24]** Measured as the
+  mean of 2 x 0.02 / (F x ATR15(t)) over all SPY and QQQ events counted at Stage 2 under the primary
+  definitions. Planning value 0.15 ATR15.
+- **Design effect.** DEFF = 1 + (m - 1) x rho, m = average events per trading date (SPY and QQQ on a
+  date are one cluster), rho = intraclass correlation of O(60) within dates, both measured on the
+  control pool without event labels. Planning value 1.3.
+- **sigma [Q23]:** the SD of O(60) over the control pool x sqrt(1 + 1/20) (event minus the mean of
+  20 controls). Planning value 1.5 ATR15.
+- **Gate.** A Tier 1 test is confirmatory only if N_eff = N / DEFF gives 80% two-sided power to
+  detect delta at its per-test level: N >= DEFF x ((z(1 - a/2) + z(0.80)) x sigma / delta)^2, with
+  a = 0.035 / 14 (family P) or 0.015 / 28 (family I). **[Q23]** The per-test level uses the Stage 0
+  family sizes, not the shrunk ones. Failing tests become estimation-only before the freeze, and the
+  Holm denominators shrink to the confirmatory tests left.
+- Planning check: pooled about 1,900 events, single-instrument about 2,400.
+
+## 10. Stability and labels
+- **Yearly stability [Q25].** Delta is estimated separately for each year 2018 to 2024 with the same
+  fixed rules (2016 and 2017 reported descriptively). A year with at least 30 events is eligible. A
+  finding needs the same sign as the full-sample Delta in at least ceil(2/3 x eligible years).
+  Revision 1's "seven expanding windows" are read as these seven yearly estimates.
+- **Labels:** estimation-only (no conclusion); not testable: controls not balanced; supported in the
+  development sample (Tier 1 pass, yearly stability, economic gate); exploratory (Tier 2 pass);
+  prospectively confirmed (P1); strategy-validated (Lab 6 on P2). An underpowered or
+  estimation-only result is never described as "no edge" or "no effect".
+
+## 11. Stage 1 chart review
+- **Sample [Q27].** 24 decision times at 15m closes between 10:30 and 14:30 ET, drawn with the
+  config seed from 2016 to 2024: 12 in a bullish and 12 in a bearish major state, at least 2 per
+  year, alternating SPY and QQQ. The state for drawing is the majority of the seven definitions'
+  default points (at least 4 of 7 agree); times without a majority are redrawn. The rule uses only
+  the state at t.
+- **Charts.** Truncated at t: 4h panel (30 bars), 1h panel (60 bars), 15m panel (last three
+  sessions), 5m panel (last session). Calendar date hidden; no bar after t exists in the file.
+- **Order.** The owner marks blank charts first (major and internal swings, recognition times,
+  trend state, protected level, key levels, breaks and their times). Algorithm overlays (all seven
+  definitions, swings with c <= t) are drawn only after all 24 are returned.
+- **Matching.** A swing matches if same type, extreme within 2 bars of the structure timeframe and
+  within 0.25 ATR15. Recorded per definition, grid point and timeframe: recall, precision, owner
+  recognition lag against algorithm lag, move before usable, agreement on trend state, protected
+  level and breaks. Disagreement types: late, missed, extra, wrong rank, wrong trend state, level
+  off by more than 0.25 ATR15.
+- **Suggested pass thresholds, awaiting owner approval:** major-swing recall >= 70% and precision >=
+  70%, trend-state agreement >= 75%, protected-level agreement >= 60%. A definition whose median lag
+  is more than twice the owner's recognition lag is flagged "late" (no pass mark on lag).
+
+## 12. Prospective layers
+- **P1 analysis date:** the first month-end on or after 2027-12-31 at which each supported test's
+  forward events reach the count for 80% power at half its development-sample effect; if not
+  reached by 2029-12-31, the test is analysed then and labelled underpowered. Before that date the
+  only permitted look is an event count, never outcomes or prices.
+- **P2** is Lab 6's strategy-validation holdout, after P1's data cut-off.
+- Nothing is scheduled. A monthly hashed snapshot needs a scheduled task and the owner's approval
+  in January 2027.
+
+## 13. Costs and futures
+- ETFs: 1 cent per real share per side (base) and 2 cents (stress; sets delta and the economic
+  gate), Lab 4's per-real-share basis.
+- Futures: cost per side = commission + slippage ticks x tick value; slippage 1 tick (base) and 2
+  (stress). **Commission is blank (`null`) until the owner supplies a broker fee schedule.** Contract
+  specifications must be checked against exchange sheets before use (MNQ first). No futures test.
+- Options are not modelled.
+
+## 14. Open questions for the owner (defaults apply unless changed)
+| # | Gap in the proposal | Proposed default |
+| --- | --- | --- |
+| Q1 | S1, S3, S4, S6 not defined in Revision 2; Revision 1 not in the repository; S0, S2, S5 only named | Section 4 table. Owner supplies Revision 1's text if it differs |
+| Q2 | Grid points against "at most three definitions" | Every grid point scored at Stage 1; overlays use the default point; "definition" means definition plus grid point |
+| Q3 | Robustness definitions global or per hypothesis | Per hypothesis, chosen at G1 with the primary |
+| Q4 | S2 reversal measured on closes or extremes | Bar low (high) of the structure timeframe against ATR15 at that bar's close |
+| Q5 | Extreme time e and lag units | e = close of the extreme bar; lag in elapsed regular-session minutes |
+| Q6 | "Strictly inside the current major leg"; role of 4h | Time after the leg's start and price strictly between the last major low and high; 4h is chart context only |
+| Q7 | Equal highs or lows; too few swings | Neutral |
+| Q8 | Which low "started the leg" | Last known major low with extreme before the BOS bar; kept until the next BOS or a CHoCH |
+| Q9 | Touch approach side and touch-versus-break | Previous close on the acting side; a bar that breaks is a break, not a touch |
+| Q10 | Repeat touches | First qualifying touch per level only; a level lives until broken |
+| Q11 | "Significant swing level" (H2, H6) | A major (1h) swing under the definition in use |
+| Q12 | H1-UP and H4-BOSU share events | Allowed and disclosed; separate tests |
+| Q13 | H4 near-miss "same level" | Same level kind and state at t', unbroken; closes in [L, L + 0.15) excluded; literal same-level subset descriptive |
+| Q14 | H6 level-free pullback construction | Section 7 table: within 24 bars of a new 24-bar extreme, depth within 0.25 ATR15, low more than 0.5 ATR15 from any known level |
+| Q15 | H8 leg start and repeat events | Leg from the protected (or last major) low to the running extreme; one event per extreme |
+| Q16 | Session cut-off and secondary horizons | Window must end by the close (early closes included); each horizon uses its own window |
+| Q17 | One-event-in-flight scope; controls | Per test key, instrument and definition; controls not thinned; event bars excluded from their own pool |
+| Q18 | ATR percentile, gap state | Rank among the last 20 sessions' 15m ATR15 values; gap vs 0.5 x ATRd(14) known at the previous close |
+| Q19 | Events with no control in their cell | Dropped and counted in attrition |
+| Q20 | SMD on categorical covariates | Per level indicator (exact matching makes them zero) |
+| Q21 | Bootstrap details | Week blocks, both instruments together, studentized, controls stay attached |
+| Q22 | 200-day trend definition and warm-up | Previous close above its 200-session SMA of regular-session closes; events before the 201st session excluded from regime tests only |
+| Q23 | sigma for the power gate; per-test level after shrinking | Control-pool SD x sqrt(1 + 1/20); Stage 0 family sizes |
+| Q24 | How delta is measured | Mean stress round-trip cost in ATR15 over Stage 2 SPY and QQQ events (primary definitions), x 2 |
+| Q25 | Years and "enough events" for stability | 2018 to 2024, at least 30 events per year, ceil(2/3) rule |
+| Q26 | Economic value cost per event | 2c / (F x ATR15(t)) per event; gate at the stress cost |
+| Q27 | Trend state for drawing chart times | Majority (4 of 7) of the default points; no majority, redraw |
+| Q28 | Which tests are repeats of earlier labs | H4 (proposal) and H6 (Lab 1 breakout-retest and retests) |
+| Q29 | Warm-up and missing covariates | Section 2 warm-up; missing exact covariate drops the event from that test, counted |
+| Q30 | Max-T resamples | 10,000 date shuffles, seed in config |
+| Q31 | Price adjustment | `all` (splits and dividends), as Labs 2 to 4 |
+| Q32 | ATR across sessions | Continuous Wilder ATR over 15m bars, as Labs 2 to 4 |
+| Q33 | Delay-curve scale and window | ATR15(t), same horizon, shifted window must end by the close |
+| Q34 | Pooled clusters | SPY and QQQ on the same date form one cluster (stated in the proposal; recorded for the code) |
+| Q35 | Permutation-null details and count | Shuffle dates within year x weekday, keep time, redraw controls; 1,000 shuffles |
+
+## 15. Revision history
+| Version | Date | Change | Outcomes seen? |
+| --- | --- | --- | --- |
+| v1.0 | 2026-12-08 | First draft from Revision 2, with Q1 to Q35 | No. No Lab 5 data loaded, no detector, no chart, no statistic |
