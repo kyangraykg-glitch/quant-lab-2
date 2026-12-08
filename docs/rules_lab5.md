@@ -65,11 +65,12 @@ exists, no chart was drawn, no statistic was computed.
   bar that holds the extreme (on the structure timeframe); c is the close of the bar whose close
   completes the definition's confirmation rule.
 - **Major and internal.** Major swings come from the 1h structure; internal swings from the 15m
-  structure. **[Q6]** An internal swing belongs to the current major leg if its extreme time is after
+  structure (S5 and S6 set this themselves; section 4, Q39). **[Q6]** An internal swing belongs to the current major leg if its extreme time is after
   the extreme time of the earlier of the last known major high and last known major low, and its
   price lies strictly between that major low and that major high. 4h swings are drawn on the chart
   review's context panel only; they enter no event.
-- **Major trend state** at t: bullish if the last two known major highs are rising and the last two
+- **Major trend state** at t (the default reading, "last two pivots"; the other two readings are
+  in section 4): bullish if the last two known major highs are rising and the last two
   known major lows are rising; bearish if both pairs are falling; otherwise neutral **[Q7]**
   (rising and falling are strict; equal prices are neutral; fewer than two known highs or lows is
   neutral). Neutral-state events are logged and never tested.
@@ -96,7 +97,7 @@ exists, no chart was drawn, no statistic was computed.
   so the 180-minute interval holds only events at or before 13:00 ET.
 
 ## 3. Confirmation lag and move before usable
-Recorded for every swing and level under every definition and grid point, with no outcome
+Recorded for every swing and level under every definition (at its default, and at its v2 value if revised), with no outcome
 involved:
 - **Lag** = elapsed trading minutes from e to c.
 - **Move before usable** = (swing price - close at c) / ATR15(c) for a swing high, and (close at c -
@@ -107,34 +108,49 @@ involved:
   shifted window) **[Q33]**. Descriptive only.
 
 ## 4. The seven structure definitions, S0 to S6
-Each definition is run on the 1h bars (major swings), the 15m bars (internal swings) and the 4h bars
-(context panel only). Swings alternate high, low, high; when a rule would produce two highs in a
-row, the higher replaces the earlier one at the second's confirmation time (the mirror for lows)
-and the replacement is logged with both times.
+Source **[Q1], resolved**: **proposal Revision 1, the version the owner reviewed and approved** (rows quoted from the
+owner's Stage 0 revision prompt, 2026-12-08; Revision 1 itself is not in the repository). The
+"Definition" column is Revision 1's text verbatim; the "Rule" column is how the code applies it.
+Every swing is confirmed only after its confirming bars close; nothing uses a swing before its
+confirmation time c. Where the rows leave a detail open, it is marked [Q#] (Q1, Q2, Q36 to Q44).
 
-**[Q1] Revision 2 names seven definitions but describes only S0 (3-bar fractal), S2 (ATR zigzag,
-k = 2) and S5 (nested 1h / 15m); Revision 1 is not in the repository.** S1, S3, S4 and S6 below are
-proposed defaults, and the exact rules of S0, S2 and S5 are this file's reading of their names. The
-owner replaces any of them with Revision 1's text before G0 if they differ.
-
-| ID | Name | Rule (swing high; a swing low is the mirror) | Grid | Default point |
+| ID | Definition (Revision 1, verbatim) | Rule (swing high; a swing low is the mirror) | Parameters to compare (v2 only) | Stage 1A default |
 | --- | --- | --- | --- | --- |
-| S0 | Fractal pivot | Bar i's high is strictly above the highs of the N bars before it and at least as high as the N bars after it (ties go to the first bar), as Lab 2's `find_pivots`. c = close of bar i + N | N in {3} | N = 3 |
-| S1 | Fractal pivot, ATR amplitude filter | An S0 pivot is kept only if its price minus the last kept swing low is >= m x ATR15(c). Unkept pivots are not swings | N in {3}; m in {1.0, 1.5} | N = 3, m = 1.0 |
-| S2 | ATR zigzag | Track the running highest high since the last confirmed swing low. It is confirmed as a swing high at the close of the first later bar whose low is <= running high - k x ATR15 (ATR at that bar's close) **[Q4]**. The extreme is the bar holding the running high | k in {1.5, 2.0, 3.0} | k = 2.0 |
-| S3 | Close-through confirmation | Track the running highest high since the last confirmed swing low. It is confirmed at the first later bar that closes <= the low of the extreme bar - b x ATR15 | b in {0.0, 0.15} | b = 0.0 |
-| S4 | Swing chart, inside bars ignored | An up-swing continues while bars make higher highs. Inside bars (high <= previous high and low >= previous low) are skipped. A swing high is confirmed at the close of the R-th consecutive non-inside bar with a lower low than the bar before it; the extreme is the highest high of the up-swing | R in {2, 3} | R = 2 |
-| S5 | Nested 1h / 15m | Major: an S0 pivot on 1h bars with N_major, confirmed only when, after the 1h pivot's own confirmation, a 15m close breaks the last internal 15m swing low (S0 on 15m with N_internal) that was confirmed after the 1h extreme, by the break buffer (0.15 ATR15). c = that 15m close. Internal swings are S0 on 15m with N_internal | N_major in {2, 3}; N_internal in {3} | N_major = 2, N_internal = 3 |
-| S6 | Retracement swing | Track the running highest high since the last confirmed swing low L. It is confirmed at the close of the first later bar whose close is <= running high - r x (running high - L), provided running high - L >= M x ATR15 | r in {0.382, 0.5}; M in {1.0} | r = 0.5, M = 1.0 |
+| S0 | Baseline: N-bar fractal pivot; the last two pivots set the trend | Bar i's high is strictly above the highs of the N bars before it and at least as high as the N bars after it (ties go to the first bar), as Lab 2's `find_pivots`. c = close of bar i + N | N = 3 (Labs 2 to 4) | N = 3 |
+| S1 | N-bar fractal at larger scales | The S0 rule with a larger N; c = close of bar i + N **[Q43]** | N = 5, 8, 13 (N = 3 is S0) | N = 5 |
+| S2 | ATR zigzag: a swing is confirmed once price reverses by k ATR from the running extreme | Track the running highest high since the last confirmed swing low. It is confirmed as a swing high at the close of the first later bar whose low is <= running high - k x ATR15 (ATR at that bar's close) **[Q4]**. The extreme is the bar holding the running high | k = 1, 2, 3 | k = 2 |
+| S3 | Prominence: a pivot counts only if it stands out by at least k ATR from the highest and lowest points within a window | An N = 3 fractal pivot high at bar i (S0 rule, c = close of bar i + 3) counts only if its high minus the lowest low among the W bars before bar i and the bars from i up to c is >= k x ATR15(c) **[Q36]** | k = 1, 2; window W = 20 or 50 bars | k = 1, W = 20 |
+| S4 | Rank by lookback: a high or low is significant if it is the extreme of the last L bars (Donchian style) | An N = 3 fractal pivot high at bar i (S0 rule, c = close of bar i + 3) counts only if its high is the highest high of the L bars ending at bar i (bar i and the L - 1 bars before it) **[Q37]** | L = 20, 50, 100 | L = 50 |
+| S5 | Nested structure: major = 1h or 4h pivots, internal = 15m or 5m pivots inside the current major leg | Major swings are N = 3 fractal pivots on the pair's higher timeframe; internal swings are N = 3 fractal pivots on its lower timeframe that lie inside the current major leg (section 2) **[Q41]** | Pairs 4h/1h, 1h/15m, 15m/5m | 1h/15m |
+| S6 | Leg-size rank: a swing is major if its leg is in the top quartile of the last 60 days of legs by size or duration | Base swings are N = 3 fractal pivots on 15m bars **[Q38]**. A swing's leg runs from the previous opposite base swing to it. At c the swing is major if its leg's size ranks at or above the quartile threshold among all base legs completed (c inside) the previous 60 sessions **[Q40]**; the other base swings are internal when inside the current major leg | Quartile 3 or 4; size or duration | Top quartile (4), by size |
 
-- **[Q2]** Each grid point is a separate candidate in the Stage 1 chart review metrics (14 grid
-  points in all). Overlays show each definition's default point; the metrics table covers every
-  grid point. "At most three carried forward" counts definition and grid point together.
+- **Major and internal for the other definitions [Q39].** S0 to S4 are not nested. For them, major
+  swings are the definition applied on 1h bars, and internal swings are the definition applied on
+  15m bars that lie inside the current major leg (section 2). S5 sets the pair itself; S6 ranks its
+  own 15m base swings. 4h swings of every definition are drawn on the chart-review context panel.
+- **Alternation.** Swings alternate high, low, high; when a rule would produce two highs in a row,
+  the higher replaces the earlier one at the second's confirmation time (the mirror for lows) and
+  the replacement is logged with both times.
+- **Trend state, three pre-registered readings** (Revision 1). Each is computed for every
+  definition; **default: last two pivots [Q42]**.
+  1. *Last two pivots* (S0 style): section 2.
+  2. *Last three pivots*: bullish if the last three known major highs and the last three known major
+     lows are each strictly rising; bearish if both are strictly falling; otherwise neutral.
+  3. *Dominant leg*: compare the last completed up leg (major low to the following major high) and
+     the last completed down leg (major high to the following major low) by size in ATR15(t) units;
+     bullish if the up leg is larger, bearish if the down leg is larger, neutral if equal or if
+     either leg is missing.
+- **Protected levels** are not a separate definition. They come from whichever definition is in
+  use: the swing low that started the leg which last broke the previous major high (protected
+  low), and the mirror (section 2, Q8).
+- **Stage 1A compares all seven definitions at their defaults only [Q2].** Grid values are used
+  only if a definition is revised once (v2) after the chart review, checked on a new set of 12
+  charts; every revision is logged. **[Q44]** The v2 grid value is chosen by the owner from the
+  chart-review disagreements (late, missed, extra, wrong rank), never from outcomes.
 - **[Q3]** At gate G1 the owner picks, for each hypothesis, one primary definition and two
-  robustness definitions (definition plus grid point). They may differ between hypotheses. No
-  definition, grid point or threshold is chosen on outcomes.
-- Each definition may be revised once (v2), checked on a new set of 12 charts, and every revision
-  is logged.
+  robustness definitions (each at its default, or at its v2 value if revised), and the trend
+  reading. They may differ between hypotheses. No definition, value, reading or threshold is chosen
+  on outcomes.
 
 ## 5. The six event families
 For every family: decision time t is a 15m close; d is +1 (up) or -1 (down); events in a neutral
@@ -305,7 +321,7 @@ H2 and H6 is a major (1h) swing under that definition.
 - **Sample [Q27].** 24 decision times at 15m closes between 10:30 and 14:30 ET, drawn with the
   config seed from 2016 to 2024: 12 in a bullish and 12 in a bearish major state, at least 2 per
   year, alternating SPY and QQQ. The state for drawing is the majority of the seven definitions'
-  default points (at least 4 of 7 agree); times without a majority are redrawn. The rule uses only
+  default points under the default trend reading (at least 4 of 7 agree); times without a majority are redrawn. The rule uses only
   the state at t.
 - **Charts.** Truncated at t: 4h panel (30 bars), 1h panel (60 bars), 15m panel (last three
   sessions), 5m panel (last session). Calendar date hidden; no bar after t exists in the file.
@@ -313,9 +329,9 @@ H2 and H6 is a major (1h) swing under that definition.
   trend state, protected level, key levels, breaks and their times). Algorithm overlays (all seven
   definitions, swings with c <= t) are drawn only after all 24 are returned.
 - **Matching.** A swing matches if same type, extreme within 2 bars of the structure timeframe and
-  within 0.25 ATR15. Recorded per definition, grid point and timeframe: recall, precision, owner
+  within 0.25 ATR15. Recorded per definition (at its default) and timeframe: recall, precision, owner
   recognition lag against algorithm lag, move before usable, agreement on trend state, protected
-  level and breaks. Disagreement types: late, missed, extra, wrong rank, wrong trend state, level
+  level and breaks; trend-state agreement is recorded for each of the three readings. Disagreement types: late, missed, extra, wrong rank, wrong trend state, level
   off by more than 0.25 ATR15.
 - **Suggested pass thresholds, awaiting owner approval:** major-swing recall >= 70% and precision >=
   70%, trend-state agreement >= 75%, protected-level agreement >= 60%. A definition whose median lag
@@ -341,9 +357,9 @@ H2 and H6 is a major (1h) swing under that definition.
 ## 14. Open questions for the owner (defaults apply unless changed)
 | # | Gap in the proposal | Proposed default |
 | --- | --- | --- |
-| Q1 | S1, S3, S4, S6 not defined in Revision 2; Revision 1 not in the repository; S0, S2, S5 only named | Section 4 table. Owner supplies Revision 1's text if it differs |
-| Q2 | Grid points against "at most three definitions" | Every grid point scored at Stage 1; overlays use the default point; "definition" means definition plus grid point |
-| Q3 | Robustness definitions global or per hypothesis | Per hypothesis, chosen at G1 with the primary |
+| Q1 | S1, S3, S4, S6 not defined in Revision 2 | **Resolved by the owner (2026-12-08):** Revision 1's seven definitions, section 4 |
+| Q2 | Grid points against "at most three definitions" | **Resolved by the owner (2026-12-08):** Stage 1A compares the seven defaults only; grid values only in a v2 revision |
+| Q3 | Robustness definitions global or per hypothesis | Per hypothesis, chosen at G1 with the primary and the trend reading |
 | Q4 | S2 reversal measured on closes or extremes | Bar low (high) of the structure timeframe against ATR15 at that bar's close |
 | Q5 | Extreme time e and lag units | e = close of the extreme bar; lag in elapsed regular-session minutes |
 | Q6 | "Strictly inside the current major leg"; role of 4h | Time after the leg's start and price strictly between the last major low and high; 4h is chart context only |
@@ -376,8 +392,18 @@ H2 and H6 is a major (1h) swing under that definition.
 | Q33 | Delay-curve scale and window | ATR15(t), same horizon, shifted window must end by the close |
 | Q34 | Pooled clusters | SPY and QQQ on the same date form one cluster (stated in the proposal; recorded for the code) |
 | Q35 | Permutation-null details and count | Shuffle dates within year x weekday, keep time, redraw controls; 1,000 shuffles |
+| Q36 | S3: how prominence is measured causally | Pivot price minus the extreme opposite point (lowest low for a high) among the W bars before the pivot and the bars from the pivot up to its confirmation, in ATR15 at c; base pivots are N = 3 fractals |
+| Q37 | S4: confirmation rule | N = 3 fractal confirmation plus the lookback rank (highest of the L bars ending at the pivot bar), so nothing is used before c |
+| Q38 | S6: base swings | N = 3 fractal swings on 15m bars |
+| Q39 | Major and internal for non-nested definitions (S0 to S4) | Major = the definition on 1h bars; internal = on 15m bars inside the current major leg |
+| Q40 | S6 details: units, window, quartile | Size = leg price range in ATR15 at c; duration = elapsed trading minutes from extreme to extreme; window = base legs whose c falls in the previous 60 sessions; "top quartile" = at or above the 75th percentile (quartile 4), quartile 3 = at or above the 50th; major legs need at least 20 legs in the window, otherwise no major swing is formed (warm-up) |
+| Q41 | S5: pivot rule on each timeframe; pairs other than 1h/15m | N = 3 fractals on both timeframes; 4h/1h and 15m/5m used only in a v2 revision; the event rules keep the decision time at 15m closes whatever the pair |
+| Q42 | Trend readings: which one the tests use; exact rules for "last three" and "dominant leg" | All three scored in the chart review; the owner picks one per hypothesis at G1 (default: last two pivots); rules in section 4 |
+| Q43 | S1: same fractal rule as S0, ties | Identical to S0 except N; ties go to the first bar |
+| Q44 | How a v2 grid value is chosen | By the owner from the chart-review disagreement types, never from outcomes; logged and checked on 12 new charts |
 
 ## 15. Revision history
 | Version | Date | Change | Outcomes seen? |
 | --- | --- | --- | --- |
 | v1.0 | 2026-12-08 | First draft from Revision 2, with Q1 to Q35 | No. No Lab 5 data loaded, no detector, no chart, no statistic |
+| v1.0, Stage 0 revision 1 | 2026-12-08 | Owner: section 4 replaced with Revision 1's seven definitions (S1, S3, S4, S6 replace the draft's proposals; S2's grid becomes k = 1, 2, 3; S5's draft 15m-break confirmation removed, S5 is now plain nested pivots; S0 unchanged except wording); three trend readings added; Stage 1A at defaults only (Q1, Q2 resolved); new gaps Q36 to Q44. Still awaiting approval | No. Nothing run |
