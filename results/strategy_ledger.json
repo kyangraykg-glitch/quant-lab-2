@@ -94,5 +94,21 @@
    "strategy/engine.py": "7f98932c671f555f6c832a573375f6a41351ba6f213b5ae72a567be3caaf2928",
    "scripts/strategy_v1.py": "8c95bc35173ee4e4e7ccb198c3f17026423762eb56e6ccf2acf2a7ed37ae24b6"
   }
- }
+ },
+ "evaluation": {
+  "started": "2026-12-09T14:52:43.673073+00:00",
+  "finished": "2026-12-09T14:52:50.285684+00:00",
+  "recommend": false
+ },
+ "diagnostics": {
+  "random_entries": "results/strategy_v1_random.json"
+ },
+ "deliverables": [
+  "docs/strategy_v1_results.md",
+  "docs/strategy_playbook.md",
+  "strategy/rules_v1.yaml",
+  "strategy/frozen_v1.json",
+  "results/strategy_v1.json"
+ ],
+ "status": "evaluated once; not recommended for forward validation; stopped"
 }

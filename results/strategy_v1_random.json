@@ -1,0 +1,16 @@
+{
+ "design_2016_2021": {
+  "strategy_expectancy_2x": 0.11396262926075512,
+  "random_mean_2x": -0.10560359698895222,
+  "random_p95_2x": 0.10283668076616975,
+  "strategy_percentile": 96.0,
+  "n_trades": 175
+ },
+ "evaluation_2022_2024": {
+  "strategy_expectancy_2x": 0.13226113847952256,
+  "random_mean_2x": 0.019018585309949584,
+  "random_p95_2x": 0.25523334491158345,
+  "strategy_percentile": 76.0,
+  "n_trades": 105
+ }
+}

@@ -1,0 +1,4768 @@
+{
+ "developmental": true,
+ "design": {
+  "configs": {
+   "K1": {
+    "config": {
+     "setups": [
+      "A",
+      "B",
+      "C"
+     ],
+     "mode": "intraday",
+     "management": "base"
+    },
+    "combined": {
+     "overall": {
+      "n": 398,
+      "win_rate": 0.3342,
+      "expectancy_R": -0.1046,
+      "expectancy_usd_per_share": -0.0498,
+      "profit_factor": 0.849,
+      "avg_win_R": 1.761,
+      "avg_loss_R": -1.041,
+      "avg_target_R": 2.372,
+      "max_drawdown_R": 57.0,
+      "longest_losing_streak": 10,
+      "trades_per_month": 5.53,
+      "total_R": -41.63,
+      "win_rate_ci95": [
+       0.2933,
+       0.3771
+      ],
+      "expectancy_ci95": [
+       -0.2339,
+       0.0265
+      ]
+     },
+     "cost_sensitivity": {
+      "0.5": -0.0683,
+      "1.0": -0.1046,
+      "2.0": -0.1771,
+      "3.0": -0.2497
+     },
+     "at_2x": {
+      "n": 398,
+      "win_rate": 0.3317,
+      "expectancy_R": -0.1771,
+      "expectancy_usd_per_share": -0.0698,
+      "profit_factor": 0.761,
+      "avg_win_R": 1.704,
+      "avg_loss_R": -1.111,
+      "avg_target_R": 2.372,
+      "max_drawdown_R": 82.37,
+      "longest_losing_streak": 10,
+      "trades_per_month": 5.53,
+      "total_R": -70.5,
+      "win_rate_ci95": [
+       0.2897,
+       0.3747
+      ],
+      "expectancy_ci95": [
+       -0.3063,
+       -0.0432
+      ]
+     },
+     "by_setup": {
+      "A": {
+       "n": 61,
+       "win_rate": 0.3607,
+       "expectancy_R": -0.2311,
+       "expectancy_usd_per_share": -0.0868,
+       "profit_factor": 0.605,
+       "avg_win_R": 0.983,
+       "avg_loss_R": -0.916,
+       "avg_target_R": 2.001,
+       "max_drawdown_R": 17.13,
+       "longest_losing_streak": 6,
+       "trades_per_month": 0.88,
+       "total_R": -14.1
+      },
+      "B": {
+       "n": 6,
+       "win_rate": 0.6667,
+       "expectancy_R": 0.3278,
+       "expectancy_usd_per_share": -0.2222,
+       "profit_factor": 1.969,
+       "avg_win_R": 0.999,
+       "avg_loss_R": -1.015,
+       "avg_target_R": 2.007,
+       "max_drawdown_R": 1.02,
+       "longest_losing_streak": 1,
+       "trades_per_month": 0.11,
+       "total_R": 1.97
+      },
+      "C": {
+       "n": 331,
+       "win_rate": 0.3233,
+       "expectancy_R": -0.0891,
+       "expectancy_usd_per_share": -0.0399,
+       "profit_factor": 0.876,
+       "avg_win_R": 1.949,
+       "avg_loss_R": -1.063,
+       "avg_target_R": 2.448,
+       "max_drawdown_R": 45.8,
+       "longest_losing_streak": 10,
+       "trades_per_month": 4.6,
+       "total_R": -29.5
+      }
+     },
+     "by_grade": {
+      "A": {
+       "n": 188,
+       "win_rate": 0.3457,
+       "expectancy_R": -0.0365,
+       "expectancy_usd_per_share": -0.0551,
+       "profit_factor": 0.947,
+       "avg_win_R": 1.897,
+       "avg_loss_R": -1.058,
+       "avg_target_R": 2.26,
+       "max_drawdown_R": 31.72,
+       "longest_losing_streak": 8,
+       "trades_per_month": 2.65,
+       "total_R": -6.87
+      },
+      "acceptable": {
+       "n": 210,
+       "win_rate": 0.3238,
+       "expectancy_R": -0.1655,
+       "expectancy_usd_per_share": -0.0451,
+       "profit_factor": 0.761,
+       "avg_win_R": 1.631,
+       "avg_loss_R": -1.026,
+       "avg_target_R": 2.473,
+       "max_drawdown_R": 44.5,
+       "longest_losing_streak": 14,
+       "trades_per_month": 2.92,
+       "total_R": -34.76
+      }
+     },
+     "by_direction": {
+      "long": {
+       "n": 212,
+       "win_rate": 0.3726,
+       "expectancy_R": -0.0234,
+       "expectancy_usd_per_share": -0.0225,
+       "profit_factor": 0.964,
+       "avg_win_R": 1.679,
+       "avg_loss_R": -1.034,
+       "avg_target_R": 2.278,
+       "max_drawdown_R": 28.6,
+       "longest_losing_streak": 11,
+       "trades_per_month": 2.99,
+       "total_R": -4.96
+      },
+      "short": {
+       "n": 186,
+       "win_rate": 0.2903,
+       "expectancy_R": -0.1971,
+       "expectancy_usd_per_share": -0.081,
+       "profit_factor": 0.735,
+       "avg_win_R": 1.881,
+       "avg_loss_R": -1.047,
+       "avg_target_R": 2.48,
+       "max_drawdown_R": 47.52,
+       "longest_losing_streak": 11,
+       "trades_per_month": 2.58,
+       "total_R": -36.66
+      }
+     },
+     "by_condition": {
+      "range": {
+       "n": 58,
+       "win_rate": 0.3448,
+       "expectancy_R": -0.0767,
+       "expectancy_usd_per_share": -0.0179,
+       "profit_factor": 0.889,
+       "avg_win_R": 1.773,
+       "avg_loss_R": -1.05,
+       "avg_target_R": 2.663,
+       "max_drawdown_R": 10.12,
+       "longest_losing_streak": 6,
+       "trades_per_month": 0.88,
+       "total_R": -4.45
+      },
+      "transition": {
+       "n": 119,
+       "win_rate": 0.3697,
+       "expectancy_R": 0.0869,
+       "expectancy_usd_per_share": 0.059,
+       "profit_factor": 1.129,
+       "avg_win_R": 2.053,
+       "avg_loss_R": -1.066,
+       "avg_target_R": 2.482,
+       "max_drawdown_R": 14.79,
+       "longest_losing_streak": 8,
+       "trades_per_month": 1.65,
+       "total_R": 10.34
+      },
+      "trend": {
+       "n": 221,
+       "win_rate": 0.3122,
+       "expectancy_R": -0.215,
+       "expectancy_usd_per_share": -0.1168,
+       "profit_factor": 0.695,
+       "avg_win_R": 1.571,
+       "avg_loss_R": -1.026,
+       "avg_target_R": 2.237,
+       "max_drawdown_R": 59.0,
+       "longest_losing_streak": 13,
+       "trades_per_month": 3.11,
+       "total_R": -47.52
+      }
+     },
+     "by_instrument": {
+      "QQQ": {
+       "n": 187,
+       "win_rate": 0.3102,
+       "expectancy_R": -0.2055,
+       "expectancy_usd_per_share": -0.127,
+       "profit_factor": 0.715,
+       "avg_win_R": 1.662,
+       "avg_loss_R": -1.045,
+       "avg_target_R": 2.355,
+       "max_drawdown_R": 42.77,
+       "longest_losing_streak": 12,
+       "trades_per_month": 2.6,
+       "total_R": -38.43
+      },
+      "SPY": {
+       "n": 211,
+       "win_rate": 0.3555,
+       "expectancy_R": -0.0151,
+       "expectancy_usd_per_share": 0.0186,
+       "profit_factor": 0.977,
+       "avg_win_R": 1.837,
+       "avg_loss_R": -1.037,
+       "avg_target_R": 2.388,
+       "max_drawdown_R": 24.85,
+       "longest_losing_streak": 10,
+       "trades_per_month": 2.93,
+       "total_R": -3.2
+      }
+     },
+     "by_year": {
+      "2016": {
+       "n": 71,
+       "win_rate": 0.338,
+       "expectancy_R": -0.1424,
+       "expectancy_usd_per_share": -0.0116,
+       "profit_factor": 0.804,
+       "avg_win_R": 1.729,
+       "avg_loss_R": -1.098,
+       "avg_target_R": 2.439,
+       "max_drawdown_R": 14.73,
+       "longest_losing_streak": 7,
+       "trades_per_month": 5.92,
+       "total_R": -10.11
+      },
+      "2017": {
+       "n": 60,
+       "win_rate": 0.3333,
+       "expectancy_R": -0.1764,
+       "expectancy_usd_per_share": -0.028,
+       "profit_factor": 0.759,
+       "avg_win_R": 1.662,
+       "avg_loss_R": -1.096,
+       "avg_target_R": 2.371,
+       "max_drawdown_R": 13.1,
+       "longest_losing_streak": 6,
+       "trades_per_month": 5.0,
+       "total_R": -10.59
+      },
+      "2018": {
+       "n": 56,
+       "win_rate": 0.3571,
+       "expectancy_R": 0.0969,
+       "expectancy_usd_per_share": 0.0315,
+       "profit_factor": 1.145,
+       "avg_win_R": 2.139,
+       "avg_loss_R": -1.038,
+       "avg_target_R": 2.436,
+       "max_drawdown_R": 7.95,
+       "longest_losing_streak": 6,
+       "trades_per_month": 4.67,
+       "total_R": 5.43
+      },
+      "2019": {
+       "n": 63,
+       "win_rate": 0.2698,
+       "expectancy_R": -0.379,
+       "expectancy_usd_per_share": -0.1511,
+       "profit_factor": 0.499,
+       "avg_win_R": 1.399,
+       "avg_loss_R": -1.036,
+       "avg_target_R": 2.322,
+       "max_drawdown_R": 25.32,
+       "longest_losing_streak": 6,
+       "trades_per_month": 5.25,
+       "total_R": -23.87
+      },
+      "2020": {
+       "n": 79,
+       "win_rate": 0.3165,
+       "expectancy_R": -0.0523,
+       "expectancy_usd_per_share": -0.0728,
+       "profit_factor": 0.924,
+       "avg_win_R": 2.013,
+       "avg_loss_R": -1.009,
+       "avg_target_R": 2.296,
+       "max_drawdown_R": 11.77,
+       "longest_losing_streak": 7,
+       "trades_per_month": 6.58,
+       "total_R": -4.13
+      },
+      "2021": {
+       "n": 69,
+       "win_rate": 0.3913,
+       "expectancy_R": 0.0239,
+       "expectancy_usd_per_share": -0.0553,
+       "profit_factor": 1.04,
+       "avg_win_R": 1.576,
+       "avg_loss_R": -0.974,
+       "avg_target_R": 2.387,
+       "max_drawdown_R": 10.02,
+       "longest_losing_streak": 7,
+       "trades_per_month": 5.75,
+       "total_R": 1.65
+      }
+     },
+     "exit_reasons": {
+      "stop": 252,
+      "target": 93,
+      "time": 52,
+      "stop_gap": 1
+     }
+    },
+    "A_only": {
+     "overall": {
+      "n": 188,
+      "win_rate": 0.3457,
+      "expectancy_R": -0.0365,
+      "expectancy_usd_per_share": -0.0551,
+      "profit_factor": 0.947,
+      "avg_win_R": 1.897,
+      "avg_loss_R": -1.058,
+      "avg_target_R": 2.26,
+      "max_drawdown_R": 31.72,
+      "longest_losing_streak": 8,
+      "trades_per_month": 2.65,
+      "total_R": -6.87,
+      "win_rate_ci95": [
+       0.2767,
+       0.4195
+      ],
+      "expectancy_ci95": [
+       -0.2537,
+       0.2135
+      ]
+     },
+     "cost_sensitivity": {
+      "0.5": 0.005,
+      "1.0": -0.0365,
+      "2.0": -0.1196,
+      "3.0": -0.2026
+     },
+     "at_2x": {
+      "n": 188,
+      "win_rate": 0.3457,
+      "expectancy_R": -0.1196,
+      "expectancy_usd_per_share": -0.0751,
+      "profit_factor": 0.84,
+      "avg_win_R": 1.81,
+      "avg_loss_R": -1.139,
+      "avg_target_R": 2.26,
+      "max_drawdown_R": 35.82,
+      "longest_losing_streak": 8,
+      "trades_per_month": 2.65,
+      "total_R": -22.48,
+      "win_rate_ci95": [
+       0.2767,
+       0.4195
+      ],
+      "expectancy_ci95": [
+       -0.3373,
+       0.128
+      ]
+     },
+     "by_setup": {
+      "A": {
+       "n": 5,
+       "win_rate": 0.2,
+       "expectancy_R": -0.4211,
+       "expectancy_usd_per_share": -0.3662,
+       "profit_factor": 0.381,
+       "avg_win_R": 1.294,
+       "avg_loss_R": -0.85,
+       "avg_target_R": 1.751,
+       "max_drawdown_R": 3.4,
+       "longest_losing_streak": 4,
+       "trades_per_month": 0.11,
+       "total_R": -2.11
+      },
+      "B": {
+       "n": 3,
+       "win_rate": 0.6667,
+       "expectancy_R": 0.5178,
+       "expectancy_usd_per_share": -0.3595,
+       "profit_factor": 2.536,
+       "avg_win_R": 1.282,
+       "avg_loss_R": -1.011,
+       "avg_target_R": 1.388,
+       "max_drawdown_R": 1.01,
+       "longest_losing_streak": 1,
+       "trades_per_month": 0.09,
+       "total_R": 1.55
+      },
+      "C": {
+       "n": 180,
+       "win_rate": 0.3444,
+       "expectancy_R": -0.0351,
+       "expectancy_usd_per_share": -0.0414,
+       "profit_factor": 0.95,
+       "avg_win_R": 1.926,
+       "avg_loss_R": -1.066,
+       "avg_target_R": 2.289,
+       "max_drawdown_R": 28.88,
+       "longest_losing_streak": 8,
+       "trades_per_month": 2.54,
+       "total_R": -6.32
+      }
+     },
+     "by_grade": {
+      "A": {
+       "n": 188,
+       "win_rate": 0.3457,
+       "expectancy_R": -0.0365,
+       "expectancy_usd_per_share": -0.0551,
+       "profit_factor": 0.947,
+       "avg_win_R": 1.897,
+       "avg_loss_R": -1.058,
+       "avg_target_R": 2.26,
+       "max_drawdown_R": 31.72,
+       "longest_losing_streak": 8,
+       "trades_per_month": 2.65,
+       "total_R": -6.87
+      }
+     },
+     "by_direction": {
+      "long": {
+       "n": 120,
+       "win_rate": 0.375,
+       "expectancy_R": -0.0089,
+       "expectancy_usd_per_share": -0.0425,
+       "profit_factor": 0.987,
+       "avg_win_R": 1.757,
+       "avg_loss_R": -1.068,
+       "avg_target_R": 2.195,
+       "max_drawdown_R": 20.25,
+       "longest_losing_streak": 9,
+       "trades_per_month": 1.76,
+       "total_R": -1.06
+      },
+      "short": {
+       "n": 68,
+       "win_rate": 0.2941,
+       "expectancy_R": -0.0854,
+       "expectancy_usd_per_share": -0.0773,
+       "profit_factor": 0.884,
+       "avg_win_R": 2.212,
+       "avg_loss_R": -1.043,
+       "avg_target_R": 2.375,
+       "max_drawdown_R": 14.78,
+       "longest_losing_streak": 9,
+       "trades_per_month": 0.96,
+       "total_R": -5.81
+      }
+     },
+     "by_condition": {
+      "range": {
+       "n": 25,
+       "win_rate": 0.32,
+       "expectancy_R": -0.1167,
+       "expectancy_usd_per_share": -0.0746,
+       "profit_factor": 0.834,
+       "avg_win_R": 1.827,
+       "avg_loss_R": -1.031,
+       "avg_target_R": 2.536,
+       "max_drawdown_R": 6.79,
+       "longest_losing_streak": 7,
+       "trades_per_month": 0.45,
+       "total_R": -2.92
+      },
+      "transition": {
+       "n": 56,
+       "win_rate": 0.5179,
+       "expectancy_R": 0.5951,
+       "expectancy_usd_per_share": 0.2708,
+       "profit_factor": 2.139,
+       "avg_win_R": 2.158,
+       "avg_loss_R": -1.084,
+       "avg_target_R": 2.377,
+       "max_drawdown_R": 5.64,
+       "longest_losing_streak": 5,
+       "trades_per_month": 0.8,
+       "total_R": 33.33
+      },
+      "trend": {
+       "n": 107,
+       "win_rate": 0.2617,
+       "expectancy_R": -0.3484,
+       "expectancy_usd_per_share": -0.2211,
+       "profit_factor": 0.553,
+       "avg_win_R": 1.646,
+       "avg_loss_R": -1.055,
+       "avg_target_R": 2.134,
+       "max_drawdown_R": 40.83,
+       "longest_losing_streak": 13,
+       "trades_per_month": 1.55,
+       "total_R": -37.28
+      }
+     },
+     "by_instrument": {
+      "QQQ": {
+       "n": 89,
+       "win_rate": 0.2921,
+       "expectancy_R": -0.2117,
+       "expectancy_usd_per_share": -0.2258,
+       "profit_factor": 0.718,
+       "avg_win_R": 1.841,
+       "avg_loss_R": -1.059,
+       "avg_target_R": 2.255,
+       "max_drawdown_R": 27.64,
+       "longest_losing_streak": 13,
+       "trades_per_month": 1.27,
+       "total_R": -18.84
+      },
+      "SPY": {
+       "n": 99,
+       "win_rate": 0.3939,
+       "expectancy_R": 0.1209,
+       "expectancy_usd_per_share": 0.0984,
+       "profit_factor": 1.189,
+       "avg_win_R": 1.934,
+       "avg_loss_R": -1.057,
+       "avg_target_R": 2.265,
+       "max_drawdown_R": 12.2,
+       "longest_losing_streak": 10,
+       "trades_per_month": 1.43,
+       "total_R": 11.97
+      }
+     },
+     "by_year": {
+      "2016": {
+       "n": 31,
+       "win_rate": 0.3871,
+       "expectancy_R": 0.1017,
+       "expectancy_usd_per_share": 0.0056,
+       "profit_factor": 1.152,
+       "avg_win_R": 1.993,
+       "avg_loss_R": -1.093,
+       "avg_target_R": 2.396,
+       "max_drawdown_R": 8.96,
+       "longest_losing_streak": 8,
+       "trades_per_month": 2.82,
+       "total_R": 3.15
+      },
+      "2017": {
+       "n": 29,
+       "win_rate": 0.3793,
+       "expectancy_R": -0.0441,
+       "expectancy_usd_per_share": -0.0081,
+       "profit_factor": 0.938,
+       "avg_win_R": 1.76,
+       "avg_loss_R": -1.147,
+       "avg_target_R": 2.215,
+       "max_drawdown_R": 7.93,
+       "longest_losing_streak": 7,
+       "trades_per_month": 2.42,
+       "total_R": -1.28
+      },
+      "2018": {
+       "n": 31,
+       "win_rate": 0.3871,
+       "expectancy_R": 0.1544,
+       "expectancy_usd_per_share": 0.0948,
+       "profit_factor": 1.234,
+       "avg_win_R": 2.102,
+       "avg_loss_R": -1.075,
+       "avg_target_R": 2.462,
+       "max_drawdown_R": 7.58,
+       "longest_losing_streak": 5,
+       "trades_per_month": 2.58,
+       "total_R": 4.79
+      },
+      "2019": {
+       "n": 24,
+       "win_rate": 0.3333,
+       "expectancy_R": -0.1915,
+       "expectancy_usd_per_share": -0.0509,
+       "profit_factor": 0.736,
+       "avg_win_R": 1.602,
+       "avg_loss_R": -1.088,
+       "avg_target_R": 2.105,
+       "max_drawdown_R": 12.0,
+       "longest_losing_streak": 7,
+       "trades_per_month": 2.18,
+       "total_R": -4.59
+      },
+      "2020": {
+       "n": 42,
+       "win_rate": 0.2143,
+       "expectancy_R": -0.4135,
+       "expectancy_usd_per_share": -0.3201,
+       "profit_factor": 0.496,
+       "avg_win_R": 1.896,
+       "avg_loss_R": -1.043,
+       "avg_target_R": 2.139,
+       "max_drawdown_R": 17.37,
+       "longest_losing_streak": 8,
+       "trades_per_month": 3.5,
+       "total_R": -17.37
+      },
+      "2021": {
+       "n": 31,
+       "win_rate": 0.4194,
+       "expectancy_R": 0.272,
+       "expectancy_usd_per_share": 0.0462,
+       "profit_factor": 1.511,
+       "avg_win_R": 1.917,
+       "avg_loss_R": -0.916,
+       "avg_target_R": 2.248,
+       "max_drawdown_R": 4.4,
+       "longest_losing_streak": 5,
+       "trades_per_month": 2.58,
+       "total_R": 8.43
+      }
+     },
+     "exit_reasons": {
+      "stop": 119,
+      "target": 51,
+      "time": 18
+     }
+    },
+    "A_only_traded": {
+     "overall": {
+      "n": 188,
+      "win_rate": 0.3457,
+      "expectancy_R": -0.0365,
+      "expectancy_usd_per_share": -0.0551,
+      "profit_factor": 0.947,
+      "avg_win_R": 1.897,
+      "avg_loss_R": -1.058,
+      "avg_target_R": 2.26,
+      "max_drawdown_R": 31.72,
+      "longest_losing_streak": 8,
+      "trades_per_month": 2.65,
+      "total_R": -6.87,
+      "win_rate_ci95": [
+       0.2767,
+       0.4195
+      ],
+      "expectancy_ci95": [
+       -0.2537,
+       0.2135
+      ]
+     },
+     "at_2x": {
+      "n": 188,
+      "win_rate": 0.3457,
+      "expectancy_R": -0.1196,
+      "expectancy_usd_per_share": -0.0751,
+      "profit_factor": 0.84,
+      "avg_win_R": 1.81,
+      "avg_loss_R": -1.139,
+      "avg_target_R": 2.26,
+      "max_drawdown_R": 35.82,
+      "longest_losing_streak": 8,
+      "trades_per_month": 2.65,
+      "total_R": -22.48,
+      "win_rate_ci95": [
+       0.2767,
+       0.4195
+      ],
+      "expectancy_ci95": [
+       -0.3373,
+       0.128
+      ]
+     },
+     "by_setup": {
+      "A": {
+       "n": 5,
+       "win_rate": 0.2,
+       "expectancy_R": -0.4211,
+       "expectancy_usd_per_share": -0.3662,
+       "profit_factor": 0.381,
+       "avg_win_R": 1.294,
+       "avg_loss_R": -0.85,
+       "avg_target_R": 1.751,
+       "max_drawdown_R": 3.4,
+       "longest_losing_streak": 4,
+       "trades_per_month": 0.11,
+       "total_R": -2.11
+      },
+      "B": {
+       "n": 3,
+       "win_rate": 0.6667,
+       "expectancy_R": 0.5178,
+       "expectancy_usd_per_share": -0.3595,
+       "profit_factor": 2.536,
+       "avg_win_R": 1.282,
+       "avg_loss_R": -1.011,
+       "avg_target_R": 1.388,
+       "max_drawdown_R": 1.01,
+       "longest_losing_streak": 1,
+       "trades_per_month": 0.09,
+       "total_R": 1.55
+      },
+      "C": {
+       "n": 180,
+       "win_rate": 0.3444,
+       "expectancy_R": -0.0351,
+       "expectancy_usd_per_share": -0.0414,
+       "profit_factor": 0.95,
+       "avg_win_R": 1.926,
+       "avg_loss_R": -1.066,
+       "avg_target_R": 2.289,
+       "max_drawdown_R": 28.88,
+       "longest_losing_streak": 8,
+       "trades_per_month": 2.54,
+       "total_R": -6.32
+      }
+     }
+    },
+    "candidates": [
+     {
+      "setup": "A",
+      "grade": "A",
+      "n": 5
+     },
+     {
+      "setup": "A",
+      "grade": "acceptable",
+      "n": 64
+     },
+     {
+      "setup": "A",
+      "grade": "invalidated",
+      "n": 30
+     },
+     {
+      "setup": "A",
+      "grade": "skip",
+      "n": 690
+     },
+     {
+      "setup": "B",
+      "grade": "A",
+      "n": 3
+     },
+     {
+      "setup": "B",
+      "grade": "acceptable",
+      "n": 3
+     },
+     {
+      "setup": "B",
+      "grade": "skip",
+      "n": 63
+     },
+     {
+      "setup": "C",
+      "grade": "A",
+      "n": 180
+     },
+     {
+      "setup": "C",
+      "grade": "acceptable",
+      "n": 151
+     },
+     {
+      "setup": "C",
+      "grade": "skip",
+      "n": 104
+     }
+    ],
+    "skip_reasons": {
+     "skip: stop wider than the cap": 496,
+     "taken or eligible": 398,
+     "skip: outside the entry window": 279,
+     "skip: opposing area closer than 1R": 70,
+     "invalidated: correction broke the 1h swing": 30,
+     "disqualified: strong opposing 1h trend": 12,
+     "skip: position already open": 8
+    }
+   },
+   "K2": {
+    "config": {
+     "setups": [
+      "A",
+      "B",
+      "C"
+     ],
+     "mode": "swing",
+     "management": "base"
+    },
+    "combined": {
+     "overall": {
+      "n": 398,
+      "win_rate": 0.299,
+      "expectancy_R": -0.093,
+      "expectancy_usd_per_share": -0.0546,
+      "profit_factor": 0.887,
+      "avg_win_R": 2.449,
+      "avg_loss_R": -1.177,
+      "avg_target_R": 2.372,
+      "max_drawdown_R": 59.17,
+      "longest_losing_streak": 11,
+      "trades_per_month": 5.53,
+      "total_R": -37.03,
+      "win_rate_ci95": [
+       0.2566,
+       0.3453
+      ],
+      "expectancy_ci95": [
+       -0.2878,
+       0.0917
+      ]
+     },
+     "cost_sensitivity": {
+      "0.5": -0.0568,
+      "1.0": -0.093,
+      "2.0": -0.1656,
+      "3.0": -0.2381
+     },
+     "at_2x": {
+      "n": 398,
+      "win_rate": 0.299,
+      "expectancy_R": -0.1656,
+      "expectancy_usd_per_share": -0.0746,
+      "profit_factor": 0.811,
+      "avg_win_R": 2.376,
+      "avg_loss_R": -1.25,
+      "avg_target_R": 2.372,
+      "max_drawdown_R": 84.29,
+      "longest_losing_streak": 11,
+      "trades_per_month": 5.53,
+      "total_R": -65.9,
+      "win_rate_ci95": [
+       0.2566,
+       0.3453
+      ],
+      "expectancy_ci95": [
+       -0.3597,
+       0.0191
+      ]
+     },
+     "by_setup": {
+      "A": {
+       "n": 61,
+       "win_rate": 0.2787,
+       "expectancy_R": -0.5807,
+       "expectancy_usd_per_share": -0.1952,
+       "profit_factor": 0.489,
+       "avg_win_R": 1.997,
+       "avg_loss_R": -1.577,
+       "avg_target_R": 2.001,
+       "max_drawdown_R": 41.0,
+       "longest_losing_streak": 7,
+       "trades_per_month": 0.88,
+       "total_R": -35.42
+      },
+      "B": {
+       "n": 6,
+       "win_rate": 0.3333,
+       "expectancy_R": -0.5442,
+       "expectancy_usd_per_share": -0.7647,
+       "profit_factor": 0.44,
+       "avg_win_R": 1.282,
+       "avg_loss_R": -1.457,
+       "avg_target_R": 2.007,
+       "max_drawdown_R": 3.74,
+       "longest_losing_streak": 2,
+       "trades_per_month": 0.11,
+       "total_R": -3.27
+      },
+      "C": {
+       "n": 331,
+       "win_rate": 0.3021,
+       "expectancy_R": 0.005,
+       "expectancy_usd_per_share": -0.0158,
+       "profit_factor": 1.007,
+       "avg_win_R": 2.549,
+       "avg_loss_R": -1.096,
+       "avg_target_R": 2.448,
+       "max_drawdown_R": 32.04,
+       "longest_losing_streak": 11,
+       "trades_per_month": 4.6,
+       "total_R": 1.65
+      }
+     },
+     "by_grade": {
+      "A": {
+       "n": 188,
+       "win_rate": 0.3351,
+       "expectancy_R": 0.0747,
+       "expectancy_usd_per_share": -0.0302,
+       "profit_factor": 1.101,
+       "avg_win_R": 2.437,
+       "avg_loss_R": -1.116,
+       "avg_target_R": 2.26,
+       "max_drawdown_R": 33.35,
+       "longest_losing_streak": 9,
+       "trades_per_month": 2.65,
+       "total_R": 14.04
+      },
+      "acceptable": {
+       "n": 210,
+       "win_rate": 0.2667,
+       "expectancy_R": -0.2432,
+       "expectancy_usd_per_share": -0.0765,
+       "profit_factor": 0.73,
+       "avg_win_R": 2.463,
+       "avg_loss_R": -1.227,
+       "avg_target_R": 2.473,
+       "max_drawdown_R": 62.88,
+       "longest_losing_streak": 14,
+       "trades_per_month": 2.92,
+       "total_R": -51.07
+      }
+     },
+     "by_direction": {
+      "long": {
+       "n": 212,
+       "win_rate": 0.3443,
+       "expectancy_R": 0.0352,
+       "expectancy_usd_per_share": -0.0378,
+       "profit_factor": 1.045,
+       "avg_win_R": 2.384,
+       "avg_loss_R": -1.198,
+       "avg_target_R": 2.278,
+       "max_drawdown_R": 30.94,
+       "longest_losing_streak": 8,
+       "trades_per_month": 2.99,
+       "total_R": 7.47
+      },
+      "short": {
+       "n": 186,
+       "win_rate": 0.2473,
+       "expectancy_R": -0.2393,
+       "expectancy_usd_per_share": -0.0738,
+       "profit_factor": 0.725,
+       "avg_win_R": 2.552,
+       "avg_loss_R": -1.156,
+       "avg_target_R": 2.48,
+       "max_drawdown_R": 50.16,
+       "longest_losing_streak": 11,
+       "trades_per_month": 2.58,
+       "total_R": -44.5
+      }
+     },
+     "by_condition": {
+      "range": {
+       "n": 58,
+       "win_rate": 0.3103,
+       "expectancy_R": -0.0015,
+       "expectancy_usd_per_share": -0.0303,
+       "profit_factor": 0.998,
+       "avg_win_R": 2.447,
+       "avg_loss_R": -1.103,
+       "avg_target_R": 2.663,
+       "max_drawdown_R": 12.67,
+       "longest_losing_streak": 7,
+       "trades_per_month": 0.88,
+       "total_R": -0.09
+      },
+      "transition": {
+       "n": 119,
+       "win_rate": 0.3445,
+       "expectancy_R": 0.0711,
+       "expectancy_usd_per_share": 0.0721,
+       "profit_factor": 1.097,
+       "avg_win_R": 2.326,
+       "avg_loss_R": -1.114,
+       "avg_target_R": 2.482,
+       "max_drawdown_R": 17.88,
+       "longest_losing_streak": 8,
+       "trades_per_month": 1.65,
+       "total_R": 8.46
+      },
+      "trend": {
+       "n": 221,
+       "win_rate": 0.2715,
+       "expectancy_R": -0.2055,
+       "expectancy_usd_per_share": -0.1292,
+       "profit_factor": 0.77,
+       "avg_win_R": 2.534,
+       "avg_loss_R": -1.226,
+       "avg_target_R": 2.237,
+       "max_drawdown_R": 71.77,
+       "longest_losing_streak": 15,
+       "trades_per_month": 3.11,
+       "total_R": -45.4
+      }
+     },
+     "by_instrument": {
+      "QQQ": {
+       "n": 187,
+       "win_rate": 0.2781,
+       "expectancy_R": -0.1947,
+       "expectancy_usd_per_share": -0.1728,
+       "profit_factor": 0.778,
+       "avg_win_R": 2.454,
+       "avg_loss_R": -1.215,
+       "avg_target_R": 2.355,
+       "max_drawdown_R": 40.65,
+       "longest_losing_streak": 13,
+       "trades_per_month": 2.6,
+       "total_R": -36.41
+      },
+      "SPY": {
+       "n": 211,
+       "win_rate": 0.3175,
+       "expectancy_R": -0.0029,
+       "expectancy_usd_per_share": 0.0502,
+       "profit_factor": 0.996,
+       "avg_win_R": 2.445,
+       "avg_loss_R": -1.142,
+       "avg_target_R": 2.388,
+       "max_drawdown_R": 32.21,
+       "longest_losing_streak": 10,
+       "trades_per_month": 2.93,
+       "total_R": -0.62
+      }
+     },
+     "by_year": {
+      "2016": {
+       "n": 71,
+       "win_rate": 0.2958,
+       "expectancy_R": -0.1516,
+       "expectancy_usd_per_share": -0.0199,
+       "profit_factor": 0.808,
+       "avg_win_R": 2.157,
+       "avg_loss_R": -1.121,
+       "avg_target_R": 2.439,
+       "max_drawdown_R": 13.65,
+       "longest_losing_streak": 8,
+       "trades_per_month": 5.92,
+       "total_R": -10.76
+      },
+      "2017": {
+       "n": 60,
+       "win_rate": 0.3,
+       "expectancy_R": -0.3351,
+       "expectancy_usd_per_share": -0.0592,
+       "profit_factor": 0.664,
+       "avg_win_R": 2.204,
+       "avg_loss_R": -1.423,
+       "avg_target_R": 2.371,
+       "max_drawdown_R": 20.11,
+       "longest_losing_streak": 8,
+       "trades_per_month": 5.0,
+       "total_R": -20.11
+      },
+      "2018": {
+       "n": 56,
+       "win_rate": 0.375,
+       "expectancy_R": 0.245,
+       "expectancy_usd_per_share": 0.0971,
+       "profit_factor": 1.368,
+       "avg_win_R": 2.431,
+       "avg_loss_R": -1.066,
+       "avg_target_R": 2.436,
+       "max_drawdown_R": 6.89,
+       "longest_losing_streak": 6,
+       "trades_per_month": 4.67,
+       "total_R": 13.72
+      },
+      "2019": {
+       "n": 63,
+       "win_rate": 0.2222,
+       "expectancy_R": -0.5023,
+       "expectancy_usd_per_share": -0.2082,
+       "profit_factor": 0.459,
+       "avg_win_R": 1.916,
+       "avg_loss_R": -1.193,
+       "avg_target_R": 2.322,
+       "max_drawdown_R": 36.26,
+       "longest_losing_streak": 7,
+       "trades_per_month": 5.25,
+       "total_R": -31.64
+      },
+      "2020": {
+       "n": 79,
+       "win_rate": 0.3038,
+       "expectancy_R": 0.1366,
+       "expectancy_usd_per_share": 0.0622,
+       "profit_factor": 1.183,
+       "avg_win_R": 2.901,
+       "avg_loss_R": -1.07,
+       "avg_target_R": 2.296,
+       "max_drawdown_R": 8.87,
+       "longest_losing_streak": 7,
+       "trades_per_month": 6.58,
+       "total_R": 10.79
+      },
+      "2021": {
+       "n": 69,
+       "win_rate": 0.3043,
+       "expectancy_R": 0.014,
+       "expectancy_usd_per_share": -0.2028,
+       "profit_factor": 1.017,
+       "avg_win_R": 2.807,
+       "avg_loss_R": -1.208,
+       "avg_target_R": 2.387,
+       "max_drawdown_R": 16.34,
+       "longest_losing_streak": 9,
+       "trades_per_month": 5.75,
+       "total_R": 0.97
+      }
+     },
+     "exit_reasons": {
+      "stop": 267,
+      "target": 105,
+      "target_gap": 14,
+      "stop_gap": 12
+     }
+    },
+    "A_only": {
+     "overall": {
+      "n": 188,
+      "win_rate": 0.3351,
+      "expectancy_R": 0.0747,
+      "expectancy_usd_per_share": -0.0302,
+      "profit_factor": 1.101,
+      "avg_win_R": 2.437,
+      "avg_loss_R": -1.116,
+      "avg_target_R": 2.26,
+      "max_drawdown_R": 33.35,
+      "longest_losing_streak": 9,
+      "trades_per_month": 2.65,
+      "total_R": 14.04,
+      "win_rate_ci95": [
+       0.2673,
+       0.4089
+      ],
+      "expectancy_ci95": [
+       -0.1974,
+       0.3966
+      ]
+     },
+     "cost_sensitivity": {
+      "0.5": 0.1162,
+      "1.0": 0.0747,
+      "2.0": -0.0084,
+      "3.0": -0.0914
+     },
+     "at_2x": {
+      "n": 188,
+      "win_rate": 0.3351,
+      "expectancy_R": -0.0084,
+      "expectancy_usd_per_share": -0.0502,
+      "profit_factor": 0.989,
+      "avg_win_R": 2.349,
+      "avg_loss_R": -1.197,
+      "avg_target_R": 2.26,
+      "max_drawdown_R": 37.0,
+      "longest_losing_streak": 9,
+      "trades_per_month": 2.65,
+      "total_R": -1.57,
+      "win_rate_ci95": [
+       0.2673,
+       0.4089
+      ],
+      "expectancy_ci95": [
+       -0.2799,
+       0.3139
+      ]
+     },
+     "by_setup": {
+      "A": {
+       "n": 5,
+       "win_rate": 0.2,
+       "expectancy_R": -1.3971,
+       "expectancy_usd_per_share": -1.3982,
+       "profit_factor": 0.156,
+       "avg_win_R": 1.294,
+       "avg_loss_R": -2.07,
+       "avg_target_R": 1.751,
+       "max_drawdown_R": 8.28,
+       "longest_losing_streak": 4,
+       "trades_per_month": 0.11,
+       "total_R": -6.99
+      },
+      "B": {
+       "n": 3,
+       "win_rate": 0.6667,
+       "expectancy_R": 0.5178,
+       "expectancy_usd_per_share": -0.3595,
+       "profit_factor": 2.536,
+       "avg_win_R": 1.282,
+       "avg_loss_R": -1.011,
+       "avg_target_R": 1.388,
+       "max_drawdown_R": 1.01,
+       "longest_losing_streak": 1,
+       "trades_per_month": 0.09,
+       "total_R": 1.55
+      },
+      "C": {
+       "n": 180,
+       "win_rate": 0.3333,
+       "expectancy_R": 0.1082,
+       "expectancy_usd_per_share": 0.0133,
+       "profit_factor": 1.15,
+       "avg_win_R": 2.494,
+       "avg_loss_R": -1.085,
+       "avg_target_R": 2.289,
+       "max_drawdown_R": 25.46,
+       "longest_losing_streak": 9,
+       "trades_per_month": 2.54,
+       "total_R": 19.47
+      }
+     },
+     "by_grade": {
+      "A": {
+       "n": 188,
+       "win_rate": 0.3351,
+       "expectancy_R": 0.0747,
+       "expectancy_usd_per_share": -0.0302,
+       "profit_factor": 1.101,
+       "avg_win_R": 2.437,
+       "avg_loss_R": -1.116,
+       "avg_target_R": 2.26,
+       "max_drawdown_R": 33.35,
+       "longest_losing_streak": 9,
+       "trades_per_month": 2.65,
+       "total_R": 14.04
+      }
+     },
+     "by_direction": {
+      "long": {
+       "n": 120,
+       "win_rate": 0.3667,
+       "expectancy_R": 0.1314,
+       "expectancy_usd_per_share": -0.0266,
+       "profit_factor": 1.18,
+       "avg_win_R": 2.344,
+       "avg_loss_R": -1.15,
+       "avg_target_R": 2.195,
+       "max_drawdown_R": 18.97,
+       "longest_losing_streak": 9,
+       "trades_per_month": 1.76,
+       "total_R": 15.77
+      },
+      "short": {
+       "n": 68,
+       "win_rate": 0.2794,
+       "expectancy_R": -0.0255,
+       "expectancy_usd_per_share": -0.0365,
+       "profit_factor": 0.967,
+       "avg_win_R": 2.651,
+       "avg_loss_R": -1.063,
+       "avg_target_R": 2.375,
+       "max_drawdown_R": 16.15,
+       "longest_losing_streak": 9,
+       "trades_per_month": 0.96,
+       "total_R": -1.73
+      }
+     },
+     "by_condition": {
+      "range": {
+       "n": 25,
+       "win_rate": 0.32,
+       "expectancy_R": 0.1399,
+       "expectancy_usd_per_share": -0.0201,
+       "profit_factor": 1.194,
+       "avg_win_R": 2.691,
+       "avg_loss_R": -1.06,
+       "avg_target_R": 2.536,
+       "max_drawdown_R": 7.29,
+       "longest_losing_streak": 7,
+       "trades_per_month": 0.45,
+       "total_R": 3.5
+      },
+      "transition": {
+       "n": 56,
+       "win_rate": 0.5,
+       "expectancy_R": 0.5636,
+       "expectancy_usd_per_share": 0.2585,
+       "profit_factor": 2.018,
+       "avg_win_R": 2.234,
+       "avg_loss_R": -1.107,
+       "avg_target_R": 2.377,
+       "max_drawdown_R": 6.69,
+       "longest_losing_streak": 6,
+       "trades_per_month": 0.8,
+       "total_R": 31.56
+      },
+      "trend": {
+       "n": 107,
+       "win_rate": 0.2523,
+       "expectancy_R": -0.1965,
+       "expectancy_usd_per_share": -0.1836,
+       "profit_factor": 0.768,
+       "avg_win_R": 2.572,
+       "avg_loss_R": -1.131,
+       "avg_target_R": 2.134,
+       "max_drawdown_R": 40.21,
+       "longest_losing_streak": 13,
+       "trades_per_month": 1.55,
+       "total_R": -21.02
+      }
+     },
+     "by_instrument": {
+      "QQQ": {
+       "n": 89,
+       "win_rate": 0.2809,
+       "expectancy_R": -0.186,
+       "expectancy_usd_per_share": -0.2835,
+       "profit_factor": 0.775,
+       "avg_win_R": 2.276,
+       "avg_loss_R": -1.148,
+       "avg_target_R": 2.255,
+       "max_drawdown_R": 31.77,
+       "longest_losing_streak": 16,
+       "trades_per_month": 1.27,
+       "total_R": -16.56
+      },
+      "SPY": {
+       "n": 99,
+       "win_rate": 0.3838,
+       "expectancy_R": 0.309,
+       "expectancy_usd_per_share": 0.1975,
+       "profit_factor": 1.463,
+       "avg_win_R": 2.542,
+       "avg_loss_R": -1.082,
+       "avg_target_R": 2.265,
+       "max_drawdown_R": 12.07,
+       "longest_losing_streak": 10,
+       "trades_per_month": 1.43,
+       "total_R": 30.59
+      }
+     },
+     "by_year": {
+      "2016": {
+       "n": 31,
+       "win_rate": 0.3548,
+       "expectancy_R": 0.0795,
+       "expectancy_usd_per_share": -0.0213,
+       "profit_factor": 1.11,
+       "avg_win_R": 2.269,
+       "avg_loss_R": -1.125,
+       "avg_target_R": 2.396,
+       "max_drawdown_R": 10.01,
+       "longest_losing_streak": 9,
+       "trades_per_month": 2.82,
+       "total_R": 2.46
+      },
+      "2017": {
+       "n": 29,
+       "win_rate": 0.3448,
+       "expectancy_R": -0.0315,
+       "expectancy_usd_per_share": -0.0241,
+       "profit_factor": 0.958,
+       "avg_win_R": 2.079,
+       "avg_loss_R": -1.142,
+       "avg_target_R": 2.215,
+       "max_drawdown_R": 8.53,
+       "longest_losing_streak": 7,
+       "trades_per_month": 2.42,
+       "total_R": -0.91
+      },
+      "2018": {
+       "n": 31,
+       "win_rate": 0.3871,
+       "expectancy_R": 0.3251,
+       "expectancy_usd_per_share": 0.137,
+       "profit_factor": 1.493,
+       "avg_win_R": 2.543,
+       "avg_loss_R": -1.075,
+       "avg_target_R": 2.462,
+       "max_drawdown_R": 7.58,
+       "longest_losing_streak": 5,
+       "trades_per_month": 2.58,
+       "total_R": 10.08
+      },
+      "2019": {
+       "n": 24,
+       "win_rate": 0.3333,
+       "expectancy_R": -0.024,
+       "expectancy_usd_per_share": 0.0094,
+       "profit_factor": 0.967,
+       "avg_win_R": 2.105,
+       "avg_loss_R": -1.088,
+       "avg_target_R": 2.105,
+       "max_drawdown_R": 11.16,
+       "longest_losing_streak": 7,
+       "trades_per_month": 2.18,
+       "total_R": -0.58
+      },
+      "2020": {
+       "n": 42,
+       "win_rate": 0.2143,
+       "expectancy_R": -0.3373,
+       "expectancy_usd_per_share": -0.2936,
+       "profit_factor": 0.589,
+       "avg_win_R": 2.252,
+       "avg_loss_R": -1.043,
+       "avg_target_R": 2.139,
+       "max_drawdown_R": 14.16,
+       "longest_losing_streak": 8,
+       "trades_per_month": 3.5,
+       "total_R": -14.16
+      },
+      "2021": {
+       "n": 31,
+       "win_rate": 0.4194,
+       "expectancy_R": 0.5532,
+       "expectancy_usd_per_share": 0.1144,
+       "profit_factor": 1.746,
+       "avg_win_R": 3.089,
+       "avg_loss_R": -1.278,
+       "avg_target_R": 2.248,
+       "max_drawdown_R": 10.6,
+       "longest_losing_streak": 6,
+       "trades_per_month": 2.58,
+       "total_R": 17.15
+      }
+     },
+     "exit_reasons": {
+      "stop": 123,
+      "target": 54,
+      "target_gap": 9,
+      "stop_gap": 2
+     }
+    },
+    "A_only_traded": {
+     "overall": {
+      "n": 188,
+      "win_rate": 0.3351,
+      "expectancy_R": 0.0747,
+      "expectancy_usd_per_share": -0.0302,
+      "profit_factor": 1.101,
+      "avg_win_R": 2.437,
+      "avg_loss_R": -1.116,
+      "avg_target_R": 2.26,
+      "max_drawdown_R": 33.35,
+      "longest_losing_streak": 9,
+      "trades_per_month": 2.65,
+      "total_R": 14.04,
+      "win_rate_ci95": [
+       0.2673,
+       0.4089
+      ],
+      "expectancy_ci95": [
+       -0.1974,
+       0.3966
+      ]
+     },
+     "at_2x": {
+      "n": 188,
+      "win_rate": 0.3351,
+      "expectancy_R": -0.0084,
+      "expectancy_usd_per_share": -0.0502,
+      "profit_factor": 0.989,
+      "avg_win_R": 2.349,
+      "avg_loss_R": -1.197,
+      "avg_target_R": 2.26,
+      "max_drawdown_R": 37.0,
+      "longest_losing_streak": 9,
+      "trades_per_month": 2.65,
+      "total_R": -1.57,
+      "win_rate_ci95": [
+       0.2673,
+       0.4089
+      ],
+      "expectancy_ci95": [
+       -0.2799,
+       0.3139
+      ]
+     },
+     "by_setup": {
+      "A": {
+       "n": 5,
+       "win_rate": 0.2,
+       "expectancy_R": -1.3971,
+       "expectancy_usd_per_share": -1.3982,
+       "profit_factor": 0.156,
+       "avg_win_R": 1.294,
+       "avg_loss_R": -2.07,
+       "avg_target_R": 1.751,
+       "max_drawdown_R": 8.28,
+       "longest_losing_streak": 4,
+       "trades_per_month": 0.11,
+       "total_R": -6.99
+      },
+      "B": {
+       "n": 3,
+       "win_rate": 0.6667,
+       "expectancy_R": 0.5178,
+       "expectancy_usd_per_share": -0.3595,
+       "profit_factor": 2.536,
+       "avg_win_R": 1.282,
+       "avg_loss_R": -1.011,
+       "avg_target_R": 1.388,
+       "max_drawdown_R": 1.01,
+       "longest_losing_streak": 1,
+       "trades_per_month": 0.09,
+       "total_R": 1.55
+      },
+      "C": {
+       "n": 180,
+       "win_rate": 0.3333,
+       "expectancy_R": 0.1082,
+       "expectancy_usd_per_share": 0.0133,
+       "profit_factor": 1.15,
+       "avg_win_R": 2.494,
+       "avg_loss_R": -1.085,
+       "avg_target_R": 2.289,
+       "max_drawdown_R": 25.46,
+       "longest_losing_streak": 9,
+       "trades_per_month": 2.54,
+       "total_R": 19.47
+      }
+     }
+    },
+    "candidates": [
+     {
+      "setup": "A",
+      "grade": "A",
+      "n": 5
+     },
+     {
+      "setup": "A",
+      "grade": "acceptable",
+      "n": 64
+     },
+     {
+      "setup": "A",
+      "grade": "invalidated",
+      "n": 30
+     },
+     {
+      "setup": "A",
+      "grade": "skip",
+      "n": 690
+     },
+     {
+      "setup": "B",
+      "grade": "A",
+      "n": 3
+     },
+     {
+      "setup": "B",
+      "grade": "acceptable",
+      "n": 3
+     },
+     {
+      "setup": "B",
+      "grade": "skip",
+      "n": 63
+     },
+     {
+      "setup": "C",
+      "grade": "A",
+      "n": 180
+     },
+     {
+      "setup": "C",
+      "grade": "acceptable",
+      "n": 151
+     },
+     {
+      "setup": "C",
+      "grade": "skip",
+      "n": 104
+     }
+    ],
+    "skip_reasons": {
+     "skip: stop wider than the cap": 496,
+     "taken or eligible": 398,
+     "skip: outside the entry window": 279,
+     "skip: opposing area closer than 1R": 70,
+     "invalidated: correction broke the 1h swing": 30,
+     "disqualified: strong opposing 1h trend": 12,
+     "skip: position already open": 8
+    }
+   },
+   "K3": {
+    "config": {
+     "setups": [
+      "A",
+      "B",
+      "C"
+     ],
+     "mode": "intraday",
+     "management": "ema_exit"
+    },
+    "combined": {
+     "overall": {
+      "n": 404,
+      "win_rate": 0.3243,
+      "expectancy_R": -0.1074,
+      "expectancy_usd_per_share": -0.0528,
+      "profit_factor": 0.843,
+      "avg_win_R": 1.781,
+      "avg_loss_R": -1.013,
+      "avg_target_R": 2.379,
+      "max_drawdown_R": 58.25,
+      "longest_losing_streak": 10,
+      "trades_per_month": 5.61,
+      "total_R": -43.38,
+      "win_rate_ci95": [
+       0.2838,
+       0.3673
+      ],
+      "expectancy_ci95": [
+       -0.2331,
+       0.0208
+      ]
+     },
+     "cost_sensitivity": {
+      "0.5": -0.0715,
+      "1.0": -0.1074,
+      "2.0": -0.1792,
+      "3.0": -0.251
+     },
+     "at_2x": {
+      "n": 404,
+      "win_rate": 0.3218,
+      "expectancy_R": -0.1792,
+      "expectancy_usd_per_share": -0.0728,
+      "profit_factor": 0.756,
+      "avg_win_R": 1.724,
+      "avg_loss_R": -1.082,
+      "avg_target_R": 2.379,
+      "max_drawdown_R": 83.91,
+      "longest_losing_streak": 10,
+      "trades_per_month": 5.61,
+      "total_R": -72.39,
+      "win_rate_ci95": [
+       0.2807,
+       0.3654
+      ],
+      "expectancy_ci95": [
+       -0.3085,
+       -0.0487
+      ]
+     },
+     "by_setup": {
+      "A": {
+       "n": 67,
+       "win_rate": 0.2985,
+       "expectancy_R": -0.2411,
+       "expectancy_usd_per_share": -0.1155,
+       "profit_factor": 0.565,
+       "avg_win_R": 1.047,
+       "avg_loss_R": -0.789,
+       "avg_target_R": 2.073,
+       "max_drawdown_R": 19.14,
+       "longest_losing_streak": 8,
+       "trades_per_month": 0.97,
+       "total_R": -16.15
+      },
+      "B": {
+       "n": 6,
+       "win_rate": 0.6667,
+       "expectancy_R": 0.3864,
+       "expectancy_usd_per_share": -0.0632,
+       "profit_factor": 2.58,
+       "avg_win_R": 0.946,
+       "avg_loss_R": -0.734,
+       "avg_target_R": 2.007,
+       "max_drawdown_R": 1.02,
+       "longest_losing_streak": 1,
+       "trades_per_month": 0.11,
+       "total_R": 2.32
+      },
+      "C": {
+       "n": 331,
+       "win_rate": 0.3233,
+       "expectancy_R": -0.0893,
+       "expectancy_usd_per_share": -0.0399,
+       "profit_factor": 0.876,
+       "avg_win_R": 1.949,
+       "avg_loss_R": -1.063,
+       "avg_target_R": 2.448,
+       "max_drawdown_R": 45.86,
+       "longest_losing_streak": 10,
+       "trades_per_month": 4.6,
+       "total_R": -29.55
+      }
+     },
+     "by_grade": {
+      "A": {
+       "n": 188,
+       "win_rate": 0.3457,
+       "expectancy_R": -0.0338,
+       "expectancy_usd_per_share": -0.0498,
+       "profit_factor": 0.951,
+       "avg_win_R": 1.897,
+       "avg_loss_R": -1.054,
+       "avg_target_R": 2.26,
+       "max_drawdown_R": 31.15,
+       "longest_losing_streak": 8,
+       "trades_per_month": 2.65,
+       "total_R": -6.36
+      },
+      "acceptable": {
+       "n": 216,
+       "win_rate": 0.3056,
+       "expectancy_R": -0.1714,
+       "expectancy_usd_per_share": -0.0554,
+       "profit_factor": 0.748,
+       "avg_win_R": 1.666,
+       "avg_loss_R": -0.98,
+       "avg_target_R": 2.483,
+       "max_drawdown_R": 44.98,
+       "longest_losing_streak": 14,
+       "trades_per_month": 3.0,
+       "total_R": -37.02
+      }
+     },
+     "by_direction": {
+      "long": {
+       "n": 212,
+       "win_rate": 0.3632,
+       "expectancy_R": -0.0294,
+       "expectancy_usd_per_share": -0.0225,
+       "profit_factor": 0.955,
+       "avg_win_R": 1.713,
+       "avg_loss_R": -1.023,
+       "avg_target_R": 2.278,
+       "max_drawdown_R": 30.22,
+       "longest_losing_streak": 11,
+       "trades_per_month": 2.99,
+       "total_R": -6.23
+      },
+      "short": {
+       "n": 192,
+       "win_rate": 0.2812,
+       "expectancy_R": -0.1935,
+       "expectancy_usd_per_share": -0.0862,
+       "profit_factor": 0.732,
+       "avg_win_R": 1.877,
+       "avg_loss_R": -1.004,
+       "avg_target_R": 2.49,
+       "max_drawdown_R": 47.36,
+       "longest_losing_streak": 11,
+       "trades_per_month": 2.67,
+       "total_R": -37.15
+      }
+     },
+     "by_condition": {
+      "range": {
+       "n": 58,
+       "win_rate": 0.3448,
+       "expectancy_R": -0.067,
+       "expectancy_usd_per_share": -0.0004,
+       "profit_factor": 0.901,
+       "avg_win_R": 1.773,
+       "avg_loss_R": -1.035,
+       "avg_target_R": 2.663,
+       "max_drawdown_R": 9.56,
+       "longest_losing_streak": 6,
+       "trades_per_month": 0.88,
+       "total_R": -3.88
+      },
+      "transition": {
+       "n": 119,
+       "win_rate": 0.3697,
+       "expectancy_R": 0.0847,
+       "expectancy_usd_per_share": 0.0584,
+       "profit_factor": 1.126,
+       "avg_win_R": 2.048,
+       "avg_loss_R": -1.067,
+       "avg_target_R": 2.482,
+       "max_drawdown_R": 14.84,
+       "longest_losing_streak": 8,
+       "trades_per_month": 1.65,
+       "total_R": 10.07
+      },
+      "trend": {
+       "n": 227,
+       "win_rate": 0.2952,
+       "expectancy_R": -0.2184,
+       "expectancy_usd_per_share": -0.1245,
+       "profit_factor": 0.685,
+       "avg_win_R": 1.608,
+       "avg_loss_R": -0.983,
+       "avg_target_R": 2.253,
+       "max_drawdown_R": 59.26,
+       "longest_losing_streak": 16,
+       "trades_per_month": 3.2,
+       "total_R": -49.57
+      }
+     },
+     "by_instrument": {
+      "QQQ": {
+       "n": 188,
+       "win_rate": 0.3032,
+       "expectancy_R": -0.2133,
+       "expectancy_usd_per_share": -0.1318,
+       "profit_factor": 0.705,
+       "avg_win_R": 1.677,
+       "avg_loss_R": -1.036,
+       "avg_target_R": 2.359,
+       "max_drawdown_R": 44.04,
+       "longest_losing_streak": 12,
+       "trades_per_month": 2.61,
+       "total_R": -40.1
+      },
+      "SPY": {
+       "n": 216,
+       "win_rate": 0.3426,
+       "expectancy_R": -0.0152,
+       "expectancy_usd_per_share": 0.016,
+       "profit_factor": 0.977,
+       "avg_win_R": 1.86,
+       "avg_loss_R": -0.993,
+       "avg_target_R": 2.397,
+       "max_drawdown_R": 23.67,
+       "longest_losing_streak": 10,
+       "trades_per_month": 3.0,
+       "total_R": -3.28
+      }
+     },
+     "by_year": {
+      "2016": {
+       "n": 71,
+       "win_rate": 0.338,
+       "expectancy_R": -0.1399,
+       "expectancy_usd_per_share": -0.0116,
+       "profit_factor": 0.806,
+       "avg_win_R": 1.72,
+       "avg_loss_R": -1.09,
+       "avg_target_R": 2.439,
+       "max_drawdown_R": 14.64,
+       "longest_losing_streak": 7,
+       "trades_per_month": 5.92,
+       "total_R": -9.93
+      },
+      "2017": {
+       "n": 60,
+       "win_rate": 0.3333,
+       "expectancy_R": -0.1781,
+       "expectancy_usd_per_share": -0.0287,
+       "profit_factor": 0.752,
+       "avg_win_R": 1.623,
+       "avg_loss_R": -1.079,
+       "avg_target_R": 2.371,
+       "max_drawdown_R": 13.35,
+       "longest_losing_streak": 6,
+       "trades_per_month": 5.0,
+       "total_R": -10.69
+      },
+      "2018": {
+       "n": 56,
+       "win_rate": 0.3571,
+       "expectancy_R": 0.1068,
+       "expectancy_usd_per_share": 0.0378,
+       "profit_factor": 1.163,
+       "avg_win_R": 2.139,
+       "avg_loss_R": -1.022,
+       "avg_target_R": 2.436,
+       "max_drawdown_R": 7.95,
+       "longest_losing_streak": 6,
+       "trades_per_month": 4.67,
+       "total_R": 5.98
+      },
+      "2019": {
+       "n": 64,
+       "win_rate": 0.2344,
+       "expectancy_R": -0.3912,
+       "expectancy_usd_per_share": -0.1482,
+       "profit_factor": 0.48,
+       "avg_win_R": 1.539,
+       "avg_loss_R": -0.982,
+       "avg_target_R": 2.333,
+       "max_drawdown_R": 26.48,
+       "longest_losing_streak": 8,
+       "trades_per_month": 5.33,
+       "total_R": -25.04
+      },
+      "2020": {
+       "n": 82,
+       "win_rate": 0.3049,
+       "expectancy_R": -0.0617,
+       "expectancy_usd_per_share": -0.084,
+       "profit_factor": 0.91,
+       "avg_win_R": 2.033,
+       "avg_loss_R": -0.98,
+       "avg_target_R": 2.308,
+       "max_drawdown_R": 11.2,
+       "longest_losing_streak": 7,
+       "trades_per_month": 6.83,
+       "total_R": -5.06
+      },
+      "2021": {
+       "n": 71,
+       "win_rate": 0.3803,
+       "expectancy_R": 0.019,
+       "expectancy_usd_per_share": -0.0637,
+       "profit_factor": 1.032,
+       "avg_win_R": 1.587,
+       "avg_loss_R": -0.943,
+       "avg_target_R": 2.404,
+       "max_drawdown_R": 10.02,
+       "longest_losing_streak": 7,
+       "trades_per_month": 5.92,
+       "total_R": 1.35
+      }
+     },
+     "exit_reasons": {
+      "stop": 239,
+      "target": 93,
+      "time": 43,
+      "ema_exit": 28,
+      "stop_gap": 1
+     }
+    },
+    "A_only": {
+     "overall": {
+      "n": 188,
+      "win_rate": 0.3457,
+      "expectancy_R": -0.0338,
+      "expectancy_usd_per_share": -0.0498,
+      "profit_factor": 0.951,
+      "avg_win_R": 1.897,
+      "avg_loss_R": -1.054,
+      "avg_target_R": 2.26,
+      "max_drawdown_R": 31.15,
+      "longest_losing_streak": 8,
+      "trades_per_month": 2.65,
+      "total_R": -6.36,
+      "win_rate_ci95": [
+       0.2767,
+       0.4195
+      ],
+      "expectancy_ci95": [
+       -0.251,
+       0.2153
+      ]
+     },
+     "cost_sensitivity": {
+      "0.5": 0.0077,
+      "1.0": -0.0338,
+      "2.0": -0.1169,
+      "3.0": -0.1999
+     },
+     "at_2x": {
+      "n": 188,
+      "win_rate": 0.3457,
+      "expectancy_R": -0.1169,
+      "expectancy_usd_per_share": -0.0698,
+      "profit_factor": 0.843,
+      "avg_win_R": 1.81,
+      "avg_loss_R": -1.135,
+      "avg_target_R": 2.26,
+      "max_drawdown_R": 35.25,
+      "longest_losing_streak": 8,
+      "trades_per_month": 2.65,
+      "total_R": -21.97,
+      "win_rate_ci95": [
+       0.2767,
+       0.4195
+      ],
+      "expectancy_ci95": [
+       -0.3357,
+       0.1293
+      ]
+     },
+     "by_setup": {
+      "A": {
+       "n": 5,
+       "win_rate": 0.2,
+       "expectancy_R": -0.4211,
+       "expectancy_usd_per_share": -0.3662,
+       "profit_factor": 0.381,
+       "avg_win_R": 1.294,
+       "avg_loss_R": -0.85,
+       "avg_target_R": 1.751,
+       "max_drawdown_R": 3.4,
+       "longest_losing_streak": 4,
+       "trades_per_month": 0.11,
+       "total_R": -2.11
+      },
+      "B": {
+       "n": 3,
+       "win_rate": 0.6667,
+       "expectancy_R": 0.7052,
+       "expectancy_usd_per_share": -0.0214,
+       "profit_factor": 5.712,
+       "avg_win_R": 1.282,
+       "avg_loss_R": -0.449,
+       "avg_target_R": 1.388,
+       "max_drawdown_R": 0.45,
+       "longest_losing_streak": 1,
+       "trades_per_month": 0.09,
+       "total_R": 2.12
+      },
+      "C": {
+       "n": 180,
+       "win_rate": 0.3444,
+       "expectancy_R": -0.0354,
+       "expectancy_usd_per_share": -0.0415,
+       "profit_factor": 0.949,
+       "avg_win_R": 1.926,
+       "avg_loss_R": -1.066,
+       "avg_target_R": 2.289,
+       "max_drawdown_R": 28.88,
+       "longest_losing_streak": 8,
+       "trades_per_month": 2.54,
+       "total_R": -6.37
+      }
+     },
+     "by_grade": {
+      "A": {
+       "n": 188,
+       "win_rate": 0.3457,
+       "expectancy_R": -0.0338,
+       "expectancy_usd_per_share": -0.0498,
+       "profit_factor": 0.951,
+       "avg_win_R": 1.897,
+       "avg_loss_R": -1.054,
+       "avg_target_R": 2.26,
+       "max_drawdown_R": 31.15,
+       "longest_losing_streak": 8,
+       "trades_per_month": 2.65,
+       "total_R": -6.36
+      }
+     },
+     "by_direction": {
+      "long": {
+       "n": 120,
+       "win_rate": 0.375,
+       "expectancy_R": -0.0089,
+       "expectancy_usd_per_share": -0.0425,
+       "profit_factor": 0.987,
+       "avg_win_R": 1.757,
+       "avg_loss_R": -1.068,
+       "avg_target_R": 2.195,
+       "max_drawdown_R": 20.25,
+       "longest_losing_streak": 9,
+       "trades_per_month": 1.76,
+       "total_R": -1.06
+      },
+      "short": {
+       "n": 68,
+       "win_rate": 0.2941,
+       "expectancy_R": -0.0779,
+       "expectancy_usd_per_share": -0.0626,
+       "profit_factor": 0.893,
+       "avg_win_R": 2.212,
+       "avg_loss_R": -1.032,
+       "avg_target_R": 2.375,
+       "max_drawdown_R": 14.21,
+       "longest_losing_streak": 9,
+       "trades_per_month": 0.96,
+       "total_R": -5.3
+      }
+     },
+     "by_condition": {
+      "range": {
+       "n": 25,
+       "win_rate": 0.32,
+       "expectancy_R": -0.0942,
+       "expectancy_usd_per_share": -0.034,
+       "profit_factor": 0.861,
+       "avg_win_R": 1.827,
+       "avg_loss_R": -0.998,
+       "avg_target_R": 2.536,
+       "max_drawdown_R": 6.23,
+       "longest_losing_streak": 7,
+       "trades_per_month": 0.45,
+       "total_R": -2.36
+      },
+      "transition": {
+       "n": 56,
+       "win_rate": 0.5179,
+       "expectancy_R": 0.5942,
+       "expectancy_usd_per_share": 0.2705,
+       "profit_factor": 2.135,
+       "avg_win_R": 2.158,
+       "avg_loss_R": -1.086,
+       "avg_target_R": 2.377,
+       "max_drawdown_R": 5.64,
+       "longest_losing_streak": 5,
+       "trades_per_month": 0.8,
+       "total_R": 33.27
+      },
+      "trend": {
+       "n": 107,
+       "win_rate": 0.2617,
+       "expectancy_R": -0.3484,
+       "expectancy_usd_per_share": -0.2211,
+       "profit_factor": 0.553,
+       "avg_win_R": 1.646,
+       "avg_loss_R": -1.055,
+       "avg_target_R": 2.134,
+       "max_drawdown_R": 40.83,
+       "longest_losing_streak": 13,
+       "trades_per_month": 1.55,
+       "total_R": -37.28
+      }
+     },
+     "by_instrument": {
+      "QQQ": {
+       "n": 89,
+       "win_rate": 0.2921,
+       "expectancy_R": -0.2117,
+       "expectancy_usd_per_share": -0.2258,
+       "profit_factor": 0.718,
+       "avg_win_R": 1.841,
+       "avg_loss_R": -1.059,
+       "avg_target_R": 2.255,
+       "max_drawdown_R": 27.64,
+       "longest_losing_streak": 13,
+       "trades_per_month": 1.27,
+       "total_R": -18.84
+      },
+      "SPY": {
+       "n": 99,
+       "win_rate": 0.3939,
+       "expectancy_R": 0.1261,
+       "expectancy_usd_per_share": 0.1084,
+       "profit_factor": 1.198,
+       "avg_win_R": 1.934,
+       "avg_loss_R": -1.049,
+       "avg_target_R": 2.265,
+       "max_drawdown_R": 12.2,
+       "longest_losing_streak": 10,
+       "trades_per_month": 1.43,
+       "total_R": 12.48
+      }
+     },
+     "by_year": {
+      "2016": {
+       "n": 31,
+       "win_rate": 0.3871,
+       "expectancy_R": 0.1,
+       "expectancy_usd_per_share": 0.0049,
+       "profit_factor": 1.149,
+       "avg_win_R": 1.993,
+       "avg_loss_R": -1.095,
+       "avg_target_R": 2.396,
+       "max_drawdown_R": 8.96,
+       "longest_losing_streak": 8,
+       "trades_per_month": 2.82,
+       "total_R": 3.1
+      },
+      "2017": {
+       "n": 29,
+       "win_rate": 0.3793,
+       "expectancy_R": -0.0441,
+       "expectancy_usd_per_share": -0.0081,
+       "profit_factor": 0.938,
+       "avg_win_R": 1.76,
+       "avg_loss_R": -1.147,
+       "avg_target_R": 2.215,
+       "max_drawdown_R": 7.93,
+       "longest_losing_streak": 7,
+       "trades_per_month": 2.42,
+       "total_R": -1.28
+      },
+      "2018": {
+       "n": 31,
+       "win_rate": 0.3871,
+       "expectancy_R": 0.1544,
+       "expectancy_usd_per_share": 0.0948,
+       "profit_factor": 1.234,
+       "avg_win_R": 2.102,
+       "avg_loss_R": -1.075,
+       "avg_target_R": 2.462,
+       "max_drawdown_R": 7.58,
+       "longest_losing_streak": 5,
+       "trades_per_month": 2.58,
+       "total_R": 4.79
+      },
+      "2019": {
+       "n": 24,
+       "win_rate": 0.3333,
+       "expectancy_R": -0.1915,
+       "expectancy_usd_per_share": -0.0509,
+       "profit_factor": 0.736,
+       "avg_win_R": 1.602,
+       "avg_loss_R": -1.088,
+       "avg_target_R": 2.105,
+       "max_drawdown_R": 12.0,
+       "longest_losing_streak": 7,
+       "trades_per_month": 2.18,
+       "total_R": -4.59
+      },
+      "2020": {
+       "n": 42,
+       "win_rate": 0.2143,
+       "expectancy_R": -0.4001,
+       "expectancy_usd_per_share": -0.2959,
+       "profit_factor": 0.504,
+       "avg_win_R": 1.896,
+       "avg_loss_R": -1.026,
+       "avg_target_R": 2.139,
+       "max_drawdown_R": 16.81,
+       "longest_losing_streak": 8,
+       "trades_per_month": 3.5,
+       "total_R": -16.81
+      },
+      "2021": {
+       "n": 31,
+       "win_rate": 0.4194,
+       "expectancy_R": 0.272,
+       "expectancy_usd_per_share": 0.0462,
+       "profit_factor": 1.511,
+       "avg_win_R": 1.917,
+       "avg_loss_R": -0.916,
+       "avg_target_R": 2.248,
+       "max_drawdown_R": 4.4,
+       "longest_losing_streak": 5,
+       "trades_per_month": 2.58,
+       "total_R": 8.43
+      }
+     },
+     "exit_reasons": {
+      "stop": 118,
+      "target": 51,
+      "time": 17,
+      "ema_exit": 2
+     }
+    },
+    "A_only_traded": {
+     "overall": {
+      "n": 188,
+      "win_rate": 0.3457,
+      "expectancy_R": -0.0338,
+      "expectancy_usd_per_share": -0.0498,
+      "profit_factor": 0.951,
+      "avg_win_R": 1.897,
+      "avg_loss_R": -1.054,
+      "avg_target_R": 2.26,
+      "max_drawdown_R": 31.15,
+      "longest_losing_streak": 8,
+      "trades_per_month": 2.65,
+      "total_R": -6.36,
+      "win_rate_ci95": [
+       0.2767,
+       0.4195
+      ],
+      "expectancy_ci95": [
+       -0.251,
+       0.2153
+      ]
+     },
+     "at_2x": {
+      "n": 188,
+      "win_rate": 0.3457,
+      "expectancy_R": -0.1169,
+      "expectancy_usd_per_share": -0.0698,
+      "profit_factor": 0.843,
+      "avg_win_R": 1.81,
+      "avg_loss_R": -1.135,
+      "avg_target_R": 2.26,
+      "max_drawdown_R": 35.25,
+      "longest_losing_streak": 8,
+      "trades_per_month": 2.65,
+      "total_R": -21.97,
+      "win_rate_ci95": [
+       0.2767,
+       0.4195
+      ],
+      "expectancy_ci95": [
+       -0.3357,
+       0.1293
+      ]
+     },
+     "by_setup": {
+      "A": {
+       "n": 5,
+       "win_rate": 0.2,
+       "expectancy_R": -0.4211,
+       "expectancy_usd_per_share": -0.3662,
+       "profit_factor": 0.381,
+       "avg_win_R": 1.294,
+       "avg_loss_R": -0.85,
+       "avg_target_R": 1.751,
+       "max_drawdown_R": 3.4,
+       "longest_losing_streak": 4,
+       "trades_per_month": 0.11,
+       "total_R": -2.11
+      },
+      "B": {
+       "n": 3,
+       "win_rate": 0.6667,
+       "expectancy_R": 0.7052,
+       "expectancy_usd_per_share": -0.0214,
+       "profit_factor": 5.712,
+       "avg_win_R": 1.282,
+       "avg_loss_R": -0.449,
+       "avg_target_R": 1.388,
+       "max_drawdown_R": 0.45,
+       "longest_losing_streak": 1,
+       "trades_per_month": 0.09,
+       "total_R": 2.12
+      },
+      "C": {
+       "n": 180,
+       "win_rate": 0.3444,
+       "expectancy_R": -0.0354,
+       "expectancy_usd_per_share": -0.0415,
+       "profit_factor": 0.949,
+       "avg_win_R": 1.926,
+       "avg_loss_R": -1.066,
+       "avg_target_R": 2.289,
+       "max_drawdown_R": 28.88,
+       "longest_losing_streak": 8,
+       "trades_per_month": 2.54,
+       "total_R": -6.37
+      }
+     }
+    },
+    "candidates": [
+     {
+      "setup": "A",
+      "grade": "A",
+      "n": 5
+     },
+     {
+      "setup": "A",
+      "grade": "acceptable",
+      "n": 64
+     },
+     {
+      "setup": "A",
+      "grade": "invalidated",
+      "n": 30
+     },
+     {
+      "setup": "A",
+      "grade": "skip",
+      "n": 690
+     },
+     {
+      "setup": "B",
+      "grade": "A",
+      "n": 3
+     },
+     {
+      "setup": "B",
+      "grade": "acceptable",
+      "n": 3
+     },
+     {
+      "setup": "B",
+      "grade": "skip",
+      "n": 63
+     },
+     {
+      "setup": "C",
+      "grade": "A",
+      "n": 180
+     },
+     {
+      "setup": "C",
+      "grade": "acceptable",
+      "n": 151
+     },
+     {
+      "setup": "C",
+      "grade": "skip",
+      "n": 104
+     }
+    ],
+    "skip_reasons": {
+     "skip: stop wider than the cap": 496,
+     "taken or eligible": 404,
+     "skip: outside the entry window": 279,
+     "skip: opposing area closer than 1R": 70,
+     "invalidated: correction broke the 1h swing": 30,
+     "disqualified: strong opposing 1h trend": 12,
+     "skip: position already open": 2
+    }
+   },
+   "K4": {
+    "config": {
+     "setups": [
+      "A",
+      "B",
+      "C"
+     ],
+     "mode": "swing",
+     "management": "ema_exit"
+    },
+    "combined": {
+     "overall": {
+      "n": 404,
+      "win_rate": 0.297,
+      "expectancy_R": -0.0786,
+      "expectancy_usd_per_share": -0.0556,
+      "profit_factor": 0.899,
+      "avg_win_R": 2.362,
+      "avg_loss_R": -1.11,
+      "avg_target_R": 2.379,
+      "max_drawdown_R": 49.94,
+      "longest_losing_streak": 15,
+      "trades_per_month": 5.61,
+      "total_R": -31.75,
+      "win_rate_ci95": [
+       0.2563,
+       0.3413
+      ],
+      "expectancy_ci95": [
+       -0.2534,
+       0.0903
+      ]
+     },
+     "cost_sensitivity": {
+      "0.5": -0.0427,
+      "1.0": -0.0786,
+      "2.0": -0.1504,
+      "3.0": -0.2222
+     },
+     "at_2x": {
+      "n": 404,
+      "win_rate": 0.297,
+      "expectancy_R": -0.1504,
+      "expectancy_usd_per_share": -0.0756,
+      "profit_factor": 0.819,
+      "avg_win_R": 2.289,
+      "avg_loss_R": -1.181,
+      "avg_target_R": 2.379,
+      "max_drawdown_R": 76.4,
+      "longest_losing_streak": 15,
+      "trades_per_month": 5.61,
+      "total_R": -60.75,
+      "win_rate_ci95": [
+       0.2563,
+       0.3413
+      ],
+      "expectancy_ci95": [
+       -0.3249,
+       0.0197
+      ]
+     },
+     "by_setup": {
+      "A": {
+       "n": 67,
+       "win_rate": 0.2239,
+       "expectancy_R": -0.5441,
+       "expectancy_usd_per_share": -0.2653,
+       "profit_factor": 0.402,
+       "avg_win_R": 1.633,
+       "avg_loss_R": -1.172,
+       "avg_target_R": 2.073,
+       "max_drawdown_R": 42.03,
+       "longest_losing_streak": 12,
+       "trades_per_month": 0.97,
+       "total_R": -36.46
+      },
+      "B": {
+       "n": 6,
+       "win_rate": 0.5,
+       "expectancy_R": -0.2254,
+       "expectancy_usd_per_share": -0.5315,
+       "profit_factor": 0.678,
+       "avg_win_R": 0.948,
+       "avg_loss_R": -1.399,
+       "avg_target_R": 2.007,
+       "max_drawdown_R": 3.18,
+       "longest_losing_streak": 2,
+       "trades_per_month": 0.11,
+       "total_R": -1.35
+      },
+      "C": {
+       "n": 331,
+       "win_rate": 0.3082,
+       "expectancy_R": 0.0183,
+       "expectancy_usd_per_share": -0.0045,
+       "profit_factor": 1.024,
+       "avg_win_R": 2.51,
+       "avg_loss_R": -1.092,
+       "avg_target_R": 2.448,
+       "max_drawdown_R": 30.52,
+       "longest_losing_streak": 11,
+       "trades_per_month": 4.6,
+       "total_R": 6.06
+      }
+     },
+     "by_grade": {
+      "A": {
+       "n": 188,
+       "win_rate": 0.3404,
+       "expectancy_R": 0.09,
+       "expectancy_usd_per_share": -0.0207,
+       "profit_factor": 1.123,
+       "avg_win_R": 2.409,
+       "avg_loss_R": -1.107,
+       "avg_target_R": 2.26,
+       "max_drawdown_R": 32.79,
+       "longest_losing_streak": 9,
+       "trades_per_month": 2.65,
+       "total_R": 16.92
+      },
+      "acceptable": {
+       "n": 216,
+       "win_rate": 0.2593,
+       "expectancy_R": -0.2253,
+       "expectancy_usd_per_share": -0.0859,
+       "profit_factor": 0.726,
+       "avg_win_R": 2.308,
+       "avg_loss_R": -1.112,
+       "avg_target_R": 2.483,
+       "max_drawdown_R": 54.13,
+       "longest_losing_streak": 14,
+       "trades_per_month": 3.0,
+       "total_R": -48.67
+      }
+     },
+     "by_direction": {
+      "long": {
+       "n": 212,
+       "win_rate": 0.3443,
+       "expectancy_R": 0.0739,
+       "expectancy_usd_per_share": -0.0202,
+       "profit_factor": 1.1,
+       "avg_win_R": 2.362,
+       "avg_loss_R": -1.128,
+       "avg_target_R": 2.278,
+       "max_drawdown_R": 23.42,
+       "longest_losing_streak": 8,
+       "trades_per_month": 2.99,
+       "total_R": 15.66
+      },
+      "short": {
+       "n": 192,
+       "win_rate": 0.2448,
+       "expectancy_R": -0.2469,
+       "expectancy_usd_per_share": -0.0946,
+       "profit_factor": 0.701,
+       "avg_win_R": 2.361,
+       "avg_loss_R": -1.092,
+       "avg_target_R": 2.49,
+       "max_drawdown_R": 52.79,
+       "longest_losing_streak": 11,
+       "trades_per_month": 2.67,
+       "total_R": -47.41
+      }
+     },
+     "by_condition": {
+      "range": {
+       "n": 58,
+       "win_rate": 0.3276,
+       "expectancy_R": 0.0346,
+       "expectancy_usd_per_share": 0.023,
+       "profit_factor": 1.047,
+       "avg_win_R": 2.346,
+       "avg_loss_R": -1.091,
+       "avg_target_R": 2.663,
+       "max_drawdown_R": 10.58,
+       "longest_losing_streak": 7,
+       "trades_per_month": 0.88,
+       "total_R": 2.01
+      },
+      "transition": {
+       "n": 119,
+       "win_rate": 0.3529,
+       "expectancy_R": 0.0877,
+       "expectancy_usd_per_share": 0.0773,
+       "profit_factor": 1.123,
+       "avg_win_R": 2.277,
+       "avg_loss_R": -1.106,
+       "avg_target_R": 2.482,
+       "max_drawdown_R": 16.76,
+       "longest_losing_streak": 8,
+       "trades_per_month": 1.65,
+       "total_R": 10.44
+      },
+      "trend": {
+       "n": 227,
+       "win_rate": 0.2599,
+       "expectancy_R": -0.1947,
+       "expectancy_usd_per_share": -0.1453,
+       "profit_factor": 0.764,
+       "avg_win_R": 2.427,
+       "avg_loss_R": -1.115,
+       "avg_target_R": 2.253,
+       "max_drawdown_R": 64.2,
+       "longest_losing_streak": 16,
+       "trades_per_month": 3.2,
+       "total_R": -44.19
+      }
+     },
+     "by_instrument": {
+      "QQQ": {
+       "n": 188,
+       "win_rate": 0.2713,
+       "expectancy_R": -0.2087,
+       "expectancy_usd_per_share": -0.1677,
+       "profit_factor": 0.758,
+       "avg_win_R": 2.413,
+       "avg_loss_R": -1.185,
+       "avg_target_R": 2.359,
+       "max_drawdown_R": 43.08,
+       "longest_losing_streak": 13,
+       "trades_per_month": 2.61,
+       "total_R": -39.23
+      },
+      "SPY": {
+       "n": 216,
+       "win_rate": 0.3194,
+       "expectancy_R": 0.0346,
+       "expectancy_usd_per_share": 0.0421,
+       "profit_factor": 1.049,
+       "avg_win_R": 2.324,
+       "avg_loss_R": -1.04,
+       "avg_target_R": 2.397,
+       "max_drawdown_R": 19.73,
+       "longest_losing_streak": 14,
+       "trades_per_month": 3.0,
+       "total_R": 7.48
+      }
+     },
+     "by_year": {
+      "2016": {
+       "n": 71,
+       "win_rate": 0.3099,
+       "expectancy_R": -0.1174,
+       "expectancy_usd_per_share": -0.01,
+       "profit_factor": 0.845,
+       "avg_win_R": 2.072,
+       "avg_loss_R": -1.1,
+       "avg_target_R": 2.439,
+       "max_drawdown_R": 12.48,
+       "longest_losing_streak": 8,
+       "trades_per_month": 5.92,
+       "total_R": -8.34
+      },
+      "2017": {
+       "n": 60,
+       "win_rate": 0.3,
+       "expectancy_R": -0.3538,
+       "expectancy_usd_per_share": -0.0618,
+       "profit_factor": 0.628,
+       "avg_win_R": 1.987,
+       "avg_loss_R": -1.357,
+       "avg_target_R": 2.371,
+       "max_drawdown_R": 21.41,
+       "longest_losing_streak": 8,
+       "trades_per_month": 5.0,
+       "total_R": -21.23
+      },
+      "2018": {
+       "n": 56,
+       "win_rate": 0.375,
+       "expectancy_R": 0.2548,
+       "expectancy_usd_per_share": 0.1034,
+       "profit_factor": 1.388,
+       "avg_win_R": 2.431,
+       "avg_loss_R": -1.051,
+       "avg_target_R": 2.436,
+       "max_drawdown_R": 6.89,
+       "longest_losing_streak": 6,
+       "trades_per_month": 4.67,
+       "total_R": 14.27
+      },
+      "2019": {
+       "n": 64,
+       "win_rate": 0.2344,
+       "expectancy_R": -0.3503,
+       "expectancy_usd_per_share": -0.135,
+       "profit_factor": 0.549,
+       "avg_win_R": 1.823,
+       "avg_loss_R": -1.016,
+       "avg_target_R": 2.333,
+       "max_drawdown_R": 27.04,
+       "longest_losing_streak": 8,
+       "trades_per_month": 5.33,
+       "total_R": -22.42
+      },
+      "2020": {
+       "n": 82,
+       "win_rate": 0.2805,
+       "expectancy_R": 0.0618,
+       "expectancy_usd_per_share": -0.0269,
+       "profit_factor": 1.085,
+       "avg_win_R": 2.814,
+       "avg_loss_R": -1.011,
+       "avg_target_R": 2.308,
+       "max_drawdown_R": 12.78,
+       "longest_losing_streak": 11,
+       "trades_per_month": 6.83,
+       "total_R": 5.07
+      },
+      "2021": {
+       "n": 71,
+       "win_rate": 0.2958,
+       "expectancy_R": 0.0126,
+       "expectancy_usd_per_share": -0.1826,
+       "profit_factor": 1.015,
+       "avg_win_R": 2.807,
+       "avg_loss_R": -1.161,
+       "avg_target_R": 2.404,
+       "max_drawdown_R": 15.79,
+       "longest_losing_streak": 11,
+       "trades_per_month": 5.92,
+       "total_R": 0.9
+      }
+     },
+     "exit_reasons": {
+      "stop": 245,
+      "target": 103,
+      "ema_exit": 32,
+      "target_gap": 13,
+      "stop_gap": 11
+     }
+    },
+    "A_only": {
+     "overall": {
+      "n": 188,
+      "win_rate": 0.3404,
+      "expectancy_R": 0.09,
+      "expectancy_usd_per_share": -0.0207,
+      "profit_factor": 1.123,
+      "avg_win_R": 2.409,
+      "avg_loss_R": -1.107,
+      "avg_target_R": 2.26,
+      "max_drawdown_R": 32.79,
+      "longest_losing_streak": 9,
+      "trades_per_month": 2.65,
+      "total_R": 16.92,
+      "win_rate_ci95": [
+       0.2719,
+       0.4163
+      ],
+      "expectancy_ci95": [
+       -0.1798,
+       0.4008
+      ]
+     },
+     "cost_sensitivity": {
+      "0.5": 0.1315,
+      "1.0": 0.09,
+      "2.0": 0.007,
+      "3.0": -0.0761
+     },
+     "at_2x": {
+      "n": 188,
+      "win_rate": 0.3404,
+      "expectancy_R": 0.007,
+      "expectancy_usd_per_share": -0.0407,
+      "profit_factor": 1.009,
+      "avg_win_R": 2.321,
+      "avg_loss_R": -1.188,
+      "avg_target_R": 2.26,
+      "max_drawdown_R": 36.44,
+      "longest_losing_streak": 9,
+      "trades_per_month": 2.65,
+      "total_R": 1.31,
+      "win_rate_ci95": [
+       0.2719,
+       0.4163
+      ],
+      "expectancy_ci95": [
+       -0.2634,
+       0.3183
+      ]
+     },
+     "by_setup": {
+      "A": {
+       "n": 5,
+       "win_rate": 0.2,
+       "expectancy_R": -1.3971,
+       "expectancy_usd_per_share": -1.3982,
+       "profit_factor": 0.156,
+       "avg_win_R": 1.294,
+       "avg_loss_R": -2.07,
+       "avg_target_R": 1.751,
+       "max_drawdown_R": 8.28,
+       "longest_losing_streak": 4,
+       "trades_per_month": 0.11,
+       "total_R": -6.99
+      },
+      "B": {
+       "n": 3,
+       "win_rate": 0.6667,
+       "expectancy_R": 0.7052,
+       "expectancy_usd_per_share": -0.0214,
+       "profit_factor": 5.712,
+       "avg_win_R": 1.282,
+       "avg_loss_R": -0.449,
+       "avg_target_R": 1.388,
+       "max_drawdown_R": 0.45,
+       "longest_losing_streak": 1,
+       "trades_per_month": 0.09,
+       "total_R": 2.12
+      },
+      "C": {
+       "n": 180,
+       "win_rate": 0.3389,
+       "expectancy_R": 0.1211,
+       "expectancy_usd_per_share": 0.0176,
+       "profit_factor": 1.17,
+       "avg_win_R": 2.464,
+       "avg_loss_R": -1.08,
+       "avg_target_R": 2.289,
+       "max_drawdown_R": 25.46,
+       "longest_losing_streak": 9,
+       "trades_per_month": 2.54,
+       "total_R": 21.79
+      }
+     },
+     "by_grade": {
+      "A": {
+       "n": 188,
+       "win_rate": 0.3404,
+       "expectancy_R": 0.09,
+       "expectancy_usd_per_share": -0.0207,
+       "profit_factor": 1.123,
+       "avg_win_R": 2.409,
+       "avg_loss_R": -1.107,
+       "avg_target_R": 2.26,
+       "max_drawdown_R": 32.79,
+       "longest_losing_streak": 9,
+       "trades_per_month": 2.65,
+       "total_R": 16.92
+      }
+     },
+     "by_direction": {
+      "long": {
+       "n": 120,
+       "win_rate": 0.375,
+       "expectancy_R": 0.1455,
+       "expectancy_usd_per_share": -0.0221,
+       "profit_factor": 1.202,
+       "avg_win_R": 2.306,
+       "avg_loss_R": -1.151,
+       "avg_target_R": 2.195,
+       "max_drawdown_R": 18.97,
+       "longest_losing_streak": 9,
+       "trades_per_month": 1.76,
+       "total_R": 17.47
+      },
+      "short": {
+       "n": 68,
+       "win_rate": 0.2794,
+       "expectancy_R": -0.008,
+       "expectancy_usd_per_share": -0.0181,
+       "profit_factor": 0.989,
+       "avg_win_R": 2.651,
+       "avg_loss_R": -1.039,
+       "avg_target_R": 2.375,
+       "max_drawdown_R": 15.59,
+       "longest_losing_streak": 9,
+       "trades_per_month": 0.96,
+       "total_R": -0.54
+      }
+     },
+     "by_condition": {
+      "range": {
+       "n": 25,
+       "win_rate": 0.32,
+       "expectancy_R": 0.1624,
+       "expectancy_usd_per_share": 0.0204,
+       "profit_factor": 1.233,
+       "avg_win_R": 2.691,
+       "avg_loss_R": -1.027,
+       "avg_target_R": 2.536,
+       "max_drawdown_R": 6.73,
+       "longest_losing_streak": 7,
+       "trades_per_month": 0.45,
+       "total_R": 4.06
+      },
+      "transition": {
+       "n": 56,
+       "win_rate": 0.5,
+       "expectancy_R": 0.5748,
+       "expectancy_usd_per_share": 0.2628,
+       "profit_factor": 2.06,
+       "avg_win_R": 2.234,
+       "avg_loss_R": -1.085,
+       "avg_target_R": 2.377,
+       "max_drawdown_R": 6.69,
+       "longest_losing_streak": 6,
+       "trades_per_month": 0.8,
+       "total_R": 32.19
+      },
+      "trend": {
+       "n": 107,
+       "win_rate": 0.2617,
+       "expectancy_R": -0.1806,
+       "expectancy_usd_per_share": -0.1786,
+       "profit_factor": 0.784,
+       "avg_win_R": 2.502,
+       "avg_loss_R": -1.132,
+       "avg_target_R": 2.134,
+       "max_drawdown_R": 38.52,
+       "longest_losing_streak": 13,
+       "trades_per_month": 1.55,
+       "total_R": -19.33
+      }
+     },
+     "by_instrument": {
+      "QQQ": {
+       "n": 89,
+       "win_rate": 0.2809,
+       "expectancy_R": -0.186,
+       "expectancy_usd_per_share": -0.2835,
+       "profit_factor": 0.775,
+       "avg_win_R": 2.276,
+       "avg_loss_R": -1.148,
+       "avg_target_R": 2.255,
+       "max_drawdown_R": 31.77,
+       "longest_losing_streak": 16,
+       "trades_per_month": 1.27,
+       "total_R": -16.56
+      },
+      "SPY": {
+       "n": 99,
+       "win_rate": 0.3939,
+       "expectancy_R": 0.3382,
+       "expectancy_usd_per_share": 0.2156,
+       "profit_factor": 1.525,
+       "avg_win_R": 2.493,
+       "avg_loss_R": -1.063,
+       "avg_target_R": 2.265,
+       "max_drawdown_R": 12.07,
+       "longest_losing_streak": 10,
+       "trades_per_month": 1.43,
+       "total_R": 33.48
+      }
+     },
+     "by_year": {
+      "2016": {
+       "n": 31,
+       "win_rate": 0.3548,
+       "expectancy_R": 0.0998,
+       "expectancy_usd_per_share": -0.0137,
+       "profit_factor": 1.141,
+       "avg_win_R": 2.269,
+       "avg_loss_R": -1.093,
+       "avg_target_R": 2.396,
+       "max_drawdown_R": 10.01,
+       "longest_losing_streak": 9,
+       "trades_per_month": 2.82,
+       "total_R": 3.09
+      },
+      "2017": {
+       "n": 29,
+       "win_rate": 0.3793,
+       "expectancy_R": 0.027,
+       "expectancy_usd_per_share": -0.0056,
+       "profit_factor": 1.038,
+       "avg_win_R": 1.948,
+       "avg_loss_R": -1.147,
+       "avg_target_R": 2.215,
+       "max_drawdown_R": 7.85,
+       "longest_losing_streak": 7,
+       "trades_per_month": 2.42,
+       "total_R": 0.78
+      },
+      "2018": {
+       "n": 31,
+       "win_rate": 0.3871,
+       "expectancy_R": 0.3251,
+       "expectancy_usd_per_share": 0.137,
+       "profit_factor": 1.493,
+       "avg_win_R": 2.543,
+       "avg_loss_R": -1.075,
+       "avg_target_R": 2.462,
+       "max_drawdown_R": 7.58,
+       "longest_losing_streak": 5,
+       "trades_per_month": 2.58,
+       "total_R": 10.08
+      },
+      "2019": {
+       "n": 24,
+       "win_rate": 0.3333,
+       "expectancy_R": -0.024,
+       "expectancy_usd_per_share": 0.0094,
+       "profit_factor": 0.967,
+       "avg_win_R": 2.105,
+       "avg_loss_R": -1.088,
+       "avg_target_R": 2.105,
+       "max_drawdown_R": 11.16,
+       "longest_losing_streak": 7,
+       "trades_per_month": 2.18,
+       "total_R": -0.58
+      },
+      "2020": {
+       "n": 42,
+       "win_rate": 0.2143,
+       "expectancy_R": -0.3239,
+       "expectancy_usd_per_share": -0.2695,
+       "profit_factor": 0.598,
+       "avg_win_R": 2.252,
+       "avg_loss_R": -1.026,
+       "avg_target_R": 2.139,
+       "max_drawdown_R": 13.6,
+       "longest_losing_streak": 8,
+       "trades_per_month": 3.5,
+       "total_R": -13.6
+      },
+      "2021": {
+       "n": 31,
+       "win_rate": 0.4194,
+       "expectancy_R": 0.5532,
+       "expectancy_usd_per_share": 0.1144,
+       "profit_factor": 1.746,
+       "avg_win_R": 3.089,
+       "avg_loss_R": -1.278,
+       "avg_target_R": 2.248,
+       "max_drawdown_R": 10.6,
+       "longest_losing_streak": 6,
+       "trades_per_month": 2.58,
+       "total_R": 17.15
+      }
+     },
+     "exit_reasons": {
+      "stop": 120,
+      "target": 54,
+      "target_gap": 9,
+      "ema_exit": 3,
+      "stop_gap": 2
+     }
+    },
+    "A_only_traded": {
+     "overall": {
+      "n": 188,
+      "win_rate": 0.3404,
+      "expectancy_R": 0.09,
+      "expectancy_usd_per_share": -0.0207,
+      "profit_factor": 1.123,
+      "avg_win_R": 2.409,
+      "avg_loss_R": -1.107,
+      "avg_target_R": 2.26,
+      "max_drawdown_R": 32.79,
+      "longest_losing_streak": 9,
+      "trades_per_month": 2.65,
+      "total_R": 16.92,
+      "win_rate_ci95": [
+       0.2719,
+       0.4163
+      ],
+      "expectancy_ci95": [
+       -0.1798,
+       0.4008
+      ]
+     },
+     "at_2x": {
+      "n": 188,
+      "win_rate": 0.3404,
+      "expectancy_R": 0.007,
+      "expectancy_usd_per_share": -0.0407,
+      "profit_factor": 1.009,
+      "avg_win_R": 2.321,
+      "avg_loss_R": -1.188,
+      "avg_target_R": 2.26,
+      "max_drawdown_R": 36.44,
+      "longest_losing_streak": 9,
+      "trades_per_month": 2.65,
+      "total_R": 1.31,
+      "win_rate_ci95": [
+       0.2719,
+       0.4163
+      ],
+      "expectancy_ci95": [
+       -0.2634,
+       0.3183
+      ]
+     },
+     "by_setup": {
+      "A": {
+       "n": 5,
+       "win_rate": 0.2,
+       "expectancy_R": -1.3971,
+       "expectancy_usd_per_share": -1.3982,
+       "profit_factor": 0.156,
+       "avg_win_R": 1.294,
+       "avg_loss_R": -2.07,
+       "avg_target_R": 1.751,
+       "max_drawdown_R": 8.28,
+       "longest_losing_streak": 4,
+       "trades_per_month": 0.11,
+       "total_R": -6.99
+      },
+      "B": {
+       "n": 3,
+       "win_rate": 0.6667,
+       "expectancy_R": 0.7052,
+       "expectancy_usd_per_share": -0.0214,
+       "profit_factor": 5.712,
+       "avg_win_R": 1.282,
+       "avg_loss_R": -0.449,
+       "avg_target_R": 1.388,
+       "max_drawdown_R": 0.45,
+       "longest_losing_streak": 1,
+       "trades_per_month": 0.09,
+       "total_R": 2.12
+      },
+      "C": {
+       "n": 180,
+       "win_rate": 0.3389,
+       "expectancy_R": 0.1211,
+       "expectancy_usd_per_share": 0.0176,
+       "profit_factor": 1.17,
+       "avg_win_R": 2.464,
+       "avg_loss_R": -1.08,
+       "avg_target_R": 2.289,
+       "max_drawdown_R": 25.46,
+       "longest_losing_streak": 9,
+       "trades_per_month": 2.54,
+       "total_R": 21.79
+      }
+     }
+    },
+    "candidates": [
+     {
+      "setup": "A",
+      "grade": "A",
+      "n": 5
+     },
+     {
+      "setup": "A",
+      "grade": "acceptable",
+      "n": 64
+     },
+     {
+      "setup": "A",
+      "grade": "invalidated",
+      "n": 30
+     },
+     {
+      "setup": "A",
+      "grade": "skip",
+      "n": 690
+     },
+     {
+      "setup": "B",
+      "grade": "A",
+      "n": 3
+     },
+     {
+      "setup": "B",
+      "grade": "acceptable",
+      "n": 3
+     },
+     {
+      "setup": "B",
+      "grade": "skip",
+      "n": 63
+     },
+     {
+      "setup": "C",
+      "grade": "A",
+      "n": 180
+     },
+     {
+      "setup": "C",
+      "grade": "acceptable",
+      "n": 151
+     },
+     {
+      "setup": "C",
+      "grade": "skip",
+      "n": 104
+     }
+    ],
+    "skip_reasons": {
+     "skip: stop wider than the cap": 496,
+     "taken or eligible": 404,
+     "skip: outside the entry window": 279,
+     "skip: opposing area closer than 1R": 70,
+     "invalidated: correction broke the 1h swing": 30,
+     "disqualified: strong opposing 1h trend": 12,
+     "skip: position already open": 2
+    }
+   },
+   "K5": {
+    "config": {
+     "setups": [
+      "A",
+      "B",
+      "C"
+     ],
+     "mode": "swing",
+     "management": "ema_exit",
+     "directions": [
+      1
+     ]
+    },
+    "combined": {
+     "overall": {
+      "n": 212,
+      "win_rate": 0.3443,
+      "expectancy_R": 0.0739,
+      "expectancy_usd_per_share": -0.0202,
+      "profit_factor": 1.1,
+      "avg_win_R": 2.362,
+      "avg_loss_R": -1.128,
+      "avg_target_R": 2.278,
+      "max_drawdown_R": 23.42,
+      "longest_losing_streak": 8,
+      "trades_per_month": 2.99,
+      "total_R": 15.66,
+      "win_rate_ci95": [
+       0.2815,
+       0.4089
+      ],
+      "expectancy_ci95": [
+       -0.17,
+       0.3452
+      ]
+     },
+     "cost_sensitivity": {
+      "0.5": 0.117,
+      "1.0": 0.0739,
+      "2.0": -0.0124,
+      "3.0": -0.0987
+     },
+     "at_2x": {
+      "n": 212,
+      "win_rate": 0.3443,
+      "expectancy_R": -0.0124,
+      "expectancy_usd_per_share": -0.0402,
+      "profit_factor": 0.984,
+      "avg_win_R": 2.273,
+      "avg_loss_R": -1.213,
+      "avg_target_R": 2.278,
+      "max_drawdown_R": 33.06,
+      "longest_losing_streak": 8,
+      "trades_per_month": 2.99,
+      "total_R": -2.63,
+      "win_rate_ci95": [
+       0.2815,
+       0.4089
+      ],
+      "expectancy_ci95": [
+       -0.2585,
+       0.2596
+      ]
+     },
+     "by_setup": {
+      "A": {
+       "n": 35,
+       "win_rate": 0.2286,
+       "expectancy_R": -0.5313,
+       "expectancy_usd_per_share": -0.2609,
+       "profit_factor": 0.4,
+       "avg_win_R": 1.548,
+       "avg_loss_R": -1.147,
+       "avg_target_R": 1.901,
+       "max_drawdown_R": 23.7,
+       "longest_losing_streak": 11,
+       "trades_per_month": 0.51,
+       "total_R": -18.6
+      },
+      "B": {
+       "n": 2,
+       "win_rate": 0.5,
+       "expectancy_R": -0.7386,
+       "expectancy_usd_per_share": -0.96,
+       "profit_factor": 0.459,
+       "avg_win_R": 1.253,
+       "avg_loss_R": -2.73,
+       "avg_target_R": 2.2,
+       "max_drawdown_R": 2.73,
+       "longest_losing_streak": 1,
+       "trades_per_month": 0.12,
+       "total_R": -1.48
+      },
+      "C": {
+       "n": 175,
+       "win_rate": 0.3657,
+       "expectancy_R": 0.2042,
+       "expectancy_usd_per_share": 0.0387,
+       "profit_factor": 1.29,
+       "avg_win_R": 2.481,
+       "avg_loss_R": -1.109,
+       "avg_target_R": 2.355,
+       "max_drawdown_R": 19.32,
+       "longest_losing_streak": 6,
+       "trades_per_month": 2.5,
+       "total_R": 35.73
+      }
+     },
+     "by_grade": {
+      "A": {
+       "n": 120,
+       "win_rate": 0.375,
+       "expectancy_R": 0.1455,
+       "expectancy_usd_per_share": -0.0221,
+       "profit_factor": 1.202,
+       "avg_win_R": 2.306,
+       "avg_loss_R": -1.151,
+       "avg_target_R": 2.195,
+       "max_drawdown_R": 18.97,
+       "longest_losing_streak": 9,
+       "trades_per_month": 1.76,
+       "total_R": 17.47
+      },
+      "acceptable": {
+       "n": 92,
+       "win_rate": 0.3043,
+       "expectancy_R": -0.0196,
+       "expectancy_usd_per_share": -0.0176,
+       "profit_factor": 0.974,
+       "avg_win_R": 2.452,
+       "avg_loss_R": -1.101,
+       "avg_target_R": 2.387,
+       "max_drawdown_R": 21.32,
+       "longest_losing_streak": 9,
+       "trades_per_month": 1.3,
+       "total_R": -1.8
+      }
+     },
+     "by_direction": {
+      "long": {
+       "n": 212,
+       "win_rate": 0.3443,
+       "expectancy_R": 0.0739,
+       "expectancy_usd_per_share": -0.0202,
+       "profit_factor": 1.1,
+       "avg_win_R": 2.362,
+       "avg_loss_R": -1.128,
+       "avg_target_R": 2.278,
+       "max_drawdown_R": 23.42,
+       "longest_losing_streak": 8,
+       "trades_per_month": 2.99,
+       "total_R": 15.66
+      }
+     },
+     "by_condition": {
+      "range": {
+       "n": 29,
+       "win_rate": 0.4138,
+       "expectancy_R": 0.3605,
+       "expectancy_usd_per_share": 0.0975,
+       "profit_factor": 1.527,
+       "avg_win_R": 2.524,
+       "avg_loss_R": -1.166,
+       "avg_target_R": 2.565,
+       "max_drawdown_R": 6.1,
+       "longest_losing_streak": 4,
+       "trades_per_month": 0.46,
+       "total_R": 10.45
+      },
+      "transition": {
+       "n": 57,
+       "win_rate": 0.386,
+       "expectancy_R": 0.1491,
+       "expectancy_usd_per_share": 0.0544,
+       "profit_factor": 1.218,
+       "avg_win_R": 2.16,
+       "avg_loss_R": -1.115,
+       "avg_target_R": 2.379,
+       "max_drawdown_R": 6.19,
+       "longest_losing_streak": 5,
+       "trades_per_month": 0.83,
+       "total_R": 8.5
+      },
+      "trend": {
+       "n": 126,
+       "win_rate": 0.3095,
+       "expectancy_R": -0.0261,
+       "expectancy_usd_per_share": -0.081,
+       "profit_factor": 0.966,
+       "avg_win_R": 2.426,
+       "avg_loss_R": -1.125,
+       "avg_target_R": 2.167,
+       "max_drawdown_R": 31.14,
+       "longest_losing_streak": 11,
+       "trades_per_month": 1.77,
+       "total_R": -3.29
+      }
+     },
+     "by_instrument": {
+      "QQQ": {
+       "n": 100,
+       "win_rate": 0.35,
+       "expectancy_R": 0.1211,
+       "expectancy_usd_per_share": -0.0549,
+       "profit_factor": 1.161,
+       "avg_win_R": 2.491,
+       "avg_loss_R": -1.155,
+       "avg_target_R": 2.248,
+       "max_drawdown_R": 12.63,
+       "longest_losing_streak": 6,
+       "trades_per_month": 1.45,
+       "total_R": 12.11
+      },
+      "SPY": {
+       "n": 112,
+       "win_rate": 0.3393,
+       "expectancy_R": 0.0317,
+       "expectancy_usd_per_share": 0.0108,
+       "profit_factor": 1.043,
+       "avg_win_R": 2.243,
+       "avg_loss_R": -1.104,
+       "avg_target_R": 2.306,
+       "max_drawdown_R": 20.99,
+       "longest_losing_streak": 15,
+       "trades_per_month": 1.58,
+       "total_R": 3.55
+      }
+     },
+     "by_year": {
+      "2016": {
+       "n": 32,
+       "win_rate": 0.4375,
+       "expectancy_R": 0.2551,
+       "expectancy_usd_per_share": 0.0486,
+       "profit_factor": 1.389,
+       "avg_win_R": 2.083,
+       "avg_loss_R": -1.166,
+       "avg_target_R": 2.353,
+       "max_drawdown_R": 5.63,
+       "longest_losing_streak": 5,
+       "trades_per_month": 2.67,
+       "total_R": 8.16
+      },
+      "2017": {
+       "n": 32,
+       "win_rate": 0.3125,
+       "expectancy_R": -0.1385,
+       "expectancy_usd_per_share": -0.0401,
+       "profit_factor": 0.831,
+       "avg_win_R": 2.173,
+       "avg_loss_R": -1.189,
+       "avg_target_R": 2.353,
+       "max_drawdown_R": 11.14,
+       "longest_losing_streak": 7,
+       "trades_per_month": 2.67,
+       "total_R": -4.43
+      },
+      "2018": {
+       "n": 31,
+       "win_rate": 0.3226,
+       "expectancy_R": 0.0934,
+       "expectancy_usd_per_share": 0.0125,
+       "profit_factor": 1.131,
+       "avg_win_R": 2.503,
+       "avg_loss_R": -1.054,
+       "avg_target_R": 2.443,
+       "max_drawdown_R": 6.22,
+       "longest_losing_streak": 4,
+       "trades_per_month": 2.58,
+       "total_R": 2.89
+      },
+      "2019": {
+       "n": 40,
+       "win_rate": 0.3,
+       "expectancy_R": -0.1372,
+       "expectancy_usd_per_share": -0.0446,
+       "profit_factor": 0.809,
+       "avg_win_R": 1.94,
+       "avg_loss_R": -1.027,
+       "avg_target_R": 2.195,
+       "max_drawdown_R": 13.21,
+       "longest_losing_streak": 5,
+       "trades_per_month": 3.33,
+       "total_R": -5.49
+      },
+      "2020": {
+       "n": 42,
+       "win_rate": 0.2857,
+       "expectancy_R": 0.0465,
+       "expectancy_usd_per_share": -0.0521,
+       "profit_factor": 1.06,
+       "avg_win_R": 2.886,
+       "avg_loss_R": -1.089,
+       "avg_target_R": 2.155,
+       "max_drawdown_R": 10.2,
+       "longest_losing_streak": 7,
+       "trades_per_month": 3.5,
+       "total_R": 1.95
+      },
+      "2021": {
+       "n": 35,
+       "win_rate": 0.4286,
+       "expectancy_R": 0.3592,
+       "expectancy_usd_per_share": -0.0275,
+       "profit_factor": 1.483,
+       "avg_win_R": 2.573,
+       "avg_loss_R": -1.301,
+       "avg_target_R": 2.24,
+       "max_drawdown_R": 6.27,
+       "longest_losing_streak": 5,
+       "trades_per_month": 3.18,
+       "total_R": 12.57
+      }
+     },
+     "exit_reasons": {
+      "stop": 125,
+      "target": 61,
+      "target_gap": 11,
+      "ema_exit": 9,
+      "stop_gap": 6
+     }
+    },
+    "A_only": {
+     "overall": {
+      "n": 120,
+      "win_rate": 0.375,
+      "expectancy_R": 0.1455,
+      "expectancy_usd_per_share": -0.0221,
+      "profit_factor": 1.202,
+      "avg_win_R": 2.306,
+      "avg_loss_R": -1.151,
+      "avg_target_R": 2.195,
+      "max_drawdown_R": 18.97,
+      "longest_losing_streak": 9,
+      "trades_per_month": 1.76,
+      "total_R": 17.47,
+      "win_rate_ci95": [
+       0.2874,
+       0.4721
+      ],
+      "expectancy_ci95": [
+       -0.1781,
+       0.5068
+      ]
+     },
+     "cost_sensitivity": {
+      "0.5": 0.1952,
+      "1.0": 0.1455,
+      "2.0": 0.0462,
+      "3.0": -0.0531
+     },
+     "at_2x": {
+      "n": 120,
+      "win_rate": 0.375,
+      "expectancy_R": 0.0462,
+      "expectancy_usd_per_share": -0.0421,
+      "profit_factor": 1.059,
+      "avg_win_R": 2.203,
+      "avg_loss_R": -1.248,
+      "avg_target_R": 2.195,
+      "max_drawdown_R": 21.54,
+      "longest_losing_streak": 9,
+      "trades_per_month": 1.76,
+      "total_R": 5.55,
+      "win_rate_ci95": [
+       0.2874,
+       0.4721
+      ],
+      "expectancy_ci95": [
+       -0.2757,
+       0.4058
+      ]
+     },
+     "by_setup": {
+      "A": {
+       "n": 5,
+       "win_rate": 0.2,
+       "expectancy_R": -1.3971,
+       "expectancy_usd_per_share": -1.3982,
+       "profit_factor": 0.156,
+       "avg_win_R": 1.294,
+       "avg_loss_R": -2.07,
+       "avg_target_R": 1.751,
+       "max_drawdown_R": 8.28,
+       "longest_losing_streak": 4,
+       "trades_per_month": 0.11,
+       "total_R": -6.99
+      },
+      "B": {
+       "n": 1,
+       "win_rate": 1.0,
+       "expectancy_R": 1.2529,
+       "expectancy_usd_per_share": 0.17,
+       "profit_factor": null,
+       "avg_win_R": 1.253,
+       "avg_loss_R": null,
+       "avg_target_R": 1.4,
+       "max_drawdown_R": 0.0,
+       "longest_losing_streak": 0,
+       "trades_per_month": 1.0,
+       "total_R": 1.25
+      },
+      "C": {
+       "n": 114,
+       "win_rate": 0.3772,
+       "expectancy_R": 0.2035,
+       "expectancy_usd_per_share": 0.0365,
+       "profit_factor": 1.297,
+       "avg_win_R": 2.354,
+       "avg_loss_R": -1.099,
+       "avg_target_R": 2.222,
+       "max_drawdown_R": 15.53,
+       "longest_losing_streak": 8,
+       "trades_per_month": 1.68,
+       "total_R": 23.2
+      }
+     },
+     "by_grade": {
+      "A": {
+       "n": 120,
+       "win_rate": 0.375,
+       "expectancy_R": 0.1455,
+       "expectancy_usd_per_share": -0.0221,
+       "profit_factor": 1.202,
+       "avg_win_R": 2.306,
+       "avg_loss_R": -1.151,
+       "avg_target_R": 2.195,
+       "max_drawdown_R": 18.97,
+       "longest_losing_streak": 9,
+       "trades_per_month": 1.76,
+       "total_R": 17.47
+      }
+     },
+     "by_direction": {
+      "long": {
+       "n": 120,
+       "win_rate": 0.375,
+       "expectancy_R": 0.1455,
+       "expectancy_usd_per_share": -0.0221,
+       "profit_factor": 1.202,
+       "avg_win_R": 2.306,
+       "avg_loss_R": -1.151,
+       "avg_target_R": 2.195,
+       "max_drawdown_R": 18.97,
+       "longest_losing_streak": 9,
+       "trades_per_month": 1.76,
+       "total_R": 17.47
+      }
+     },
+     "by_condition": {
+      "range": {
+       "n": 18,
+       "win_rate": 0.3333,
+       "expectancy_R": 0.2432,
+       "expectancy_usd_per_share": -0.0391,
+       "profit_factor": 1.341,
+       "avg_win_R": 2.872,
+       "avg_loss_R": -1.071,
+       "avg_target_R": 2.591,
+       "max_drawdown_R": 5.48,
+       "longest_losing_streak": 5,
+       "trades_per_month": 0.32,
+       "total_R": 4.38
+      },
+      "transition": {
+       "n": 33,
+       "win_rate": 0.4848,
+       "expectancy_R": 0.4402,
+       "expectancy_usd_per_share": 0.1097,
+       "profit_factor": 1.768,
+       "avg_win_R": 2.091,
+       "avg_loss_R": -1.113,
+       "avg_target_R": 2.241,
+       "max_drawdown_R": 5.63,
+       "longest_losing_streak": 5,
+       "trades_per_month": 0.49,
+       "total_R": 14.53
+      },
+      "trend": {
+       "n": 69,
+       "win_rate": 0.3333,
+       "expectancy_R": -0.0209,
+       "expectancy_usd_per_share": -0.0808,
+       "profit_factor": 0.974,
+       "avg_win_R": 2.309,
+       "avg_loss_R": -1.186,
+       "avg_target_R": 2.07,
+       "max_drawdown_R": 17.4,
+       "longest_losing_streak": 9,
+       "trades_per_month": 1.01,
+       "total_R": -1.44
+      }
+     },
+     "by_instrument": {
+      "QQQ": {
+       "n": 57,
+       "win_rate": 0.3333,
+       "expectancy_R": -0.0381,
+       "expectancy_usd_per_share": -0.196,
+       "profit_factor": 0.952,
+       "avg_win_R": 2.289,
+       "avg_loss_R": -1.202,
+       "avg_target_R": 2.169,
+       "max_drawdown_R": 17.83,
+       "longest_losing_streak": 10,
+       "trades_per_month": 0.84,
+       "total_R": -2.17
+      },
+      "SPY": {
+       "n": 63,
+       "win_rate": 0.4127,
+       "expectancy_R": 0.3117,
+       "expectancy_usd_per_share": 0.1352,
+       "profit_factor": 1.483,
+       "avg_win_R": 2.319,
+       "avg_loss_R": -1.099,
+       "avg_target_R": 2.219,
+       "max_drawdown_R": 8.76,
+       "longest_losing_streak": 7,
+       "trades_per_month": 0.94,
+       "total_R": 19.64
+      }
+     },
+     "by_year": {
+      "2016": {
+       "n": 19,
+       "win_rate": 0.4737,
+       "expectancy_R": 0.409,
+       "expectancy_usd_per_share": 0.0701,
+       "profit_factor": 1.677,
+       "avg_win_R": 2.139,
+       "avg_loss_R": -1.148,
+       "avg_target_R": 2.256,
+       "max_drawdown_R": 5.63,
+       "longest_losing_streak": 5,
+       "trades_per_month": 1.9,
+       "total_R": 7.77
+      },
+      "2017": {
+       "n": 20,
+       "win_rate": 0.4,
+       "expectancy_R": 0.1073,
+       "expectancy_usd_per_share": -0.0036,
+       "profit_factor": 1.154,
+       "avg_win_R": 2.015,
+       "avg_loss_R": -1.165,
+       "avg_target_R": 2.194,
+       "max_drawdown_R": 5.73,
+       "longest_losing_streak": 5,
+       "trades_per_month": 1.67,
+       "total_R": 2.15
+      },
+      "2018": {
+       "n": 17,
+       "win_rate": 0.2941,
+       "expectancy_R": 0.0466,
+       "expectancy_usd_per_share": 0.001,
+       "profit_factor": 1.06,
+       "avg_win_R": 2.795,
+       "avg_loss_R": -1.098,
+       "avg_target_R": 2.501,
+       "max_drawdown_R": 4.72,
+       "longest_losing_streak": 4,
+       "trades_per_month": 1.7,
+       "total_R": 0.79
+      },
+      "2019": {
+       "n": 18,
+       "win_rate": 0.4444,
+       "expectancy_R": 0.3215,
+       "expectancy_usd_per_share": 0.1418,
+       "profit_factor": 1.524,
+       "avg_win_R": 2.105,
+       "avg_loss_R": -1.105,
+       "avg_target_R": 2.096,
+       "max_drawdown_R": 7.66,
+       "longest_losing_streak": 7,
+       "trades_per_month": 1.8,
+       "total_R": 5.79
+      },
+      "2020": {
+       "n": 28,
+       "win_rate": 0.2143,
+       "expectancy_R": -0.3539,
+       "expectancy_usd_per_share": -0.2594,
+       "profit_factor": 0.573,
+       "avg_win_R": 2.217,
+       "avg_loss_R": -1.055,
+       "avg_target_R": 2.097,
+       "max_drawdown_R": 10.78,
+       "longest_losing_streak": 9,
+       "trades_per_month": 2.33,
+       "total_R": -9.91
+      },
+      "2021": {
+       "n": 18,
+       "win_rate": 0.5,
+       "expectancy_R": 0.6044,
+       "expectancy_usd_per_share": 0.0432,
+       "profit_factor": 1.811,
+       "avg_win_R": 2.7,
+       "avg_loss_R": -1.491,
+       "avg_target_R": 2.094,
+       "max_drawdown_R": 7.18,
+       "longest_losing_streak": 4,
+       "trades_per_month": 1.8,
+       "total_R": 10.88
+      }
+     },
+     "exit_reasons": {
+      "stop": 74,
+      "target": 36,
+      "target_gap": 8,
+      "ema_exit": 1,
+      "stop_gap": 1
+     }
+    },
+    "A_only_traded": {
+     "overall": {
+      "n": 120,
+      "win_rate": 0.375,
+      "expectancy_R": 0.1455,
+      "expectancy_usd_per_share": -0.0221,
+      "profit_factor": 1.202,
+      "avg_win_R": 2.306,
+      "avg_loss_R": -1.151,
+      "avg_target_R": 2.195,
+      "max_drawdown_R": 18.97,
+      "longest_losing_streak": 9,
+      "trades_per_month": 1.76,
+      "total_R": 17.47,
+      "win_rate_ci95": [
+       0.2874,
+       0.4721
+      ],
+      "expectancy_ci95": [
+       -0.1781,
+       0.5068
+      ]
+     },
+     "at_2x": {
+      "n": 120,
+      "win_rate": 0.375,
+      "expectancy_R": 0.0462,
+      "expectancy_usd_per_share": -0.0421,
+      "profit_factor": 1.059,
+      "avg_win_R": 2.203,
+      "avg_loss_R": -1.248,
+      "avg_target_R": 2.195,
+      "max_drawdown_R": 21.54,
+      "longest_losing_streak": 9,
+      "trades_per_month": 1.76,
+      "total_R": 5.55,
+      "win_rate_ci95": [
+       0.2874,
+       0.4721
+      ],
+      "expectancy_ci95": [
+       -0.2757,
+       0.4058
+      ]
+     },
+     "by_setup": {
+      "A": {
+       "n": 5,
+       "win_rate": 0.2,
+       "expectancy_R": -1.3971,
+       "expectancy_usd_per_share": -1.3982,
+       "profit_factor": 0.156,
+       "avg_win_R": 1.294,
+       "avg_loss_R": -2.07,
+       "avg_target_R": 1.751,
+       "max_drawdown_R": 8.28,
+       "longest_losing_streak": 4,
+       "trades_per_month": 0.11,
+       "total_R": -6.99
+      },
+      "B": {
+       "n": 1,
+       "win_rate": 1.0,
+       "expectancy_R": 1.2529,
+       "expectancy_usd_per_share": 0.17,
+       "profit_factor": null,
+       "avg_win_R": 1.253,
+       "avg_loss_R": null,
+       "avg_target_R": 1.4,
+       "max_drawdown_R": 0.0,
+       "longest_losing_streak": 0,
+       "trades_per_month": 1.0,
+       "total_R": 1.25
+      },
+      "C": {
+       "n": 114,
+       "win_rate": 0.3772,
+       "expectancy_R": 0.2035,
+       "expectancy_usd_per_share": 0.0365,
+       "profit_factor": 1.297,
+       "avg_win_R": 2.354,
+       "avg_loss_R": -1.099,
+       "avg_target_R": 2.222,
+       "max_drawdown_R": 15.53,
+       "longest_losing_streak": 8,
+       "trades_per_month": 1.68,
+       "total_R": 23.2
+      }
+     }
+    },
+    "candidates": [
+     {
+      "setup": "A",
+      "grade": "A",
+      "n": 5
+     },
+     {
+      "setup": "A",
+      "grade": "acceptable",
+      "n": 32
+     },
+     {
+      "setup": "A",
+      "grade": "invalidated",
+      "n": 8
+     },
+     {
+      "setup": "A",
+      "grade": "skip",
+      "n": 529
+     },
+     {
+      "setup": "B",
+      "grade": "A",
+      "n": 1
+     },
+     {
+      "setup": "B",
+      "grade": "acceptable",
+      "n": 1
+     },
+     {
+      "setup": "B",
+      "grade": "skip",
+      "n": 23
+     },
+     {
+      "setup": "C",
+      "grade": "A",
+      "n": 114
+     },
+     {
+      "setup": "C",
+      "grade": "acceptable",
+      "n": 61
+     },
+     {
+      "setup": "C",
+      "grade": "skip",
+      "n": 67
+     }
+    ],
+    "skip_reasons": {
+     "skip: stop wider than the cap": 350,
+     "skip: outside the entry window": 214,
+     "taken or eligible": 212,
+     "skip: opposing area closer than 1R": 50,
+     "invalidated: correction broke the 1h swing": 8,
+     "disqualified: strong opposing 1h trend": 5,
+     "skip: position already open": 2
+    }
+   }
+  }
+ },
+ "evaluation": {
+  "config": "K5",
+  "setups": [
+   "C"
+  ],
+  "grades": [
+   "A",
+   "acceptable"
+  ],
+  "results": {
+   "design_2016_2021": {
+    "overall": {
+     "n": 175,
+     "win_rate": 0.3657,
+     "expectancy_R": 0.2042,
+     "expectancy_usd_per_share": 0.0387,
+     "profit_factor": 1.29,
+     "avg_win_R": 2.481,
+     "avg_loss_R": -1.109,
+     "avg_target_R": 2.355,
+     "max_drawdown_R": 19.32,
+     "longest_losing_streak": 6,
+     "trades_per_month": 2.5,
+     "total_R": 35.73,
+     "win_rate_ci95": [
+      0.2955,
+      0.4368
+     ],
+     "expectancy_ci95": [
+      -0.065,
+      0.536
+     ]
+    },
+    "cost_sensitivity": {
+     "0.5": 0.2493,
+     "1.0": 0.2042,
+     "2.0": 0.114,
+     "3.0": 0.0237
+    },
+    "at_2x": {
+     "n": 175,
+     "win_rate": 0.3657,
+     "expectancy_R": 0.114,
+     "expectancy_usd_per_share": 0.0187,
+     "profit_factor": 1.15,
+     "avg_win_R": 2.389,
+     "avg_loss_R": -1.198,
+     "avg_target_R": 2.355,
+     "max_drawdown_R": 22.12,
+     "longest_losing_streak": 6,
+     "trades_per_month": 2.5,
+     "total_R": 19.94,
+     "win_rate_ci95": [
+      0.2955,
+      0.4368
+     ],
+     "expectancy_ci95": [
+      -0.1562,
+      0.4492
+     ]
+    },
+    "by_setup": {
+     "C": {
+      "n": 175,
+      "win_rate": 0.3657,
+      "expectancy_R": 0.2042,
+      "expectancy_usd_per_share": 0.0387,
+      "profit_factor": 1.29,
+      "avg_win_R": 2.481,
+      "avg_loss_R": -1.109,
+      "avg_target_R": 2.355,
+      "max_drawdown_R": 19.32,
+      "longest_losing_streak": 6,
+      "trades_per_month": 2.5,
+      "total_R": 35.73
+     }
+    },
+    "by_grade": {
+     "A": {
+      "n": 114,
+      "win_rate": 0.3772,
+      "expectancy_R": 0.2035,
+      "expectancy_usd_per_share": 0.0365,
+      "profit_factor": 1.297,
+      "avg_win_R": 2.354,
+      "avg_loss_R": -1.099,
+      "avg_target_R": 2.222,
+      "max_drawdown_R": 15.53,
+      "longest_losing_streak": 8,
+      "trades_per_month": 1.68,
+      "total_R": 23.2
+     },
+     "acceptable": {
+      "n": 61,
+      "win_rate": 0.3443,
+      "expectancy_R": 0.2055,
+      "expectancy_usd_per_share": 0.0428,
+      "profit_factor": 1.278,
+      "avg_win_R": 2.741,
+      "avg_loss_R": -1.126,
+      "avg_target_R": 2.604,
+      "max_drawdown_R": 9.48,
+      "longest_losing_streak": 6,
+      "trades_per_month": 0.88,
+      "total_R": 12.54
+     }
+    },
+    "by_direction": {
+     "long": {
+      "n": 175,
+      "win_rate": 0.3657,
+      "expectancy_R": 0.2042,
+      "expectancy_usd_per_share": 0.0387,
+      "profit_factor": 1.29,
+      "avg_win_R": 2.481,
+      "avg_loss_R": -1.109,
+      "avg_target_R": 2.355,
+      "max_drawdown_R": 19.32,
+      "longest_losing_streak": 6,
+      "trades_per_month": 2.5,
+      "total_R": 35.73
+     }
+    },
+    "by_condition": {
+     "range": {
+      "n": 28,
+      "win_rate": 0.4286,
+      "expectancy_R": 0.4708,
+      "expectancy_usd_per_share": 0.1756,
+      "profit_factor": 1.771,
+      "avg_win_R": 2.524,
+      "avg_loss_R": -1.069,
+      "avg_target_R": 2.55,
+      "max_drawdown_R": 4.6,
+      "longest_losing_streak": 3,
+      "trades_per_month": 0.44,
+      "total_R": 13.18
+     },
+     "transition": {
+      "n": 56,
+      "win_rate": 0.375,
+      "expectancy_R": 0.1294,
+      "expectancy_usd_per_share": 0.0524,
+      "profit_factor": 1.186,
+      "avg_win_R": 2.203,
+      "avg_loss_R": -1.115,
+      "avg_target_R": 2.396,
+      "max_drawdown_R": 6.19,
+      "longest_losing_streak": 5,
+      "trades_per_month": 0.81,
+      "total_R": 7.25
+     },
+     "trend": {
+      "n": 91,
+      "win_rate": 0.3407,
+      "expectancy_R": 0.1682,
+      "expectancy_usd_per_share": -0.0118,
+      "profit_factor": 1.229,
+      "avg_win_R": 2.653,
+      "avg_loss_R": -1.116,
+      "avg_target_R": 2.269,
+      "max_drawdown_R": 20.58,
+      "longest_losing_streak": 11,
+      "trades_per_month": 1.3,
+      "total_R": 15.3
+     }
+    },
+    "by_instrument": {
+     "QQQ": {
+      "n": 84,
+      "win_rate": 0.3571,
+      "expectancy_R": 0.2051,
+      "expectancy_usd_per_share": 0.0005,
+      "profit_factor": 1.282,
+      "avg_win_R": 2.61,
+      "avg_loss_R": -1.131,
+      "avg_target_R": 2.344,
+      "max_drawdown_R": 14.04,
+      "longest_losing_streak": 11,
+      "trades_per_month": 1.22,
+      "total_R": 17.23
+     },
+     "SPY": {
+      "n": 91,
+      "win_rate": 0.3736,
+      "expectancy_R": 0.2033,
+      "expectancy_usd_per_share": 0.074,
+      "profit_factor": 1.298,
+      "avg_win_R": 2.367,
+      "avg_loss_R": -1.087,
+      "avg_target_R": 2.365,
+      "max_drawdown_R": 10.75,
+      "longest_losing_streak": 9,
+      "trades_per_month": 1.3,
+      "total_R": 18.5
+     }
+    },
+    "by_year": {
+     "2016": {
+      "n": 30,
+      "win_rate": 0.4,
+      "expectancy_R": 0.1742,
+      "expectancy_usd_per_share": 0.0233,
+      "profit_factor": 1.249,
+      "avg_win_R": 2.185,
+      "avg_loss_R": -1.166,
+      "avg_target_R": 2.407,
+      "max_drawdown_R": 5.63,
+      "longest_losing_streak": 5,
+      "trades_per_month": 2.5,
+      "total_R": 5.23
+     },
+     "2017": {
+      "n": 26,
+      "win_rate": 0.3846,
+      "expectancy_R": 0.1255,
+      "expectancy_usd_per_share": 0.006,
+      "profit_factor": 1.177,
+      "avg_win_R": 2.173,
+      "avg_loss_R": -1.154,
+      "avg_target_R": 2.394,
+      "max_drawdown_R": 6.87,
+      "longest_losing_streak": 5,
+      "trades_per_month": 2.17,
+      "total_R": 3.26
+     },
+     "2018": {
+      "n": 27,
+      "win_rate": 0.3704,
+      "expectancy_R": 0.2451,
+      "expectancy_usd_per_share": 0.0755,
+      "profit_factor": 1.359,
+      "avg_win_R": 2.503,
+      "avg_loss_R": -1.083,
+      "avg_target_R": 2.541,
+      "max_drawdown_R": 4.26,
+      "longest_losing_streak": 4,
+      "trades_per_month": 2.25,
+      "total_R": 6.62
+     },
+     "2019": {
+      "n": 27,
+      "win_rate": 0.3333,
+      "expectancy_R": -0.0251,
+      "expectancy_usd_per_share": -0.0094,
+      "profit_factor": 0.965,
+      "avg_win_R": 2.094,
+      "avg_loss_R": -1.084,
+      "avg_target_R": 2.315,
+      "max_drawdown_R": 10.11,
+      "longest_losing_streak": 5,
+      "trades_per_month": 2.45,
+      "total_R": -0.68
+     },
+     "2020": {
+      "n": 36,
+      "win_rate": 0.2778,
+      "expectancy_R": 0.1143,
+      "expectancy_usd_per_share": -0.0155,
+      "profit_factor": 1.15,
+      "avg_win_R": 3.156,
+      "avg_loss_R": -1.056,
+      "avg_target_R": 2.178,
+      "max_drawdown_R": 11.11,
+      "longest_losing_streak": 5,
+      "trades_per_month": 3.0,
+      "total_R": 4.11
+     },
+     "2021": {
+      "n": 29,
+      "win_rate": 0.4483,
+      "expectancy_R": 0.5928,
+      "expectancy_usd_per_share": 0.1617,
+      "profit_factor": 1.944,
+      "avg_win_R": 2.724,
+      "avg_loss_R": -1.138,
+      "avg_target_R": 2.35,
+      "max_drawdown_R": 6.27,
+      "longest_losing_streak": 4,
+      "trades_per_month": 2.9,
+      "total_R": 17.19
+     }
+    },
+    "exit_reasons": {
+     "stop": 108,
+     "target": 53,
+     "target_gap": 10,
+     "ema_exit": 2,
+     "stop_gap": 2
+    },
+    "A_only": {
+     "n": 114,
+     "win_rate": 0.3772,
+     "expectancy_R": 0.2035,
+     "expectancy_usd_per_share": 0.0365,
+     "profit_factor": 1.297,
+     "avg_win_R": 2.354,
+     "avg_loss_R": -1.099,
+     "avg_target_R": 2.222,
+     "max_drawdown_R": 15.53,
+     "longest_losing_streak": 8,
+     "trades_per_month": 1.68,
+     "total_R": 23.2,
+     "win_rate_ci95": [
+      0.2852,
+      0.4761
+     ],
+     "expectancy_ci95": [
+      -0.1194,
+      0.5679
+     ]
+    },
+    "acceptable_only": {
+     "n": 61,
+     "win_rate": 0.3443,
+     "expectancy_R": 0.2055,
+     "expectancy_usd_per_share": 0.0428,
+     "profit_factor": 1.278,
+     "avg_win_R": 2.741,
+     "avg_loss_R": -1.126,
+     "avg_target_R": 2.604,
+     "max_drawdown_R": 9.48,
+     "longest_losing_streak": 6,
+     "trades_per_month": 0.88,
+     "total_R": 12.54,
+     "win_rate_ci95": [
+      0.2279,
+      0.4697
+     ],
+     "expectancy_ci95": [
+      -0.2996,
+      0.9536
+     ]
+    }
+   },
+   "evaluation_2022_2024": {
+    "overall": {
+     "n": 105,
+     "win_rate": 0.3905,
+     "expectancy_R": 0.1647,
+     "expectancy_usd_per_share": 0.1268,
+     "profit_factor": 1.244,
+     "avg_win_R": 2.149,
+     "avg_loss_R": -1.106,
+     "avg_target_R": 2.309,
+     "max_drawdown_R": 8.34,
+     "longest_losing_streak": 7,
+     "trades_per_month": 2.92,
+     "total_R": 17.29,
+     "win_rate_ci95": [
+      0.2902,
+      0.5022
+     ],
+     "expectancy_ci95": [
+      -0.1905,
+      0.5244
+     ]
+    },
+    "cost_sensitivity": {
+     "0.5": 0.1809,
+     "1.0": 0.1647,
+     "2.0": 0.1323,
+     "3.0": 0.0999
+    },
+    "at_2x": {
+     "n": 105,
+     "win_rate": 0.3905,
+     "expectancy_R": 0.1323,
+     "expectancy_usd_per_share": 0.1068,
+     "profit_factor": 1.191,
+     "avg_win_R": 2.116,
+     "avg_loss_R": -1.139,
+     "avg_target_R": 2.309,
+     "max_drawdown_R": 8.69,
+     "longest_losing_streak": 7,
+     "trades_per_month": 2.92,
+     "total_R": 13.89,
+     "win_rate_ci95": [
+      0.2902,
+      0.5022
+     ],
+     "expectancy_ci95": [
+      -0.2235,
+      0.4919
+     ]
+    },
+    "by_setup": {
+     "C": {
+      "n": 105,
+      "win_rate": 0.3905,
+      "expectancy_R": 0.1647,
+      "expectancy_usd_per_share": 0.1268,
+      "profit_factor": 1.244,
+      "avg_win_R": 2.149,
+      "avg_loss_R": -1.106,
+      "avg_target_R": 2.309,
+      "max_drawdown_R": 8.34,
+      "longest_losing_streak": 7,
+      "trades_per_month": 2.92,
+      "total_R": 17.29
+     }
+    },
+    "by_grade": {
+     "A": {
+      "n": 61,
+      "win_rate": 0.4426,
+      "expectancy_R": 0.1719,
+      "expectancy_usd_per_share": 0.1898,
+      "profit_factor": 1.262,
+      "avg_win_R": 1.869,
+      "avg_loss_R": -1.176,
+      "avg_target_R": 2.162,
+      "max_drawdown_R": 7.15,
+      "longest_losing_streak": 5,
+      "trades_per_month": 1.69,
+      "total_R": 10.49
+     },
+     "acceptable": {
+      "n": 44,
+      "win_rate": 0.3182,
+      "expectancy_R": 0.1545,
+      "expectancy_usd_per_share": 0.0395,
+      "profit_factor": 1.22,
+      "avg_win_R": 2.689,
+      "avg_loss_R": -1.028,
+      "avg_target_R": 2.513,
+      "max_drawdown_R": 8.18,
+      "longest_losing_streak": 8,
+      "trades_per_month": 1.26,
+      "total_R": 6.8
+     }
+    },
+    "by_direction": {
+     "long": {
+      "n": 105,
+      "win_rate": 0.3905,
+      "expectancy_R": 0.1647,
+      "expectancy_usd_per_share": 0.1268,
+      "profit_factor": 1.244,
+      "avg_win_R": 2.149,
+      "avg_loss_R": -1.106,
+      "avg_target_R": 2.309,
+      "max_drawdown_R": 8.34,
+      "longest_losing_streak": 7,
+      "trades_per_month": 2.92,
+      "total_R": 17.29
+     }
+    },
+    "by_condition": {
+     "range": {
+      "n": 16,
+      "win_rate": 0.375,
+      "expectancy_R": -0.0758,
+      "expectancy_usd_per_share": 0.0794,
+      "profit_factor": 0.92,
+      "avg_win_R": 2.309,
+      "avg_loss_R": -1.506,
+      "avg_target_R": 2.473,
+      "max_drawdown_R": 11.05,
+      "longest_losing_streak": 5,
+      "trades_per_month": 0.57,
+      "total_R": -1.21
+     },
+     "transition": {
+      "n": 36,
+      "win_rate": 0.2778,
+      "expectancy_R": -0.2527,
+      "expectancy_usd_per_share": -0.2817,
+      "profit_factor": 0.661,
+      "avg_win_R": 1.775,
+      "avg_loss_R": -1.032,
+      "avg_target_R": 2.371,
+      "max_drawdown_R": 9.16,
+      "longest_losing_streak": 7,
+      "trades_per_month": 1.0,
+      "total_R": -9.1
+     },
+     "trend": {
+      "n": 53,
+      "win_rate": 0.4717,
+      "expectancy_R": 0.5207,
+      "expectancy_usd_per_share": 0.4186,
+      "profit_factor": 1.955,
+      "avg_win_R": 2.26,
+      "avg_loss_R": -1.032,
+      "avg_target_R": 2.217,
+      "max_drawdown_R": 6.35,
+      "longest_losing_streak": 6,
+      "trades_per_month": 1.56,
+      "total_R": 27.6
+     }
+    },
+    "by_instrument": {
+     "QQQ": {
+      "n": 49,
+      "win_rate": 0.3673,
+      "expectancy_R": 0.1007,
+      "expectancy_usd_per_share": 0.1604,
+      "profit_factor": 1.135,
+      "avg_win_R": 2.308,
+      "avg_loss_R": -1.181,
+      "avg_target_R": 2.374,
+      "max_drawdown_R": 8.95,
+      "longest_losing_streak": 7,
+      "trades_per_month": 1.36,
+      "total_R": 4.94
+     },
+     "SPY": {
+      "n": 56,
+      "win_rate": 0.4107,
+      "expectancy_R": 0.2206,
+      "expectancy_usd_per_share": 0.0973,
+      "profit_factor": 1.361,
+      "avg_win_R": 2.024,
+      "avg_loss_R": -1.036,
+      "avg_target_R": 2.252,
+      "max_drawdown_R": 6.28,
+      "longest_losing_streak": 6,
+      "trades_per_month": 1.56,
+      "total_R": 12.35
+     }
+    },
+    "by_year": {
+     "2022": {
+      "n": 30,
+      "win_rate": 0.3,
+      "expectancy_R": -0.1143,
+      "expectancy_usd_per_share": -0.2076,
+      "profit_factor": 0.841,
+      "avg_win_R": 2.011,
+      "avg_loss_R": -1.025,
+      "avg_target_R": 2.333,
+      "max_drawdown_R": 7.31,
+      "longest_losing_streak": 7,
+      "trades_per_month": 2.5,
+      "total_R": -3.43
+     },
+     "2023": {
+      "n": 39,
+      "win_rate": 0.4615,
+      "expectancy_R": 0.3504,
+      "expectancy_usd_per_share": 0.3146,
+      "profit_factor": 1.517,
+      "avg_win_R": 2.228,
+      "avg_loss_R": -1.259,
+      "avg_target_R": 2.258,
+      "max_drawdown_R": 8.01,
+      "longest_losing_streak": 4,
+      "trades_per_month": 3.25,
+      "total_R": 13.67
+     },
+     "2024": {
+      "n": 36,
+      "win_rate": 0.3889,
+      "expectancy_R": 0.1959,
+      "expectancy_usd_per_share": 0.2019,
+      "profit_factor": 1.309,
+      "avg_win_R": 2.136,
+      "avg_loss_R": -1.039,
+      "avg_target_R": 2.344,
+      "max_drawdown_R": 7.84,
+      "longest_losing_streak": 6,
+      "trades_per_month": 3.0,
+      "total_R": 7.05
+     }
+    },
+    "exit_reasons": {
+     "stop": 61,
+     "target": 37,
+     "target_gap": 3,
+     "stop_gap": 3,
+     "ema_exit": 1
+    },
+    "A_only": {
+     "n": 61,
+     "win_rate": 0.4426,
+     "expectancy_R": 0.1719,
+     "expectancy_usd_per_share": 0.1898,
+     "profit_factor": 1.262,
+     "avg_win_R": 1.869,
+     "avg_loss_R": -1.176,
+     "avg_target_R": 2.162,
+     "max_drawdown_R": 7.15,
+     "longest_losing_streak": 5,
+     "trades_per_month": 1.69,
+     "total_R": 10.49,
+     "win_rate_ci95": [
+      0.2949,
+      0.5903
+     ],
+     "expectancy_ci95": [
+      -0.2739,
+      0.6418
+     ]
+    },
+    "acceptable_only": {
+     "n": 44,
+     "win_rate": 0.3182,
+     "expectancy_R": 0.1545,
+     "expectancy_usd_per_share": 0.0395,
+     "profit_factor": 1.22,
+     "avg_win_R": 2.689,
+     "avg_loss_R": -1.028,
+     "avg_target_R": 2.513,
+     "max_drawdown_R": 8.18,
+     "longest_losing_streak": 8,
+     "trades_per_month": 1.26,
+     "total_R": 6.8,
+     "win_rate_ci95": [
+      0.1848,
+      0.4754
+     ],
+     "expectancy_ci95": [
+      -0.3567,
+      0.7908
+     ]
+    }
+   }
+  },
+  "at_2x_by_year": {
+   "2022": -0.14000134011546622,
+   "2023": 0.3141272779178543,
+   "2024": 0.16212488625048715
+  },
+  "at_2x_by_instrument": {
+   "SPY": 0.1852603126837859,
+   "QQQ": 0.07169065367465005
+  },
+  "criteria": {
+   "expectancy_2x_positive": true,
+   "years_positive_2_of_3": true,
+   "both_instruments": true,
+   "bootstrap_lower_bound_above_0": false
+  },
+  "recommend_forward_validation": false
+ },
+ "configuration_log": [
+  {
+   "when": "2026-12-09T14:48:23.452962+00:00",
+   "stage": "design",
+   "config": "K1",
+   "rules_sha256": "206ef40a483bf5a122148a446df28735366507eff22247f5539398bf837a8e4e",
+   "engine_sha256": "7f98932c671f555f6c832a573375f6a41351ba6f213b5ae72a567be3caaf2928",
+   "n": 398,
+   "expectancy_R": -0.1046
+  },
+  {
+   "when": "2026-12-09T14:48:25.040118+00:00",
+   "stage": "design",
+   "config": "K2",
+   "rules_sha256": "206ef40a483bf5a122148a446df28735366507eff22247f5539398bf837a8e4e",
+   "engine_sha256": "7f98932c671f555f6c832a573375f6a41351ba6f213b5ae72a567be3caaf2928",
+   "n": 398,
+   "expectancy_R": -0.093
+  },
+  {
+   "when": "2026-12-09T14:48:26.971016+00:00",
+   "stage": "design",
+   "config": "K3",
+   "rules_sha256": "206ef40a483bf5a122148a446df28735366507eff22247f5539398bf837a8e4e",
+   "engine_sha256": "7f98932c671f555f6c832a573375f6a41351ba6f213b5ae72a567be3caaf2928",
+   "n": 404,
+   "expectancy_R": -0.1074
+  },
+  {
+   "when": "2026-12-09T14:48:28.658342+00:00",
+   "stage": "design",
+   "config": "K4",
+   "rules_sha256": "206ef40a483bf5a122148a446df28735366507eff22247f5539398bf837a8e4e",
+   "engine_sha256": "7f98932c671f555f6c832a573375f6a41351ba6f213b5ae72a567be3caaf2928",
+   "n": 404,
+   "expectancy_R": -0.0786
+  },
+  {
+   "when": "2026-12-09T14:49:37.447811+00:00",
+   "stage": "refine",
+   "config": "K5",
+   "rules_sha256": "b390ae0f43bdb80d2eb9ed51c743a8a39d273979dedd52d8fa2c310acc8d5c37",
+   "engine_sha256": "7f98932c671f555f6c832a573375f6a41351ba6f213b5ae72a567be3caaf2928",
+   "n": 212,
+   "expectancy_R": 0.0739
+  }
+ ],
+ "selection": {
+  "when": "2026-12-09T14:50:18.865726+00:00",
+  "config": "K5",
+  "setups": [
+   "C"
+  ],
+  "grades": [
+   "A",
+   "acceptable"
+  ],
+  "selection_table": [
+   {
+    "config": "K2",
+    "setups": [
+     "C"
+    ],
+    "x2_combined": -0.0704,
+    "n_combined": 331,
+    "x2_A_only": 0.0242,
+    "n_A_only": 180
+   },
+   {
+    "config": "K4",
+    "setups": [
+     "C"
+    ],
+    "x2_combined": -0.0571,
+    "n_combined": 331,
+    "x2_A_only": 0.0371,
+    "n_A_only": 180
+   },
+   {
+    "config": "K5",
+    "setups": [
+     "C"
+    ],
+    "x2_combined": 0.114,
+    "n_combined": 175,
+    "x2_A_only": 0.1028,
+    "n_A_only": 114
+   }
+  ]
+ },
+ "random_entry_diagnostic": {
+  "design_2016_2021": {
+   "strategy_expectancy_2x": 0.11396262926075512,
+   "random_mean_2x": -0.10560359698895222,
+   "random_p95_2x": 0.10283668076616975,
+   "strategy_percentile": 96.0,
+   "n_trades": 175
+  },
+  "evaluation_2022_2024": {
+   "strategy_expectancy_2x": 0.13226113847952256,
+   "random_mean_2x": 0.019018585309949584,
+   "random_p95_2x": 0.25523334491158345,
+   "strategy_percentile": 76.0,
+   "n_trades": 105
+  }
+ },
+ "component_table_labs_1_6": [
+  {
+   "component": "Key-area sweeps (failed break of a key level)",
+   "labs": "1",
+   "result": "+0.111 ATR vs baseline, all 5 years; lost after costs",
+   "status": "least bad, not an edge"
+  },
+  {
+   "component": "Break of the last lower high, long",
+   "labs": "3, 3b, 4",
+   "result": "+0.13R per trade, +0.02 to +0.10R over random; mostly drift",
+   "status": "least bad, not an edge"
+  },
+  {
+   "component": "5-session trend context",
+   "labs": "5 (B05)",
+   "result": "+0.16R with vs counter, inconclusive",
+   "status": "least bad, inconclusive"
+  },
+  {
+   "component": "EMA as a classifier of 5-session outcomes",
+   "labs": "5 (Q5)",
+   "result": "AUC +0.049, estimate only",
+   "status": "least bad, inconclusive"
+  },
+  {
+   "component": "1h break with a 15m trigger",
+   "labs": "1",
+   "result": "+0.061R gross, -0.028R net",
+   "status": "failed after costs"
+  },
+  {
+   "component": "Swing and reference level touches",
+   "labs": "1, 5",
+   "result": "negligible or negative vs matched controls",
+   "status": "failed"
+  },
+  {
+   "component": "Trend-line bounce",
+   "labs": "3, 3b, 4",
+   "result": "excess over random -0.15 to 0",
+   "status": "failed"
+  },
+  {
+   "component": "Short setups",
+   "labs": "3, 3b",
+   "result": "-0.23 to -0.37R per trade",
+   "status": "failed"
+  },
+  {
+   "component": "BOS / CHoCH confirmation",
+   "labs": "1, 5",
+   "result": "BOS -0.49 (n 65); CHoCH n 12",
+   "status": "failed or insufficient"
+  },
+  {
+   "component": "Parameter tuning",
+   "labs": "1",
+   "result": "overfit, unstable across years",
+   "status": "failed"
+  },
+  {
+   "component": "Replay-fitted rules C1r / C2r",
+   "labs": "5",
+   "result": "agreement 0.30 / 0.39 vs always-wait 0.45",
+   "status": "failed"
+  },
+  {
+   "component": "Discovery features (displacement, compression, corrections, sequences, EMA)",
+   "labs": "6",
+   "result": "delta IC <= 0.009, intervals include 0",
+   "status": "failed"
+  },
+  {
+   "component": "EMA transition followed by a 1h swing",
+   "labs": "5 (A09)",
+   "result": "supported, structural timing only",
+   "status": "not tradable"
+  }
+ ]
+}
