@@ -1,0 +1,26 @@
+# Strategy V3: changes to frozen V2_6 (strategy/rules_v2.yaml, unchanged and hash-checked).
+# Everything not listed here is V2_6: 15m entry, swing (3 sessions), M_B (+1R full exit), one entry per
+# opportunity, cells A_long and B_long, costs, fills, portfolio limits, area inventory, families.
+# Cycle 1 (V3-A..D) was declared from the V2_6 diagnostic review (docs/strategy_v3_plan.md) before any V3 outcome.
+version: 3
+base: {rules: "strategy/rules_v2.yaml", config: "V2_6", cells: ["A_long", "B_long"]}
+
+changes:
+  displacement:            # entry qualification, temporary (the opportunity keeps being monitored)
+    rule: "at the 15m trigger close: (close - EMA20_15m) * direction >= 0.5 * ATR15, and the 15m EMA classifier state is not 'consolidation' ('unavailable'/'na' do not block)"
+    min_e20_atr: 0.5
+    on_fail: "incomplete: no displacement (not an attempt; the next 15m close may still trigger inside the window)"
+  structural_stop:         # risk
+    rule: "if the structural stop (I - 0.05 ATR15) is closer to the fill than max(0.4 ATR15, $0.20), reject the attempt; never widen"
+  exit_opposing_only:      # management
+    rule: "deterioration exit only on a 15m close with loose alignment against the trade; the 'momentum lost + internal fractal break' exit is removed"
+
+cycle1:
+  design_years: [2016, 2021]
+  configurations:          # budget: 4 (the V2_6 baseline rerun is a reproducibility check, not a configuration)
+    V3_A: [displacement]
+    V3_B: [structural_stop]
+    V3_C: [exit_opposing_only]
+    V3_D: "the union of the individually justified changes; run only if two or more are justified"
+  justified: "on distinct A_long+B_long design trades vs the V2_6 baseline: 2x-cost expectancy higher by >= 0.010R, 2x-cost total R not lower, base profit factor not lower, 2x max drawdown not more than 10% higher"
+  choose: "among justified configurations (V3_D counts only if it is justified and beats each of its components on 2x expectancy): highest 2x-cost expectancy; one within 0.01R of it with a win rate >= 3 points higher is chosen instead; none justified = V2_6 stays the benchmark"
