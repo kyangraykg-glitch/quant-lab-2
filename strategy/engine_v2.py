@@ -612,7 +612,7 @@ def run(R, X, m, opps, cfg, allowed):
                            "session": cx["session"].iat[jd], "condition": G.condition(cx, j),
                            "area": o.get("area") or ("zone" if "zone" in o else "correction"),
                            "area_strength": o.get("strength"), **ent, **sim})
-            if rec["entries"] >= R["entry"]["max_entries_per_opportunity"]:
+            if rec["entries"] >= cfg.get("max_entries", R["entry"]["max_entries_per_opportunity"]):
                 break
         log.append(rec)
     tr = pd.DataFrame(trades)

@@ -1,6 +1,55 @@
 {
  "stage": "strategy_v2",
- "log": [],
+ "log": [
+  {
+   "when": "2026-12-09T16:04:23.368044+00:00",
+   "stage": "design",
+   "config": "V2_1",
+   "rules_sha256": "d23277dbb0f28778be6ee90f3431be84cd2714c35907e18f386e0572d3b2f023",
+   "engine_sha256": "cf810940fd4e6a103904389b829d913cc60ccac7d97a2727dda0e7b92fbeee97",
+   "n": 1323
+  },
+  {
+   "when": "2026-12-09T16:04:30.407908+00:00",
+   "stage": "design",
+   "config": "V2_2",
+   "rules_sha256": "d23277dbb0f28778be6ee90f3431be84cd2714c35907e18f386e0572d3b2f023",
+   "engine_sha256": "cf810940fd4e6a103904389b829d913cc60ccac7d97a2727dda0e7b92fbeee97",
+   "n": 2093
+  },
+  {
+   "when": "2026-12-09T16:04:36.768236+00:00",
+   "stage": "design",
+   "config": "V2_3",
+   "rules_sha256": "d23277dbb0f28778be6ee90f3431be84cd2714c35907e18f386e0572d3b2f023",
+   "engine_sha256": "cf810940fd4e6a103904389b829d913cc60ccac7d97a2727dda0e7b92fbeee97",
+   "n": 1360
+  },
+  {
+   "when": "2026-12-09T16:04:43.406743+00:00",
+   "stage": "design",
+   "config": "V2_4",
+   "rules_sha256": "d23277dbb0f28778be6ee90f3431be84cd2714c35907e18f386e0572d3b2f023",
+   "engine_sha256": "cf810940fd4e6a103904389b829d913cc60ccac7d97a2727dda0e7b92fbeee97",
+   "n": 1340
+  },
+  {
+   "when": "2026-12-09T16:04:49.039926+00:00",
+   "stage": "design",
+   "config": "V2_5",
+   "rules_sha256": "d23277dbb0f28778be6ee90f3431be84cd2714c35907e18f386e0572d3b2f023",
+   "engine_sha256": "cf810940fd4e6a103904389b829d913cc60ccac7d97a2727dda0e7b92fbeee97",
+   "n": 919
+  },
+  {
+   "when": "2026-12-09T16:06:12.955738+00:00",
+   "stage": "refine",
+   "config": "V2_6",
+   "rules_sha256": "6c89e1f1ca35de228724ae16c78294a7b6ba1e2b7e76dbbaabe9f5b3bef1bf69",
+   "engine_sha256": "59ba7b15c8796a2d1ad763860ff1573f859f9deea43d1e0cdbaf0a0d6ba1c4b8",
+   "n": 1264
+  }
+ ],
  "verify_charts": {
   "when": "2026-12-09T16:00:49.775920+00:00",
   "files": [
@@ -17,5 +66,90 @@
    "verify_QQQ_C_long.png",
    "verify_QQQ_C_short.png"
   ]
+ },
+ "frozen": {
+  "when": "2026-12-09T16:07:18.172216+00:00",
+  "config": "V2_6",
+  "cells": [
+   "A_long",
+   "B_long"
+  ],
+  "selection_table": [
+   {
+    "config": "V2_1",
+    "cells": [
+     "A_long",
+     "B_long"
+    ],
+    "n": 759,
+    "x2": 0.0602,
+    "base_pf": 1.173,
+    "win_rate": 0.3939,
+    "eligible": false
+   },
+   {
+    "config": "V2_2",
+    "cells": [
+     "A_long"
+    ],
+    "n": 1027,
+    "x2": 0.0498,
+    "base_pf": 1.192,
+    "win_rate": 0.4138,
+    "eligible": false
+   },
+   {
+    "config": "V2_3",
+    "cells": [
+     "A_long",
+     "B_long"
+    ],
+    "n": 779,
+    "x2": 0.0456,
+    "base_pf": 1.187,
+    "win_rate": 0.4891,
+    "eligible": false
+   },
+   {
+    "config": "V2_4",
+    "cells": [
+     "A_long"
+    ],
+    "n": 693,
+    "x2": 0.023,
+    "base_pf": 1.15,
+    "win_rate": 0.4877,
+    "eligible": false
+   },
+   {
+    "config": "V2_5",
+    "cells": [
+     "A_long"
+    ],
+    "n": 512,
+    "x2": -0.0266,
+    "base_pf": 1.044,
+    "win_rate": 0.4551,
+    "eligible": false
+   },
+   {
+    "config": "V2_6",
+    "cells": [
+     "A_long",
+     "B_long"
+    ],
+    "n": 720,
+    "x2": 0.0792,
+    "base_pf": 1.27,
+    "win_rate": 0.5,
+    "eligible": true
+   }
+  ],
+  "hashes": {
+   "strategy/rules_v2.yaml": "6c89e1f1ca35de228724ae16c78294a7b6ba1e2b7e76dbbaabe9f5b3bef1bf69",
+   "strategy/engine_v2.py": "59ba7b15c8796a2d1ad763860ff1573f859f9deea43d1e0cdbaf0a0d6ba1c4b8",
+   "strategy/engine.py": "7f98932c671f555f6c832a573375f6a41351ba6f213b5ae72a567be3caaf2928",
+   "scripts/strategy_v2.py": "5727c0cdf83625c978fcb909b7ed307284c61ccde50cb739c39d88a0712605d1"
+  }
  }
 }

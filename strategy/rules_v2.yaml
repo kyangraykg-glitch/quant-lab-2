@@ -115,7 +115,12 @@ configurations:                    # all four families, both directions, grades 
   V2_3: {entry: "15m", mode: "swing", management: "M_B"}
   V2_4: {entry: "15m", mode: "swing", management: "M_C"}
   V2_5: {entry: "15m", mode: "intraday", management: "M_A"}
-  # V2_6: the single documented refinement, declared after V2_1-V2_5 on 2016-2021 (budget: 6 in total)
+  # V2_6: the single documented refinement, declared after V2_1-V2_5 on 2016-2021 (budget: 6 in total).
+  # Evidence (2016-2021): second entries in the same opportunity lost in all five configurations
+  # (-0.41, -0.11, -0.24, -0.27, -0.06R per trade on 59, 227, 98, 76, 49 trades); first entries did better in each.
+  # V2_3 (early profit-taking at 1R) had the highest win rate (48%) with the same retained-cell expectancy
+  # as V2_1. V2_6 = V2_3 with one entry per opportunity. No other change.
+  V2_6: {entry: "15m", mode: "swing", management: "M_B", max_entries: 1}
 selection:
   design_years: [2016, 2021]
   evaluation_years: [2022, 2024]
