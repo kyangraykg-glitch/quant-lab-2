@@ -406,7 +406,13 @@
    "stored_logs_replay_exactly": true,
    "episodes_order_split_unchanged": true,
    "d4_ui_side_checks": true,
-   "d5_fix": true
+   "d5_fix": true,
+   "published": {
+    "artifact": "Lab 5 replay (official)",
+    "version": "1796776978-5bee",
+    "sha256": "1719a22b94b13593689227ed0aa1b2219e3729e393b6c925ed17961ba0a7fa5a",
+    "verified_by_read_back": true
+   }
   }
  }
 }
