@@ -37,7 +37,9 @@ The control is `corrected_execution_foundation`:
 | Longest underwater (days, unrecovered) | 2132 | 2175 | 2132 | 2175 |
 | SPY / QQQ expectancy | −0.163 / −0.008 | −0.038 / −0.094 | −0.191 / −0.005 | −0.053 / −0.054 |
 | Positive years | 2/6 | 3/6 | 2/6 | 4/6 |
-| Overnight gap contribution (R) | +44.75 | +64.18 | +39.34 | +56.15 |
+| Raw overnight gap movement (R)¹ | +44.75 | +64.18 | +39.34 | +56.15 |
+
+¹ Raw open − prior close inside each holding, *not* realized P&L: target-capped exits truncate favorable gaps. The realized overnight component of the capped portfolio is +2.63 R, below a matched long-drift expectation of +19.01 R (see `OVERNIGHT.md`).
 
 The setup book's total stressed net R got *worse* (−20.15 → −24.44 R), even though its per-trade expectancy rose. Drawdown is also larger there.
 
@@ -236,6 +238,8 @@ Verified:
 Environment: Python 3.13, pandas 2.2.3, numpy 2.3.5 (pinned per `reproduction-constraints.txt`).
 
 ## 6. Pre-registered follow-up proposals (not run)
+
+**Owner decision (2026-12-09): neither P1 nor P2 will be run.** P1 is confounded with calendar regime: planned risk < $0.80 covers 93.9% of 2016 and 100% of 2017 capped trades, the two worst years.
 
 ### P1. Cost-share floor on planned risk
 - **Limitation and evidence:**

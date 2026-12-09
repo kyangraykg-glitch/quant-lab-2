@@ -22,3 +22,6 @@ Frozen source snapshot: local commit 1f5dbee18d5bed11f981f021649779d4130400a9. T
 - Outcome-blind audit of the 820 rejections: Poor 420, Close target 240, Premature 90, Tight-but-valid 59, Overextended 11.
 - Two proposals are registered and not run (cost-share floor; tight-but-valid admission).
 - See `capped_entry/REPORT.md`.
+- Owner decision: P1 and P2 will not be run (P1 is confounded with 2016–2017).
+- Overnight decomposition (`capped_entry/OVERNIGHT.md`): realized overnight +2.63 R vs matched drift +19.01 R; excess −16.4 R, CI [−42.4, +7.2]. It does not exceed drift.
+- **Hold:** no new configurations until the owner's real trades arrive for the recall check.

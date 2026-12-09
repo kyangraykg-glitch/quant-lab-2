@@ -1,0 +1,413 @@
+{
+ "pool": {
+  "QQQ": {
+   "overnights": 1510,
+   "mean_gap_usd": 0.12815549668874218,
+   "mean_gap_bps": 5.82373784124885
+  },
+  "SPY": {
+   "overnights": 1510,
+   "mean_gap_usd": 0.12725735099337754,
+   "mean_gap_bps": 4.018989284018117
+  }
+ },
+ "capped_entry_025R_portfolio": {
+  "trades": 338,
+  "trades_held_overnight": 112,
+  "overnights_held": 115,
+  "gross_R": 4.688928844246238,
+  "in_session_R": 7.835416450354329,
+  "overnight_R": 2.6273815849673507,
+  "exit_slippage_R": -5.773869191075443,
+  "expected_drift_R": 19.00507066710544,
+  "excess_overnight_R": -16.37768908213809,
+  "null_mean_R": 19.207942595172813,
+  "null_p05_p95": [
+   -28.328212846615727,
+   64.16595766135151
+  ],
+  "p_null_ge_actual": 0.726,
+  "excess_week_block_ci95": [
+   -42.39030127242693,
+   7.202041101283133
+  ],
+  "per_overnight_mean_R_actual": 0.02284679639102044,
+  "per_overnight_mean_R_drift": 0.16526148406178642,
+  "by_instrument": {
+   "QQQ": {
+    "R": 2.522,
+    "in_session_R": 3.535,
+    "overnight_R": 1.71,
+    "expected_drift_R": 9.308,
+    "excess_overnight_R": -7.598,
+    "n_nights": 60
+   },
+   "SPY": {
+    "R": 2.167,
+    "in_session_R": 4.3,
+    "overnight_R": 0.917,
+    "expected_drift_R": 9.697,
+    "excess_overnight_R": -8.78,
+    "n_nights": 55
+   }
+  },
+  "by_year": {
+   "2016": {
+    "R": -19.028,
+    "in_session_R": -10.148,
+    "overnight_R": -6.866,
+    "expected_drift_R": 0.4,
+    "excess_overnight_R": -7.266,
+    "n_nights": 17
+   },
+   "2017": {
+    "R": -4.702,
+    "in_session_R": -0.455,
+    "overnight_R": -3.004,
+    "expected_drift_R": 2.655,
+    "excess_overnight_R": -5.659,
+    "n_nights": 11
+   },
+   "2018": {
+    "R": 6.688,
+    "in_session_R": 1.861,
+    "overnight_R": 5.619,
+    "expected_drift_R": 2.396,
+    "excess_overnight_R": 3.223,
+    "n_nights": 17
+   },
+   "2019": {
+    "R": 8.113,
+    "in_session_R": 5.065,
+    "overnight_R": 3.677,
+    "expected_drift_R": 1.456,
+    "excess_overnight_R": 2.222,
+    "n_nights": 16
+   },
+   "2020": {
+    "R": 5.134,
+    "in_session_R": 0.33,
+    "overnight_R": 5.384,
+    "expected_drift_R": 5.943,
+    "excess_overnight_R": -0.559,
+    "n_nights": 28
+   },
+   "2021": {
+    "R": 8.484,
+    "in_session_R": 11.182,
+    "overnight_R": -2.182,
+    "expected_drift_R": 6.156,
+    "excess_overnight_R": -8.338,
+    "n_nights": 26
+   }
+  },
+  "by_why": {
+   "ema_open": {
+    "R": -10.808,
+    "in_session_R": -11.287,
+    "overnight_R": 1.05,
+    "expected_drift_R": 1.075,
+    "excess_overnight_R": -0.025,
+    "n_nights": 11
+   },
+   "stop": {
+    "R": -120.549,
+    "in_session_R": -112.456,
+    "overnight_R": -3.563,
+    "expected_drift_R": 3.628,
+    "excess_overnight_R": -7.191,
+    "n_nights": 17
+   },
+   "stop_gap": {
+    "R": -40.649,
+    "in_session_R": -5.324,
+    "overnight_R": -34.652,
+    "expected_drift_R": 3.562,
+    "excess_overnight_R": -38.214,
+    "n_nights": 17
+   },
+   "target": {
+    "R": 132.959,
+    "in_session_R": 130.02,
+    "overnight_R": 2.94,
+    "expected_drift_R": 4.256,
+    "excess_overnight_R": -1.316,
+    "n_nights": 27
+   },
+   "target_gap_capped": {
+    "R": 43.736,
+    "in_session_R": 6.883,
+    "overnight_R": 36.853,
+    "expected_drift_R": 6.484,
+    "excess_overnight_R": 30.369,
+    "n_nights": 43
+   }
+  }
+ },
+ "capped_entry_025R_setup": {
+  "trades": 387,
+  "trades_held_overnight": 127,
+  "overnights_held": 130,
+  "gross_R": 1.963944534184897,
+  "in_session_R": 3.9501681469754946,
+  "overnight_R": 4.796928652719242,
+  "exit_slippage_R": -6.783152265509832,
+  "expected_drift_R": 23.628799855289348,
+  "excess_overnight_R": -18.831871202570106,
+  "null_mean_R": 23.831413794485556,
+  "null_p05_p95": [
+   -25.830146833707175,
+   72.27620912638815
+  ],
+  "p_null_ge_actual": 0.7449,
+  "excess_week_block_ci95": [
+   -46.50298749086757,
+   7.0158288047013
+  ],
+  "per_overnight_mean_R_actual": 0.0368994511747634,
+  "per_overnight_mean_R_drift": 0.18175999888684113,
+  "by_instrument": {
+   "QQQ": {
+    "R": -3.716,
+    "in_session_R": -3.135,
+    "overnight_R": 2.734,
+    "expected_drift_R": 11.982,
+    "excess_overnight_R": -9.249,
+    "n_nights": 68
+   },
+   "SPY": {
+    "R": 5.68,
+    "in_session_R": 7.085,
+    "overnight_R": 2.063,
+    "expected_drift_R": 11.647,
+    "excess_overnight_R": -9.583,
+    "n_nights": 62
+   }
+  },
+  "by_year": {
+   "2016": {
+    "R": -19.373,
+    "in_session_R": -8.7,
+    "overnight_R": -8.536,
+    "expected_drift_R": 0.89,
+    "excess_overnight_R": -9.426,
+    "n_nights": 19
+   },
+   "2017": {
+    "R": -5.944,
+    "in_session_R": -1.112,
+    "overnight_R": -3.391,
+    "expected_drift_R": 3.028,
+    "excess_overnight_R": -6.418,
+    "n_nights": 12
+   },
+   "2018": {
+    "R": 1.798,
+    "in_session_R": -2.704,
+    "overnight_R": 5.609,
+    "expected_drift_R": 2.984,
+    "excess_overnight_R": 2.625,
+    "n_nights": 20
+   },
+   "2019": {
+    "R": 8.172,
+    "in_session_R": 4.728,
+    "overnight_R": 4.294,
+    "expected_drift_R": 1.925,
+    "excess_overnight_R": 2.369,
+    "n_nights": 17
+   },
+   "2020": {
+    "R": 6.03,
+    "in_session_R": 0.388,
+    "overnight_R": 6.267,
+    "expected_drift_R": 7.695,
+    "excess_overnight_R": -1.428,
+    "n_nights": 32
+   },
+   "2021": {
+    "R": 11.282,
+    "in_session_R": 11.35,
+    "overnight_R": 0.553,
+    "expected_drift_R": 7.107,
+    "excess_overnight_R": -6.553,
+    "n_nights": 30
+   }
+  },
+  "by_why": {
+   "ema_open": {
+    "R": -10.808,
+    "in_session_R": -11.287,
+    "overnight_R": 1.05,
+    "expected_drift_R": 1.075,
+    "excess_overnight_R": -0.025,
+    "n_nights": 11
+   },
+   "stop": {
+    "R": -143.748,
+    "in_session_R": -134.85,
+    "overnight_R": -3.456,
+    "expected_drift_R": 4.888,
+    "excess_overnight_R": -8.344,
+    "n_nights": 21
+   },
+   "stop_gap": {
+    "R": -43.958,
+    "in_session_R": -5.315,
+    "overnight_R": -37.873,
+    "expected_drift_R": 4.23,
+    "excess_overnight_R": -42.103,
+    "n_nights": 20
+   },
+   "target": {
+    "R": 149.64,
+    "in_session_R": 145.377,
+    "overnight_R": 4.263,
+    "expected_drift_R": 4.837,
+    "excess_overnight_R": -0.574,
+    "n_nights": 30
+   },
+   "target_gap_capped": {
+    "R": 50.838,
+    "in_session_R": 10.024,
+    "overnight_R": 40.814,
+    "expected_drift_R": 8.599,
+    "excess_overnight_R": 32.215,
+    "n_nights": 48
+   }
+  }
+ },
+ "control_portfolio": {
+  "trades": 201,
+  "trades_held_overnight": 71,
+  "overnights_held": 73,
+  "gross_R": -7.8623057517863515,
+  "in_session_R": -11.740771845751611,
+  "overnight_R": 7.740393740796335,
+  "exit_slippage_R": -3.8619276468310706,
+  "expected_drift_R": 14.659586597477837,
+  "excess_overnight_R": -6.9191928566815,
+  "null_mean_R": 14.939714478062687,
+  "null_p05_p95": [
+   -23.93768853620894,
+   52.07069405287797
+  ],
+  "p_null_ge_actual": 0.6337,
+  "excess_week_block_ci95": [
+   -25.24159616026124,
+   9.650165856566634
+  ],
+  "per_overnight_mean_R_actual": 0.1060327909698128,
+  "per_overnight_mean_R_drift": 0.20081625475997036,
+  "by_instrument": {
+   "QQQ": {
+    "R": 5.562,
+    "in_session_R": -0.459,
+    "overnight_R": 7.718,
+    "expected_drift_R": 7.646,
+    "excess_overnight_R": 0.072,
+    "n_nights": 42
+   },
+   "SPY": {
+    "R": -13.425,
+    "in_session_R": -11.282,
+    "overnight_R": 0.023,
+    "expected_drift_R": 7.014,
+    "excess_overnight_R": -6.991,
+    "n_nights": 31
+   }
+  },
+  "by_year": {
+   "2016": {
+    "R": -5.15,
+    "in_session_R": -5.278,
+    "overnight_R": 1.263,
+    "expected_drift_R": 1.031,
+    "excess_overnight_R": 0.232,
+    "n_nights": 10
+   },
+   "2017": {
+    "R": -9.809,
+    "in_session_R": -7.636,
+    "overnight_R": -1.193,
+    "expected_drift_R": 0.547,
+    "excess_overnight_R": -1.74,
+    "n_nights": 2
+   },
+   "2018": {
+    "R": -4.928,
+    "in_session_R": -6.005,
+    "overnight_R": 1.599,
+    "expected_drift_R": 1.599,
+    "excess_overnight_R": 0.0,
+    "n_nights": 10
+   },
+   "2019": {
+    "R": 1.029,
+    "in_session_R": 0.927,
+    "overnight_R": 0.616,
+    "expected_drift_R": 2.208,
+    "excess_overnight_R": -1.592,
+    "n_nights": 11
+   },
+   "2020": {
+    "R": 9.232,
+    "in_session_R": 2.108,
+    "overnight_R": 7.471,
+    "expected_drift_R": 4.856,
+    "excess_overnight_R": 2.614,
+    "n_nights": 22
+   },
+   "2021": {
+    "R": 1.763,
+    "in_session_R": 4.144,
+    "overnight_R": -2.016,
+    "expected_drift_R": 4.417,
+    "excess_overnight_R": -6.433,
+    "n_nights": 18
+   }
+  },
+  "by_why": {
+   "ema_open": {
+    "R": -5.178,
+    "in_session_R": -5.792,
+    "overnight_R": 0.921,
+    "expected_drift_R": 0.667,
+    "excess_overnight_R": 0.254,
+    "n_nights": 7
+   },
+   "stop": {
+    "R": -79.384,
+    "in_session_R": -73.149,
+    "overnight_R": -3.103,
+    "expected_drift_R": 3.507,
+    "excess_overnight_R": -6.611,
+    "n_nights": 13
+   },
+   "stop_gap": {
+    "R": -23.646,
+    "in_session_R": -3.847,
+    "overnight_R": -19.376,
+    "expected_drift_R": 2.913,
+    "excess_overnight_R": -22.289,
+    "n_nights": 12
+   },
+   "target": {
+    "R": 72.402,
+    "in_session_R": 67.954,
+    "overnight_R": 4.448,
+    "expected_drift_R": 2.056,
+    "excess_overnight_R": 2.392,
+    "n_nights": 15
+   },
+   "target_gap_capped": {
+    "R": 27.944,
+    "in_session_R": 3.093,
+    "overnight_R": 24.851,
+    "expected_drift_R": 5.518,
+    "excess_overnight_R": 19.334,
+    "n_nights": 26
+   }
+  }
+ }
+}
