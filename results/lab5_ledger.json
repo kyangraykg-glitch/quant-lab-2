@@ -679,7 +679,17 @@
   },
   "outcome_run": {
    "started": "2026-12-09T13:43:51.635417+00:00",
-   "spec_sha256": "bcfcf241eca977ff7ca205d418da73362fa19625664303cba09e6d3ae34ff5c4"
+   "spec_sha256": "bcfcf241eca977ff7ca205d418da73362fa19625664303cba09e6d3ae34ff5c4",
+   "finished": "2026-12-09T13:44:09.605666+00:00",
+   "results": "results/lab5_a2_results.json",
+   "verdicts": {
+    "A02-LVL-REF": "not supported (negligible)",
+    "A06-CTX-TREND": "inconclusive",
+    "A09-EMA-Q4": "supported",
+    "B01-LVL-SW": "inconclusive",
+    "B02-LVL-REF": "not supported (negligible)",
+    "B05-CTX-TREND": "inconclusive"
+   }
   }
  }
 }
