@@ -227,3 +227,37 @@ def test_no_single_stopping_number():
     logs = {k: make_log(k, ["wait"]) for k in SPLIT}
     out = ra.evaluate(CFG, logs, EPS, SPLIT, Copycat({}))
     assert "stopping criterion" in out["note"] and "pass" not in json.dumps(out).lower()
+
+
+def test_episode_level_decisions_counted_and_auto_checkpoints_not():
+    lg = Log("E")
+    lg.add("start", {"episode": "E"})
+    lg.add("decide", {"checkpoint": None, "kind": "wait", "text": "x"})
+    lg.add("decide", {"checkpoint": "S1-first_bar", "kind": "wait", "text": "x"})
+    seq = lg.add("enter", {"dir": -1, "checkpoint": None, "stop": 101.0, "target": 98.0, "plannedEntry": 99.5})
+    lg.add("autoplay", {"text": "play to end"})
+    lg.add("auto_checkpoint", {"checkpoint": "S1-10:00"})
+    lg.add("fill", {"kind": "entry", "price": 99.5, "order_seq": seq})
+    lg.add("auto_checkpoint", {"checkpoint": "S1-14:00"})
+    lg.add("decide", {"checkpoint": None, "kind": "skip", "text": "x"})
+    log = lg.out()
+    rows = ra.decisions(log)
+    assert [(r["level"], r["checkpoint"], r["label"]) for r in rows] == [
+        ("episode", None, "wait"), ("checkpoint", "S1-first_bar", "wait"),
+        ("episode", None, "enter_short"), ("episode", None, "skip")]
+    assert rows[2]["entry"] == 99.5 and rows[2]["planned_entry"] == 99.5
+    assert ra.auto_passed(log) == ["S1-10:00", "S1-14:00"]
+
+
+def test_evaluate_reports_decision_levels_and_auto_passes():
+    logs = {k: make_log(k, ["wait"]) for k in SPLIT}
+    for k in ("C", "D"):
+        lg = Log(k)
+        lg.add("start", {"episode": k})
+        lg.add("decide", {"checkpoint": None, "kind": "skip", "text": "x"})
+        lg.add("auto_checkpoint", {"checkpoint": "S1-c0"})
+        logs[k] = lg.out()
+    out = ra.evaluate(CFG, logs, EPS, SPLIT, Copycat({}))
+    assert out["n_decisions"] == 2
+    assert out["n_decisions_by_level"] == {"checkpoint": 0, "episode": 2}
+    assert out["n_checkpoints_skipped_over_by_play_to_end"] == 2

@@ -24,15 +24,18 @@ def G(s, m):
 
 # ------------------------------------------------------------------ reading logs
 def decisions(log: dict) -> list[dict]:
-    """One row per checkpoint the owner answered: label enter_long / enter_short / wait / skip /
-    hold / exit, with the stop, target and fill price of an entry."""
+    """One row per decision the owner made: label enter_long / enter_short / wait / skip / hold / exit,
+    with the stop, target and fill price of an entry. `level` is "checkpoint" for an answer at a
+    checkpoint and "episode" for a decision logged with no checkpoint (made at the episode's start or
+    between checkpoints; its `checkpoint` is None). Checkpoints passed by Play to end
+    (`auto_checkpoint` records) are not owner decisions and give no row: see `auto_passed`."""
     rows, fills = [], {}
     for r in log["records"]:
         if r["action"] == "fill" and r["params"]["kind"] == "entry":
             fills[r["params"]["order_seq"]] = r["params"]["price"]
     for r in log["records"]:
         a, p = r["action"], r["params"]
-        if a not in ("decide", "enter", "exit") or not p.get("checkpoint"):
+        if a not in ("decide", "enter", "exit"):
             continue
         if a == "decide":
             label = p["kind"]
@@ -40,10 +43,17 @@ def decisions(log: dict) -> list[dict]:
             label = "exit"
         else:
             label = "enter_long" if p["dir"] == 1 else "enter_short"
-        rows.append({"episode": log["episode"], "checkpoint": p["checkpoint"], "clock": r["clock"], "label": label,
+        cp = p.get("checkpoint") or None
+        rows.append({"episode": log["episode"], "checkpoint": cp, "level": "checkpoint" if cp else "episode",
+                     "clock": r["clock"], "label": label,
                      "stop": p.get("stop"), "target": p.get("target"), "entry": fills.get(r["seq"]),
                      "planned_entry": p.get("plannedEntry")})
     return rows
+
+
+def auto_passed(log: dict) -> list[str]:
+    """Checkpoints passed by Play to end, in log order. Counted, never scored as decisions."""
+    return [r["params"]["checkpoint"] for r in log["records"] if r["action"] == "auto_checkpoint"]
 
 
 def drawings_at_end(log: dict) -> list[dict]:
@@ -201,7 +211,11 @@ def evaluate(cfg, logs: dict[str, dict], episodes: dict[str, dict], split: dict[
         lvl.append(match_levels(level_prices(owner_draw), rl.get("levels", []), tol["level_atr15"] * a_end))
         anc.append(match_anchors(anchors(owner_draw), rl.get("anchors", []), tol["anchor_atr15"] * a_end,
                                  tol["anchor_bars"] * 60))
-    out = {"fit_episodes": fit_ids, "held_out_episodes": [k for k in test_ids if k in logs], "n_decisions": len(y),
+    held = [k for k in test_ids if k in logs]
+    levels = Counter(r["level"] for k in held for r in decisions(logs[k]))
+    out = {"fit_episodes": fit_ids, "held_out_episodes": held, "n_decisions": len(y),
+           "n_decisions_by_level": {"checkpoint": levels["checkpoint"], "episode": levels["episode"]},
+           "n_checkpoints_skipped_over_by_play_to_end": sum(len(auto_passed(logs[k])) for k in held),
            "agreement": agreement(y, p),
            "baselines": {k: agreement(y, v) for k, v in base.items()},
            "agreement_fine_labels": agreement(yf, pf),
