@@ -111,7 +111,8 @@ def test_unresolved_at_window_end():
     assert r.status == "unresolved" and r.fill is None
 
 
-def test_outcomes_refuse_real_data_before_freeze():
+def test_outcomes_refuse_real_data_before_freeze(monkeypatch):
+    monkeypatch.setattr(oc, "_frozen", lambda cfg: False)   # the lock is open since the run; simulate pre-freeze
     o, h, l, s = _bars([(100, 101, 99)])
     for kind in ("real", "spy_minutes", ""):
         with pytest.raises(oc.OutcomeRefused):

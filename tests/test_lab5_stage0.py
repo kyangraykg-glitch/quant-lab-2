@@ -122,9 +122,15 @@ def test_lab5_spec_unlocks_once(cfg, tmp_path, monkeypatch):
         (root / ledger).unlink()
 
 
-def test_no_frozen_spec_in_repo(cfg):
-    assert not (ROOT / cfg["lock.frozen_spec"]).exists()
-    assert not (ROOT / cfg["lock.frozen_hash"]).exists()
+def test_frozen_spec_only_as_recorded_by_the_run(cfg):
+    """Before the A2 run no frozen spec could exist; since then it must be the one the ledger records."""
+    import hashlib, json
+    spec, sha = ROOT / cfg["lock.frozen_spec"], ROOT / cfg["lock.frozen_hash"]
+    run = json.loads((ROOT / "results" / "lab5_ledger.json").read_text()).get("amendment_a2", {}).get("outcome_run")
+    if run is None:
+        assert not spec.exists() and not sha.exists()
+        return
+    assert hashlib.sha256(spec.read_bytes()).hexdigest() == sha.read_text().split()[0] == run["spec_sha256"]
 
 
 # ---------------------------------------------------------------- hash
