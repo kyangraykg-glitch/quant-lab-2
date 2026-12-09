@@ -1,0 +1,110 @@
+{
+ "1": {
+  "decision": "take",
+  "reason": null,
+  "stop": 252.22,
+  "target": 252.82,
+  "plus_1R": 252.61999999999998,
+  "fill": 252.42,
+  "risk": 0.2
+ },
+ "2": {
+  "decision": "skip",
+  "reason": "rejected: significant opposing area within 1R",
+  "stop": null,
+  "target": null,
+  "plus_1R": null,
+  "fill": null,
+  "risk": null
+ },
+ "3": {
+  "decision": "skip",
+  "reason": "rejected: outside the decision window",
+  "stop": null,
+  "target": null,
+  "plus_1R": null,
+  "fill": null,
+  "risk": null
+ },
+ "4": {
+  "decision": "skip",
+  "reason": "rejected: stop wider than the cap",
+  "stop": null,
+  "target": null,
+  "plus_1R": null,
+  "fill": null,
+  "risk": null
+ },
+ "5": {
+  "decision": "take",
+  "reason": null,
+  "stop": 207.26298085174278,
+  "target": 213.73065744477162,
+  "plus_1R": 210.4968191482572,
+  "fill": 208.8799,
+  "risk": 1.6169191482572103
+ },
+ "6": {
+  "decision": "skip",
+  "reason": "rejected: stop wider than the cap",
+  "stop": null,
+  "target": null,
+  "plus_1R": null,
+  "fill": null,
+  "risk": null
+ },
+ "7": {
+  "decision": "skip",
+  "reason": "rejected: significant opposing area within 1R",
+  "stop": null,
+  "target": null,
+  "plus_1R": null,
+  "fill": null,
+  "risk": null
+ },
+ "8": {
+  "decision": "take",
+  "reason": null,
+  "stop": 169.39358829671716,
+  "target": 170.82,
+  "plus_1R": 170.64641170328287,
+  "fill": 170.02,
+  "risk": 0.6264117032828551
+ },
+ "9": {
+  "decision": "take",
+  "reason": null,
+  "stop": 470.4148411972972,
+  "target": 472.4,
+  "plus_1R": 472.0651588027028,
+  "fill": 471.24,
+  "risk": 0.8251588027027879
+ },
+ "10": {
+  "decision": "take",
+  "reason": null,
+  "stop": 129.79201966858653,
+  "target": 130.7,
+  "plus_1R": 130.26798033141347,
+  "fill": 130.03,
+  "risk": 0.23798033141346764
+ },
+ "11": {
+  "decision": "skip",
+  "reason": "rejected: significant opposing area within 1R",
+  "stop": null,
+  "target": null,
+  "plus_1R": null,
+  "fill": null,
+  "risk": null
+ },
+ "12": {
+  "decision": "skip",
+  "reason": "rejected: stop wider than the cap",
+  "stop": null,
+  "target": null,
+  "plus_1R": null,
+  "fill": null,
+  "risk": null
+ }
+}

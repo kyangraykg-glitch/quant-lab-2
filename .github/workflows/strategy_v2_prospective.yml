@@ -1,0 +1,30 @@
+# Daily prospective signal logging for frozen Strategy V2_6 (no orders). Protocol: docs/strategy_v2_prospective_protocol.md
+# Needs repository secrets ALPACA_API_KEY and ALPACA_API_SECRET. Scheduled workflows run from the default branch,
+# so this file must also be on main; it checks out and appends to the lab5 branch.
+name: strategy-v2-prospective
+on:
+  schedule:
+    - cron: "35 22 * * 1-5"      # after the US close (16:00 ET = 21:00 UTC in winter, 20:00 UTC in summer)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: lab5}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: python scripts/strategy_v2_prospective.py
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
+        continue-on-error: true    # failures are recorded in results/prospective/v2_runs.jsonl and committed
+      - run: |
+          git config user.name "v2-logger"
+          git config user.email "v2-logger@users.noreply.github.com"
+          git add results/prospective
+          git commit -m "V2_6 prospective log $(date -u +%F)" || exit 0
+          git push origin HEAD:lab5

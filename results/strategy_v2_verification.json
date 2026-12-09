@@ -1,0 +1,71 @@
+{
+ "design": {
+  "n": 720,
+  "ema1h_states": {
+   "aligned": 164,
+   "weakening": 157,
+   "unavailable": 114,
+   "established": 93,
+   "consolidation": 84,
+   "transition": 69,
+   "unclassified": 33,
+   "na": 6
+  },
+  "st15_states": {
+   "weakening": 183,
+   "aligned": 126,
+   "unavailable": 120,
+   "established": 118,
+   "consolidation": 73,
+   "transition": 59,
+   "unclassified": 41
+  },
+  "long_in_bearish_1h_with_ema1h_na": 2,
+  "long_in_bearish_1h_and_bearish_1h_alignment": 11,
+  "early_exit_R_not_1": 0,
+  "early_gap_R_lt_1": 0,
+  "stop_R_not_-1": 0,
+  "stop_gap_R_gt_-1": 0,
+  "any_R_above_1": 54,
+  "extra_cost_nonzero": 0,
+  "stop_beyond_I": 0,
+  "fill_ne_next_open": 0,
+  "dd_base": 31.34,
+  "dd_2x": 44.21,
+  "portfolio_dd_base": 25.48,
+  "portfolio_dd_2x": 37.29
+ },
+ "eval": {
+  "n": 367,
+  "ema1h_states": {
+   "aligned": 96,
+   "weakening": 81,
+   "established": 70,
+   "consolidation": 47,
+   "transition": 44,
+   "unclassified": 29
+  },
+  "st15_states": {
+   "weakening": 132,
+   "aligned": 83,
+   "established": 68,
+   "consolidation": 36,
+   "transition": 34,
+   "unclassified": 14
+  },
+  "long_in_bearish_1h_with_ema1h_na": 0,
+  "long_in_bearish_1h_and_bearish_1h_alignment": 3,
+  "early_exit_R_not_1": 0,
+  "early_gap_R_lt_1": 0,
+  "stop_R_not_-1": 0,
+  "stop_gap_R_gt_-1": 0,
+  "any_R_above_1": 21,
+  "extra_cost_nonzero": 0,
+  "stop_beyond_I": 0,
+  "fill_ne_next_open": 0,
+  "dd_base": 10.07,
+  "dd_2x": 10.22,
+  "portfolio_dd_base": 9.04,
+  "portfolio_dd_2x": 9.17
+ }
+}

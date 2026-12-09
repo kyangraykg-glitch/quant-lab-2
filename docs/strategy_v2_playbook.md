@@ -119,3 +119,16 @@ In 2022–2024, grade A won 64% of the time (+0.31R) and acceptable 55% (+0.21R)
 | `SPY_skipped_*.png`, `QQQ_skipped_*.png` | One skipped decision per rejection reason |
 
 In every chart, the four upper panels show only bars closed at the decision. The bottom panel, shaded, shows what happened afterwards.
+
+## 8. Manual practice against the engine (no outcomes shown)
+
+1. Make a practice set of decision points: `python scripts/strategy_v2_manual.py --make 20`.
+2. For each chart in `docs/manual_v2/blind/`, work through sections 1–4 above. Write take or skip, your stop and your target in `docs/manual_v2/decisions.csv`.
+3. Compare with the engine: `python scripts/strategy_v2_manual.py --compare`. It reports agreement, the engine's rejection reason, and the stop and target differences in R.
+4. `docs/manual_v2/engine/` holds the engine's version of each chart: verdict, stop, +1R and structural target. Open it only after deciding.
+
+**Reading the EMA labels.** "Raw EMA alignment" (+1 bull, −1 bear, 0 intertwined) is the plain 5/9/20 rule, and it is what the frozen rules use. The classifier state (transition, weakening, established, aligned, consolidation, unclassified) is the Lab 5 classifier. It is used only for:
+- setup B's alternative momentum-loss condition (weakening);
+- the grades.
+
+"Unavailable" means the classifier has fewer than 250 sessions of history, as in 2016 or at the start of the prospective log. "na" means the 1h warm-up or the 20-bar exclusion after a low-coverage bar. "Unclassified" is a normal state: no confirmed alignment phase.
