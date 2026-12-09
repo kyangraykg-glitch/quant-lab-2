@@ -1,0 +1,15 @@
+{
+ "spec_sha256": "eb5aa8842e2f8b3570b9f2e7b44a4cf06b87b59d8d28e336e555c7970494e756",
+ "phase_d": {
+  "started": "2026-12-09T14:18:50.477135+00:00",
+  "finished": "2026-12-09T14:19:43.557437+00:00",
+  "passing_horizons": []
+ },
+ "closed": {
+  "date": "2026-12-09",
+  "status": "stopped at the Phase D gate (no horizon passed); Phase S not run; no candidate",
+  "results_sha256": "f8a919b4757eec123a7dd5c6e4cfeaed34ed2827f5f17292187180e8315fc828",
+  "report": "docs/lab6_results.md",
+  "report_sha256": "8aa01104b9ff78091cec37ccdecb0ca5132fee92ad32c2a29d1198a17f2b2046"
+ }
+}
