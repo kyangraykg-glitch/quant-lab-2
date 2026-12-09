@@ -85,3 +85,9 @@ The authorised cycles are complete:
 - V3_E (adding breakout acceptance) was rejected under the declared rule.
 
 V2_6 remains the prospective benchmark: the logger and its protocol are unchanged. Adding V3_D to prospective logging needs its own frozen protocol (owner decision).
+
+## Strategy V4 (complete; V3_D retained)
+
+`docs/strategy_v4_results.md` covers V4_A (an early entry at the breakout bar) and V4_B (a 1h context re-check at entry). Both failed the promotion criteria frozen beforehand on 2016–2021, so V4_C and the 2022–24 reference run did not happen.
+
+The opportunity, attempt and trade records for V2_6, V3_D, V3_E, V4_A and V4_B, with a data dictionary and reconciliation, are in `results/v4_export/`. V3_D remains the development benchmark.

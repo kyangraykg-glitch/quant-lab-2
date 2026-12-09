@@ -1,0 +1,49 @@
+{
+ "stage": "strategy_v4",
+ "log": [
+  {
+   "when": "2026-12-09T19:01:37.058282+00:00",
+   "config": "V4_A",
+   "key": {
+    "n": 651,
+    "win_rate": 0.5545,
+    "x2": 0.1152,
+    "total_x2": 74.97,
+    "pf_base": 1.337,
+    "pf_x2": 1.234,
+    "dd_x2": 33.16
+   },
+   "promotable": false
+  },
+  {
+   "when": "2026-12-09T19:01:48.374184+00:00",
+   "config": "V4_B",
+   "key": {
+    "n": 558,
+    "win_rate": 0.552,
+    "x2": 0.1528,
+    "total_x2": 85.29,
+    "pf_base": 1.404,
+    "pf_x2": 1.309,
+    "dd_x2": 31.44
+   },
+   "promotable": false
+  }
+ ],
+ "started": "2026-12-09T19:00:16.583655+00:00",
+ "rules_sha256": {
+  "strategy/rules_v4.yaml": "46d6d9b64bae9f522c9321e21cae77d87f32d68218a91067d8668d774e6ea45f",
+  "strategy/engine_v4.py": "58963366579fd009fc4a4654eba715783f41b29fc7523c8b6c4871d567584c13",
+  "scripts/strategy_v4.py": "4fc31386bf41098a7661108b6272bcb9c800eb6b8cb8926ab70f3a798381067f"
+ },
+ "frozen": {
+  "when": "2026-12-09T19:01:48.658881+00:00",
+  "selected": "V3_D",
+  "hashes": {
+   "strategy/rules_v4.yaml": "46d6d9b64bae9f522c9321e21cae77d87f32d68218a91067d8668d774e6ea45f",
+   "strategy/engine_v4.py": "58963366579fd009fc4a4654eba715783f41b29fc7523c8b6c4871d567584c13",
+   "scripts/strategy_v4.py": "4fc31386bf41098a7661108b6272bcb9c800eb6b8cb8926ab70f3a798381067f"
+  }
+ },
+ "finished": "2026-12-09T19:01:58.682540+00:00"
+}
