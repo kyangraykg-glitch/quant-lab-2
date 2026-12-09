@@ -370,7 +370,14 @@
      "sha256": "f7d13cf4764342d709773d9fe31abb693c0a7012a9ed5059f76dbc45b72dea93",
      "records": 21,
      "complete": false,
-     "head": "e49ea2d743f6784cbdb07f0a14290ca4375a145321568966fa3d15b06021aa18"
+     "head": "e49ea2d743f6784cbdb07f0a14290ca4375a145321568966fa3d15b06021aa18",
+     "superseded": true
+    },
+    {
+     "sha256": "29b893bf086ba551ebcc0d0f2ea26cef9ce388169230e07861812c1731ceaa68",
+     "records": 52,
+     "complete": true,
+     "head": "b39134b3d6935917d0f52bacbe3d4b53ac48ce0ff6a1a9c0a54a3547ead75aed"
     }
    ],
    "E02": [
@@ -521,6 +528,16 @@
     "sha256": "1719a22b94b13593689227ed0aa1b2219e3729e393b6c925ed17961ba0a7fa5a",
     "verified_by_read_back": true
    }
-  }
+  },
+  "superseded_logs": [
+   {
+    "episode": "E01",
+    "old_sha256": "f7d13cf4764342d709773d9fe31abb693c0a7012a9ed5059f76dbc45b72dea93",
+    "old_records": 21,
+    "kept_at": "data/replay/logs/superseded/E01_f7d13cf47643.json",
+    "new_sha256": "29b893bf086ba551ebcc0d0f2ea26cef9ce388169230e07861812c1731ceaa68",
+    "reason": "Owner approved 2026-12-09: the restarted E01 log (52 records) replaces the stored partial log (21 records, no bar revealed); see defect D6"
+   }
+  ]
  }
 }

@@ -12,7 +12,10 @@ delivered episodes file must match the hashes in the ledger, or nothing else run
 A log passes when its hash chain verifies (Python) and the approved engine re-runs every record
 and reproduces the same head hash (Node, Engine.fromLog). Completeness is reported as: the episode
 ended, and every checkpoint was answered. A log for an episode already stored must contain every
-earlier stored record unchanged, in order (a resumed log only appends); anything else is refused.
+earlier stored record unchanged, in order (a resumed log only appends); anything else is refused,
+unless the owner has approved replacing that episode's stored log: then --supersede EPISODE --reason
+TEXT moves the stored log to data/replay/logs/superseded/ (kept, never deleted), records the
+replacement and its reason in the ledger, and stores the new log.
 Practice logs (P1, P2) are reported as practice and never stored (Q78).
 
 The output reports integrity and completeness only: no fills, prices, outcomes or totals."""
@@ -99,7 +102,8 @@ def check(cfg, ledger: dict, p: Path) -> dict:
     return res
 
 
-def accept(cfg, ledger: dict, p: Path, res: dict) -> str:
+def accept(cfg, ledger: dict, p: Path, res: dict, supersede: str | None = None,
+           reason: str | None = None) -> str:
     if res["kind"] == "practice":
         return "practice log: not stored, excluded from the official analysis"
     store = store_dir(cfg)
@@ -109,7 +113,17 @@ def accept(cfg, ledger: dict, p: Path, res: dict) -> str:
     if dest.exists():
         old = json.loads(dest.read_text(encoding="utf-8"))
         if new["records"][:len(old["records"])] != old["records"]:
-            return "REFUSED: this log does not contain the stored log's records unchanged (nothing stored)"
+            if supersede != res["episode"]:
+                return "REFUSED: this log does not contain the stored log's records unchanged (nothing stored)"
+            old_text = dest.read_bytes()
+            old_sha = sha(old_text)
+            kept = store / "superseded" / f"{res['episode']}_{old_sha[:12]}.json"
+            kept.parent.mkdir(parents=True, exist_ok=True)
+            kept.write_bytes(old_text)
+            ledger["replay"].setdefault("superseded_logs", []).append(
+                {"episode": res["episode"], "old_sha256": old_sha, "old_records": len(old["records"]),
+                 "kept_at": str(kept.relative_to(ROOT)), "new_sha256": res["sha256"], "reason": reason})
+            ledger["replay"]["official_logs"][res["episode"]][-1]["superseded"] = True
         if len(new["records"]) == len(old["records"]):
             return "already stored (identical)"
     shutil.copyfile(p, dest)
@@ -135,13 +149,17 @@ def main(argv=None) -> int:
     ap.add_argument("logs", nargs="*")
     ap.add_argument("--accept", action="store_true")
     ap.add_argument("--freeze", action="store_true")
+    ap.add_argument("--supersede", metavar="EPISODE", help="owner-approved replacement of this episode's stored log")
+    ap.add_argument("--reason", help="required with --supersede: the owner's approval, recorded in the ledger")
     a = ap.parse_args(argv)
+    if a.supersede and not (a.accept and a.reason):
+        raise SystemExit("--supersede needs --accept and --reason")
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     print(json.dumps({"freeze": freeze_check(cfg, ledger)}))
     for f in a.logs:
         res = check(cfg, ledger, Path(f))
         if a.accept and res.get("ok"):
-            res["receipt"] = accept(cfg, ledger, Path(f), res)
+            res["receipt"] = accept(cfg, ledger, Path(f), res, a.supersede, a.reason)
             ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
         print(json.dumps({k: v for k, v in res.items() if k != "head"}))
     if a.accept or a.logs:
