@@ -1,0 +1,44 @@
+{
+ "registered": "2026-12-09, before any capped-entry run or rejection-audit tabulation",
+ "years": [2016, 2021],
+ "budget_new_configurations": 1,
+ "configuration": "capped_entry_025R",
+ "control": "corrected_execution_foundation (201 portfolio trades, -21.286623343577 R stressed; 405 submitted / 201 filled / 204 canceled; 820 qualification rejections)",
+ "entry_cap": {
+  "planned_risk": "rho = (trigger_close + 0.02) - stop, stop = I - 0.05*ATR (unchanged from the corrected contract)",
+  "target": "(trigger_close + 0.02) + rho (unchanged)",
+  "cap": "trigger_close + 0.25*rho, computed with the plan at decision time before the arrival minute exists",
+  "cancel": "arrival_open + 0.02 > cap + 1e-10",
+  "fill": "min(cap, arrival_open + 0.02) = arrival_open + 0.02",
+  "planned_R_denominator": "rho (never fill-based)",
+  "unchanged": ["recognition and qualification at trigger_close+0.02", "1 minute latency", "stop, target, rho", "EMA exit, 3-session horizon, stop-first and gap handling", "conservative target fills", "costs 0.02 base / 0.04 stress round trip", "session eligibility and reserved sessions", "rearm rule and opportunity identity", "arbitration, 15 minute duplicate window, 1 per ETF / 2 total"],
+  "diagnostics_only": {"entry_deterioration_R": "(fill - (trigger_close+0.02))/rho", "fill_risk_R": "(fill - stop)/rho", "target_room_R": "(target - fill)/rho", "realized_reward_risk": "(target - fill)/(fill - stop)"}
+ },
+ "promotion_gates_portfolio_stress": {"min_trades": 100, "min_per_instrument": 25, "positive_expectancy": ["SPY", "QQQ", "pooled"], "min_pf": 1.20, "min_positive_years": 4, "lower_week_block_ci95_expectancy_gt": 0, "max_realized_drawdown": 37.82, "max_marked_drawdown": 39.48},
+ "classification": {
+  "credible_edge": "all promotion gates pass",
+  "research_foundation_improvement": "any gate fails AND portfolio stressed expectancy per trade > control (-0.105903 R) AND portfolio stressed net R > control (-21.2866 R)",
+  "no_improvement": "otherwise"
+ },
+ "audit": {
+  "scope": "820 qualification_rejected rows / 633 opportunities in the control portfolio order ledger; outcome fields (R, exits, fills of other attempts, later prices) are never read",
+  "features": {
+   "C": "trigger_close", "A": "trigger ATR", "s": "I - 0.05*A", "L": "C + 0.02", "rho": "L - s",
+   "nat_atr": "(C - s)/A", "ext_atr": "(C - T)/A", "trigger_risk_atr": "(T + 0.02 - s)/A",
+   "room_R": "(Z - L)/rho, Z = lowest significant (strength>=2) zone edge > C at decision bar jd; +inf if none",
+   "cost_R": "0.04/rho",
+   "fail_min": "C - s <= A or C - s < max(0.4A, 0.20)", "fail_cap": "rho > 2.5A", "fail_zone": "room_R < 1"
+  },
+  "flags": {
+   "Poor": "I >= T, or nat_atr < 0.5, or cost_R >= 0.10, or (fail_cap and trigger_risk_atr > 2.5), or two or more of fail_min/fail_cap/fail_zone",
+   "Overextended": "fail_cap and trigger_risk_atr <= 2.5 (risk would fit had the anchor been the trigger level; excess is extension beyond T)",
+   "Premature": "ext_atr < 0.10 (close barely through the trigger level: acceptance not demonstrated)",
+   "Close_target": "fail_zone",
+   "Tight_but_valid_stop": "fail_min and I < T and nat_atr >= 0.5 and C - s >= max(0.4A, 0.20)"
+  },
+  "precedence": ["Poor", "Overextended", "Premature", "Close_target", "Tight_but_valid_stop", "Unclassified"],
+  "ambiguity": "Flags are non-exclusive and all reported; the primary category is the first true flag in precedence. An opportunity's primary category is that of its first rejection row; opportunities whose rows disagree are counted as mixed. No significant zone means room_R=+inf. Tolerance 1e-10 as in the engine. Recomputed fail flags must agree with the engine reason (asserted).",
+  "context": "instrument, family, setup_note, year, ET half-hour, st1h, st4h, al1h, al15 at jd, ATR/price"
+ },
+ "exclusions": ["zone-as-TP1", "overextension or delayed-entry alternatives", "min-risk threshold changes", "restored B1 core", "multi-candle retest changes", "EMA qualification changes", "continuation reconstruction", "bearish/reversal/countertrend execution", "partial profits", "stop advancement", "adaptive overnight changes"]
+}

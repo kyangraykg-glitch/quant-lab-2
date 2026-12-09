@@ -2,6 +2,6 @@
 # ASPS regression tests with the handoff's PYTHONPATH (REPRODUCE.md). Needs dev/data/cache/lab5/*.csv.gz for offline_tests.
 set -euo pipefail
 cd "$(dirname "$0")/source"
-export PYTHONPATH=.:..:../execution_foundation:../adaptive_cycle
-python -m pytest -q ../root_audit/test_audit.py ../execution_foundation/test_execution.py ../adaptive_cycle/test_cycle.py "$@"
+export PYTHONPATH=.:..:../execution_foundation:../adaptive_cycle:../capped_entry
+python -m pytest -q ../root_audit/test_audit.py ../execution_foundation/test_execution.py ../adaptive_cycle/test_cycle.py ../capped_entry/test_capped.py "$@"
 STRATEGY_DEV_ROOT=../dev python offline_tests.py
