@@ -94,8 +94,9 @@ def key(R, tr):
 
 def decisions(R, base, var):
     """Trading-decision accounting, matched by opportunity id (one entry per opportunity in both)."""
-    b = base.set_index("opp")
-    v = var.set_index("opp")
+    b = base.set_index(base["instrument"] + "|" + base["opp"])
+    v = var.set_index(var["instrument"] + "|" + var["opp"])
+    assert b.index.is_unique and v.index.is_unique
     nb, nv = pd.Series(S.net_R(R, base, 2.0), index=b.index), pd.Series(S.net_R(R, var, 2.0), index=v.index)
     gone, new, both = b.index.difference(v.index), v.index.difference(b.index), b.index.intersection(v.index)
     same_t = both[(b.loc[both, "t"] == v.loc[both, "t"]).to_numpy()]

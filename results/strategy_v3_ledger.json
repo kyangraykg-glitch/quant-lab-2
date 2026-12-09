@@ -1,0 +1,107 @@
+{
+ "stage": "strategy_v3",
+ "log": [
+  {
+   "when": "2026-12-09T17:34:44.819582+00:00",
+   "stage": "cycle1",
+   "config": "V2_6_baseline",
+   "changes": [],
+   "rules_v3_sha256": "f3a438220d8eb368f31ddbf6ace8f1a2650c96889a6a8ca98b1d7f044bd2bc6e",
+   "engine_v3_sha256": "1f2f0c46d14f1dae45edbbb47ceec7237eee4414c3ef77cd3e117e87ebea8d25",
+   "pa_sha256": "4909f2217d71b74adcc211fee0639c14ebdc8c6348d3112e8b641e7eb7aefcc6",
+   "n": 720,
+   "win_rate": 0.5,
+   "x2": 0.0792,
+   "total_x2": 57.04,
+   "pf_base": 1.27,
+   "pf_x2": 1.168,
+   "dd_x2": 44.21
+  },
+  {
+   "when": "2026-12-09T17:34:48.948254+00:00",
+   "stage": "cycle1",
+   "config": "V3_A",
+   "changes": [
+    "displacement"
+   ],
+   "rules_v3_sha256": "f3a438220d8eb368f31ddbf6ace8f1a2650c96889a6a8ca98b1d7f044bd2bc6e",
+   "engine_v3_sha256": "1f2f0c46d14f1dae45edbbb47ceec7237eee4414c3ef77cd3e117e87ebea8d25",
+   "pa_sha256": "4909f2217d71b74adcc211fee0639c14ebdc8c6348d3112e8b641e7eb7aefcc6",
+   "n": 600,
+   "win_rate": 0.5267,
+   "x2": 0.1122,
+   "total_x2": 67.34,
+   "pf_base": 1.331,
+   "pf_x2": 1.228,
+   "dd_x2": 39.94
+  },
+  {
+   "when": "2026-12-09T17:34:53.223053+00:00",
+   "stage": "cycle1",
+   "config": "V3_B",
+   "changes": [
+    "structural_stop"
+   ],
+   "rules_v3_sha256": "f3a438220d8eb368f31ddbf6ace8f1a2650c96889a6a8ca98b1d7f044bd2bc6e",
+   "engine_v3_sha256": "1f2f0c46d14f1dae45edbbb47ceec7237eee4414c3ef77cd3e117e87ebea8d25",
+   "pa_sha256": "4909f2217d71b74adcc211fee0639c14ebdc8c6348d3112e8b641e7eb7aefcc6",
+   "n": 679,
+   "win_rate": 0.4993,
+   "x2": 0.0895,
+   "total_x2": 60.76,
+   "pf_base": 1.287,
+   "pf_x2": 1.192,
+   "dd_x2": 39.51
+  },
+  {
+   "when": "2026-12-09T17:34:57.920521+00:00",
+   "stage": "cycle1",
+   "config": "V3_C",
+   "changes": [
+    "exit_opposing_only"
+   ],
+   "rules_v3_sha256": "f3a438220d8eb368f31ddbf6ace8f1a2650c96889a6a8ca98b1d7f044bd2bc6e",
+   "engine_v3_sha256": "1f2f0c46d14f1dae45edbbb47ceec7237eee4414c3ef77cd3e117e87ebea8d25",
+   "pa_sha256": "4909f2217d71b74adcc211fee0639c14ebdc8c6348d3112e8b641e7eb7aefcc6",
+   "n": 720,
+   "win_rate": 0.5181,
+   "x2": 0.0938,
+   "total_x2": 67.54,
+   "pf_base": 1.295,
+   "pf_x2": 1.194,
+   "dd_x2": 45.47
+  },
+  {
+   "when": "2026-12-09T17:35:02.462272+00:00",
+   "stage": "cycle1",
+   "config": "V3_D",
+   "changes": [
+    "displacement",
+    "structural_stop",
+    "exit_opposing_only"
+   ],
+   "rules_v3_sha256": "f3a438220d8eb368f31ddbf6ace8f1a2650c96889a6a8ca98b1d7f044bd2bc6e",
+   "engine_v3_sha256": "1f2f0c46d14f1dae45edbbb47ceec7237eee4414c3ef77cd3e117e87ebea8d25",
+   "pa_sha256": "4909f2217d71b74adcc211fee0639c14ebdc8c6348d3112e8b641e7eb7aefcc6",
+   "n": 564,
+   "win_rate": 0.5532,
+   "x2": 0.1533,
+   "total_x2": 86.46,
+   "pf_base": 1.405,
+   "pf_x2": 1.31,
+   "dd_x2": 30.48
+  }
+ ],
+ "cycle1": {
+  "when": "2026-12-09T17:35:02.462515+00:00",
+  "benchmark": "V3_D",
+  "changes": [
+   "displacement",
+   "structural_stop",
+   "exit_opposing_only"
+  ]
+ },
+ "notes": [
+  "The first --cycle1 attempt crashed in the decision-accounting helper (opportunity ids repeat across SPY and QQQ) after the V3_A run, before anything was written; the helper was keyed by instrument|opp and the cycle rerun unchanged. No rule changed."
+ ]
+}
