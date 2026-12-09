@@ -1,0 +1,7 @@
+SPY 1161781 12290
+QQQ 1050860 11931
+Corrected control matched 201
+immediate 17 -2.841985744035738 {'sample': False, 'both_samples': False, 'both_positive': False, 'positive_expectancy': False, 'profit_factor': False, 'positive_years': False}
+retest 73 4.9767065619812385 {'sample': True, 'both_samples': True, 'both_positive': False, 'positive_expectancy': True, 'profit_factor': True, 'positive_years': False}
+continuation 23 -7.483410415834861 {'sample': False, 'both_samples': True, 'both_positive': False, 'positive_expectancy': False, 'profit_factor': False, 'positive_years': False}
+Promotion False

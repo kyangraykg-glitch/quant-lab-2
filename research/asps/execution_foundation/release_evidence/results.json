@@ -1,0 +1,1285 @@
+{
+  "frozen_B1": {
+    "setup": {
+      "base": {
+        "n": 411,
+        "win_rate": 0.5645,
+        "expectancy_R": 0.2553,
+        "profit_factor": 1.55,
+        "avg_win_R": 1.274,
+        "avg_loss_R": -1.065,
+        "win_loss_ratio": 1.196,
+        "avg_target_R": 1.855,
+        "max_drawdown_R": 20.37,
+        "longest_losing_streak": 7,
+        "trades_per_month": 5.71,
+        "months_positive_share": 0.657,
+        "total_R": 104.91,
+        "win_rate_ci95": [
+          0.507,
+          0.6218
+        ],
+        "expectancy_ci95": [
+          0.1,
+          0.4088
+        ],
+        "ess_weeks": 311.5,
+        "weeks": 192,
+        "gross_R": 120.16819391903839,
+        "net_R_exact": 104.91066928842997,
+        "friction_R": 15.257524630608419,
+        "realized": {
+          "max_R": 20.36643227035496,
+          "worst_peak": "2016-03-11T20:58:00+00:00",
+          "worst_trough": "2017-05-09T16:31:00+00:00",
+          "underwater_days": 1116.9076388888889,
+          "duration_peak": "2016-03-11T20:58:00+00:00",
+          "duration_end": "2019-04-02T18:45:00+00:00",
+          "duration_recovered": true
+        },
+        "marked_RTH_close": {
+          "max_R": 21.155677710728384,
+          "worst_peak": "2016-03-14T19:26:00+00:00",
+          "worst_trough": "2017-05-19T14:23:00+00:00",
+          "underwater_days": 1119.9819444444445,
+          "duration_peak": "2016-03-14T19:26:00+00:00",
+          "duration_end": "2019-04-08T19:00:00+00:00",
+          "duration_recovered": true
+        }
+      },
+      "stress": {
+        "n": 411,
+        "win_rate": 0.5645,
+        "expectancy_R": 0.2181,
+        "profit_factor": 1.453,
+        "avg_win_R": 1.239,
+        "avg_loss_R": -1.105,
+        "win_loss_ratio": 1.121,
+        "avg_target_R": 1.855,
+        "max_drawdown_R": 24.67,
+        "longest_losing_streak": 7,
+        "trades_per_month": 5.71,
+        "months_positive_share": 0.643,
+        "total_R": 89.65,
+        "win_rate_ci95": [
+          0.507,
+          0.6218
+        ],
+        "expectancy_ci95": [
+          0.0629,
+          0.3724
+        ],
+        "ess_weeks": 310.5,
+        "weeks": 192,
+        "gross_R": 120.16819391903839,
+        "net_R_exact": 89.65314465782154,
+        "friction_R": 30.515049261216838,
+        "realized": {
+          "max_R": 24.673612056478614,
+          "worst_peak": "2016-03-11T20:58:00+00:00",
+          "worst_trough": "2017-12-21T19:17:00+00:00",
+          "underwater_days": 1207.73125,
+          "duration_peak": "2016-03-11T20:58:00+00:00",
+          "duration_end": "2019-07-02T14:31:00+00:00",
+          "duration_recovered": true
+        },
+        "marked_RTH_close": {
+          "max_R": 25.75046371313191,
+          "worst_peak": "2016-03-14T19:26:00+00:00",
+          "worst_trough": "2017-12-29T15:15:00+00:00",
+          "underwater_days": 1204.7944444444445,
+          "duration_peak": "2016-03-14T19:26:00+00:00",
+          "duration_end": "2019-07-02T14:30:00+00:00",
+          "duration_recovered": true
+        }
+      }
+    },
+    "portfolio": {
+      "base": {
+        "n": 366,
+        "win_rate": 0.5765,
+        "expectancy_R": 0.2781,
+        "profit_factor": 1.612,
+        "avg_win_R": 1.27,
+        "avg_loss_R": -1.073,
+        "win_loss_ratio": 1.184,
+        "avg_target_R": 1.828,
+        "max_drawdown_R": 19.18,
+        "longest_losing_streak": 6,
+        "trades_per_month": 5.08,
+        "months_positive_share": 0.671,
+        "total_R": 101.77,
+        "win_rate_ci95": [
+          0.5208,
+          0.6319
+        ],
+        "expectancy_ci95": [
+          0.1256,
+          0.4388
+        ],
+        "ess_weeks": 306.7,
+        "weeks": 191,
+        "gross_R": 115.16345078537324,
+        "net_R_exact": 101.77169710062648,
+        "friction_R": 13.391753684746755,
+        "realized": {
+          "max_R": 19.176785468444677,
+          "worst_peak": "2016-03-01T19:57:00+00:00",
+          "worst_trough": "2016-12-02T17:08:00+00:00",
+          "underwater_days": 1065.8104166666667,
+          "duration_peak": "2016-03-01T19:57:00+00:00",
+          "duration_end": "2019-01-31T15:24:00+00:00",
+          "duration_recovered": true
+        },
+        "marked_RTH_close": {
+          "max_R": 20.395453833253015,
+          "worst_peak": "2016-03-02T20:59:00+00:00",
+          "worst_trough": "2016-12-07T20:49:00+00:00",
+          "underwater_days": 1064.825,
+          "duration_peak": "2016-03-02T20:59:00+00:00",
+          "duration_end": "2019-01-31T16:47:00+00:00",
+          "duration_recovered": true
+        }
+      },
+      "stress": {
+        "n": 366,
+        "win_rate": 0.5765,
+        "expectancy_R": 0.2415,
+        "profit_factor": 1.513,
+        "avg_win_R": 1.236,
+        "avg_loss_R": -1.112,
+        "win_loss_ratio": 1.111,
+        "avg_target_R": 1.828,
+        "max_drawdown_R": 22.65,
+        "longest_losing_streak": 6,
+        "trades_per_month": 5.08,
+        "months_positive_share": 0.657,
+        "total_R": 88.38,
+        "win_rate_ci95": [
+          0.5208,
+          0.6319
+        ],
+        "expectancy_ci95": [
+          0.0869,
+          0.4027
+        ],
+        "ess_weeks": 305.7,
+        "weeks": 191,
+        "gross_R": 115.16345078537324,
+        "net_R_exact": 88.37994341587972,
+        "friction_R": 26.78350736949351,
+        "realized": {
+          "max_R": 22.648237468367867,
+          "worst_peak": "2016-03-01T19:57:00+00:00",
+          "worst_trough": "2017-12-21T19:17:00+00:00",
+          "underwater_days": 1191.9416666666666,
+          "duration_peak": "2016-03-01T19:57:00+00:00",
+          "duration_end": "2019-06-06T18:33:00+00:00",
+          "duration_recovered": true
+        },
+        "marked_RTH_close": {
+          "max_R": 23.741433900812495,
+          "worst_peak": "2016-03-02T20:59:00+00:00",
+          "worst_trough": "2017-12-29T15:15:00+00:00",
+          "underwater_days": 1190.7736111111112,
+          "duration_peak": "2016-03-02T20:59:00+00:00",
+          "duration_end": "2019-06-06T15:33:00+00:00",
+          "duration_recovered": true
+        }
+      }
+    }
+  },
+  "terminal_only": {
+    "setup": {
+      "base": {
+        "n": 402,
+        "win_rate": 0.5647,
+        "expectancy_R": 0.2517,
+        "profit_factor": 1.548,
+        "avg_win_R": 1.258,
+        "avg_loss_R": -1.054,
+        "win_loss_ratio": 1.194,
+        "avg_target_R": 1.851,
+        "max_drawdown_R": 19.29,
+        "longest_losing_streak": 6,
+        "trades_per_month": 5.58,
+        "months_positive_share": 0.686,
+        "total_R": 101.17,
+        "win_rate_ci95": [
+          0.5058,
+          0.6196
+        ],
+        "expectancy_ci95": [
+          0.1016,
+          0.3988
+        ],
+        "ess_weeks": 312.1,
+        "weeks": 190,
+        "gross_R": 116.07050157675724,
+        "net_R_exact": 101.17276779851451,
+        "friction_R": 14.897733778242737,
+        "realized": {
+          "max_R": 19.28937943195824,
+          "worst_peak": "2016-03-11T20:58:00+00:00",
+          "worst_trough": "2017-05-09T16:31:00+00:00",
+          "underwater_days": 1116.9076388888889,
+          "duration_peak": "2016-03-11T20:58:00+00:00",
+          "duration_end": "2019-04-02T18:45:00+00:00",
+          "duration_recovered": true
+        },
+        "marked_RTH_close": {
+          "max_R": 20.138503459076297,
+          "worst_peak": "2016-03-14T19:26:00+00:00",
+          "worst_trough": "2016-12-14T19:01:00+00:00",
+          "underwater_days": 1119.9958333333334,
+          "duration_peak": "2016-03-14T19:26:00+00:00",
+          "duration_end": "2019-04-08T19:20:00+00:00",
+          "duration_recovered": true
+        }
+      },
+      "stress": {
+        "n": 402,
+        "win_rate": 0.5647,
+        "expectancy_R": 0.2146,
+        "profit_factor": 1.451,
+        "avg_win_R": 1.224,
+        "avg_loss_R": -1.094,
+        "win_loss_ratio": 1.118,
+        "avg_target_R": 1.851,
+        "max_drawdown_R": 23.31,
+        "longest_losing_streak": 6,
+        "trades_per_month": 5.58,
+        "months_positive_share": 0.671,
+        "total_R": 86.28,
+        "win_rate_ci95": [
+          0.5058,
+          0.6196
+        ],
+        "expectancy_ci95": [
+          0.0638,
+          0.3623
+        ],
+        "ess_weeks": 311.1,
+        "weeks": 190,
+        "gross_R": 116.07050157675724,
+        "net_R_exact": 86.27503402027178,
+        "friction_R": 29.795467556485473,
+        "realized": {
+          "max_R": 23.311951046298667,
+          "worst_peak": "2016-03-11T20:58:00+00:00",
+          "worst_trough": "2017-05-09T16:31:00+00:00",
+          "underwater_days": 1207.73125,
+          "duration_peak": "2016-03-11T20:58:00+00:00",
+          "duration_end": "2019-07-02T14:31:00+00:00",
+          "duration_recovered": true
+        },
+        "marked_RTH_close": {
+          "max_R": 24.341490857129322,
+          "worst_peak": "2016-03-14T19:26:00+00:00",
+          "worst_trough": "2017-12-29T15:15:00+00:00",
+          "underwater_days": 1204.7923611111112,
+          "duration_peak": "2016-03-14T19:26:00+00:00",
+          "duration_end": "2019-07-02T14:27:00+00:00",
+          "duration_recovered": true
+        }
+      }
+    },
+    "portfolio": {
+      "base": {
+        "n": 361,
+        "win_rate": 0.5734,
+        "expectancy_R": 0.2739,
+        "profit_factor": 1.608,
+        "avg_win_R": 1.262,
+        "avg_loss_R": -1.055,
+        "win_loss_ratio": 1.197,
+        "avg_target_R": 1.827,
+        "max_drawdown_R": 19.18,
+        "longest_losing_streak": 6,
+        "trades_per_month": 5.01,
+        "months_positive_share": 0.671,
+        "total_R": 98.86,
+        "win_rate_ci95": [
+          0.5167,
+          0.6275
+        ],
+        "expectancy_ci95": [
+          0.1233,
+          0.4277
+        ],
+        "ess_weeks": 306.6,
+        "weeks": 190,
+        "gross_R": 112.05004146874063,
+        "net_R_exact": 98.86152392222655,
+        "friction_R": 13.188517546514072,
+        "realized": {
+          "max_R": 19.176785468444677,
+          "worst_peak": "2016-03-01T19:57:00+00:00",
+          "worst_trough": "2016-12-02T17:08:00+00:00",
+          "underwater_days": 1065.8826388888888,
+          "duration_peak": "2016-03-01T19:57:00+00:00",
+          "duration_end": "2019-01-31T17:08:00+00:00",
+          "duration_recovered": true
+        },
+        "marked_RTH_close": {
+          "max_R": 20.395453833253015,
+          "worst_peak": "2016-03-02T20:59:00+00:00",
+          "worst_trough": "2016-12-07T20:49:00+00:00",
+          "underwater_days": 1064.8284722222222,
+          "duration_peak": "2016-03-02T20:59:00+00:00",
+          "duration_end": "2019-01-31T16:52:00+00:00",
+          "duration_recovered": true
+        }
+      },
+      "stress": {
+        "n": 361,
+        "win_rate": 0.5734,
+        "expectancy_R": 0.2373,
+        "profit_factor": 1.508,
+        "avg_win_R": 1.228,
+        "avg_loss_R": -1.094,
+        "win_loss_ratio": 1.122,
+        "avg_target_R": 1.827,
+        "max_drawdown_R": 22.75,
+        "longest_losing_streak": 6,
+        "trades_per_month": 5.01,
+        "months_positive_share": 0.657,
+        "total_R": 85.67,
+        "win_rate_ci95": [
+          0.5167,
+          0.6275
+        ],
+        "expectancy_ci95": [
+          0.0854,
+          0.3917
+        ],
+        "ess_weeks": 305.6,
+        "weeks": 190,
+        "gross_R": 112.05004146874063,
+        "net_R_exact": 85.67300637571246,
+        "friction_R": 26.377035093028145,
+        "realized": {
+          "max_R": 22.747102865589135,
+          "worst_peak": "2016-03-01T19:57:00+00:00",
+          "worst_trough": "2017-12-15T20:45:00+00:00",
+          "underwater_days": 1195.73125,
+          "duration_peak": "2016-03-01T19:57:00+00:00",
+          "duration_end": "2019-06-10T13:30:00+00:00",
+          "duration_recovered": true
+        },
+        "marked_RTH_close": {
+          "max_R": 23.84029929803376,
+          "worst_peak": "2016-03-02T20:59:00+00:00",
+          "worst_trough": "2017-12-29T15:15:00+00:00",
+          "underwater_days": 1194.6881944444444,
+          "duration_peak": "2016-03-02T20:59:00+00:00",
+          "duration_end": "2019-06-10T13:30:00+00:00",
+          "duration_recovered": true
+        }
+      }
+    },
+    "setup_matched": {
+      "same_entry_unchanged": 402,
+      "excluded_winner": 5,
+      "excluded_non_winner": 4
+    },
+    "portfolio_matched": {
+      "same_entry_unchanged": 360,
+      "excluded_winner": 4,
+      "excluded_non_winner": 2,
+      "new_non_winner": 1
+    }
+  },
+  "target_cap_only": {
+    "setup": {
+      "base": {
+        "n": 411,
+        "win_rate": 0.5645,
+        "expectancy_R": 0.0811,
+        "profit_factor": 1.175,
+        "avg_win_R": 0.966,
+        "avg_loss_R": -1.065,
+        "win_loss_ratio": 0.906,
+        "avg_target_R": 1.855,
+        "max_drawdown_R": 21.7,
+        "longest_losing_streak": 7,
+        "trades_per_month": 5.71,
+        "months_positive_share": 0.614,
+        "total_R": 33.34,
+        "win_rate_ci95": [
+          0.507,
+          0.6218
+        ],
+        "expectancy_ci95": [
+          -0.0444,
+          0.1867
+        ],
+        "ess_weeks": 327.4,
+        "weeks": 192,
+        "gross_R": 48.59802186839421,
+        "net_R_exact": 33.340497237785804,
+        "friction_R": 15.257524630608419,
+        "realized": {
+          "max_R": 21.699255086165756,
+          "worst_peak": "2016-03-11T20:58:00+00:00",
+          "worst_trough": "2017-06-29T13:42:00+00:00",
+          "underwater_days": 1301.6888888888889,
+          "duration_peak": "2016-03-11T20:58:00+00:00",
+          "duration_end": "2019-10-04T13:30:00+00:00",
+          "duration_recovered": true
+        },
+        "marked_RTH_close": {
+          "max_R": 22.851802209415858,
+          "worst_peak": "2016-03-14T19:26:00+00:00",
+          "worst_trough": "2018-11-01T16:19:00+00:00",
+          "underwater_days": 1298.7527777777777,
+          "duration_peak": "2016-03-14T19:26:00+00:00",
+          "duration_end": "2019-10-04T13:30:00+00:00",
+          "duration_recovered": true
+        }
+      },
+      "stress": {
+        "n": 411,
+        "win_rate": 0.5645,
+        "expectancy_R": 0.044,
+        "profit_factor": 1.091,
+        "avg_win_R": 0.931,
+        "avg_loss_R": -1.105,
+        "win_loss_ratio": 0.842,
+        "avg_target_R": 1.855,
+        "max_drawdown_R": 30.41,
+        "longest_losing_streak": 7,
+        "trades_per_month": 5.71,
+        "months_positive_share": 0.586,
+        "total_R": 18.08,
+        "win_rate_ci95": [
+          0.507,
+          0.6218
+        ],
+        "expectancy_ci95": [
+          -0.0826,
+          0.15
+        ],
+        "ess_weeks": 326.3,
+        "weeks": 192,
+        "gross_R": 48.59802186839421,
+        "net_R_exact": 18.082972607177382,
+        "friction_R": 30.515049261216838,
+        "realized": {
+          "max_R": 30.413450569496604,
+          "worst_peak": "2016-03-11T20:58:00+00:00",
+          "worst_trough": "2018-10-03T18:35:00+00:00",
+          "underwater_days": 1620.6888888888889,
+          "duration_peak": "2016-03-11T20:58:00+00:00",
+          "duration_end": "2020-08-18T13:30:00+00:00",
+          "duration_recovered": true
+        },
+        "marked_RTH_close": {
+          "max_R": 31.68131792821039,
+          "worst_peak": "2016-03-14T19:26:00+00:00",
+          "worst_trough": "2018-11-01T16:19:00+00:00",
+          "underwater_days": 1772.7944444444445,
+          "duration_peak": "2016-03-14T19:26:00+00:00",
+          "duration_end": "2021-01-20T14:30:00+00:00",
+          "duration_recovered": true
+        }
+      }
+    },
+    "portfolio": {
+      "base": {
+        "n": 366,
+        "win_rate": 0.5765,
+        "expectancy_R": 0.1026,
+        "profit_factor": 1.226,
+        "avg_win_R": 0.966,
+        "avg_loss_R": -1.073,
+        "win_loss_ratio": 0.901,
+        "avg_target_R": 1.828,
+        "max_drawdown_R": 20.16,
+        "longest_losing_streak": 6,
+        "trades_per_month": 5.08,
+        "months_positive_share": 0.614,
+        "total_R": 37.57,
+        "win_rate_ci95": [
+          0.5208,
+          0.6319
+        ],
+        "expectancy_ci95": [
+          -0.018,
+          0.2213
+        ],
+        "ess_weeks": 324.1,
+        "weeks": 191,
+        "gross_R": 50.95821067738639,
+        "net_R_exact": 37.566456992639644,
+        "friction_R": 13.391753684746755,
+        "realized": {
+          "max_R": 20.159301998347463,
+          "worst_peak": "2016-03-01T19:57:00+00:00",
+          "worst_trough": "2016-12-02T17:08:00+00:00",
+          "underwater_days": 1217.7736111111112,
+          "duration_peak": "2016-03-01T19:57:00+00:00",
+          "duration_end": "2019-07-02T14:31:00+00:00",
+          "duration_recovered": true
+        },
+        "marked_RTH_close": {
+          "max_R": 21.377970363155796,
+          "worst_peak": "2016-03-02T20:59:00+00:00",
+          "worst_trough": "2016-12-07T20:49:00+00:00",
+          "underwater_days": 1223.7958333333333,
+          "duration_peak": "2016-03-02T20:59:00+00:00",
+          "duration_end": "2019-07-09T16:05:00+00:00",
+          "duration_recovered": true
+        }
+      },
+      "stress": {
+        "n": 366,
+        "win_rate": 0.5765,
+        "expectancy_R": 0.0661,
+        "profit_factor": 1.14,
+        "avg_win_R": 0.931,
+        "avg_loss_R": -1.112,
+        "win_loss_ratio": 0.838,
+        "avg_target_R": 1.828,
+        "max_drawdown_R": 24.74,
+        "longest_losing_streak": 6,
+        "trades_per_month": 5.08,
+        "months_positive_share": 0.6,
+        "total_R": 24.17,
+        "win_rate_ci95": [
+          0.5208,
+          0.6319
+        ],
+        "expectancy_ci95": [
+          -0.0557,
+          0.185
+        ],
+        "ess_weeks": 323.0,
+        "weeks": 191,
+        "gross_R": 50.95821067738639,
+        "net_R_exact": 24.174703307892884,
+        "friction_R": 26.78350736949351,
+        "realized": {
+          "max_R": 24.74247455570402,
+          "worst_peak": "2016-03-01T19:57:00+00:00",
+          "worst_trough": "2017-12-21T19:17:00+00:00",
+          "underwater_days": 1400.025,
+          "duration_peak": "2016-03-01T19:57:00+00:00",
+          "duration_end": "2019-12-31T20:33:00+00:00",
+          "duration_recovered": true
+        },
+        "marked_RTH_close": {
+          "max_R": 26.022298168213084,
+          "worst_peak": "2016-03-02T20:59:00+00:00",
+          "worst_trough": "2018-11-01T16:19:00+00:00",
+          "underwater_days": 1483.8625,
+          "duration_peak": "2016-03-02T20:59:00+00:00",
+          "duration_end": "2020-03-25T17:41:00+00:00",
+          "duration_recovered": true
+        }
+      }
+    },
+    "setup_matched": {
+      "same_entry_unchanged": 361,
+      "same_entry_deteriorated": 50
+    },
+    "portfolio_matched": {
+      "same_entry_unchanged": 323,
+      "same_entry_deteriorated": 43
+    }
+  },
+  "fixed_trade_conservative": {
+    "setup": {
+      "base": {
+        "n": 411,
+        "win_rate": 0.5645,
+        "expectancy_R": 0.0265,
+        "profit_factor": 1.053,
+        "avg_win_R": 0.931,
+        "avg_loss_R": -1.145,
+        "win_loss_ratio": 0.812,
+        "avg_target_R": 1.855,
+        "max_drawdown_R": 35.34,
+        "longest_losing_streak": 7,
+        "trades_per_month": 5.71,
+        "months_positive_share": 0.571,
+        "total_R": 10.87,
+        "win_rate_ci95": [
+          0.507,
+          0.6218
+        ],
+        "expectancy_ci95": [
+          -0.1019,
+          0.1347
+        ],
+        "ess_weeks": 325.9,
+        "weeks": 192,
+        "gross_R": 26.13184750234442,
+        "net_R_exact": 10.87432287173601,
+        "friction_R": 15.257524630608419,
+        "realized": {
+          "max_R": 35.33957354568983,
+          "worst_peak": "2016-03-11T20:58:00+00:00",
+          "worst_trough": "2018-10-03T18:35:00+00:00",
+          "underwater_days": 2076.8069444444445,
+          "duration_peak": "2016-03-11T20:58:00+00:00",
+          "duration_end": "2021-11-17T16:20:00+00:00",
+          "duration_recovered": true
+        },
+        "marked_RTH_close": {
+          "max_R": 36.6074409044036,
+          "worst_peak": "2016-03-14T19:26:00+00:00",
+          "worst_trough": "2018-11-01T16:19:00+00:00",
+          "underwater_days": 2075.7944444444443,
+          "duration_peak": "2016-03-14T19:26:00+00:00",
+          "duration_end": "2021-11-19T14:30:00+00:00",
+          "duration_recovered": true
+        }
+      },
+      "stress": {
+        "n": 411,
+        "win_rate": 0.5645,
+        "expectancy_R": -0.0107,
+        "profit_factor": 0.979,
+        "avg_win_R": 0.896,
+        "avg_loss_R": -1.185,
+        "win_loss_ratio": 0.756,
+        "avg_target_R": 1.855,
+        "max_drawdown_R": 44.22,
+        "longest_losing_streak": 7,
+        "trades_per_month": 5.71,
+        "months_positive_share": 0.514,
+        "total_R": -4.38,
+        "win_rate_ci95": [
+          0.507,
+          0.6218
+        ],
+        "expectancy_ci95": [
+          -0.1407,
+          0.0998
+        ],
+        "ess_weeks": 324.7,
+        "weeks": 192,
+        "gross_R": 26.13184750234442,
+        "net_R_exact": -4.3832017588724135,
+        "friction_R": 30.515049261216838,
+        "realized": {
+          "max_R": 44.216720510451275,
+          "worst_peak": "2016-03-11T20:58:00+00:00",
+          "worst_trough": "2018-10-03T18:35:00+00:00",
+          "underwater_days": 2117.7305555555554,
+          "duration_peak": "2016-03-11T20:58:00+00:00",
+          "duration_end": "2021-12-28T14:30:00+00:00",
+          "duration_recovered": false
+        },
+        "marked_RTH_close": {
+          "max_R": 45.43695662319815,
+          "worst_peak": "2016-03-14T19:26:00+00:00",
+          "worst_trough": "2018-11-01T16:19:00+00:00",
+          "underwater_days": 2114.7944444444443,
+          "duration_peak": "2016-03-14T19:26:00+00:00",
+          "duration_end": "2021-12-28T14:30:00+00:00",
+          "duration_recovered": false
+        }
+      }
+    },
+    "portfolio": {
+      "base": {
+        "n": 366,
+        "win_rate": 0.5765,
+        "expectancy_R": 0.0493,
+        "profit_factor": 1.101,
+        "avg_win_R": 0.931,
+        "avg_loss_R": -1.151,
+        "win_loss_ratio": 0.809,
+        "avg_target_R": 1.828,
+        "max_drawdown_R": 29.09,
+        "longest_losing_streak": 6,
+        "trades_per_month": 5.08,
+        "months_positive_share": 0.6,
+        "total_R": 18.03,
+        "win_rate_ci95": [
+          0.5208,
+          0.6319
+        ],
+        "expectancy_ci95": [
+          -0.0758,
+          0.1706
+        ],
+        "ess_weeks": 322.7,
+        "weeks": 191,
+        "gross_R": 31.423870308544366,
+        "net_R_exact": 18.03211662379762,
+        "friction_R": 13.391753684746755,
+        "realized": {
+          "max_R": 29.09394709996525,
+          "worst_peak": "2016-03-01T19:57:00+00:00",
+          "worst_trough": "2018-10-03T18:35:00+00:00",
+          "underwater_days": 1612.9923611111112,
+          "duration_peak": "2016-03-01T19:57:00+00:00",
+          "duration_end": "2020-07-31T19:46:00+00:00",
+          "duration_recovered": true
+        },
+        "marked_RTH_close": {
+          "max_R": 30.378159234470353,
+          "worst_peak": "2016-03-02T20:59:00+00:00",
+          "worst_trough": "2018-11-01T16:19:00+00:00",
+          "underwater_days": 1611.9493055555556,
+          "duration_peak": "2016-03-02T20:59:00+00:00",
+          "duration_end": "2020-07-31T19:46:00+00:00",
+          "duration_recovered": true
+        }
+      },
+      "stress": {
+        "n": 366,
+        "win_rate": 0.5765,
+        "expectancy_R": 0.0127,
+        "profit_factor": 1.025,
+        "avg_win_R": 0.897,
+        "avg_loss_R": -1.191,
+        "win_loss_ratio": 0.753,
+        "avg_target_R": 1.828,
+        "max_drawdown_R": 37.06,
+        "longest_losing_streak": 6,
+        "trades_per_month": 5.08,
+        "months_positive_share": 0.586,
+        "total_R": 4.64,
+        "win_rate_ci95": [
+          0.5208,
+          0.6319
+        ],
+        "expectancy_ci95": [
+          -0.1144,
+          0.1346
+        ],
+        "ess_weeks": 321.4,
+        "weeks": 191,
+        "gross_R": 31.423870308544366,
+        "net_R_exact": 4.640362939050867,
+        "friction_R": 26.78350736949351,
+        "realized": {
+          "max_R": 37.06317601049299,
+          "worst_peak": "2016-03-01T19:57:00+00:00",
+          "worst_trough": "2018-10-03T18:35:00+00:00",
+          "underwater_days": 2127.772916666667,
+          "duration_peak": "2016-03-01T19:57:00+00:00",
+          "duration_end": "2021-12-28T14:30:00+00:00",
+          "duration_recovered": false
+        },
+        "marked_RTH_close": {
+          "max_R": 38.34173164030983,
+          "worst_peak": "2016-03-02T20:59:00+00:00",
+          "worst_trough": "2018-11-01T16:19:00+00:00",
+          "underwater_days": 2126.729861111111,
+          "duration_peak": "2016-03-02T20:59:00+00:00",
+          "duration_end": "2021-12-28T14:30:00+00:00",
+          "duration_recovered": false
+        }
+      }
+    },
+    "setup_matched": {
+      "same_entry_deteriorated": 411
+    },
+    "portfolio_matched": {
+      "same_entry_deteriorated": 366
+    }
+  },
+  "causal_execution_legacy_lifecycle": {
+    "setup": {
+      "base": {
+        "n": 220,
+        "win_rate": 0.4773,
+        "expectancy_R": -0.0631,
+        "profit_factor": 0.886,
+        "avg_win_R": 1.027,
+        "avg_loss_R": -1.058,
+        "win_loss_ratio": 0.97,
+        "avg_target_R": 1.0,
+        "max_drawdown_R": 35.95,
+        "longest_losing_streak": 8,
+        "trades_per_month": 3.06,
+        "months_positive_share": 0.478,
+        "total_R": -13.88,
+        "win_rate_ci95": [
+          0.4005,
+          0.5571
+        ],
+        "expectancy_ci95": [
+          -0.2256,
+          0.1091
+        ],
+        "ess_weeks": 194.3,
+        "weeks": 139,
+        "gross_R": -6.410923372405506,
+        "net_R_exact": -13.877754262604608,
+        "friction_R": 7.466830890199109,
+        "realized": {
+          "max_R": 35.95023939088563,
+          "worst_peak": "2016-02-25T14:34:00+00:00",
+          "worst_trough": "2019-03-26T17:37:00+00:00",
+          "underwater_days": 2132.0625,
+          "duration_peak": "2016-02-25T14:34:00+00:00",
+          "duration_end": "2021-12-27T16:04:00+00:00",
+          "duration_recovered": false
+        },
+        "marked_RTH_close": {
+          "max_R": 37.81664245175596,
+          "worst_peak": "2016-03-02T20:59:00+00:00",
+          "worst_trough": "2019-03-29T17:20:00+00:00",
+          "underwater_days": 2125.7951388888887,
+          "duration_peak": "2016-03-02T20:59:00+00:00",
+          "duration_end": "2021-12-27T16:04:00+00:00",
+          "duration_recovered": false
+        }
+      },
+      "stress": {
+        "n": 220,
+        "win_rate": 0.4773,
+        "expectancy_R": -0.097,
+        "profit_factor": 0.831,
+        "avg_win_R": 0.996,
+        "avg_loss_R": -1.095,
+        "win_loss_ratio": 0.91,
+        "avg_target_R": 1.0,
+        "max_drawdown_R": 40.39,
+        "longest_losing_streak": 8,
+        "trades_per_month": 3.06,
+        "months_positive_share": 0.433,
+        "total_R": -21.34,
+        "win_rate_ci95": [
+          0.4005,
+          0.5571
+        ],
+        "expectancy_ci95": [
+          -0.2603,
+          0.0766
+        ],
+        "ess_weeks": 193.8,
+        "weeks": 139,
+        "gross_R": -6.410923372405506,
+        "net_R_exact": -21.344585152803713,
+        "friction_R": 14.933661780398218,
+        "realized": {
+          "max_R": 40.389260918076666,
+          "worst_peak": "2016-02-25T14:34:00+00:00",
+          "worst_trough": "2019-03-26T17:37:00+00:00",
+          "underwater_days": 2132.0625,
+          "duration_peak": "2016-02-25T14:34:00+00:00",
+          "duration_end": "2021-12-27T16:04:00+00:00",
+          "duration_recovered": false
+        },
+        "marked_RTH_close": {
+          "max_R": 42.2070728519958,
+          "worst_peak": "2016-03-02T20:59:00+00:00",
+          "worst_trough": "2019-03-29T17:20:00+00:00",
+          "underwater_days": 2125.7951388888887,
+          "duration_peak": "2016-03-02T20:59:00+00:00",
+          "duration_end": "2021-12-27T16:04:00+00:00",
+          "duration_recovered": false
+        }
+      }
+    },
+    "portfolio": {
+      "base": {
+        "n": 203,
+        "win_rate": 0.4729,
+        "expectancy_R": -0.0723,
+        "profit_factor": 0.871,
+        "avg_win_R": 1.029,
+        "avg_loss_R": -1.061,
+        "win_loss_ratio": 0.97,
+        "avg_target_R": 1.0,
+        "max_drawdown_R": 33.68,
+        "longest_losing_streak": 8,
+        "trades_per_month": 2.82,
+        "months_positive_share": 0.448,
+        "total_R": -14.67,
+        "win_rate_ci95": [
+          0.3986,
+          0.5473
+        ],
+        "expectancy_ci95": [
+          -0.2231,
+          0.0902
+        ],
+        "ess_weeks": 197.7,
+        "weeks": 139,
+        "gross_R": -7.838082229212837,
+        "net_R_exact": -14.671082970545871,
+        "friction_R": 6.833000741333031,
+        "realized": {
+          "max_R": 33.679098224014716,
+          "worst_peak": "2016-02-25T14:34:00+00:00",
+          "worst_trough": "2019-03-26T17:37:00+00:00",
+          "underwater_days": 2132.0625,
+          "duration_peak": "2016-02-25T14:34:00+00:00",
+          "duration_end": "2021-12-27T16:04:00+00:00",
+          "duration_recovered": false
+        },
+        "marked_RTH_close": {
+          "max_R": 35.54550128488504,
+          "worst_peak": "2016-03-02T20:59:00+00:00",
+          "worst_trough": "2019-03-29T17:20:00+00:00",
+          "underwater_days": 2125.7951388888887,
+          "duration_peak": "2016-03-02T20:59:00+00:00",
+          "duration_end": "2021-12-27T16:04:00+00:00",
+          "duration_recovered": false
+        }
+      },
+      "stress": {
+        "n": 203,
+        "win_rate": 0.4729,
+        "expectancy_R": -0.1059,
+        "profit_factor": 0.817,
+        "avg_win_R": 0.999,
+        "avg_loss_R": -1.097,
+        "win_loss_ratio": 0.91,
+        "avg_target_R": 1.0,
+        "max_drawdown_R": 38.02,
+        "longest_losing_streak": 8,
+        "trades_per_month": 2.82,
+        "months_positive_share": 0.418,
+        "total_R": -21.5,
+        "win_rate_ci95": [
+          0.3986,
+          0.5473
+        ],
+        "expectancy_ci95": [
+          -0.2567,
+          0.0583
+        ],
+        "ess_weeks": 197.2,
+        "weeks": 139,
+        "gross_R": -7.838082229212837,
+        "net_R_exact": -21.504083711878902,
+        "friction_R": 13.666001482666061,
+        "realized": {
+          "max_R": 38.0158021943854,
+          "worst_peak": "2016-02-25T14:34:00+00:00",
+          "worst_trough": "2020-06-02T15:16:00+00:00",
+          "underwater_days": 2132.0625,
+          "duration_peak": "2016-02-25T14:34:00+00:00",
+          "duration_end": "2021-12-27T16:04:00+00:00",
+          "duration_recovered": false
+        },
+        "marked_RTH_close": {
+          "max_R": 39.67556015859627,
+          "worst_peak": "2016-03-02T20:59:00+00:00",
+          "worst_trough": "2019-03-29T17:20:00+00:00",
+          "underwater_days": 2125.7951388888887,
+          "duration_peak": "2016-03-02T20:59:00+00:00",
+          "duration_end": "2021-12-27T16:04:00+00:00",
+          "duration_recovered": false
+        }
+      }
+    },
+    "setup_matched": {
+      "same_entry_improved": 125,
+      "excluded_winner": 125,
+      "excluded_non_winner": 76,
+      "same_entry_deteriorated": 65,
+      "delayed_entry": 18,
+      "new_non_winner": 7,
+      "new_winner": 3,
+      "earlier_entry": 2
+    },
+    "portfolio_matched": {
+      "same_entry_improved": 114,
+      "excluded_winner": 113,
+      "excluded_non_winner": 65,
+      "same_entry_deteriorated": 56,
+      "delayed_entry": 16,
+      "new_non_winner": 12,
+      "new_winner": 3,
+      "earlier_entry": 2
+    },
+    "setup_order_states": {
+      "qualification_rejected": 848,
+      "stale_arm_no_material_rearm": 821,
+      "opportunity_already_filled": 335,
+      "order_canceled": 227,
+      "order_filled": 220,
+      "signal_outside_decision_window": 120,
+      "submission_duplicate": 25
+    },
+    "setup_reasons": {
+      "significant opposing area inside planned 1R": 365,
+      "decision risk at or under natural minimum": 303,
+      "opening_price_outside_limit": 227,
+      "limit risk exceeds swing cap": 180
+    },
+    "portfolio_order_states": {
+      "qualification_rejected": 851,
+      "stale_arm_no_material_rearm": 802,
+      "opportunity_already_filled": 314,
+      "order_canceled": 209,
+      "order_filled": 203,
+      "signal_outside_decision_window": 122,
+      "submission_capacity_blocked": 71,
+      "submission_duplicate": 24
+    },
+    "portfolio_reasons": {
+      "significant opposing area inside planned 1R": 368,
+      "decision risk at or under natural minimum": 303,
+      "opening_price_outside_limit": 209,
+      "limit risk exceeds swing cap": 180
+    }
+  },
+  "corrected_execution_foundation": {
+    "setup": {
+      "base": {
+        "n": 217,
+        "win_rate": 0.4793,
+        "expectancy_R": -0.0591,
+        "profit_factor": 0.893,
+        "avg_win_R": 1.027,
+        "avg_loss_R": -1.059,
+        "win_loss_ratio": 0.97,
+        "avg_target_R": 1.0,
+        "max_drawdown_R": 35.87,
+        "longest_losing_streak": 8,
+        "trades_per_month": 3.01,
+        "months_positive_share": 0.478,
+        "total_R": -12.82,
+        "win_rate_ci95": [
+          0.3992,
+          0.5593
+        ],
+        "expectancy_ci95": [
+          -0.2228,
+          0.1054
+        ],
+        "ess_weeks": 190.8,
+        "weeks": 138,
+        "gross_R": -5.483246027528665,
+        "net_R_exact": -12.815492362990236,
+        "friction_R": 7.332246335461571,
+        "realized": {
+          "max_R": 35.8745806586316,
+          "worst_peak": "2016-02-25T14:34:00+00:00",
+          "worst_trough": "2019-03-26T17:37:00+00:00",
+          "underwater_days": 2132.0625,
+          "duration_peak": "2016-02-25T14:34:00+00:00",
+          "duration_end": "2021-12-27T16:04:00+00:00",
+          "duration_recovered": false
+        },
+        "marked_RTH_close": {
+          "max_R": 37.740983719501926,
+          "worst_peak": "2016-03-02T20:59:00+00:00",
+          "worst_trough": "2019-03-29T17:20:00+00:00",
+          "underwater_days": 2125.7951388888887,
+          "duration_peak": "2016-03-02T20:59:00+00:00",
+          "duration_end": "2021-12-27T16:04:00+00:00",
+          "duration_recovered": false
+        }
+      },
+      "stress": {
+        "n": 217,
+        "win_rate": 0.4793,
+        "expectancy_R": -0.0928,
+        "profit_factor": 0.837,
+        "avg_win_R": 0.997,
+        "avg_loss_R": -1.096,
+        "win_loss_ratio": 0.91,
+        "avg_target_R": 1.0,
+        "max_drawdown_R": 40.19,
+        "longest_losing_streak": 8,
+        "trades_per_month": 3.01,
+        "months_positive_share": 0.433,
+        "total_R": -20.15,
+        "win_rate_ci95": [
+          0.3992,
+          0.5593
+        ],
+        "expectancy_ci95": [
+          -0.2588,
+          0.0726
+        ],
+        "ess_weeks": 190.4,
+        "weeks": 138,
+        "gross_R": -5.483246027528665,
+        "net_R_exact": -20.147738698451796,
+        "friction_R": 14.664492670923142,
+        "realized": {
+          "max_R": 40.18926695861664,
+          "worst_peak": "2016-02-25T14:34:00+00:00",
+          "worst_trough": "2019-03-26T17:37:00+00:00",
+          "underwater_days": 2132.0625,
+          "duration_peak": "2016-02-25T14:34:00+00:00",
+          "duration_end": "2021-12-27T16:04:00+00:00",
+          "duration_recovered": false
+        },
+        "marked_RTH_close": {
+          "max_R": 42.00707889253578,
+          "worst_peak": "2016-03-02T20:59:00+00:00",
+          "worst_trough": "2019-03-29T17:20:00+00:00",
+          "underwater_days": 2125.7951388888887,
+          "duration_peak": "2016-03-02T20:59:00+00:00",
+          "duration_end": "2021-12-27T16:04:00+00:00",
+          "duration_recovered": false
+        }
+      }
+    },
+    "portfolio": {
+      "base": {
+        "n": 201,
+        "win_rate": 0.4726,
+        "expectancy_R": -0.0725,
+        "profit_factor": 0.87,
+        "avg_win_R": 1.03,
+        "avg_loss_R": -1.06,
+        "win_loss_ratio": 0.971,
+        "avg_target_R": 1.0,
+        "max_drawdown_R": 33.6,
+        "longest_losing_streak": 8,
+        "trades_per_month": 2.79,
+        "months_positive_share": 0.448,
+        "total_R": -14.57,
+        "win_rate_ci95": [
+          0.3979,
+          0.5496
+        ],
+        "expectancy_ci95": [
+          -0.2293,
+          0.0932
+        ],
+        "ess_weeks": 193.8,
+        "weeks": 138,
+        "gross_R": -7.8623057517863515,
+        "net_R_exact": -14.574464547681746,
+        "friction_R": 6.712158795895396,
+        "realized": {
+          "max_R": 33.60343949176069,
+          "worst_peak": "2016-02-25T14:34:00+00:00",
+          "worst_trough": "2019-03-26T17:37:00+00:00",
+          "underwater_days": 2132.0625,
+          "duration_peak": "2016-02-25T14:34:00+00:00",
+          "duration_end": "2021-12-27T16:04:00+00:00",
+          "duration_recovered": false
+        },
+        "marked_RTH_close": {
+          "max_R": 35.469842552631015,
+          "worst_peak": "2016-03-02T20:59:00+00:00",
+          "worst_trough": "2019-03-29T17:20:00+00:00",
+          "underwater_days": 2125.7951388888887,
+          "duration_peak": "2016-03-02T20:59:00+00:00",
+          "duration_end": "2021-12-27T16:04:00+00:00",
+          "duration_recovered": false
+        }
+      },
+      "stress": {
+        "n": 201,
+        "win_rate": 0.4726,
+        "expectancy_R": -0.1059,
+        "profit_factor": 0.817,
+        "avg_win_R": 1.0,
+        "avg_loss_R": -1.097,
+        "win_loss_ratio": 0.911,
+        "avg_target_R": 1.0,
+        "max_drawdown_R": 37.82,
+        "longest_losing_streak": 8,
+        "trades_per_month": 2.79,
+        "months_positive_share": 0.418,
+        "total_R": -21.29,
+        "win_rate_ci95": [
+          0.3979,
+          0.5496
+        ],
+        "expectancy_ci95": [
+          -0.2632,
+          0.0605
+        ],
+        "ess_weeks": 193.3,
+        "weeks": 138,
+        "gross_R": -7.8623057517863515,
+        "net_R_exact": -21.286623343577137,
+        "friction_R": 13.424317591790793,
+        "realized": {
+          "max_R": 37.81580823492538,
+          "worst_peak": "2016-02-25T14:34:00+00:00",
+          "worst_trough": "2020-06-02T15:16:00+00:00",
+          "underwater_days": 2132.0625,
+          "duration_peak": "2016-02-25T14:34:00+00:00",
+          "duration_end": "2021-12-27T16:04:00+00:00",
+          "duration_recovered": false
+        },
+        "marked_RTH_close": {
+          "max_R": 39.47556619913625,
+          "worst_peak": "2016-03-02T20:59:00+00:00",
+          "worst_trough": "2019-03-29T17:20:00+00:00",
+          "underwater_days": 2125.7951388888887,
+          "duration_peak": "2016-03-02T20:59:00+00:00",
+          "duration_end": "2021-12-27T16:04:00+00:00",
+          "duration_recovered": false
+        }
+      }
+    },
+    "setup_matched": {
+      "excluded_winner": 126,
+      "same_entry_improved": 123,
+      "excluded_non_winner": 78,
+      "same_entry_deteriorated": 63,
+      "delayed_entry": 19,
+      "new_non_winner": 7,
+      "new_winner": 3,
+      "earlier_entry": 2
+    },
+    "portfolio_matched": {
+      "same_entry_improved": 114,
+      "excluded_winner": 113,
+      "excluded_non_winner": 65,
+      "same_entry_deteriorated": 55,
+      "delayed_entry": 17,
+      "new_non_winner": 11,
+      "new_winner": 2,
+      "earlier_entry": 2
+    },
+    "setup_order_states": {
+      "terminal_signal_block": 1097,
+      "qualification_rejected": 817,
+      "stale_arm_no_material_rearm": 795,
+      "opportunity_already_filled": 321,
+      "order_canceled": 222,
+      "order_filled": 217,
+      "signal_outside_decision_window": 114,
+      "submission_duplicate": 24
+    },
+    "setup_reasons": {
+      "significant opposing area inside planned 1R": 356,
+      "decision risk at or under natural minimum": 303,
+      "opening_price_outside_limit": 222,
+      "limit risk exceeds swing cap": 158
+    },
+    "portfolio_order_states": {
+      "terminal_signal_block": 1097,
+      "qualification_rejected": 820,
+      "stale_arm_no_material_rearm": 778,
+      "opportunity_already_filled": 300,
+      "order_canceled": 204,
+      "order_filled": 201,
+      "signal_outside_decision_window": 116,
+      "submission_capacity_blocked": 68,
+      "submission_duplicate": 23
+    },
+    "portfolio_reasons": {
+      "significant opposing area inside planned 1R": 359,
+      "decision risk at or under natural minimum": 303,
+      "opening_price_outside_limit": 204,
+      "limit risk exceeds swing cap": 158
+    }
+  },
+  "provenance": {
+    "frozen_rows_reconciled": 411,
+    "period": [
+      2016,
+      2021
+    ],
+    "contract_hash": "f79224147b8a56937e5f12d34938b9a475d534527339e67498e43ad4554e1c5a",
+    "legacy_duration_days": 1190
+  },
+  "corrected_fill_exceptions": {
+    "actual_risk_under_or_equal_one_ATR": 8,
+    "actual_room_exception": 6,
+    "opening_beyond_stop": 0
+  }
+}

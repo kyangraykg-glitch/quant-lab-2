@@ -1,0 +1,671 @@
+{
+  "C1": {
+    "paths": [
+      [
+        [
+          "A1",
+          "A2",
+          "B1",
+          "C1"
+        ],
+        1,
+        "swing"
+      ]
+    ],
+    "benchmark": "B1",
+    "metrics": {
+      "n": 397,
+      "x2": 0.22961429494248797,
+      "total_x2": 91.15687509216772,
+      "pf_x2": 1.4845316937306712,
+      "dd_x2": 20.022923323064532,
+      "win": 0.5717884130982368,
+      "by_inst": {
+        "QQQ": 0.1721880760821684,
+        "SPY": 0.2787217624725743
+      },
+      "by_year": {
+        "2016": -0.10105932950392804,
+        "2017": 0.008797933389935403,
+        "2018": 0.08843241478317572,
+        "2019": 0.5691854950315615,
+        "2020": 0.4426235337412177,
+        "2021": 0.33639056536603096
+      },
+      "total_by_year": {
+        "2016": -6.973093735771035,
+        "2017": 0.4398966694967701,
+        "2018": 6.1902690348223,
+        "2019": 34.72031519692525,
+        "2020": 30.541023828144024,
+        "2021": 26.238464098550413
+      },
+      "n_by_year": {
+        "2016": 69,
+        "2017": 50,
+        "2018": 70,
+        "2019": 61,
+        "2020": 69,
+        "2021": 78
+      },
+      "port_n": 355,
+      "port_x2": 0.2617437250768585,
+      "port_total_x2": 92.91902240228477,
+      "port_dd_x2": 19.852256206505444,
+      "dd_days_x2": 1185,
+      "port_dd_days_x2": 1074
+    },
+    "promotion": {
+      "criteria": {
+        "x2_gain_ge_0.02": false,
+        "pf_x2_not_lower": true,
+        "total_x2_ge_95pct": true,
+        "dd_x2_not_higher": true,
+        "both_instruments_positive": true,
+        "years_positive_ge_4": true,
+        "years_improved_ge_3": true,
+        "not_one_year": true,
+        "portfolio_x2_higher": true,
+        "portfolio_total_ge_95pct": true,
+        "portfolio_dd_not_higher": true
+      },
+      "promotable": false,
+      "largest_gain_year": 2016,
+      "dd_duration_days": {
+        "candidate": 1185,
+        "V3_D": 1195,
+        "portfolio_candidate": 1074,
+        "portfolio_V3_D": 1190
+      }
+    },
+    "matched_counts": {
+      "same_entry_unchanged": 395,
+      "excluded_non_winner": 10,
+      "excluded_winner": 6,
+      "new_non_winner": 1,
+      "new_winner": 1
+    }
+  },
+  "C2": {
+    "paths": [
+      [
+        [
+          "A1",
+          "A2",
+          "B1",
+          "C2"
+        ],
+        1,
+        "swing"
+      ]
+    ],
+    "benchmark": "B1",
+    "metrics": {
+      "n": 398,
+      "x2": 0.23141110459170736,
+      "total_x2": 92.10161962749953,
+      "pf_x2": 1.48955335193675,
+      "dd_x2": 20.022923323064532,
+      "win": 0.5728643216080402,
+      "by_inst": {
+        "QQQ": 0.17638675249113392,
+        "SPY": 0.2787217624725743
+      },
+      "by_year": {
+        "2016": -0.10105932950392804,
+        "2017": 0.008797933389935403,
+        "2018": 0.08843241478317572,
+        "2019": 0.5752428989073721,
+        "2020": 0.4426235337412177,
+        "2021": 0.33639056536603096
+      },
+      "total_by_year": {
+        "2016": -6.973093735771035,
+        "2017": 0.4398966694967701,
+        "2018": 6.1902690348223,
+        "2019": 35.66505973225707,
+        "2020": 30.541023828144024,
+        "2021": 26.238464098550413
+      },
+      "n_by_year": {
+        "2016": 69,
+        "2017": 50,
+        "2018": 70,
+        "2019": 62,
+        "2020": 69,
+        "2021": 78
+      },
+      "port_n": 356,
+      "port_x2": 0.2636622666786983,
+      "port_total_x2": 93.86376693761659,
+      "port_dd_x2": 19.852256206505444,
+      "dd_days_x2": 1185,
+      "port_dd_days_x2": 1074
+    },
+    "promotion": {
+      "criteria": {
+        "x2_gain_ge_0.02": false,
+        "pf_x2_not_lower": true,
+        "total_x2_ge_95pct": true,
+        "dd_x2_not_higher": true,
+        "both_instruments_positive": true,
+        "years_positive_ge_4": true,
+        "years_improved_ge_3": true,
+        "not_one_year": true,
+        "portfolio_x2_higher": true,
+        "portfolio_total_ge_95pct": true,
+        "portfolio_dd_not_higher": true
+      },
+      "promotable": false,
+      "largest_gain_year": 2016,
+      "dd_duration_days": {
+        "candidate": 1185,
+        "V3_D": 1195,
+        "portfolio_candidate": 1074,
+        "portfolio_V3_D": 1190
+      }
+    },
+    "matched_counts": {
+      "same_entry_unchanged": 395,
+      "excluded_non_winner": 10,
+      "excluded_winner": 6,
+      "new_winner": 2,
+      "new_non_winner": 1
+    }
+  },
+  "D1": {
+    "paths": [
+      [
+        [
+          "A1",
+          "A2",
+          "B1",
+          "D1"
+        ],
+        1,
+        "swing"
+      ]
+    ],
+    "benchmark": "B1",
+    "metrics": {
+      "n": 411,
+      "x2": 0.08129361236794101,
+      "total_x2": 33.41167468322376,
+      "pf_x2": 1.2508370716982322,
+      "dd_x2": 21.948995252444952,
+      "win": 0.5644768856447688,
+      "by_inst": {
+        "QQQ": 0.054589447255576386,
+        "SPY": 0.1044776829882212
+      },
+      "by_year": {
+        "2016": -0.14660683839246955,
+        "2017": -0.12188840504425172,
+        "2018": 0.10971537502243517,
+        "2019": 0.2396360063295544,
+        "2020": 0.1259602610179688,
+        "2021": 0.23057687093485107
+      },
+      "total_by_year": {
+        "2016": -10.555692364257807,
+        "2017": -6.460085467345341,
+        "2018": 7.680076251570462,
+        "2019": 15.336704405091481,
+        "2020": 9.195099054311724,
+        "2021": 18.215572803853235
+      },
+      "n_by_year": {
+        "2016": 72,
+        "2017": 53,
+        "2018": 70,
+        "2019": 64,
+        "2020": 73,
+        "2021": 79
+      },
+      "port_n": 372,
+      "port_x2": 0.08641455951308333,
+      "port_total_x2": 32.146216138867,
+      "port_dd_x2": 21.96726789387726,
+      "dd_days_x2": 1379,
+      "port_dd_days_x2": 1379
+    },
+    "promotion": {
+      "criteria": {
+        "x2_gain_ge_0.02": false,
+        "pf_x2_not_lower": false,
+        "total_x2_ge_95pct": false,
+        "dd_x2_not_higher": true,
+        "both_instruments_positive": true,
+        "years_positive_ge_4": true,
+        "years_improved_ge_3": false,
+        "not_one_year": false,
+        "portfolio_x2_higher": false,
+        "portfolio_total_ge_95pct": false,
+        "portfolio_dd_not_higher": true
+      },
+      "promotable": false,
+      "largest_gain_year": 2018,
+      "dd_duration_days": {
+        "candidate": 1379,
+        "V3_D": 1195,
+        "portfolio_candidate": 1379,
+        "portfolio_V3_D": 1190
+      }
+    },
+    "matched_counts": {
+      "same_entry_unchanged": 276,
+      "same_entry_deteriorated": 80,
+      "same_entry_improved": 55
+    }
+  },
+  "D2": {
+    "paths": [
+      [
+        [
+          "A1",
+          "A2",
+          "B1",
+          "D2"
+        ],
+        1,
+        "swing"
+      ]
+    ],
+    "benchmark": "B1",
+    "metrics": {
+      "n": 411,
+      "x2": 0.19320001373900586,
+      "total_x2": 79.4052056467314,
+      "pf_x2": 1.4402407597195541,
+      "dd_x2": 22.943448854254257,
+      "win": 0.5474452554744526,
+      "by_inst": {
+        "QQQ": 0.15489785725508257,
+        "SPY": 0.22645324959550286
+      },
+      "by_year": {
+        "2016": -0.11943644915872098,
+        "2017": -0.043637216254479326,
+        "2018": 0.0906049322785838,
+        "2019": 0.5127164583655052,
+        "2020": 0.36150309508860123,
+        "2021": 0.3135630115352611
+      },
+      "total_by_year": {
+        "2016": -8.59942433942791,
+        "2017": -2.312772461487404,
+        "2018": 6.342345259500865,
+        "2019": 32.81385333539233,
+        "2020": 26.38972594146789,
+        "2021": 24.77147791128563
+      },
+      "n_by_year": {
+        "2016": 72,
+        "2017": 53,
+        "2018": 70,
+        "2019": 64,
+        "2020": 73,
+        "2021": 79
+      },
+      "port_n": 367,
+      "port_x2": 0.21156369052701085,
+      "port_total_x2": 77.64387442341298,
+      "port_dd_x2": 21.697319721275065,
+      "dd_days_x2": 1192,
+      "port_dd_days_x2": 1190
+    },
+    "promotion": {
+      "criteria": {
+        "x2_gain_ge_0.02": false,
+        "pf_x2_not_lower": false,
+        "total_x2_ge_95pct": false,
+        "dd_x2_not_higher": true,
+        "both_instruments_positive": true,
+        "years_positive_ge_4": true,
+        "years_improved_ge_3": true,
+        "not_one_year": false,
+        "portfolio_x2_higher": false,
+        "portfolio_total_ge_95pct": false,
+        "portfolio_dd_not_higher": true
+      },
+      "promotable": false,
+      "largest_gain_year": 2016,
+      "dd_duration_days": {
+        "candidate": 1192,
+        "V3_D": 1195,
+        "portfolio_candidate": 1190,
+        "portfolio_V3_D": 1190
+      }
+    },
+    "matched_counts": {
+      "same_entry_unchanged": 356,
+      "same_entry_improved": 33,
+      "same_entry_deteriorated": 22
+    }
+  },
+  "E1": {
+    "paths": [
+      [
+        [
+          "A1",
+          "A2",
+          "B1",
+          "E1"
+        ],
+        1,
+        "swing"
+      ]
+    ],
+    "benchmark": "B1",
+    "metrics": {
+      "n": 372,
+      "x2": 0.23960639163013026,
+      "total_x2": 89.13357768640846,
+      "pf_x2": 1.5078880040817575,
+      "dd_x2": 25.677536126864577,
+      "win": 0.5779569892473119,
+      "by_inst": {
+        "QQQ": 0.21264097276199026,
+        "SPY": 0.26133580683455376
+      },
+      "by_year": {
+        "2016": -0.1578936912607844,
+        "2017": -0.06443751955309594,
+        "2018": 0.11687067713828682,
+        "2019": 0.6798928887326369,
+        "2020": 0.5822215640240611,
+        "2021": 0.2818388671604741
+      },
+      "total_by_year": {
+        "2016": -11.210452079515692,
+        "2017": -2.899688379889317,
+        "2018": 7.596594013988644,
+        "2019": 38.07400176902767,
+        "2020": 37.84440166156397,
+        "2021": 19.72872070123319
+      },
+      "n_by_year": {
+        "2016": 71,
+        "2017": 45,
+        "2018": 65,
+        "2019": 56,
+        "2020": 65,
+        "2021": 70
+      },
+      "port_n": 342,
+      "port_x2": 0.24831390758471586,
+      "port_total_x2": 84.92335639397282,
+      "port_dd_x2": 25.37659166060564,
+      "dd_days_x2": 1193,
+      "port_dd_days_x2": 1203
+    },
+    "promotion": {
+      "criteria": {
+        "x2_gain_ge_0.02": true,
+        "pf_x2_not_lower": true,
+        "total_x2_ge_95pct": true,
+        "dd_x2_not_higher": false,
+        "both_instruments_positive": true,
+        "years_positive_ge_4": true,
+        "years_improved_ge_3": true,
+        "not_one_year": true,
+        "portfolio_x2_higher": true,
+        "portfolio_total_ge_95pct": true,
+        "portfolio_dd_not_higher": false,
+        "family_B_positive_and_improved": false
+      },
+      "promotable": false,
+      "largest_gain_year": 2019,
+      "dd_duration_days": {
+        "candidate": 1193,
+        "V3_D": 1195,
+        "portfolio_candidate": 1203,
+        "portfolio_V3_D": 1190
+      }
+    },
+    "matched_counts": {
+      "same_entry_unchanged": 366,
+      "excluded_non_winner": 26,
+      "excluded_winner": 19,
+      "new_non_winner": 4,
+      "new_winner": 2
+    }
+  },
+  "F1": {
+    "paths": [
+      [
+        [
+          "A1",
+          "A2",
+          "B1",
+          "F1"
+        ],
+        -1,
+        "swing"
+      ]
+    ],
+    "benchmark": "B1",
+    "metrics": {
+      "n": 286,
+      "x2": -0.11018217485970781,
+      "total_x2": -31.512102009876433,
+      "pf_x2": 0.8079241534241357,
+      "dd_x2": 46.443021330693185,
+      "win": 0.479020979020979,
+      "by_inst": {
+        "QQQ": -0.16679695206432907,
+        "SPY": -0.057392720439182573
+      },
+      "by_year": {
+        "2016": 0.1845970407260048,
+        "2017": -0.23712162901524786,
+        "2018": 0.13108961014934392,
+        "2019": -0.36463213453547666,
+        "2020": -0.04636503023810245,
+        "2021": -0.6218502210186522
+      },
+      "total_by_year": {
+        "2016": 11.629613565738303,
+        "2017": -5.453797467350701,
+        "2018": 7.734286998811291,
+        "2019": -14.22065324688359,
+        "2020": -2.596441693333737,
+        "2021": -28.605110166857997
+      },
+      "n_by_year": {
+        "2016": 63,
+        "2017": 23,
+        "2018": 59,
+        "2019": 39,
+        "2020": 56,
+        "2021": 46
+      },
+      "port_n": 271,
+      "port_x2": -0.10017722289981514,
+      "port_total_x2": -27.148027405849902,
+      "port_dd_x2": 43.19528470128783,
+      "dd_days_x2": 1098,
+      "port_dd_days_x2": 1098
+    },
+    "promotion": {
+      "criteria": {
+        "distinct_n_ge_100": true,
+        "positive_expectancy": false,
+        "pf_ge_1_20": false,
+        "both_instruments": false,
+        "four_positive_years": false,
+        "positive_ex_best_year": false,
+        "positive_portfolio": false
+      },
+      "promotable": false,
+      "removed_year": 2016
+    },
+    "matched_counts": {
+      "excluded_winner": 232,
+      "excluded_non_winner": 179,
+      "new_non_winner": 149,
+      "new_winner": 137
+    }
+  },
+  "F2": {
+    "paths": [
+      [
+        [
+          "A1",
+          "A2",
+          "B1",
+          "F2"
+        ],
+        -1,
+        "swing"
+      ]
+    ],
+    "benchmark": "B1",
+    "metrics": {
+      "n": 282,
+      "x2": -0.09582796935067002,
+      "total_x2": -27.023487356888946,
+      "pf_x2": 0.8305381357706141,
+      "dd_x2": 44.983018652781865,
+      "win": 0.4858156028368794,
+      "by_inst": {
+        "QQQ": -0.1413437978982335,
+        "SPY": -0.05282335892986866
+      },
+      "by_year": {
+        "2016": 0.19535293692991437,
+        "2017": -0.23712162901524786,
+        "2018": 0.17350744870370616,
+        "2019": -0.36463213453547666,
+        "2020": -0.02144224557400806,
+        "2021": -0.6218502210186522
+      },
+      "total_by_year": {
+        "2016": 12.50258796351452,
+        "2017": -5.453797467350701,
+        "2018": 9.889924576111252,
+        "2019": -14.22065324688359,
+        "2020": -1.136439015422427,
+        "2021": -28.605110166857997
+      },
+      "n_by_year": {
+        "2016": 64,
+        "2017": 23,
+        "2018": 57,
+        "2019": 39,
+        "2020": 53,
+        "2021": 46
+      },
+      "port_n": 267,
+      "port_x2": -0.08486671443019629,
+      "port_total_x2": -22.65941275286241,
+      "port_dd_x2": 41.73528202337653,
+      "dd_days_x2": 1098,
+      "port_dd_days_x2": 1098
+    },
+    "promotion": {
+      "criteria": {
+        "distinct_n_ge_100": true,
+        "positive_expectancy": false,
+        "pf_ge_1_20": false,
+        "both_instruments": false,
+        "four_positive_years": false,
+        "positive_ex_best_year": false,
+        "positive_portfolio": false
+      },
+      "promotable": false,
+      "removed_year": 2016
+    },
+    "matched_counts": {
+      "excluded_winner": 232,
+      "excluded_non_winner": 179,
+      "new_non_winner": 145,
+      "new_winner": 137
+    }
+  },
+  "G1": {
+    "paths": [
+      [
+        [
+          "A1",
+          "A2",
+          "B1"
+        ],
+        1,
+        "intraday"
+      ]
+    ],
+    "benchmark": "B1",
+    "metrics": {
+      "n": 275,
+      "x2": 0.04784474312003546,
+      "total_x2": 13.157304358009752,
+      "pf_x2": 1.1260462382098906,
+      "dd_x2": 15.432023728839233,
+      "win": 0.56,
+      "by_inst": {
+        "QQQ": 0.10202688153022935,
+        "SPY": 0.005273062940597377
+      },
+      "by_year": {
+        "2016": -0.04427350072263978,
+        "2017": 0.2840648887779936,
+        "2018": -0.10229548382110454,
+        "2019": 0.19516679573225704,
+        "2020": 0.018758529520708087,
+        "2021": 0.06351691076447182
+      },
+      "total_by_year": {
+        "2016": -2.257948536854629,
+        "2017": 8.8060115521178,
+        "2018": -5.217069674876331,
+        "2019": 7.611505033558024,
+        "2020": 0.9754435350768206,
+        "2021": 3.2393624489880626
+      },
+      "n_by_year": {
+        "2016": 51,
+        "2017": 31,
+        "2018": 51,
+        "2019": 39,
+        "2020": 52,
+        "2021": 51
+      },
+      "port_n": 256,
+      "port_x2": 0.06625577521558303,
+      "port_total_x2": 16.961478455189255,
+      "port_dd_x2": 12.89100840496871,
+      "dd_days_x2": 819,
+      "port_dd_days_x2": 655
+    },
+    "promotion": {
+      "criteria": {
+        "distinct_n_ge_100": true,
+        "positive_expectancy": true,
+        "pf_ge_1_20": false,
+        "both_instruments": true,
+        "four_positive_years": true,
+        "positive_ex_best_year": true,
+        "positive_portfolio": true
+      },
+      "promotable": false,
+      "removed_year": 2017
+    },
+    "matched_counts": {
+      "same_entry_unchanged": 191,
+      "excluded_winner": 78,
+      "excluded_non_winner": 66,
+      "same_entry_deteriorated": 48,
+      "same_entry_improved": 26,
+      "new_winner": 5,
+      "new_non_winner": 3,
+      "delayed_entry": 2
+    }
+  },
+  "G2": {
+    "skipped": "No bearish swing pathway qualified."
+  },
+  "H1": {
+    "skipped": "No qualifying additional pathway."
+  }
+}

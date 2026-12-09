@@ -1,0 +1,9 @@
+{
+  "entry_latency_minutes": 1,
+  "entry_limit_tolerance_per_share": 0.02,
+  "entry_slippage_per_share": 0.02,
+  "market_exit_slippage_per_share": 0.02,
+  "target_trade_through_per_share": 0.01,
+  "base_round_trip_per_share": 0.02,
+  "stress_round_trip_per_share": 0.04
+}

@@ -1,0 +1,55 @@
+# Lab 3 configuration. Every tunable value lives here (LESSONS.md rule 4).
+# Rules: docs/rules_lab3.md (v1.1, approved). Plan: results/lab3_plan.md.
+# Data, sessions, bars, periods, TEST lock, costs: reused from config/lab2.yaml unchanged.
+
+base_config: config/lab2.yaml
+
+setups:                              # hashed in results/rules_lab3.sha256
+  swing_n: 3                         # 15m, 1h and 4h pivots
+  trend_filter: true                 # v1.2: 1h trend only
+  trend_timeframes: ["1h"]          # v1.2 (owner): the 4h is a tag, not a filter
+  hl_cancel:                         # Q4 (owner, v1.1): one rule for both setups
+    B: "close"
+    C: "close"
+  line_min_gap_bars: 8               # B: trend-line pivots at least 8 15m bars apart (Q1: bars)
+  touch_atr: 0.25                    # B: touch tolerance and line-drop distance
+  buffer_atr: 0.15                   # trigger close beyond R (B) or L (C)
+  stop_offset_atr: 0.25              # beyond touch low (B) or pullback low (C), atr15 at signal (Q8)
+  min_target_r: 1.0
+  expiry_bars: 52                    # Q3
+  time_stop_sessions: 2
+  target_rule: "lab2_T"              # Q2: most recent confirmed 1h swing high above the signal close
+  replace_on_new_touch: true         # Q7
+  c_needs_confirmed_pullback_low: true   # Q9
+  c_min_bars_after_pullback_confirm: 1   # v1.2 (owner): the confirming bar cannot trigger
+  pooled_dedupe_same_entry_bar: "B"  # Q12
+
+exits: ["A", "B"]
+
+tags:
+  consolidation_bars_1h: 8
+  consolidation_atr_mult: 2.0
+  entry_position_buckets: [25, 50, 75]
+
+stage3:
+  cost_per_side: 0.01
+  random_draws: 1000
+  random_seed: 45
+  bootstrap_reps: 10000
+  bootstrap_seed: 5
+  min_trades_label: 30
+  min_trades_benchmark_ci: 20
+  family_alpha: 0.05
+  family_size: 12
+  power: 0.80
+  lab2_measured_sd_r: [1.7, 2.2]     # Lab 2 measured, for the pre-run MDE only
+
+causality:
+  cuts: 25
+  seed: 20261208
+
+detector_check:
+  charts_per_setup: 12
+  seed: 1303
+  bars_15m_before: 80
+  dpi: 150

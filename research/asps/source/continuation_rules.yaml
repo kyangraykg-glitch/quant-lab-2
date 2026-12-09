@@ -1,0 +1,40 @@
+development: [2016, 2021]
+reference: [2022, 2024]
+previous_configurations: [A1, A2, B1, B2]
+skipped: [B3]
+stages:
+  C: [C1, C2]
+  D: [D1, D2]
+  E: [E1]
+  F: [F1, F2]
+  G: [G1, G2]
+  H: [H1]
+retest_atr: 0.50
+protection_R: 0.50
+selection: >
+  V4 exact gates for C-E. E must also improve family B stressed expectancy with positive
+  family B total R. F-G use the declared seven standalone gates. Among qualifying
+  candidates choose highest stressed expectancy unless the difference is below 0.02R,
+  then lower portfolio drawdown. Exact ties prefer simpler inherited rules then stage order.
+  H uses stressed portfolio total, expectancy and drawdown relative to the retained long swing core.
+retest_episode: >
+  Start when inherited A retest first qualifies. Maintain adverse extreme through the
+  decision bar until entry or opportunity termination. A rejected C1 trigger consumes the
+  inherited trigger pair under the existing rearm rule. For C2 latch deep recovery once
+  penetration exceeds threshold, including when ATR changes. Use the first completed
+  boundary reclaim after the latest adverse extreme, including its own bar if it closes
+  beyond the boundary. A new adverse extreme restarts recovery but retains the episode.
+  Recovery high and higher low must occur and confirm in sequence. Require a fresh
+  close crossing the confirmed level from the other side.
+continuation: >
+  Use the latest confirmed internal favorable pivot whose pivot bar follows the current
+  correction extreme. Require a fresh cross following confirmation and veto a new
+  correction extreme on the decision bar.
+management:
+  D1: "Completed minute favorable high/low reaches 0.50R while open. Stop from next open equals entry plus directional round-trip cost. Simulate each cost model separately."
+  D2: "Same progress requirement. Use newly confirmed 15m adverse-side swing pivot formed during the position and strictly beyond original invalidation. Buffer at confirmation ATR. Apply only stricter stops."
+  ordering: "Scheduled exit at executable open, with already active protective stop taking precedence if gapped through. Minute exits before observing progress on that minute. Preserve original risk."
+intraday: >
+  Use the inherited intraday stop cap and session exit. Reject entries at or after that
+  session's flat minute. Swing wins simultaneous same-opportunity ties only. An occupied
+  same-instrument slot cannot switch holding mode.

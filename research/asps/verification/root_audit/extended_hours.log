@@ -1,0 +1,10 @@
+                          n  threshold_already_printed  median_printed_minutes  median_last_print_age  median_open_minute_volume  median_abs_open_vs_last
+configuration reason                                                                                                                                     
+B1            early_gap  50                         50                   395.0                    1.0                   727513.5                     0.01
+              stop_gap   19                         19                   415.0                    1.0                   616048.0                     0.02
+F1            early_gap   5                          5                   439.0                    1.0                  1007584.0                     0.01
+              stop_gap   16                         16                   338.0                    1.0                   496887.0                     0.01
+F2            early_gap   5                          5                   439.0                    1.0                  1007584.0                     0.01
+              stop_gap   15                         15                   317.0                    1.0                   468751.0                     0.01
+cap_only      early_gap  36                         36                   421.5                    1.0                   756701.0                     0.01
+              stop_gap   11                         11                   411.0                    1.0                   609567.0                     0.02

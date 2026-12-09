@@ -1,0 +1,40 @@
+SPY 1161781 12290
+QQQ 1050860 11931
+B1 411
+duration_only 411
+cap_only 275
+G1 275
+F1 286
+F2 282
+terminal_fix 402
+Traceback (most recent call last):
+  File "/workspace/scratch/21fb170231e5/quant-lab-2-lab5/../root_audit/run_audit.py", line 313, in <module>
+    main(*(Path(v) for v in sys.argv[1:]))
+  File "/workspace/scratch/21fb170231e5/quant-lab-2-lab5/../root_audit/run_audit.py", line 309, in main
+    render(P,samples,out/"annotated_trade_charts.pdf")
+  File "/workspace/scratch/21fb170231e5/quant-lab-2-lab5/../root_audit/run_audit.py", line 197, in render
+    ax.hlines(price,r.jd,min(right-1,max(exit_q,r.jd+1)),color=c,linestyles="--",label=label)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/_api/deprecation.py", line 453, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/__init__.py", line 1524, in inner
+    return func(
+           ^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/axes/_axes.py", line 1138, in hlines
+    xmin, xmax, y = self._process_unit_info(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/axes/_base.py", line 2663, in _process_unit_info
+    axis.update_units(data)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/axis.py", line 1754, in update_units
+    default = self._converter.default_units(data, self)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/category.py", line 106, in default_units
+    axis.set_units(UnitData(data))
+                   ^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/category.py", line 182, in __init__
+    self.update(data)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/category.py", line 217, in update
+    _api.check_isinstance((str, bytes), value=val)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/_api/__init__.py", line 92, in check_isinstance
+    raise TypeError(
+TypeError: 'value' must be an instance of str or bytes, not a numpy.int64

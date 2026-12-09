@@ -1,0 +1,52 @@
+# Strategy V4: changes to frozen V3_D (strategy/rules_v3.yaml, unchanged and hash-checked).
+# Declared before any V4 outcome. Everything not listed is V3_D: V2_6 base (15m entry, swing 3 sessions, M_B +1R
+# full exit, one entry per opportunity, cells A_long and B_long, costs, fills, portfolio) plus displacement,
+# structural_stop and exit_opposing_only. No shorts, reversals, intraday modes, options or new indicators.
+version: 4
+benchmark: {config: "V3_D", v3_changes: ["displacement", "structural_stop", "exit_opposing_only"]}
+
+changes:
+  early_break:             # V4_A: an extra entry pathway at the close of the breakout bar (family A only)
+    decision_bar: "k = the 15m bar whose close identified the A opportunity (close beyond the zone edge / trendline by >= 0.15 ATR15, previous close not)"
+    boundary: "the broken edge E (zone near edge or trendline value at k), as stored on the opportunity"
+    active_trigger: "E (the structural boundary); the original pathway's trigger T = high of bar k is not used here"
+    extension: "(C[k] - E) * d <= 0.5 * ATR15[k] (the existing max_extension_atr, measured from the boundary the bar broke)"
+    candle: "body (C-O)*d >= 0.60 of the bar range and close in the favourable half (close_loc > 0.5)"
+    momentum: "existing 15m momentum (EMA5 > EMA9 for longs; not during EMA warm-up)"
+    displacement: "existing V3 rule at k: (C - EMA20) * d >= 0.5 ATR15 and 15m classifier not 'consolidation'"
+    invalidation: "the existing immediate-breakout I = E - 0.25 ATR15 * d; stop = I - 0.05 ATR15 (structural only, never widened)"
+    qualification: "existing decision window, next-open fill in the session, stop cap, target room (zones at k), structural-stop rule"
+    fill: "next 1-minute open after the close of k"
+    on_fail: "the original V3_D lifecycle runs unchanged (the failed early attempt does not consume the opportunity)"
+    on_entry: "the opportunity has its one entry; the original pathway does not execute"
+    observe_only: "strong break bars (candle, momentum, extension pass) that fail displacement are flagged in the export; not entries"
+    min_body: 0.60
+    min_close_loc: 0.5
+  context_recheck:         # V4_B: dynamic 1h context at the actual breakout-entry decision (family A only)
+    rule: "at the decision bar q of every A entry attempt (early or original pathway): block if 1h structure is against the trade AND 1h EMA loose alignment is against it (the identification rule of family A, unchanged semantics: st1h == bearish and al1h == -1 for longs)"
+    unavailable: "unavailable / unclassified context does not block (existing behaviour)"
+    on_block: "attempt blocked, the opportunity stays under its existing invalidation and window rules"
+    fresh_confirmation: "after a block at bar qb, a later attempt needs a completed 15m close beyond the high (long) of bar qb as well as beyond the active trigger; indicator change alone cannot authorise an entry"
+
+configurations:            # budget 3
+  V4_A: [early_break]
+  V4_B: [context_recheck]
+  V4_C: "early_break + context_recheck, run only if V4_A and V4_B are both promotable"
+
+promotion:                 # vs V3_D on 2016-2021, distinct A_long+B_long trades; thresholds from unrounded V3_D values
+  setup_level:
+    - "2x-cost expectancy >= V3_D + 0.02R"
+    - "2x-cost profit factor >= V3_D"
+    - "2x-cost total net R >= 0.95 * V3_D"
+    - "2x-cost max drawdown <= V3_D"
+    - "2x-cost expectancy > 0 on SPY and on QQQ"
+    - "2x-cost expectancy > 0 in at least 4 of the 6 design years"
+    - "2x-cost expectancy higher than V3_D's in at least 3 of the 6 years"
+    - "not dependent on one year: with the year of the largest total-R gain over V3_D removed from both, the candidate's 2x expectancy is still higher than V3_D's"
+  portfolio_level:         # strategy_v2.portfolio: chronological, 1 per instrument, 2 in total, 1R each
+    - "2x-cost expectancy > V3_D"
+    - "2x-cost total net R >= 0.95 * V3_D"
+    - "2x-cost max drawdown <= V3_D"
+  reported_not_gating: "max drawdown duration (setup and portfolio), frequency, bootstrap CI, ESS"
+  choose: "V4_C if run and promotable; else the promotable one of V4_A / V4_B with the higher 2x expectancy; none = V3_D retained"
+  after: "the selected candidate (if any) runs once on 2022-2024, previously examined, reference only; no change after it"

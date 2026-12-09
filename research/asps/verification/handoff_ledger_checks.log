@@ -1,0 +1,5 @@
+Lifecycle rows: 3607. Submitted: 405. Filled: 201. Canceled: 204.
+Executable trades: 201. Stressed net R: -21.286623343577. Filled order/trade reconciliation: exact on keys, timestamps, prices and risk.
+Qualification rejects: 820, exact row-preserving extract.
+Rejection reasons: {"decision risk at or under natural minimum": 303, "limit risk exceeds swing cap": 158, "significant opposing area inside planned 1R": 359}
+Frozen manifests and the 12 authorized development minute files verified.

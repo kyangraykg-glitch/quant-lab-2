@@ -1,0 +1,19 @@
+{
+ "years": [2016, 2021],
+ "paths": ["immediate", "retest", "continuation"],
+ "budget_new_configurations": 6,
+ "configurations": ["immediate", "retest", "continuation", "integrated", "partial", "overnight"],
+ "standalone": {"min_trades": 40, "min_per_instrument": 10, "min_pf": 1.10, "min_positive_years": 4},
+ "promotion": {"min_trades": 100, "min_per_instrument": 25, "min_pf": 1.20, "min_positive_years": 4, "max_realized_drawdown": 37.82, "max_marked_drawdown": 39.48},
+ "recognition": {
+   "immediate": "Inherited immediate body/close checks and completed trigger. At decision 1H bullish and 4H not bearish.",
+   "retest": "Inherited A and trigger, with actual touch and boundary reclaim on the preceding arm candle. At decision reject only if 1H and 4H both bearish.",
+   "continuation": "Inherited B and completed trigger. Require bullish 1H at decision. Keep new-leg terminal precedence.",
+   "observation": "Log both directional A/B and C zone rejection, C reversal confirmed only after origin opposing protected level crossed and 1H flips, correction if original opposing structure and protected swing remain intact, transition otherwise. C and short execution disabled."
+ },
+ "arbitration": "Canonical inherited detector ID; retest shares A identity. Continuation starts at separately confirmed B impulse. Tie priority continuation, retest, immediate, then symbol and ID; same-symbol and two total portfolio slots. Same-window reservation consumes precedence even if canceled. Use no additional duplicate window in setup census, retain frozen window for portfolio.",
+ "integration": "Union of pathways that pass standalone screens. If none passes, run all three as one diagnostic fixed portfolio with promotion disabled.",
+ "management": "Same entries and plan in all paired arms. Existing +1R control. Partial: take 50% at +1R and set runner to nearest decision-known significant zone edge beyond +1R. Fallback to control when no runner target. No stop advance. Overnight: same partial rule plus review six minutes before close; flatten at existing daily scheduled open when latest completed EMA5 is not above EMA9 or active target no longer ahead of last observed close.",
+ "retention": "Management and overnight cannot rescue an entry portfolio that fails promotion. Partial and overnight are diagnostic only in this cycle; a management promotion requires separate capacity-aware evaluation.",
+ "gate_detail": "Standalone uses distinct independently filled setup book; both ETFs positive, expectancy positive, PF >=1.10, at least four positive years. Integrated must consist of qualifying pathways, have positive stressed expectancy and lower week-block 95% expectancy bound above zero, both ETFs positive, >=4 positive years, PF >=1.20, >=100 trades and >=25 per ETF, realized DD <=37.82R and marked DD <=39.48R."
+}

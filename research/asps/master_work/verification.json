@@ -1,0 +1,22 @@
+{
+  "reproduced.csv": {
+    "entry_reserved_count": 0,
+    "exit_reserved_count": 3
+  },
+  "A2_trades.csv.gz": {
+    "entry_reserved_count": 0,
+    "exit_reserved_count": 3
+  },
+  "B2_trades.csv.gz": {
+    "entry_reserved_count": 0,
+    "exit_reserved_count": 3
+  },
+  "B1_trades.csv.gz": {
+    "entry_reserved_count": 0,
+    "exit_reserved_count": 3
+  },
+  "A1_trades.csv.gz": {
+    "entry_reserved_count": 0,
+    "exit_reserved_count": 3
+  }
+}

@@ -1,0 +1,6 @@
+# Research ledger: incidents and data-restriction events
+
+| Date | Event | Scope | Exposure | Action |
+|---|---|---|---|---|
+| 2026-12-09 | While searching for ASPS material, a case-insensitive `grep -rIl` over the repository (excluding `data/` and `.git/`) included the sealed `results/lab5_chartreview/answer_key.json`. | One recursive search for "ASPS / Adaptive Structural Progression / corrected execution / entry tolerance / 21.29". | The output listed only the file name, as a match for one of the terms. No content was displayed, read or used, and no conclusion was drawn from it. | Reported to the owner at once. Sealed files (`answer_key.json`, `key_charts.pdf`, `selection_detail.json`, the replay manifest) are never searched or opened again. Repository searches exclude `results/lab5_chartreview/` and the replay manifest, and the reserved-session list is read only through the existing scripts. |
+| 2026-12-09 | Owner decision: the dates of the replay-reserved sessions (with 5-session buffers) were exported alongside the development and reference minute data, to make offline runs possible. | The 2016–2021 and 2022–2024 data archives. | The reserved dates and their prices became visible to the owner. | The manual replay sample is no longer treated as unseen. Engines still make no decision inside reserved sessions. |

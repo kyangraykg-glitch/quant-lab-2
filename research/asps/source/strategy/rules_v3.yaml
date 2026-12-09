@@ -1,0 +1,56 @@
+# Strategy V3: changes to frozen V2_6 (strategy/rules_v2.yaml, unchanged and hash-checked).
+# Everything not listed here is V2_6: 15m entry, swing (3 sessions), M_B (+1R full exit), one entry per
+# opportunity, cells A_long and B_long, costs, fills, portfolio limits, area inventory, families.
+# Cycle 1 (V3-A..D) was declared from the V2_6 diagnostic review (docs/strategy_v3_plan.md) before any V3 outcome.
+version: 3
+base: {rules: "strategy/rules_v2.yaml", config: "V2_6", cells: ["A_long", "B_long"]}
+
+changes:
+  displacement:            # entry qualification, temporary (the opportunity keeps being monitored)
+    rule: "at the 15m trigger close: (close - EMA20_15m) * direction >= 0.5 * ATR15, and the 15m EMA classifier state is not 'consolidation' ('unavailable'/'na' do not block)"
+    min_e20_atr: 0.5
+    on_fail: "incomplete: no displacement (not an attempt; the next 15m close may still trigger inside the window)"
+  structural_stop:         # risk
+    rule: "if the structural stop (I - 0.05 ATR15) is closer to the fill than max(0.4 ATR15, $0.20), reject the attempt; never widen"
+  exit_opposing_only:      # management
+    rule: "deterioration exit only on a 15m close with loose alignment against the trade; the 'momentum lost + internal fractal break' exit is removed"
+
+cycle1:
+  design_years: [2016, 2021]
+  configurations:          # budget: 4 (the V2_6 baseline rerun is a reproducibility check, not a configuration)
+    V3_A: [displacement]
+    V3_B: [structural_stop]
+    V3_C: [exit_opposing_only]
+    V3_D: "the union of the individually justified changes; run only if two or more are justified"
+  justified: "on distinct A_long+B_long design trades vs the V2_6 baseline: 2x-cost expectancy higher by >= 0.010R, 2x-cost total R not lower, base profit factor not lower, 2x max drawdown not more than 10% higher"
+  choose: "among justified configurations (V3_D counts only if it is justified and beats each of its components on 2x expectancy): highest 2x-cost expectancy; one within 0.01R of it with a win rate >= 3 points higher is chosen instead; none justified = V2_6 stays the benchmark"
+
+# ---------------------------------------------------------------- cycle 2 (declared after cycle 1, before its diagnostics)
+# Benchmark: V3_D (cycle-1 selection). Price-action measures (strategy/pa.py), direction-normalised, bars <= decision bar q.
+pa:
+  candle: {body: "(C-O)*d/(H-L)", close_loc: "share of the range from the adverse extreme to the close", range_atr: "(H-L)/ATR15", adverse_wick: "wick against the trade / range"}
+  acceptance: "family A: closes from the break bar to q measured from the broken edge (closes back inside, minimum close beyond in ATR15), break-bar candle"
+  correction: "family B: impulse = 26-bar extreme before the leg extreme to the leg extreme; retrace = correction depth / impulse; recovery = share regained by the close"
+cycle2_diagnostics:
+  data: "V3_D distinct A_long+B_long trades, 2016-2021 only"
+  groups: ["winners", "losers with MFE >= 0.2R", "immediate losers (MFE < 0.2R)"]
+  entry_measures: "trigger candle; acceptance (A); correction (B), in fixed buckets; no search over thresholds"
+  exit_measures: "15m bar of each opposing-alignment exit: candle body, range, close vs the fill and vs I; whether the trade later reached +1R before the stop"
+  rule_basis: "a cycle-2 rule is declared only if its measure separates outcomes in the same direction on win rate and 2x net expectancy, affects >= 30 trades, and has a price-action rationale; at most one entry and one management rule"
+cycle2:                    # declared after reading results/strategy_v3_cycle2_diagnostics.json (2016-2021 only)
+  benchmark: "V3_D"
+  evidence:
+    break_bar_body_le_0.3: "A, n 69: win 49% vs 58%, 2x net -0.03R vs +0.20R"
+    break_bar_close_lower_half: "A, n 52: win 52%, 2x net 0.00R"
+    trigger_close_lower_half: "A+B, n 107: win 50.5% vs 56.5%, 2x net -0.02R vs +0.19R"
+    not_used: "B correction measures (n 59, buckets < 30, no consistent direction); exit-bar measures (only 23 opposing-alignment exits under V3_D): no management rule is justified"
+  configurations:          # budget 3; evidence supports one
+    V3_E: [displacement, structural_stop, exit_opposing_only, acceptance]
+  justified: "vs V3_D on the same design trades: the cycle-1 'justified' test with V3_D in place of V2_6"
+  freeze: "V3_E if justified, else V3_D"
+changes_cycle2:
+  acceptance:
+    break_bar: "family A: the bar that broke the edge must have body >= 0.3 of its range and close in the upper half (lower half for shorts); otherwise the breakout is not accepted and the attempt is rejected"
+    trigger_bar: "every entry: the 15m trigger bar must close in the favourable half of its range; otherwise incomplete (keep monitoring)"
+    min_body: 0.3
+    min_close_loc: 0.5

@@ -1,0 +1,206 @@
+instrument,path,state,reason,n
+QQQ,area PD s1,executed,,1
+QQQ,area PD s1,incomplete,incomplete: no displacement (15m consolidation),2
+QQQ,area PD s1,incomplete,incomplete: no momentum,4
+QQQ,area PD s1,incomplete,rejected: significant opposing area within 1R,1
+QQQ,area PD s1,incomplete,rejected: stop wider than the cap,1
+QQQ,area PD s1,incomplete,trigger not crossed,69
+QQQ,area PD+PW s3,incomplete,incomplete: no momentum,4
+QQQ,area PD+PW s3,incomplete,trigger not crossed,8
+QQQ,area PW s2,incomplete,incomplete: extended beyond the trigger,1
+QQQ,area PW s2,incomplete,incomplete: no momentum,2
+QQQ,area PW s2,incomplete,rejected: stop wider than the cap,1
+QQQ,area PW s2,incomplete,trigger not crossed,19
+QQQ,area swing_1h s1,executed,,5
+QQQ,area swing_1h s1,incomplete,incomplete: extended beyond the trigger,6
+QQQ,area swing_1h s1,incomplete,incomplete: no displacement (15m consolidation),1
+QQQ,area swing_1h s1,incomplete,incomplete: no displacement (close near EMA20),1
+QQQ,area swing_1h s1,incomplete,incomplete: no momentum,13
+QQQ,area swing_1h s1,incomplete,rejected: outside the decision window,1
+QQQ,area swing_1h s1,incomplete,rejected: significant opposing area within 1R,4
+QQQ,area swing_1h s1,incomplete,rejected: stop wider than the cap,1
+QQQ,area swing_1h s1,incomplete,trigger not crossed,102
+QQQ,area swing_1h s2,incomplete,incomplete: extended beyond the trigger,3
+QQQ,area swing_1h s2,incomplete,incomplete: no momentum,6
+QQQ,area swing_1h s2,incomplete,rejected: stop wider than the cap,1
+QQQ,area swing_1h s2,incomplete,trigger not crossed,42
+QQQ,area swing_1h s3,incomplete,trigger not crossed,7
+QQQ,area swing_1h s4,incomplete,incomplete: extended beyond the trigger,3
+QQQ,area swing_1h s4,incomplete,rejected: significant opposing area within 1R,2
+QQQ,area swing_1h s4,incomplete,trigger not crossed,21
+QQQ,area swing_1h+PD s2,executed,,1
+QQQ,area swing_1h+PD s2,incomplete,incomplete: no momentum,3
+QQQ,area swing_1h+PD s2,incomplete,trigger not crossed,16
+QQQ,area swing_1h+PD+PW s4,incomplete,incomplete: extended beyond the trigger,2
+QQQ,area swing_1h+PD+PW s4,incomplete,natural risk <= ATR,1
+QQQ,area swing_1h+PD+PW s4,incomplete,rejected: outside the decision window,1
+QQQ,area swing_1h+PD+PW s4,incomplete,trigger not crossed,13
+QQQ,area swing_1h+PW s3,incomplete,incomplete: extended beyond the trigger,3
+QQQ,area swing_1h+PW s3,incomplete,incomplete: no momentum,2
+QQQ,area swing_1h+PW s3,incomplete,rejected: stop wider than the cap,1
+QQQ,area swing_1h+PW s3,incomplete,trigger not crossed,24
+QQQ,area swing_1h+PW s5,incomplete,trigger not crossed,2
+QQQ,area swing_1h+swing_4h s10,incomplete,trigger not crossed,8
+QQQ,area swing_1h+swing_4h s3,incomplete,incomplete: extended beyond the trigger,6
+QQQ,area swing_1h+swing_4h s3,incomplete,incomplete: no momentum,10
+QQQ,area swing_1h+swing_4h s3,incomplete,rejected: significant opposing area within 1R,5
+QQQ,area swing_1h+swing_4h s3,incomplete,rejected: stop wider than the cap,4
+QQQ,area swing_1h+swing_4h s3,incomplete,trigger not crossed,95
+QQQ,area swing_1h+swing_4h s4,incomplete,incomplete: no momentum,1
+QQQ,area swing_1h+swing_4h s4,incomplete,trigger not crossed,11
+QQQ,area swing_1h+swing_4h s5,incomplete,incomplete: extended beyond the trigger,2
+QQQ,area swing_1h+swing_4h s5,incomplete,incomplete: no momentum,2
+QQQ,area swing_1h+swing_4h s5,incomplete,rejected: outside the decision window,1
+QQQ,area swing_1h+swing_4h s5,incomplete,rejected: significant opposing area within 1R,1
+QQQ,area swing_1h+swing_4h s5,incomplete,trigger not crossed,26
+QQQ,area swing_1h+swing_4h s6,incomplete,incomplete: no momentum,1
+QQQ,area swing_1h+swing_4h s6,incomplete,trigger not crossed,15
+QQQ,area swing_1h+swing_4h s8,incomplete,incomplete: extended beyond the trigger,1
+QQQ,area swing_1h+swing_4h s8,incomplete,incomplete: no momentum,1
+QQQ,area swing_1h+swing_4h s8,incomplete,trigger not crossed,11
+QQQ,area swing_1h+swing_4h+PD s4,incomplete,incomplete: extended beyond the trigger,1
+QQQ,area swing_1h+swing_4h+PD s4,incomplete,incomplete: no momentum,1
+QQQ,area swing_1h+swing_4h+PD s4,incomplete,rejected: stop wider than the cap,1
+QQQ,area swing_1h+swing_4h+PD s4,incomplete,trigger not crossed,7
+QQQ,area swing_1h+swing_4h+PD s5,incomplete,trigger not crossed,1
+QQQ,area swing_1h+swing_4h+PD s6,incomplete,trigger not crossed,2
+QQQ,area swing_1h+swing_4h+PD+PW s10,incomplete,incomplete: extended beyond the trigger,1
+QQQ,area swing_1h+swing_4h+PD+PW s10,incomplete,rejected: significant opposing area within 1R,1
+QQQ,area swing_1h+swing_4h+PD+PW s10,incomplete,trigger not crossed,2
+QQQ,area swing_1h+swing_4h+PD+PW s11,incomplete,incomplete: extended beyond the trigger,3
+QQQ,area swing_1h+swing_4h+PD+PW s11,incomplete,incomplete: no displacement (15m consolidation),4
+QQQ,area swing_1h+swing_4h+PD+PW s11,incomplete,incomplete: no momentum,3
+QQQ,area swing_1h+swing_4h+PD+PW s11,incomplete,trigger not crossed,26
+QQQ,area swing_1h+swing_4h+PD+PW s8,incomplete,incomplete: extended beyond the trigger,1
+QQQ,area swing_1h+swing_4h+PD+PW s8,incomplete,trigger not crossed,4
+QQQ,area swing_1h+swing_4h+PW s12,incomplete,incomplete: extended beyond the trigger,1
+QQQ,area swing_1h+swing_4h+PW s12,incomplete,rejected: outside the decision window,1
+QQQ,area swing_1h+swing_4h+PW s12,incomplete,trigger not crossed,4
+QQQ,area swing_1h+swing_4h+PW s5,incomplete,trigger not crossed,9
+QQQ,area swing_4h s2,incomplete,incomplete: extended beyond the trigger,11
+QQQ,area swing_4h s2,incomplete,incomplete: no displacement (15m consolidation),4
+QQQ,area swing_4h s2,incomplete,incomplete: no displacement (close near EMA20),3
+QQQ,area swing_4h s2,incomplete,incomplete: no momentum,16
+QQQ,area swing_4h s2,incomplete,rejected: significant opposing area within 1R,6
+QQQ,area swing_4h s2,incomplete,rejected: stop wider than the cap,2
+QQQ,area swing_4h s2,incomplete,trigger not crossed,90
+QQQ,area swing_4h s4,incomplete,trigger not crossed,1
+QQQ,area swing_4h+PD s3,incomplete,trigger not crossed,4
+QQQ,immediate,executed,,62
+QQQ,immediate,incomplete,adverse immediate trigger close,129
+QQQ,immediate,incomplete,incomplete: extended beyond the trigger,1776
+QQQ,immediate,incomplete,incomplete: no displacement (15m consolidation),14
+QQQ,immediate,incomplete,incomplete: no displacement (close near EMA20),78
+QQQ,immediate,incomplete,incomplete: no momentum,255
+QQQ,immediate,incomplete,natural risk <= ATR,12
+QQQ,immediate,incomplete,rejected: outside the decision window,17
+QQQ,immediate,incomplete,rejected: significant opposing area within 1R,73
+QQQ,immediate,incomplete,rejected: stop wider than the cap,24
+QQQ,immediate,incomplete,rejected: structural stop narrower than the floor,4
+QQQ,immediate,incomplete,trigger not crossed,1600
+QQQ,immediate,incomplete,weak original break,51
+QQQ,retest,executed,,77
+QQQ,retest,incomplete,incomplete: extended beyond the trigger,1019
+QQQ,retest,incomplete,incomplete: no displacement (15m consolidation),11
+QQQ,retest,incomplete,incomplete: no displacement (close near EMA20),96
+QQQ,retest,incomplete,incomplete: no momentum,244
+QQQ,retest,incomplete,natural risk <= ATR,18
+QQQ,retest,incomplete,rejected: outside the decision window,9
+QQQ,retest,incomplete,rejected: significant opposing area within 1R,106
+QQQ,retest,incomplete,rejected: stop wider than the cap,17
+QQQ,retest,incomplete,rejected: structural stop narrower than the floor,9
+QQQ,retest,incomplete,trigger not crossed,1527
+SPY,area PD s1,incomplete,incomplete: extended beyond the trigger,4
+SPY,area PD s1,incomplete,incomplete: no momentum,5
+SPY,area PD s1,incomplete,rejected: outside the decision window,1
+SPY,area PD s1,incomplete,rejected: stop wider than the cap,2
+SPY,area PD s1,incomplete,trigger not crossed,58
+SPY,area PW s2,incomplete,incomplete: no momentum,2
+SPY,area PW s2,incomplete,trigger not crossed,7
+SPY,area swing_1h s1,executed,,2
+SPY,area swing_1h s1,incomplete,incomplete: extended beyond the trigger,8
+SPY,area swing_1h s1,incomplete,incomplete: no displacement (15m consolidation),1
+SPY,area swing_1h s1,incomplete,incomplete: no momentum,11
+SPY,area swing_1h s1,incomplete,rejected: outside the decision window,1
+SPY,area swing_1h s1,incomplete,rejected: significant opposing area within 1R,9
+SPY,area swing_1h s1,incomplete,rejected: stop wider than the cap,4
+SPY,area swing_1h s1,incomplete,trigger not crossed,135
+SPY,area swing_1h s2,executed,,1
+SPY,area swing_1h s2,incomplete,incomplete: extended beyond the trigger,3
+SPY,area swing_1h s2,incomplete,incomplete: no displacement (close near EMA20),1
+SPY,area swing_1h s2,incomplete,incomplete: no momentum,2
+SPY,area swing_1h s2,incomplete,rejected: outside the decision window,1
+SPY,area swing_1h s2,incomplete,rejected: significant opposing area within 1R,1
+SPY,area swing_1h s2,incomplete,trigger not crossed,30
+SPY,area swing_1h s3,incomplete,rejected: significant opposing area within 1R,2
+SPY,area swing_1h s3,incomplete,rejected: stop wider than the cap,1
+SPY,area swing_1h s3,incomplete,trigger not crossed,1
+SPY,area swing_1h s4,incomplete,trigger not crossed,1
+SPY,area swing_1h+PD s2,incomplete,incomplete: extended beyond the trigger,2
+SPY,area swing_1h+PD s2,incomplete,incomplete: no momentum,4
+SPY,area swing_1h+PD s2,incomplete,trigger not crossed,31
+SPY,area swing_1h+PW s3,incomplete,incomplete: no momentum,1
+SPY,area swing_1h+PW s3,incomplete,trigger not crossed,10
+SPY,area swing_1h+PW s5,incomplete,incomplete: no momentum,2
+SPY,area swing_1h+PW s5,incomplete,trigger not crossed,9
+SPY,area swing_1h+PW s6,incomplete,rejected: significant opposing area within 1R,1
+SPY,area swing_1h+PW s6,incomplete,trigger not crossed,9
+SPY,area swing_1h+swing_4h s3,executed,,2
+SPY,area swing_1h+swing_4h s3,incomplete,incomplete: extended beyond the trigger,5
+SPY,area swing_1h+swing_4h s3,incomplete,incomplete: no displacement (close near EMA20),1
+SPY,area swing_1h+swing_4h s3,incomplete,incomplete: no momentum,12
+SPY,area swing_1h+swing_4h s3,incomplete,natural risk <= ATR,1
+SPY,area swing_1h+swing_4h s3,incomplete,rejected: outside the decision window,2
+SPY,area swing_1h+swing_4h s3,incomplete,rejected: stop wider than the cap,2
+SPY,area swing_1h+swing_4h s3,incomplete,trigger not crossed,94
+SPY,area swing_1h+swing_4h s4,incomplete,incomplete: no momentum,2
+SPY,area swing_1h+swing_4h s4,incomplete,trigger not crossed,21
+SPY,area swing_1h+swing_4h s5,incomplete,trigger not crossed,5
+SPY,area swing_1h+swing_4h s6,incomplete,incomplete: extended beyond the trigger,1
+SPY,area swing_1h+swing_4h s6,incomplete,rejected: outside the decision window,1
+SPY,area swing_1h+swing_4h s6,incomplete,trigger not crossed,7
+SPY,area swing_1h+swing_4h s7,incomplete,trigger not crossed,3
+SPY,area swing_1h+swing_4h+PD s10,incomplete,incomplete: extended beyond the trigger,2
+SPY,area swing_1h+swing_4h+PD s10,incomplete,rejected: significant opposing area within 1R,2
+SPY,area swing_1h+swing_4h+PD s4,incomplete,incomplete: extended beyond the trigger,1
+SPY,area swing_1h+swing_4h+PD s4,incomplete,incomplete: no displacement (15m consolidation),1
+SPY,area swing_1h+swing_4h+PD s4,incomplete,incomplete: no momentum,2
+SPY,area swing_1h+swing_4h+PD s4,incomplete,rejected: significant opposing area within 1R,1
+SPY,area swing_1h+swing_4h+PD s4,incomplete,trigger not crossed,12
+SPY,area swing_1h+swing_4h+PD+PW s6,incomplete,incomplete: no momentum,4
+SPY,area swing_1h+swing_4h+PD+PW s6,incomplete,trigger not crossed,28
+SPY,area swing_1h+swing_4h+PW s5,incomplete,incomplete: no momentum,4
+SPY,area swing_1h+swing_4h+PW s5,incomplete,rejected: significant opposing area within 1R,1
+SPY,area swing_1h+swing_4h+PW s5,incomplete,trigger not crossed,13
+SPY,area swing_1h+swing_4h+PW s6,incomplete,trigger not crossed,3
+SPY,area swing_1h+swing_4h+PW s7,incomplete,incomplete: no momentum,1
+SPY,area swing_1h+swing_4h+PW s7,incomplete,trigger not crossed,2
+SPY,area swing_1h+swing_4h+PW s8,incomplete,trigger not crossed,4
+SPY,area swing_4h s2,incomplete,incomplete: extended beyond the trigger,1
+SPY,area swing_4h s2,incomplete,incomplete: no momentum,1
+SPY,area swing_4h s2,incomplete,rejected: stop wider than the cap,1
+SPY,area swing_4h s2,incomplete,trigger not crossed,29
+SPY,immediate,executed,,50
+SPY,immediate,incomplete,adverse immediate trigger close,156
+SPY,immediate,incomplete,incomplete: extended beyond the trigger,1735
+SPY,immediate,incomplete,incomplete: no displacement (15m consolidation),10
+SPY,immediate,incomplete,incomplete: no displacement (close near EMA20),73
+SPY,immediate,incomplete,incomplete: no momentum,260
+SPY,immediate,incomplete,natural risk <= ATR,12
+SPY,immediate,incomplete,rejected: outside the decision window,8
+SPY,immediate,incomplete,rejected: significant opposing area within 1R,68
+SPY,immediate,incomplete,rejected: stop wider than the cap,33
+SPY,immediate,incomplete,rejected: structural stop narrower than the floor,1
+SPY,immediate,incomplete,trigger not crossed,1810
+SPY,immediate,incomplete,weak original break,71
+SPY,retest,executed,,97
+SPY,retest,incomplete,incomplete: extended beyond the trigger,1177
+SPY,retest,incomplete,incomplete: no displacement (15m consolidation),17
+SPY,retest,incomplete,incomplete: no displacement (close near EMA20),135
+SPY,retest,incomplete,incomplete: no momentum,231
+SPY,retest,incomplete,natural risk <= ATR,9
+SPY,retest,incomplete,rejected: outside the decision window,15
+SPY,retest,incomplete,rejected: significant opposing area within 1R,131
+SPY,retest,incomplete,rejected: stop wider than the cap,8
+SPY,retest,incomplete,rejected: structural stop narrower than the floor,3
+SPY,retest,incomplete,trigger not crossed,1487

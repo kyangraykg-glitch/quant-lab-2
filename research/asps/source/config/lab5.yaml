@@ -1,0 +1,560 @@
+# Lab 5 configuration: market structure and price action discovery. Every number lives here
+# (LESSONS.md rule 4); the code holds none. Rules: docs/rules_lab5.md (v1.0, approved 2026-12-08
+# with five revised Q defaults, Stage 0 revision 2).
+# Plan: results/lab5_plan.md. Design: docs/lab5_proposal_rev2.md. The whole file is hashed in
+# results/rules_lab5.sha256 (scripts/lab5_hash.py); any change needs a recorded re-hash.
+# YAML trap: an unquoted off/on/yes/no is read as a boolean. Every such word below is quoted.
+# [Qn] marks a default for a gap in the proposal (docs/rules_lab5.md section 14).
+
+lab: "lab5"
+rules_version: "1.0"
+approval:                              # recorded owner decisions
+  rules_v1_0: "approved 2026-12-08"
+  plan: "approved 2026-12-08"
+  pass_thresholds: "approved 2026-12-08"
+  q45_to_q49: "approved as proposed 2026-12-08"
+  stage1a: "go-ahead 2026-12-08"
+  amendment_a1: "approved 2026-12-08"    # [Q63]
+  revision3_roadmap: "approved 2026-12-08 with the owner decisions in rules section 11"
+  replay_tool: "approved 2026-12-08"     # official replay waits for the interface approval
+  official_replay: "approved 2026-12-08"  # G-R2 passed; owner accepted the forced-export fix, Q76 and Q75 to Q78
+  rule_elicitation_protocol: "approved 2026-12-08"  # Q79, Q81: fitting half only; freeze before the held-out half; one evaluation
+  d1_fix: "approved 2026-12-08"           # Start fresh disabled for official episodes with saved progress
+  play_to_end: "requested 2026-12-09"     # Q82: at-price entries, cancel, play to end (owner request)
+base_config: config/lab2.yaml          # calendar, session time zone, Alpaca feed (read-only)
+
+periods:
+  dev_start: "2016-01-04"              # development sample, first session
+  dev_end: "2024-12-31"                # development sample, last session (inclusive)
+  dev_end_close: "16:00"               # lock boundary: 2024-12-31 16:00 ET
+  legacy_holdout_start: "2025-01-01"   # locked, not opened in Lab 5
+  legacy_holdout_end: "2026-12-04"
+  buffer_start: "2026-12-05"           # embargo, unused
+  buffer_end: "2026-12-31"
+  p1_start: "2027-01-01"               # behavior confirmation, does not exist yet
+  stability_years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+  stability_min_events_per_year: 30    # [Q25]
+  stability_same_sign_fraction: [2, 3] # numerator, denominator: at least 2/3 of eligible years
+
+lock:
+  tz: "America/New_York"
+  unlock_flag: "--unlock-holdout"
+  frozen_spec: results/lab5_frozen_spec.yaml
+  frozen_hash: results/lab5_frozen_spec.sha256
+  spec_lab_tag: "lab5"                 # the frozen spec must carry lab: "lab5"
+  ledger: results/lab5_ledger.json
+  running_ledger: results/test_ledger.json   # read-only history, never written by Lab 5
+  rules_hash: results/rules_lab5.sha256
+  allowed_symbols: ["SPY", "QQQ", "IWM", "DIA"]
+
+data:
+  source: "alpaca"
+  feed: "sip"
+  adjustment: "split"                  # [Q31] revised: split only, no dividends (Labs 2 to 4: "all")
+  timeframe_min: 1
+  cache_dir: data/cache/lab5           # never shared with Labs 2 to 4 (adjustment "all")
+  split_check: "raw_vs_split_daily"    # Lab 4 split factor F; any split found is reported
+  daily_adjustments: ["raw", "split"]  # for the split check only
+  split_ratio_tolerance: 0.001         # raw / split close further than this from 1 = a split [Q50]
+  futures_downloads: "free_sample_only"
+
+instruments:
+  primary: ["SPY", "QQQ"]
+  descriptive: ["IWM", "DIA"]
+  futures_feasibility: ["NQ", "MNQ", "ES", "MES", "GC", "MGC"]
+  futures_tests: []
+
+bars:
+  anchor: "09:30"
+  tf_min:
+    "5m": 5
+    "15m": 15
+    "1h": 60
+    "4h": 240
+  decision_tf: "15m"
+  internal_tf: "15m"
+  major_tf: "1h"
+  context_tf: "4h"
+  execution_tf: "5m"
+
+atr:
+  length: 14
+  method: "wilder"
+  tf: "15m"                            # scale of every distance, buffer, control and outcome
+  threshold:                           # definition thresholds (S2 k, S3 k, S6 size) [Q4] [Q36] [Q45]
+    length: 14
+    method: "wilder"
+    tf_rule: "own_timeframe"           # ATR of the bars the definition runs on
+    timeframes: ["4h", "1h", "15m", "5m"]
+    taken_at: "confirming_bar_close"
+    across_sessions: "continuous"
+  move_before_usable:                  # [Q46]
+    primary: "atr15"
+    secondary: "own_timeframe"
+
+structure:
+  extreme_time:                        # [Q5] revised by owner review (2026-12-08)
+    resolution_min: 1                  # minute of the extreme, inside the extreme bar
+    ties: "first_minute"
+    lag_primary: "c_minus_extreme_minute"
+    lag_secondary: "c_minus_extreme_bar_close"
+    lag_units: "elapsed_regular_session_minutes"
+  source: "proposal revision 1 (owner approved 2026-12-08)"
+  carried_forward_max: 3               # one primary and two robustness per hypothesis [Q3]
+  revisions_allowed: 1                 # each definition may be revised once (v2)
+  stage1a_values: "defaults_only"      # grids are used only in a v2 revision [Q2]
+  timeframes: ["1h", "15m", "4h"]      # major, internal, context panel [Q6] [Q39]
+  trend_readings: ["last_two_pivots", "last_three_pivots", "dominant_leg"]
+  trend_default: "last_two_pivots"     # [Q42]
+  trend_pivots:
+    last_two_pivots: 2
+    last_three_pivots: 3
+  definitions:                         # Revision 1; grids = "parameters to compare" (v2 only)
+    S0:
+      name: "N-bar fractal pivot (baseline)"
+      n_bars: [3]
+      default: {n_bars: 3}
+    S1:
+      name: "N-bar fractal at larger scales"
+      n_bars: [5, 8, 13]
+      default: {n_bars: 5}
+    S2:
+      name: "ATR zigzag"
+      k_atr: [1.0, 2.0, 3.0]
+      default: {k_atr: 2.0}
+    S3:
+      name: "prominence"
+      base_n_bars: [3]                 # [Q36]
+      k_atr: [1.0, 2.0]
+      window_bars: [20, 50]
+      default: {base_n_bars: 3, k_atr: 1.0, window_bars: 20}
+    S4:
+      name: "rank by lookback (Donchian style)"
+      base_n_bars: [3]                 # [Q37]
+      lookback_bars: [20, 50, 100]
+      default: {base_n_bars: 3, lookback_bars: 50}
+    S5:
+      name: "nested structure"
+      pair: ["4h/1h", "1h/15m", "15m/5m"]
+      pivot_n_bars: [3]                # [Q41]
+      default: {pair: "1h/15m", pivot_n_bars: 3}
+    S6:
+      name: "leg-size rank"
+      base_n_bars: [3]                 # [Q38]
+      base_tf: ["15m"]
+      quartile: [3, 4]                 # 4 = top quartile (>= 75th percentile); 3 = >= 50th [Q40]
+      rank_by: ["size", "duration"]
+      window_sessions: [60]
+      min_legs_in_window: [20]         # [Q40]
+      default: {base_n_bars: 3, base_tf: "15m", quartile: 4, rank_by: "size", window_sessions: 60, min_legs_in_window: 20}
+
+events:
+  break_buffer_atr: 0.15               # first 15m close beyond the level by at least this
+  touch_tolerance_atr: 0.25            # bar extreme within this of the level, from the acting side
+  in_flight_min: 60                    # one event per type, instrument and definition per window
+  neutral_state: "log_only"            # neutral-state events are logged, never tested
+  H2:
+    min_age_bars: 8                    # first touch at least 8 15m bars after confirmation
+  H4:
+    near_miss_atr: 0.15                # control: close within this short of the level
+  H6:
+    retest_window_bars: 24             # 6 hours of 15m bars
+    cap_at_session_close: true
+  H8:
+    min_leg_atr: 3.0
+    correction_trigger: 0.25
+
+outcomes:
+  price: "close_15m"
+  primary_horizon_min: 60
+  secondary_horizons_min: [15, 30, 180]
+  window_inside_session: true          # session cut-off [Q16]
+  delay_curve_bars: [1, 2, 3]
+  multi_session:                       # Stage 1B, Revision 3: Ledger B outcome
+    max_sessions: 5                    # [Q65] counting the entry session
+    ambiguous_bar: "stop_first"        # both touched in one 1m bar: stop, flagged
+    gap_fill: "open"                   # a bar opening beyond a level fills at its open
+    open_at_end: "unresolved"
+replay_exclusion:
+  buffer_sessions: 5                   # before and after each drawn episode
+
+controls:
+  per_event: 20
+  with_replacement: true
+  balance_smd_max: 0.1
+  exact: ["instrument", "tod_bucket", "weekday", "year", "trend_state", "gap_state"]
+  tod_bucket_min: 30
+  atr_pct_lookback_sessions: 20        # [Q18]
+  atr_pct_bin: 20                      # percentile points per coarsened bin
+  level_distance_bin_atr: 0.25
+  gap:                                 # [Q18]
+    atrd_length: 14
+    threshold_atrd: 0.5
+  H1:
+    break_size_bin_atr: 0.05
+    prior_move_min: 60
+    prior_move_bin_atr: 0.5
+  H2:
+    placebo_offset_atr: 0.75
+    placebo_clear_atr: 0.25
+    age_bin_edges_bars: [8, 16, 32, 64]
+  H3:
+    age_bin_edges_bars: [8, 16, 32, 64]
+    distance_bin_atr: 0.25
+  H6:
+    depth_tolerance_atr: 0.25
+    level_clear_atr: 0.5
+  H8:
+    extreme_distance_bin_atr: 0.25
+  permutation_null:
+    block: ["year", "weekday"]
+    keep_intraday_time: true
+    reps: 1000                         # [Q35]
+    seed: 20261211
+
+stats:
+  cluster: "trading_date"              # SPY and QQQ on one date form one cluster
+  sides: 2
+  bootstrap:
+    reps: 10000
+    seed: 20261208
+    block: "calendar_week"
+    statistic: "studentized"
+  tier1:                               # SUPERSEDED by `ledgers` (A2); kept for the historical record
+    status: "superseded_a2"
+    fwer: 0.05
+    family_alpha:
+      P: 0.035
+      I: 0.015
+    procedure: "holm"
+  tier2:
+    fdr: 0.10
+    procedure: "benjamini_yekutieli"
+  maxt:
+    reps: 10000                        # [Q30]
+    seed: 20261209
+    null_model: "date_shuffle"
+  earlier_tests:
+    mode: "not_added"                  # owner default; stricter option recorded, not selected
+    prior_counted: 480
+    stricter_alternative_added_to_P: 22   # Lab 1 Track R
+    repeats_flagged: ["H4", "H6"]      # [Q28]
+
+ledgers:                               # Amendment A2 (owner directive 2026-12-09): FINAL
+  status: "approved_a2_2026-12-09"
+  fwer_combined: 0.05
+  A:
+    name: "intraday"
+    fwer: 0.025
+    holm_split:                        # pooled / single-instrument, 70/30 as in the original 0.035 / 0.015
+      P: 0.0175
+      I: 0.0075
+  B:
+    name: "multi_session"
+    fwer: 0.025
+    holm_split:
+      P: 0.0175
+      I: 0.0075
+  exploratory_fdr: 0.10                # Tier 2 (robustness, regime): BY, separate from the FWER budget
+  test_ceiling: 144                    # a ceiling, not a target
+  power_ceilings: [96, 120, 144]
+  replay_hypotheses_max: 2             # one reserved base test per ledger [A2]
+
+replay:                                # sequential replay (Revision 3; docs/lab5_replay_protocol.md)
+  protocol: docs/lab5_replay_protocol.md
+  protocol_hash: results/lab5_replay_protocol.sha256
+  manifest: results/lab5_replay_manifest.json       # SEALED: the owner does not open it
+  episode_dir: data/replay                            # gitignored episode data files
+  pool_start: "2016-02-01"
+  pool_end: "2024-12-31"
+  symbols: ["SPY", "QQQ"]
+  episode_sessions: 3
+  lookback_sessions: 31                # history shown before the episode [Q67]
+  strata:
+    lookback_sessions: 20              # efficiency ratio and return over the 20 daily changes [Q68]
+    daily_atr_length: 14
+    vol_trailing_sessions: 250
+    vol_min_history: 20                # [Q67] fewer than 250 available: use what exists, at least 20
+    vol_top_quantile: 0.75
+    er_trending_min: 0.4
+    trend_return_atr_min: 2.0
+    er_ranging_max: 0.2
+    order: ["high_volatility", "trending", "ranging", "ambiguous"]
+  min_candidates_per_stratum: 40
+  official_per_stratum: 5
+  practice_episodes: 2
+  reserve_episodes: 8
+  min_gap_sessions: 30                 # between one episode's last session and the next's first
+  seed: 20261213
+  seed_streams:                        # numpy SeedSequence(seed).spawn order
+    official: 0
+    reserve: 1
+    practice: 2
+    holdout_split: 3
+  scale_to: 100                        # last close before the episode becomes 100
+  exclusion_stop_fraction: 0.20        # stop and ask above this
+  checkpoints_et: ["10:00", "14:00"]   # plus the first and the last 5m bar of each session
+  advance_tf: ["5m", "15m", "1h"]
+  panels: ["4h", "1h", "15m", "5m"]
+  min_history_bars:
+    "4h": 60
+    "1h": 150
+    "15m": 300
+    "5m": 400
+  tags:
+    intent: ["intraday", "swing"]
+    entry_type: ["close_beyond_structure", "break_and_retest", "other"]
+    context: ["continuation", "potential_reversal", "countertrend_correction", "range_breakout", "other"]
+    reason: ["trendline_break", "range_break", "level_reclaim", "internal_choch", "momentum", "sweep", "target_room", "other"]
+    modify_reason: ["structure_shift", "new_level", "time", "volatility", "reduce_risk", "other"]
+    confidence: [1, 2, 3, 4, 5]
+  execution:
+    market_fill: "next_1m_open"
+    stop_type: "stop_market"
+    target_type: "limit"
+    gap_fill: "open"
+    ambiguous_bar: "stop_first"
+    modify_effective: "next_1m_bar"
+    open_at_end: "unresolved"
+    costs_in_tool: "none"
+  agreement_bootstrap:                 # A2: uncertainty for every agreement figure (Q81 item 8)
+    reps: 2000
+    seed: 20261214
+  agreement:                           # Part 5 matching tolerances, fixed before any rule is fitted
+    level_atr15: 0.25
+    anchor_bars: 2
+    anchor_atr15: 0.25
+    entry_atr15: 0.25
+    stop_target_atr15: 0.50
+    decision_window_5m_bars: 3
+    holdout_fraction: 0.5
+  agreement_baseline:                  # Q74: the simple direction baseline
+    trend_1h_lookback_bars: 3
+  agreement_completed_flag: "official_replay_completed"   # ledger replay key that must be true before Part 5 runs
+  official_build:                      # Q75 to Q78: the delivered official replay (owner approved the interface 2026-12-08)
+    id_prefix: "E"                     # neutral ids E01..E20; the order is a permutation from its own seed stream
+    id_seed_stream: 4                  # SeedSequence(seed).spawn index, after the four sampling streams
+    map: results/lab5_replay_official_map.json   # SEALED: E id -> manifest id
+    strip_fields: ["scale", "price_note"]        # the scale factor would reveal the real price level
+    single: tools/lab5_replay/dist/replay_official.html
+    split_dir: tools/lab5_replay/dist_split
+    split_code: replay.html
+    split_episodes: episodes_official.json
+    code_max_bytes: 153600             # 150 KB target for the split code file
+    publish_max_bytes: 16777216        # the artifact page limit (16 MiB)
+
+budget:
+  tier1_P: 14
+  tier1_I: 28
+  tier2_robustness: 28
+  tier2_regime: 14
+  total: 84
+  running_total_after: 564
+
+regime:
+  daily_sma_sessions: 200
+  known_at: "previous_close"
+  daily_bars_from: "regular_session_minutes"
+
+power:
+  target_power: 0.80
+  delta_cost_multiple: 2.0             # delta = 2 x measured stress round-trip cost
+  planning_delta_atr: 0.15
+  planning_deff: 1.3
+  planning_sigma_atr: 1.5
+  level_denominators: "stage0_family_sizes"   # [Q23]
+
+costs:
+  etf:
+    basis: "per_real_share"            # Lab 4 Q1 split factor; F = 1 expected for these ETFs
+    units: "dollars_per_real_share_per_side"   # [Q26] 0.01 = 1 cent
+    base_per_share_side: 0.01
+    stress_per_share_side: 0.02
+    sides_per_round_trip: 2
+    gate_case: "stress"
+    gate_multiple_of_base: 2.0         # the 2x check: twice the base round trip = the stress round trip
+  futures:
+    commission_per_side: null          # left blank until the owner supplies a broker fee schedule
+    slippage_ticks_base: 1
+    slippage_ticks_stress: 2
+    specs_verified: false
+
+chart_review:
+  charts: 24
+  strata:                              # [Q27] revised by owner review (2026-12-08)
+    bullish: 10
+    bearish: 10
+    no_majority: 4                     # neither side reaches state_vote_min; reported separately
+  thresholds_on: "clear_charts_only"   # [Q47] the 20 bullish and bearish charts
+  min_per_year: 2                      # where possible
+  years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+  window_start: "10:30"
+  window_end: "14:30"
+  alternate_symbols: ["SPY", "QQQ"]
+  seed: 20261210
+  state_vote_min: 4                    # [Q27] at least 4 of 7 default definitions agree
+  panels:
+    "4h_bars": 30
+    "1h_bars": 60
+    "15m_sessions": 3
+    "5m_sessions": 1
+  match_bars: 2                        # extreme within 2 bars of the structure timeframe
+  match_atr: 0.25
+  thresholds_status: "approved_by_owner_2026_12_08_unused_by_amendment_a1"   # [Q63]
+  review_status: "incomplete_superseded"   # [Q63]
+  scoring_enabled: false               # [Q63] the scorer refuses until a later amendment
+  scoring_reenabled_by: null           # id of the amendment that re-enables it, if any
+  thresholds:
+    major_recall: 0.70
+    major_precision: 0.70
+    trend_state_agreement: 0.75
+    protected_level_agreement: 0.60
+    late_lag_multiple: 2.0
+  revision_charts: 12
+  revision_strata:                     # [Q48]
+    bullish: 5
+    bearish: 5
+    no_majority: 2
+
+stage1a:                               # Stage 1A build settings (rules Q50 to Q62)
+  s6_quartile_percentile:              # Q40: quartile 4 = at or above the 75th percentile
+    "3": 50
+    "4": 75
+  truncation_test:
+    t_per_symbol: 200
+    seed: 20261212
+  selection:                           # Q59
+    one_chart_per_session: true
+    min_context_bars: 30               # 4h bars before t (the 4h panel)
+    min_major_bars: 60                 # 1h bars before t (the 1h panel)
+    fallback: "same_symbol_same_stratum_any_year"
+  chart:                               # Q58
+    page_in: [11.69, 8.27]             # A4 landscape, one chart per page
+    dpi: 150
+    bar_label_every: 5
+    font_size: 9
+    prices: "traded"
+    show_symbol: false
+    show_dates: false
+    prior_day_levels: true
+  scoring:                             # Q61
+    one_to_one: "closest_first"
+
+event_charts:
+  per_hypothesis: 12                   # stage 2 truncated event charts
+
+prospective:
+  first_month_end_on_or_after: "2027-12-31"
+  deadline: "2029-12-31"
+  effect_shrink: 0.5
+  target_power: 0.80
+  allowed_look: "event_counts_only"
+  snapshot_schedule: "none"            # needs owner approval in January 2027
+
+tests:                                 # the 84-test list is generated from this block
+  horizon_min: 60
+  definition_slots: ["primary", "robust1", "robust2"]
+  pooled_group: "SPY+QQQ"
+  single_groups: ["SPY", "QQQ"]
+  hypotheses:
+    H1:
+      control: "matched internal breaks"
+      events:
+        - {key: "UP", event: "upward break of a major swing high", direction: 1}
+        - {key: "DN", event: "downward break of a major swing low", direction: -1}
+    H2:
+      control: "placebo level touches"
+      events:
+        - {key: "RES", event: "first touch of a major swing high (resistance)", direction: -1}
+        - {key: "SUP", event: "first touch of a major swing low (support)", direction: 1}
+    H3:
+      control: "matched non-protected swing touches"
+      events:
+        - {key: "PL", event: "first touch of the protected low, bullish state", direction: 1}
+        - {key: "PH", event: "first touch of the protected high, bearish state", direction: -1}
+    H4:
+      control: "near-misses"
+      events:
+        - {key: "BOSU", event: "BOS up, bullish state", direction: 1}
+        - {key: "BOSD", event: "BOS down, bearish state", direction: -1}
+        - {key: "CHU", event: "CHoCH up, bearish state", direction: 1}
+        - {key: "CHD", event: "CHoCH down, bullish state", direction: -1}
+    H6:
+      control: "level-free pullbacks"
+      events:
+        - {key: "UP", event: "retest of a level broken upward", direction: 1}
+        - {key: "DN", event: "retest of a level broken downward", direction: -1}
+    H8:
+      control: "matched trend-state times with no correction"
+      events:
+        - {key: "UP", event: "25% correction in a bullish leg", direction: 1}
+        - {key: "DN", event: "25% correction in a bearish leg", direction: -1}
+
+# ---------------------------------------------------------------------------------------------
+# Amendment A2 (owner directive 2026-12-09, docs/rules_lab5.md section 16). Supersedes the 84-test
+# list in `tests` (kept for the record). Every value is fixed before any outcome is computed.
+a2:
+  definitions:                         # swing detector slots, chosen without outcomes (rules 16.3)
+    primary: "S2"                      # ATR zigzag: significance in volatility units, alternates natively
+    robust1: "S0"                      # baseline fractal
+    robust2: "S1"                      # larger-scale fractal
+  levels:
+    swing_roles: ["major", "context"]  # 1h and 4h swings (structure.timeframes)
+    zone_merge_atr15: 0.25             # = events.touch_tolerance_atr: swings within this merge to a zone
+    lookback_sessions: 20              # swings confirmed in the last 20 sessions are live levels
+    min_age_bars: 8                    # = events.H2.min_age_bars
+    reference: ["PDH", "PDL", "PWH", "PWL"]   # previous regular-session day and week
+    touch_tolerance_atr15: 0.25        # = events.touch_tolerance_atr
+    stop_buffer_atr15: 0.25            # invalidation: the level plus this, on the far side
+    min_reward_risk: 1.0               # provisional risk constraint, not an edge
+    placebo_offset_atr15: 0.75         # = controls.H2.placebo_offset_atr
+    placebo_clear_atr15: 0.25          # = controls.H2.placebo_clear_atr
+  matching:                            # exact cells (rules 16.4); year in 2-year bands, balance on year by SMD
+    first_year: 2016
+    year_band: 2
+  context:
+    reversal_window_bars_1h: 4         # a 1h CHoCH within this many 1h bars = developing reversal
+  transition:                          # H3: lower-timeframe structural break around the level
+    ltf_window_bars_15m: 4             # a 15m internal break in the event direction within 4 bars
+    ltf_definition: "S0"               # 15m internal swings of S0 (S2's 15m swings are too sparse: 3% of touches)
+    ltf_kind: "BRK"                    # first close beyond the last internal swing high/low
+  ema:
+    periods: [5, 9, 20]
+    timeframes: ["4h", "1h", "15m"]    # 5m deferred
+    warmup_bars: 100
+    slope_lookback: 5
+    crossing_window: 20
+    crossing_min: 3
+    percentile_sessions: 250
+    percentile: 25
+    established_bars: 10               # descriptive only, never an entry requirement
+    transition_window: 5
+    hysteresis: 2
+    k_primary: 2
+    k_robust: 3
+    variant_primary: "loose"
+    variant_robust: "strict"
+    invalid_bar_exclusion: 20
+  models:
+    ridge_alphas: [0.1, 1.0, 10.0, 100.0]   # inner CV grid, inside training folds only
+    inner_folds: 3
+    walk_forward_test_years: [2019, 2020, 2021, 2022, 2023, 2024]
+    purge_sessions: 5
+    permutation_reps: 1000
+    cluster_bootstrap_reps: 2000
+  q4:
+    window_1h_bars: 4
+    margin_risk_difference: 0.05
+  q5:
+    margin_auc: 0.03
+  multi_session:
+    max_sessions: 5                    # = outcomes.multi_session.max_sessions
+    descriptive_sessions: [1, 3]
+  null_check:
+    sims: 400
+    boot_reps: 999
+    perm_reps: 199
+    model_sims: 100
+    model_perm_reps: 99
+    tolerance_se: 2
+    seed: 20261213

@@ -1,0 +1,16 @@
+{
+  "selected": "B1",
+  "core": "B1",
+  "bearish": null,
+  "paths": [
+    [
+      [
+        "A1",
+        "A2",
+        "B1"
+      ],
+      1,
+      "swing"
+    ]
+  ]
+}

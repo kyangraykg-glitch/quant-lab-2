@@ -1,0 +1,17 @@
+./README.md: OK
+./config/lab2.yaml: OK
+./config/lab5.yaml: OK
+./data/cache/lab5/QQQ_sip_split_1m_2016.csv.gz: OK
+./data/cache/lab5/QQQ_sip_split_1m_2017.csv.gz: OK
+./data/cache/lab5/QQQ_sip_split_1m_2018.csv.gz: OK
+./data/cache/lab5/QQQ_sip_split_1m_2019.csv.gz: OK
+./data/cache/lab5/QQQ_sip_split_1m_2020.csv.gz: OK
+./data/cache/lab5/QQQ_sip_split_1m_2021.csv.gz: OK
+./data/cache/lab5/SPY_sip_split_1m_2016.csv.gz: OK
+./data/cache/lab5/SPY_sip_split_1m_2017.csv.gz: OK
+./data/cache/lab5/SPY_sip_split_1m_2018.csv.gz: OK
+./data/cache/lab5/SPY_sip_split_1m_2019.csv.gz: OK
+./data/cache/lab5/SPY_sip_split_1m_2020.csv.gz: OK
+./data/cache/lab5/SPY_sip_split_1m_2021.csv.gz: OK
+./replay_reserved_sessions_2016_2021.csv: OK
+./requirements.txt: OK

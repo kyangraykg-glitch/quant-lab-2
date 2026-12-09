@@ -1,0 +1,194 @@
+{
+  "management": {
+    "D1": {
+      "1": {
+        "stop_updates": 272,
+        "positions_updated": 272,
+        "changed_exits": 126,
+        "losses_reduced": 55,
+        "losses_raised_to_breakeven_or_better": 52,
+        "winners_impaired": 70,
+        "winners_turned_to_breakeven_or_loss": 70,
+        "R_saved_on_losers": 62.82466800973154,
+        "R_sacrificed_on_winners": 114.65676009047365,
+        "net_R_change": -51.989251482921475,
+        "median_baseline_hold_min": 126.0,
+        "median_candidate_hold_min": 79.0,
+        "candidate_exit_reasons": {
+          "stop": 220,
+          "early": 137,
+          "early_gap": 24,
+          "stop_gap": 17,
+          "deterioration": 13
+        },
+        "baseline_exit_reasons": {
+          "early": 179,
+          "stop": 137,
+          "early_gap": 50,
+          "stop_gap": 23,
+          "deterioration": 22
+        }
+      },
+      "2": {
+        "stop_updates": 272,
+        "positions_updated": 272,
+        "changed_exits": 135,
+        "losses_reduced": 55,
+        "losses_raised_to_breakeven_or_better": 52,
+        "winners_impaired": 79,
+        "winners_turned_to_breakeven_or_loss": 79,
+        "R_saved_on_losers": 64.87677531458858,
+        "R_sacrificed_on_winners": 120.96108588700702,
+        "net_R_change": -56.24146997459779,
+        "median_baseline_hold_min": 126.0,
+        "median_candidate_hold_min": 77.0,
+        "candidate_exit_reasons": {
+          "stop": 231,
+          "early": 129,
+          "early_gap": 23,
+          "stop_gap": 15,
+          "deterioration": 13
+        },
+        "baseline_exit_reasons": {
+          "early": 179,
+          "stop": 137,
+          "early_gap": 50,
+          "stop_gap": 23,
+          "deterioration": 22
+        }
+      }
+    },
+    "D2": {
+      "1": {
+        "stop_updates": 190,
+        "positions_updated": 145,
+        "changed_exits": 55,
+        "losses_reduced": 32,
+        "losses_raised_to_breakeven_or_better": 5,
+        "winners_impaired": 21,
+        "winners_turned_to_breakeven_or_loss": 11,
+        "R_saved_on_losers": 21.535895898264585,
+        "R_sacrificed_on_winners": 31.73171570240724,
+        "net_R_change": -10.247939011090146,
+        "median_baseline_hold_min": 126.0,
+        "median_candidate_hold_min": 121.0,
+        "candidate_exit_reasons": {
+          "early": 167,
+          "stop": 166,
+          "early_gap": 43,
+          "stop_gap": 22,
+          "deterioration": 13
+        },
+        "baseline_exit_reasons": {
+          "early": 179,
+          "stop": 137,
+          "early_gap": 50,
+          "stop_gap": 23,
+          "deterioration": 22
+        }
+      },
+      "2": {
+        "stop_updates": 190,
+        "positions_updated": 145,
+        "changed_exits": 55,
+        "losses_reduced": 32,
+        "losses_raised_to_breakeven_or_better": 5,
+        "winners_impaired": 21,
+        "winners_turned_to_breakeven_or_loss": 12,
+        "R_saved_on_losers": 21.535895898264585,
+        "R_sacrificed_on_winners": 31.73171570240724,
+        "net_R_change": -10.247939011090143,
+        "median_baseline_hold_min": 126.0,
+        "median_candidate_hold_min": 121.0,
+        "candidate_exit_reasons": {
+          "early": 167,
+          "stop": 166,
+          "early_gap": 43,
+          "stop_gap": 22,
+          "deterioration": 13
+        },
+        "baseline_exit_reasons": {
+          "early": 179,
+          "stop": 137,
+          "early_gap": 50,
+          "stop_gap": 23,
+          "deterioration": 22
+        }
+      }
+    }
+  },
+  "combined": {
+    "F1": {
+      "metrics": {
+        "n": 637,
+        "win_rate": 0.5369,
+        "expectancy_R": 0.0961,
+        "profit_factor": 1.188,
+        "avg_win_R": 1.134,
+        "avg_loss_R": -1.107,
+        "win_loss_ratio": 1.024,
+        "avg_target_R": 1.805,
+        "max_drawdown_R": 26.97,
+        "longest_losing_streak": 9,
+        "trades_per_month": 8.85,
+        "months_positive_share": 0.592,
+        "total_R": 61.23,
+        "win_rate_ci95": [
+          0.4928,
+          0.5813
+        ],
+        "expectancy_ci95": [
+          -0.0116,
+          0.2039
+        ],
+        "ess_weeks": 547.3,
+        "weeks": 247
+      },
+      "accepted_by_direction": {
+        "1": 366,
+        "-1": 271
+      },
+      "displaced_core": 0
+    },
+    "F2": {
+      "metrics": {
+        "n": 633,
+        "win_rate": 0.5403,
+        "expectancy_R": 0.1038,
+        "profit_factor": 1.204,
+        "avg_win_R": 1.133,
+        "avg_loss_R": -1.106,
+        "win_loss_ratio": 1.025,
+        "avg_target_R": 1.809,
+        "max_drawdown_R": 26.97,
+        "longest_losing_streak": 9,
+        "trades_per_month": 8.79,
+        "months_positive_share": 0.592,
+        "total_R": 65.72,
+        "win_rate_ci95": [
+          0.4958,
+          0.5847
+        ],
+        "expectancy_ci95": [
+          -0.0047,
+          0.2104
+        ],
+        "ess_weeks": 538.8,
+        "weeks": 247
+      },
+      "accepted_by_direction": {
+        "1": 366,
+        "-1": 267
+      },
+      "displaced_core": 0
+    }
+  },
+  "baseline_to_final_counts": {
+    "same_entry_unchanged": 364,
+    "excluded_non_winner": 81,
+    "excluded_winner": 75,
+    "delayed_entry": 43,
+    "new_non_winner": 3,
+    "earlier_entry": 1
+  }
+}

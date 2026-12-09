@@ -1,0 +1,15 @@
+# ASPS project status
+
+| Status | Work | Result |
+|---|---|---|
+| Frozen and retained | B1 historical benchmark | +88.38R stressed on 366 development portfolio trades. V3_D +74.51R on 491. Original B1 rules, configuration, selection and development results preserved. The historical reference aggregate in the report is not independent validation. |
+| Completed | Root-cause audit | Opening gap attribution, controlled intraday holding comparisons, bearish execution, prolonged drawdown, terminal-bar diagnosis and annotated chart evidence. |
+| Frozen and retained | Corrected execution foundation | Conservative research benchmark. 201 trades, −21.29R stressed, 405 submissions, 204 cancellations and 820 pre-submission rejects. Profitability has not been demonstrated. |
+| Completed, failed promotion | Bounded adaptive cycle | Immediate −2.84R/17, retest +4.98R/73, continuation −7.48R/23. Retest was negative on QQQ and positive in three years. None passed all standalone criteria. |
+| Diagnostic only | Integrated and management | Full exit −4.24R, matched half at +1R +2.87R, separate close overlay +1.49R, each on 102 entries. Management comparisons hold entries fixed, so changed holding intervals were not replayed under portfolio capacity. No new rule was promoted. |
+| Implemented as observation | Reversals, countertrend and bearish recognition | Observation rows cannot submit orders. Executable shorts, borrow cost, availability and distribution handling remain unimplemented. |
+| Proposed | Other adaptive decisions | Late-entry expansion, structural stop advancement and further adaptive allocation were not run or promoted in the latest cycle. |
+| Unimplemented or unverified | Options, futures, live and prospective | No 30% options premium target, futures profitability, live execution or prospective validation. Prior prospective protocols remain preserved and inactive. |
+| External if reported elsewhere | Canceled-trade diagnostic replay | Local original canceled-order rows are included. A separate replay and its counterfactual records could not be verified here. |
+
+Frozen source snapshot: local commit 1f5dbee18d5bed11f981f021649779d4130400a9. The archived prototype and partial master files are provenance. Use the later reconciliation and frozen continuation for benchmark interpretation.
