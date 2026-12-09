@@ -1,0 +1,95 @@
+# Strategy v1: machine-readable rules (read by strategy/engine.py; the playbook is docs/strategy_playbook.md).
+# Every condition is evaluated at a 15m bar close t from information known at t. Entries fill at the
+# open of the next 1-minute bar. Long rules are written; short rules are the mirror image.
+version: 1
+instruments: ["SPY", "QQQ"]
+timeframes: {context: "4h", structure: "1h", entry: "15m", execution: "1m"}
+structure:
+  detector: "S2"                  # ATR zigzag (frozen Lab 5 detector), 1h major and 4h context swings
+  trend_reading: "last_two_pivots" # bullish = higher high and higher low; bearish = the mirror
+  break_buffer_atr: 0.15
+ema:
+  periods: [5, 9, 20]
+  loose_bull: "EMA5 above EMA9 and EMA20"
+  loose_bear: "EMA20 above EMA5 and EMA9"
+  states_1h: "Lab 5 classifier: transition, weakening, established, aligned, consolidation"
+levels:
+  definitions: ["1h and 4h S2 swing highs and lows (last confirmed)", "prior day and prior week high and low"]
+  touch_atr: 0.25
+risk:
+  stop_buffer_atr: 0.05           # beyond the structural extreme
+  stop_cap_atr: 1.5               # wider stop = skip
+  stop_floor_atr: 0.5             # narrower structural stop is widened to this
+  min_target_R: 1.0               # an opposing area closer than 1R = skip
+  max_target_R: 3.0               # a farther area is capped here
+  open_space_target_R: 2.0        # no area ahead
+session:
+  first_entry_bar_end: "10:00"    # no entries from the 09:30-09:45 bar
+  last_entry_bar_end: "15:00"
+  flat_minutes_before_close: 5    # intraday: flat at 15:55 ET (5 min before early closes)
+  swing_sessions: 3               # swing: entry session plus 2, flat 5 min before the 3rd close
+  one_position_per_instrument: true
+  priority_on_same_bar: ["A", "C", "B"]
+setups:
+  A:
+    name: "Trend continuation after a correction"
+    mandatory:
+      - "1h structure bullish"
+      - "1h EMA loose alignment bullish"
+      - "Correction: in the last 8 15m bars the 15m EMAs lost bullish alignment and a bar's low reached the 15m EMA20"
+      - "Trigger: this 15m close restores bullish 15m alignment and closes above the 15m EMA20"
+      - "Correction low stays above the last confirmed 1h swing low"
+    stop: "below the correction low (lowest low of the last 8 bars and this bar)"
+    target: "nearest of the last 1h swing high, last 4h swing high, prior-day high, prior-week high above the entry"
+    grade_A: ["4h structure bullish", "1h EMA state aligned or established"]
+    invalidated: ["correction low breaks the last 1h swing low"]
+    lookback_bars: 8
+  B:
+    name: "Reversal after rejection at a significant area with a 15m structural transition"
+    mandatory:
+      - "First touch of a support area (1h/4h swing level or zone, or prior-day/prior-week low)"
+      - "Rejection: the touch bar closes back above the area"
+      - "15m transition: a 15m internal swing high breaks (close beyond by 0.15 ATR) within 4 bars, same session"
+      - "Price still above the area at the transition close"
+    stop: "below the lowest low from the touch to the transition bar"
+    target: "nearest opposing area above the entry (same list as A)"
+    grade_A: ["15m EMA alignment bullish at the transition", "1h EMA alignment not bearish", "area is a prior-day/week level or a zone of 2 or more levels"]
+    disqualified: ["1h structure bearish and 1h EMA alignment bearish (strong opposing trend)"]
+  C:
+    name: "Breakout and retest"
+    mandatory:
+      - "A 15m close breaks above the last confirmed 1h swing high by 0.15 ATR"
+      - "Retest within 12 15m bars: a bar's low comes within 0.25 ATR of the broken level and it closes above the level"
+      - "Retest bar closes above the 15m EMA20"
+    stop: "below the lower of the retest low and the broken level"
+    target: "nearest of the last 4h swing high, prior-day high, prior-week high above the entry"
+    grade_A: ["1h EMA alignment bullish", "4h structure not bearish"]
+    invalidated: ["a close below the broken level by 0.15 ATR before the retest", "no retest within 12 bars"]
+    retest_bars: 12
+skip_conditions_all:
+  - "outside the entry window"
+  - "stop wider than the cap"
+  - "an opposing area closer than 1R"
+  - "fill already beyond the stop or target"
+  - "a position is already open on the instrument"
+management:
+  base: "stop, target, or the time exit (intraday 15:55; swing 3rd session 15:55); gaps fill at the open; stop first if both in one minute"
+  ema_exit: "also exit at the next open after a 15m close with the 15m EMAs in loose alignment against the trade"
+costs:
+  per_share_side: 0.01
+  sensitivity: [0.5, 1.0, 2.0, 3.0]
+configurations:                   # declared before any run; one refinement cycle (K5) after the design results
+  K1: {setups: ["A", "B", "C"], mode: "intraday", management: "base"}
+  K2: {setups: ["A", "B", "C"], mode: "swing", management: "base"}
+  K3: {setups: ["A", "B", "C"], mode: "intraday", management: "ema_exit"}
+  K4: {setups: ["A", "B", "C"], mode: "swing", management: "ema_exit"}
+  # Refinement cycle (after K1-K4 on 2016-2021): the largest weakness was the short side, -0.24R per
+  # trade on 192 K4 trades (longs +0.07R), as in Labs 3 and 3b. K5 = K4 long only. No other change.
+  K5: {setups: ["A", "B", "C"], mode: "swing", management: "ema_exit", directions: [1]}
+selection:
+  design_years: [2016, 2021]
+  evaluation_years: [2022, 2024]
+  drop_family: "net expectancy < 0 at base cost on 2016-2021, or fewer than 60 trades (insufficiently tested)"
+  choose_config: "highest 2x-cost net expectancy on 2016-2021 among K1-K5, retained families only"
+  choose_grades: "A-only if it has at least 60 design trades and a higher 2x-cost expectancy than A plus acceptable"
+recommendation: "2022-2024 net expectancy at 2x cost > 0, positive in at least 2 of 3 years and on both instruments, bootstrap 95% lower bound > 0"
