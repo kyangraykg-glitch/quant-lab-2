@@ -408,6 +408,30 @@
      "complete": true,
      "head": "4f31671bd5be7cacfc25207533bad16d4281b423f87dec6164cb93c38a3ce584"
     }
+   ],
+   "E05": [
+    {
+     "sha256": "55121e9b9ed79347b9bbd9aef734940390f57dad34f73bfb528305533aca7b52",
+     "records": 91,
+     "complete": true,
+     "head": "7a5ed53fbea8ca65ea98f077291bae344f45195220d24c6583fc0c664a88e91d"
+    }
+   ],
+   "E06": [
+    {
+     "sha256": "d164bce823f182b6cd0304f8f1b1fa3abe904d135b3babddaaa5a538c55f1cc1",
+     "records": 66,
+     "complete": true,
+     "head": "35654bb6620b92fcafb20cc867a1bf09432302c835a66768c36a36d8760f162d"
+    }
+   ],
+   "E07": [
+    {
+     "sha256": "6484748dd01f3d24ec0992aacd062e5ce0b56890d8715faa44888a3656a8d4bc",
+     "records": 55,
+     "complete": true,
+     "head": "c1e667977c43af2486ecb817ef0cf1eb24d53ebe2b8e443328061ba23aad65ca"
+    }
    ]
   },
   "play_to_end": {
