@@ -13,3 +13,12 @@
 | External if reported elsewhere | Canceled-trade diagnostic replay | Local original canceled-order rows are included. A separate replay and its counterfactual records could not be verified here. |
 
 Frozen source snapshot: local commit 1f5dbee18d5bed11f981f021649779d4130400a9. The archived prototype and partial master files are provenance. Use the later reconciliation and frozen continuation for benchmark interpretation.
+
+## 2026-12-09: capped-entry cycle (asps-development)
+- Pre-registration: 946d60f.
+- `capped_entry_025R` portfolio: 338 trades at −0.0534 R per trade stressed (control: 201 trades at −0.1059 R); −18.07 R net (control: −21.29 R).
+- Fails the SPY, QQQ and pooled expectancy gates, PF (0.902) and the lower CI (−0.174). Passes the trade-count, positive-year (4/6) and drawdown gates.
+- Label: **research-foundation improvement**, not an edge. The gain comes from capacity displacement (+6.71 R); the admitted fills contribute −4.65 R.
+- Outcome-blind audit of the 820 rejections: Poor 420, Close target 240, Premature 90, Tight-but-valid 59, Overextended 11.
+- Two proposals are registered and not run (cost-share floor; tight-but-valid admission).
+- See `capped_entry/REPORT.md`.

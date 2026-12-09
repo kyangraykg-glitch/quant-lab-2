@@ -1,0 +1,850 @@
+{
+ "freeze_sha256": "07edf91505de38ce6faa26a35a8d1165f9937b2eb291d7e1d1e41db7535bebdd",
+ "rows": 820,
+ "opportunities": 634,
+ "by_reason": {
+  "decision risk at or under natural minimum": {
+   "rows": 303,
+   "opportunities": 246
+  },
+  "limit risk exceeds swing cap": {
+   "rows": 158,
+   "opportunities": 150
+  },
+  "significant opposing area inside planned 1R": {
+   "rows": 359,
+   "opportunities": 298
+  }
+ },
+ "flag_rows": {
+  "Poor": 420,
+  "Overextended": 27,
+  "Premature": 206,
+  "Close_target": 559,
+  "Tight_but_valid_stop": 226
+ },
+ "primary_rows": {
+  "Poor": 420,
+  "Close_target": 240,
+  "Premature": 90,
+  "Tight_but_valid_stop": 59,
+  "Overextended": 11
+ },
+ "primary_by_reason": {
+  "decision risk at or under natural minimum": {
+   "Poor": 206,
+   "Tight_but_valid_stop": 59,
+   "Premature": 38
+  },
+  "limit risk exceeds swing cap": {
+   "Poor": 147,
+   "Overextended": 11
+  },
+  "significant opposing area inside planned 1R": {
+   "Close_target": 240,
+   "Poor": 67,
+   "Premature": 52
+  }
+ },
+ "flag_combinations_rows": {
+  "Close_target": 240,
+  "Poor+Close_target": 133,
+  "Poor": 71,
+  "Tight_but_valid_stop": 59,
+  "Poor+Close_target+Tight_but_valid_stop": 55,
+  "Premature+Close_target": 52,
+  "Premature+Tight_but_valid_stop": 38,
+  "Poor+Premature+Close_target": 36,
+  "Poor+Premature": 35,
+  "Poor+Tight_but_valid_stop": 30,
+  "Poor+Premature+Close_target+Tight_but_valid_stop": 28,
+  "Poor+Premature+Tight_but_valid_stop": 16,
+  "Poor+Overextended+Close_target": 14,
+  "Overextended": 11,
+  "Poor+Overextended": 1,
+  "Poor+Overextended+Premature+Close_target": 1
+ },
+ "reason_overlap_rows": {
+  "recomputed_fail_count": {
+   "1": 620,
+   "2": 200
+  },
+  "min+zone": 98,
+  "cap+zone": 102
+ },
+ "opportunity_primary_first_row": {
+  "Poor": 343,
+  "Close_target": 175,
+  "Premature": 60,
+  "Tight_but_valid_stop": 45,
+  "Overextended": 11
+ },
+ "opportunities_mixed_primary": 78,
+ "opportunities_multi_reason": 59,
+ "opportunity_reason_sets": {
+  "significant opposing area inside planned 1R": 239,
+  "decision risk at or under natural minimum": 191,
+  "limit risk exceeds swing cap": 145,
+  "decision risk at or under natural minimum & significant opposing area inside planned 1R": 54,
+  "limit risk exceeds swing cap & significant opposing area inside planned 1R": 4,
+  "decision risk at or under natural minimum & limit risk exceeds swing cap & significant opposing area inside planned 1R": 1
+ },
+ "features_by_primary": {
+  "Close_target": {
+   "nat_atr": {
+    "n": 240,
+    "median": 1.5082009373001464,
+    "p10": 1.1006093683136728,
+    "p90": 2.1131520169333236
+   },
+   "ext_atr": {
+    "n": 240,
+    "median": 0.3039868125513431,
+    "p10": 0.13970064541460894,
+    "p90": 0.4664802734969873
+   },
+   "trigger_risk_atr": {
+    "n": 240,
+    "median": 1.2258673419345238,
+    "p10": 0.843394525444798,
+    "p90": 1.8601444827149054
+   },
+   "inv_depth_atr": {
+    "n": 240,
+    "median": 1.1456404938977118,
+    "p10": 0.7537922714443526,
+    "p90": 1.7645062109531642
+   },
+   "room_R": {
+    "n": 240,
+    "median": 0.3760504250900307,
+    "p10": 0.04717169116043217,
+    "p90": 0.8493348577692981
+   },
+   "cost_R": {
+    "n": 240,
+    "median": 0.05119040298915197,
+    "p10": 0.020454020857126335,
+    "p90": 0.08632749453437193
+   },
+   "risk_atr": {
+    "n": 240,
+    "median": 1.5489346658138166,
+    "p10": 1.133645678544661,
+    "p90": 2.1503687839983003
+   },
+   "atr_pct": {
+    "n": 240,
+    "median": 0.0020140261194958355,
+    "p10": 0.0012468371627701313,
+    "p90": 0.004170355759610183
+   }
+  },
+  "Overextended": {
+   "nat_atr": {
+    "n": 11,
+    "median": 2.5858908089882444,
+    "p10": 2.4524446091896204,
+    "p90": 2.663832117200382
+   },
+   "ext_atr": {
+    "n": 11,
+    "median": 0.37509072583509995,
+    "p10": 0.16432388030061162,
+    "p90": 0.4288733431455745
+   },
+   "trigger_risk_atr": {
+    "n": 11,
+    "median": 2.314504128496205,
+    "p10": 2.1333710558496635,
+    "p90": 2.471193013520593
+   },
+   "inv_depth_atr": {
+    "n": 11,
+    "median": 2.2060066807000016,
+    "p10": 2.0274012585066647,
+    "p90": 2.3925185646536984
+   },
+   "room_R": {
+    "n": 7,
+    "median": 1.3689244371792508,
+    "p10": 1.095259482269711,
+    "p90": 1.928105459285951
+   },
+   "cost_R": {
+    "n": 11,
+    "median": 0.03552980878667954,
+    "p10": 0.021143700081401966,
+    "p90": 0.06645547194484464
+   },
+   "risk_atr": {
+    "n": 11,
+    "median": 2.6145652578551166,
+    "p10": 2.5177571716352762,
+    "p90": 2.7043059515067585
+   },
+   "atr_pct": {
+    "n": 11,
+    "median": 0.0014369951635502137,
+    "p10": 0.001112956483855982,
+    "p90": 0.002457750698992129
+   }
+  },
+  "Poor": {
+   "nat_atr": {
+    "n": 420,
+    "median": 1.1638268556065647,
+    "p10": 0.7426235381333136,
+    "p90": 3.6152925109769543
+   },
+   "ext_atr": {
+    "n": 420,
+    "median": 0.17391027616396368,
+    "p10": 0.04175257469983592,
+    "p90": 0.3882462748368726
+   },
+   "trigger_risk_atr": {
+    "n": 420,
+    "median": 1.0559291404066096,
+    "p10": 0.6396750200586859,
+    "p90": 3.508518849672
+   },
+   "inv_depth_atr": {
+    "n": 420,
+    "median": 0.9000987262533833,
+    "p10": 0.5463897748642037,
+    "p90": 3.386563447154669
+   },
+   "room_R": {
+    "n": 357,
+    "median": 0.5242065993845145,
+    "p10": 0.054391707746333784,
+    "p90": 2.971850922946601
+   },
+   "cost_R": {
+    "n": 420,
+    "median": 0.10134055128599709,
+    "p10": 0.016903218343476634,
+    "p90": 0.20286134825621308
+   },
+   "risk_atr": {
+    "n": 420,
+    "median": 1.2705301731292324,
+    "p10": 0.7890769992179879,
+    "p90": 3.703236076931733
+   },
+   "atr_pct": {
+    "n": 420,
+    "median": 0.0016365951814784707,
+    "p10": 0.0009573008327672866,
+    "p90": 0.0036183463154083996
+   }
+  },
+  "Premature": {
+   "nat_atr": {
+    "n": 90,
+    "median": 1.0893526582562942,
+    "p10": 0.7246222375855831,
+    "p90": 1.945416877355409
+   },
+   "ext_atr": {
+    "n": 90,
+    "median": 0.048386842055897106,
+    "p10": 0.012764091052070565,
+    "p90": 0.08772165357155894
+   },
+   "trigger_risk_atr": {
+    "n": 90,
+    "median": 1.0638038142187498,
+    "p10": 0.6912554837310446,
+    "p90": 1.910856362927294
+   },
+   "inv_depth_atr": {
+    "n": 90,
+    "median": 0.9770331800571874,
+    "p10": 0.6084059191387129,
+    "p90": 1.8399355575083727
+   },
+   "room_R": {
+    "n": 82,
+    "median": 0.5601737833636423,
+    "p10": 0.11905426911637947,
+    "p90": 2.6335676743099716
+   },
+   "cost_R": {
+    "n": 90,
+    "median": 0.06264839855449815,
+    "p10": 0.03093695294136645,
+    "p90": 0.08905149385939572
+   },
+   "risk_atr": {
+    "n": 90,
+    "median": 1.1268485648899875,
+    "p10": 0.743101428244616,
+    "p90": 1.971314747414189
+   },
+   "atr_pct": {
+    "n": 90,
+    "median": 0.002163507851348358,
+    "p10": 0.0014951735786256182,
+    "p90": 0.004051360866932524
+   }
+  },
+  "Tight_but_valid_stop": {
+   "nat_atr": {
+    "n": 59,
+    "median": 0.9017877299517867,
+    "p10": 0.7454047349328242,
+    "p90": 0.9774444825920535
+   },
+   "ext_atr": {
+    "n": 59,
+    "median": 0.19656639921970095,
+    "p10": 0.1261212126066808,
+    "p90": 0.3693598775972096
+   },
+   "trigger_risk_atr": {
+    "n": 59,
+    "median": 0.6988871874609695,
+    "p10": 0.5331523980799786,
+    "p90": 0.8287853659943523
+   },
+   "inv_depth_atr": {
+    "n": 59,
+    "median": 0.6193923153036636,
+    "p10": 0.45534932007160045,
+    "p90": 0.7567885033192934
+   },
+   "room_R": {
+    "n": 44,
+    "median": 2.693491098027387,
+    "p10": 1.1342969257827096,
+    "p90": 5.371300262150198
+   },
+   "cost_R": {
+    "n": 59,
+    "median": 0.06990915676986491,
+    "p10": 0.03581924241519575,
+    "p90": 0.0926666771255329
+   },
+   "risk_atr": {
+    "n": 59,
+    "median": 0.941843512295835,
+    "p10": 0.7689384139058587,
+    "p90": 1.0042393154216598
+   },
+   "atr_pct": {
+    "n": 59,
+    "median": 0.002151836307858957,
+    "p10": 0.0014319504928144197,
+    "p90": 0.004443274296698353
+   }
+  }
+ },
+ "features_by_reason": {
+  "decision risk at or under natural minimum": {
+   "nat_atr": {
+    "n": 303,
+    "median": 0.8742333995066576,
+    "p10": 0.6767928885059866,
+    "p90": 0.9935414783620377
+   },
+   "ext_atr": {
+    "n": 303,
+    "median": 0.13073278998737226,
+    "p10": 0.02905514056552262,
+    "p90": 0.31402002903372533
+   },
+   "trigger_risk_atr": {
+    "n": 303,
+    "median": 0.7522645767695022,
+    "p10": 0.5720587587102351,
+    "p90": 0.9748269522726134
+   },
+   "inv_depth_atr": {
+    "n": 303,
+    "median": 0.6515126764131965,
+    "p10": 0.48715396279152806,
+    "p90": 0.8494241605190755
+   },
+   "room_R": {
+    "n": 250,
+    "median": 1.3884632650267836,
+    "p10": 0.21566842910005155,
+    "p90": 4.761641498583452
+   },
+   "cost_R": {
+    "n": 303,
+    "median": 0.09628858358194241,
+    "p10": 0.041099031076574,
+    "p90": 0.21362447824444353
+   },
+   "risk_atr": {
+    "n": 303,
+    "median": 0.9241576846121929,
+    "p10": 0.7169961412123326,
+    "p90": 1.0793533383593792
+   },
+   "atr_pct": {
+    "n": 303,
+    "median": 0.0017916447404537747,
+    "p10": 0.000992654032501598,
+    "p90": 0.004099087536313874
+   }
+  },
+  "limit risk exceeds swing cap": {
+   "nat_atr": {
+    "n": 158,
+    "median": 3.132285872940512,
+    "p10": 2.5725102559631083,
+    "p90": 4.429095986322131
+   },
+   "ext_atr": {
+    "n": 158,
+    "median": 0.22182271033310108,
+    "p10": 0.05241129859015943,
+    "p90": 0.43095096520002235
+   },
+   "trigger_risk_atr": {
+    "n": 158,
+    "median": 2.947482676930477,
+    "p10": 2.358733236860609,
+    "p90": 4.238774400629938
+   },
+   "inv_depth_atr": {
+    "n": 158,
+    "median": 2.8515960188268052,
+    "p10": 2.247789281943349,
+    "p90": 4.154002900875593
+   },
+   "room_R": {
+    "n": 121,
+    "median": 0.3429002757997031,
+    "p10": 0.02553574297360088,
+    "p90": 1.1463568910485662
+   },
+   "cost_R": {
+    "n": 158,
+    "median": 0.025378537179485936,
+    "p10": 0.010607095197374251,
+    "p90": 0.06580734931401473
+   },
+   "risk_atr": {
+    "n": 158,
+    "median": 3.17436550991828,
+    "p10": 2.6144545042999305,
+    "p90": 4.47168326009026
+   },
+   "atr_pct": {
+    "n": 158,
+    "median": 0.0018819175093236777,
+    "p10": 0.001042573488143559,
+    "p90": 0.003657963674642368
+   }
+  },
+  "significant opposing area inside planned 1R": {
+   "nat_atr": {
+    "n": 359,
+    "median": 1.414417250206676,
+    "p10": 1.093806822093264,
+    "p90": 2.05900067425356
+   },
+   "ext_atr": {
+    "n": 359,
+    "median": 0.26394570438611176,
+    "p10": 0.05487367791158093,
+    "p90": 0.44986601696197903
+   },
+   "trigger_risk_atr": {
+    "n": 359,
+    "median": 1.223279005676006,
+    "p10": 0.8757785243692274,
+    "p90": 1.8501878499512214
+   },
+   "inv_depth_atr": {
+    "n": 359,
+    "median": 1.1050920632143648,
+    "p10": 0.7701005154221771,
+    "p90": 1.7596577965786029
+   },
+   "room_R": {
+    "n": 359,
+    "median": 0.3852607464371457,
+    "p10": 0.05240487820461399,
+    "p90": 0.8437879218455844
+   },
+   "cost_R": {
+    "n": 359,
+    "median": 0.06262459586458848,
+    "p10": 0.023878389523663657,
+    "p90": 0.12201887377686739
+   },
+   "risk_atr": {
+    "n": 359,
+    "median": 1.470271020574446,
+    "p10": 1.134564347050882,
+    "p90": 2.1176438434902396
+   },
+   "atr_pct": {
+    "n": 359,
+    "median": 0.0018897728312906703,
+    "p10": 0.0011264996472526438,
+    "p90": 0.003874764396020725
+   }
+  }
+ },
+ "no_significant_zone_rows": 90,
+ "cost_R_bands": {
+  "[0.06, 0.1)": 233,
+  "[0.1, 1.0)": 217,
+  "[0.02, 0.04)": 153,
+  "[0.04, 0.06)": 131,
+  "[0.0, 0.02)": 86
+ },
+ "context_instrument": {
+  "QQQ": {
+   "Poor": 230,
+   "Close_target": 81,
+   "Premature": 37,
+   "Tight_but_valid_stop": 27,
+   "Overextended": 5
+  },
+  "SPY": {
+   "Poor": 190,
+   "Close_target": 159,
+   "Premature": 53,
+   "Tight_but_valid_stop": 32,
+   "Overextended": 6
+  }
+ },
+ "context_fam": {
+  "A": {
+   "Poor": 355,
+   "Close_target": 213,
+   "Premature": 83,
+   "Tight_but_valid_stop": 55,
+   "Overextended": 8
+  },
+  "B": {
+   "Poor": 65,
+   "Close_target": 27,
+   "Premature": 7,
+   "Tight_but_valid_stop": 4,
+   "Overextended": 3
+  }
+ },
+ "context_setup_note": {
+  "area PD s1": {
+   "Poor": 11,
+   "Close_target": 6,
+   "Tight_but_valid_stop": 2
+  },
+  "area PD+PW s3": {
+   "Poor": 5,
+   "Premature": 1
+  },
+  "area PW s2": {
+   "Poor": 1
+  },
+  "area swing_1h s1": {
+   "Poor": 24,
+   "Close_target": 11,
+   "Premature": 3,
+   "Tight_but_valid_stop": 1
+  },
+  "area swing_1h+PD s2": {
+   "Poor": 5,
+   "Overextended": 2,
+   "Close_target": 1
+  },
+  "area swing_1h+PD+PW s4": {
+   "Close_target": 3,
+   "Premature": 1,
+   "Poor": 1
+  },
+  "area swing_1h+PW s3": {
+   "Poor": 1
+  },
+  "area swing_1h+swing_4h s3": {
+   "Poor": 8,
+   "Close_target": 2,
+   "Premature": 2,
+   "Overextended": 1,
+   "Tight_but_valid_stop": 1
+  },
+  "area swing_1h+swing_4h s5": {
+   "Poor": 2
+  },
+  "area swing_1h+swing_4h+PD+PW s8": {
+   "Poor": 2,
+   "Close_target": 2
+  },
+  "area swing_1h+swing_4h+PW s6": {
+   "Poor": 1
+  },
+  "area swing_4h s2": {
+   "Poor": 4,
+   "Close_target": 2
+  },
+  "immediate": {
+   "Poor": 168,
+   "Close_target": 77,
+   "Premature": 23,
+   "Tight_but_valid_stop": 17,
+   "Overextended": 6
+  },
+  "retest": {
+   "Poor": 187,
+   "Close_target": 136,
+   "Premature": 60,
+   "Tight_but_valid_stop": 38,
+   "Overextended": 2
+  }
+ },
+ "context_year": {
+  "2016": {
+   "Poor": 117,
+   "Close_target": 50,
+   "Premature": 13,
+   "Overextended": 2
+  },
+  "2017": {
+   "Poor": 85,
+   "Close_target": 11,
+   "Premature": 3,
+   "Overextended": 1
+  },
+  "2018": {
+   "Poor": 60,
+   "Close_target": 56,
+   "Premature": 18,
+   "Tight_but_valid_stop": 10,
+   "Overextended": 2
+  },
+  "2019": {
+   "Poor": 71,
+   "Close_target": 50,
+   "Premature": 16,
+   "Tight_but_valid_stop": 8,
+   "Overextended": 2
+  },
+  "2020": {
+   "Poor": 35,
+   "Close_target": 24,
+   "Tight_but_valid_stop": 19,
+   "Premature": 18,
+   "Overextended": 2
+  },
+  "2021": {
+   "Poor": 52,
+   "Close_target": 49,
+   "Tight_but_valid_stop": 22,
+   "Premature": 22,
+   "Overextended": 2
+  }
+ },
+ "context_half_hour": {
+  "09:30": {
+   "Close_target": 4,
+   "Poor": 3,
+   "Premature": 3,
+   "Tight_but_valid_stop": 1
+  },
+  "10:00": {
+   "Poor": 55,
+   "Close_target": 32,
+   "Premature": 9,
+   "Overextended": 5,
+   "Tight_but_valid_stop": 1
+  },
+  "10:30": {
+   "Poor": 43,
+   "Close_target": 37,
+   "Premature": 8,
+   "Tight_but_valid_stop": 3,
+   "Overextended": 1
+  },
+  "11:00": {
+   "Poor": 28,
+   "Close_target": 22,
+   "Premature": 12,
+   "Tight_but_valid_stop": 6
+  },
+  "11:30": {
+   "Poor": 45,
+   "Close_target": 29,
+   "Premature": 11,
+   "Tight_but_valid_stop": 7,
+   "Overextended": 1
+  },
+  "12:00": {
+   "Poor": 53,
+   "Close_target": 27,
+   "Tight_but_valid_stop": 10,
+   "Premature": 7,
+   "Overextended": 1
+  },
+  "12:30": {
+   "Poor": 47,
+   "Close_target": 10,
+   "Premature": 6,
+   "Tight_but_valid_stop": 2
+  },
+  "13:00": {
+   "Poor": 32,
+   "Close_target": 19,
+   "Tight_but_valid_stop": 8,
+   "Premature": 6,
+   "Overextended": 2
+  },
+  "13:30": {
+   "Poor": 21,
+   "Close_target": 15,
+   "Premature": 5,
+   "Tight_but_valid_stop": 5
+  },
+  "14:00": {
+   "Poor": 29,
+   "Close_target": 10,
+   "Tight_but_valid_stop": 8,
+   "Premature": 7
+  },
+  "14:30": {
+   "Poor": 23,
+   "Close_target": 13,
+   "Premature": 6,
+   "Tight_but_valid_stop": 5
+  },
+  "15:00": {
+   "Poor": 33,
+   "Close_target": 19,
+   "Premature": 6,
+   "Tight_but_valid_stop": 2
+  },
+  "15:30": {
+   "Poor": 8,
+   "Premature": 4,
+   "Close_target": 3,
+   "Overextended": 1,
+   "Tight_but_valid_stop": 1
+  }
+ },
+ "context_st1h": {
+  "bearish": {
+   "Poor": 89,
+   "Close_target": 54,
+   "Tight_but_valid_stop": 15,
+   "Premature": 13,
+   "Overextended": 4
+  },
+  "bullish": {
+   "Poor": 174,
+   "Close_target": 88,
+   "Premature": 36,
+   "Tight_but_valid_stop": 19,
+   "Overextended": 4
+  },
+  "neutral": {
+   "Poor": 157,
+   "Close_target": 98,
+   "Premature": 41,
+   "Tight_but_valid_stop": 25,
+   "Overextended": 3
+  }
+ },
+ "context_st4h": {
+  "bearish": {
+   "Poor": 134,
+   "Close_target": 87,
+   "Premature": 34,
+   "Tight_but_valid_stop": 19,
+   "Overextended": 2
+  },
+  "bullish": {
+   "Poor": 108,
+   "Close_target": 47,
+   "Premature": 22,
+   "Tight_but_valid_stop": 18,
+   "Overextended": 5
+  },
+  "neutral": {
+   "Poor": 178,
+   "Close_target": 106,
+   "Premature": 34,
+   "Tight_but_valid_stop": 22,
+   "Overextended": 4
+  }
+ },
+ "context_al1h": {
+  "-1": {
+   "Poor": 46,
+   "Close_target": 38,
+   "Premature": 14,
+   "Tight_but_valid_stop": 5,
+   "Overextended": 2
+  },
+  "0": {
+   "Poor": 14,
+   "Close_target": 12,
+   "Premature": 1
+  },
+  "1": {
+   "Poor": 360,
+   "Close_target": 190,
+   "Premature": 75,
+   "Tight_but_valid_stop": 54,
+   "Overextended": 9
+  }
+ },
+ "context_al15": {
+  "-1": {
+   "Poor": 4,
+   "Close_target": 2
+  },
+  "1": {
+   "Poor": 416,
+   "Close_target": 238,
+   "Premature": 90,
+   "Tight_but_valid_stop": 59,
+   "Overextended": 11
+  }
+ },
+ "lifecycle": {
+  "rejected_opportunities": 634,
+  "later_filled": 20,
+  "later_canceled": 28,
+  "later_canceled_and_filled": 1,
+  "submitted_before_first_rejection": 10,
+  "ever_filled": 20,
+  "ever_canceled": 36,
+  "final_state": {
+   "terminal_signal_block": 355,
+   "qualification_rejected": 164,
+   "stale_arm_no_material_rearm": 91,
+   "signal_outside_decision_window": 11,
+   "opportunity_already_filled": 5,
+   "submission_capacity_blocked": 3,
+   "order_canceled": 2,
+   "order_filled": 2,
+   "submission_duplicate": 1
+  },
+  "later_filled_by_first_primary": {
+   "Poor": 8,
+   "Tight_but_valid_stop": 6,
+   "Premature": 4,
+   "Close_target": 2
+  },
+  "later_canceled_by_first_primary": {
+   "Poor": 17,
+   "Premature": 5,
+   "Tight_but_valid_stop": 4,
+   "Close_target": 2
+  },
+  "rejections_per_opportunity": {
+   "1": 478,
+   "2": 130,
+   "3": 22,
+   "4": 4
+  }
+ }
+}

@@ -1,0 +1,65 @@
+SPY 1161781 12290
+QQQ 1050860 11931
+{
+ "rows": 820,
+ "opportunities": 634,
+ "by_reason": {
+  "decision risk at or under natural minimum": {
+   "rows": 303,
+   "opportunities": 246
+  },
+  "limit risk exceeds swing cap": {
+   "rows": 158,
+   "opportunities": 150
+  },
+  "significant opposing area inside planned 1R": {
+   "rows": 359,
+   "opportunities": 298
+  }
+ },
+ "primary_rows": {
+  "Poor": 420,
+  "Close_target": 240,
+  "Premature": 90,
+  "Tight_but_valid_stop": 59,
+  "Overextended": 11
+ },
+ "lifecycle": {
+  "rejected_opportunities": 634,
+  "later_filled": 20,
+  "later_canceled": 28,
+  "later_canceled_and_filled": 1,
+  "submitted_before_first_rejection": 10,
+  "ever_filled": 20,
+  "ever_canceled": 36,
+  "final_state": {
+   "terminal_signal_block": 355,
+   "qualification_rejected": 164,
+   "stale_arm_no_material_rearm": 91,
+   "signal_outside_decision_window": 11,
+   "opportunity_already_filled": 5,
+   "submission_capacity_blocked": 3,
+   "order_canceled": 2,
+   "order_filled": 2,
+   "submission_duplicate": 1
+  },
+  "later_filled_by_first_primary": {
+   "Poor": 8,
+   "Tight_but_valid_stop": 6,
+   "Premature": 4,
+   "Close_target": 2
+  },
+  "later_canceled_by_first_primary": {
+   "Poor": 17,
+   "Premature": 5,
+   "Tight_but_valid_stop": 4,
+   "Close_target": 2
+  },
+  "rejections_per_opportunity": {
+   "1": 478,
+   "2": 130,
+   "3": 22,
+   "4": 4
+  }
+ }
+}
