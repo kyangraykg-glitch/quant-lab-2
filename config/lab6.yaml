@@ -1,0 +1,65 @@
+# Lab 6: price-only discovery (Phase D) and minimal strategy (Phase S). Owner approval 2026-12-09.
+# Exploratory: 2016-2024 has been examined by Labs 1-5. Rules: docs/rules_lab6.md. Frozen by
+# results/lab6_spec.sha256 before any outcome is computed; one run per phase (results/lab6_ledger.json).
+data:
+  instruments: ["SPY", "QQQ"]          # Lab 5 cache, regular-session 1m bars, split-adjusted, 2016-2024
+  exclude_replay_reserved: true        # same sessions as Lab 5 (sealed manifest, script only, counts only)
+grid:
+  tf: "15m"                            # observation at every 15m close except the last of a session
+features:
+  disp_bars: 4
+  eff_bars: 8
+  comp_bars: 8
+  comp_pct_sessions: 60
+  comp_pct: 25
+  exp_range_mult: 1.5
+  exp_mean_bars: 20
+  leg_bars: 26
+  brk_decay_bars: 8
+  brk_max_age_bars: 26
+  structure_definition: "S2"           # Lab 5 primary; internal = 15m, external = 1h major
+  fbr_window_bars: 8
+  level_touch_atr: 0.25
+  level_near_atr: 2.0
+  level_tests_cap: 4
+  ema_slope_bars: 4
+  baseline_returns: [1, 4, 26, 130]
+  atr_pct_sessions: 60
+  tod_bucket_bars: [2, 6, 10, 14, 18, 22]   # upper bar numbers of buckets 1..6; bucket 7 = rest
+horizons:
+  H1: {kind: "bars", bars: 4}          # 60 minutes, cut at the session end
+  H2: {kind: "session_close"}
+  H3: {kind: "sessions", sessions: 5}  # close of the 5th later session; overnight gaps included
+  delay_bars: 1
+costs:
+  base_round_trip: 0.02                # $ per share (0.01 per side)
+  stress_round_trip: 0.04
+model:
+  test_years: [2019, 2020, 2021, 2022, 2023, 2024]
+  lambda_per_obs: [0.0001, 0.001, 0.01, 0.1]
+  inner_folds: 3
+  winsor_features: [0.005, 0.995]
+  winsor_label: [0.01, 0.99]
+  decile: 0.10
+gate:
+  family_alpha: 0.05                   # two-sided, Bonferroni over 3 horizons
+  n_horizons: 3
+  boot_reps: 2000
+  block_weeks: {H1: 1, H2: 1, H3: 4}
+  min_years_positive: 4
+  cost_multiple: 2.0
+  seed: 20261209
+strategy:
+  stop_atr: 1.0
+  target_atr: 1.5
+  variants: ["V1_stop_target", "V2_time"]
+  max_open_per_instrument: 1
+  random_runs: 200
+  random_pct: 95
+  min_profit_factor: 1.2
+  max_drawdown_R: 15
+  min_trades: 300
+  min_effective_weeks: 100
+  preferred_trades_per_year: 50
+  min_years_positive: 4
+  seed: 20261210
