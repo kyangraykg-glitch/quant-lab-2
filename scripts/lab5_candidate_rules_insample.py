@@ -35,6 +35,7 @@ def main(argv=None) -> int:
     eps = {e: json.loads((ep_dir / f"{id_map[e]}.json").read_text(encoding="utf-8")) for e in logs}
     scored = {e: "held_out" for e in logs}          # scored in sample: the rules estimate nothing in fit()
     rows = [r for e in logs for r in ra.decisions(logs[e])]
+    lab = ra.blind_labels(logs)                    # deviation PD1: no episode ids by group
     majority = Counter(ra.coarse(r["label"]) for r in rows).most_common(1)[0][0]
     out = {"half": "fit (in sample)", "warning": "In-sample agreement on the episodes the rules were written from. "
            "Optimistic by construction; not evidence for either rule.", "candidates": {}}
@@ -43,7 +44,7 @@ def main(argv=None) -> int:
         y = [ra.coarse(r["label"]) for r in rows]
         res["baselines"]["majority_class"] = ra.agreement(y, [majority] * len(y))
         res["majority_class_in_sample"] = majority
-        res["per_decision"] = [{"episode": r["episode"], "clock": r["clock"], "state": r["state"], "owner": r["label"],
+        res["per_decision"] = [{"episode": lab[r["episode"]], "clock": r["clock"], "state": r["state"], "owner": r["label"],
                                 "rule": rule.decide(None, r, eps[r["episode"]])["label"]} for r in rows]
         out["candidates"][name] = res
     Path(a.out).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")

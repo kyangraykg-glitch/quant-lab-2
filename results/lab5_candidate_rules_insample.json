@@ -3,19 +3,8 @@
  "warning": "In-sample agreement on the episodes the rules were written from. Optimistic by construction; not evidence for either rule.",
  "candidates": {
   "C1": {
-   "fit_episodes": [],
-   "held_out_episodes": [
-    "E01",
-    "E02",
-    "E03",
-    "E10",
-    "E12",
-    "E13",
-    "E14",
-    "E16",
-    "E18",
-    "E20"
-   ],
+   "n_fit_episodes": 0,
+   "n_held_out_episodes": 10,
    "n_decisions": 23,
    "n_decisions_by_level": {
     "checkpoint": 14,
@@ -94,161 +83,161 @@
    "majority_class_in_sample": "enter",
    "per_decision": [
     {
-     "episode": "E01",
+     "episode": "ep-10",
      "clock": 94170,
      "state": "flat",
      "owner": "enter_short",
      "rule": "enter_long"
     },
     {
-     "episode": "E02",
+     "episode": "ep-05",
      "clock": 94170,
      "state": "flat",
      "owner": "enter_long",
      "rule": "enter_short"
     },
     {
-     "episode": "E02",
+     "episode": "ep-05",
      "clock": 94175,
      "state": "flat",
      "owner": "enter_long",
      "rule": "enter_short"
     },
     {
-     "episode": "E03",
+     "episode": "ep-08",
      "clock": 94170,
      "state": "flat",
      "owner": "enter_long",
      "rule": "enter_long"
     },
     {
-     "episode": "E03",
+     "episode": "ep-08",
      "clock": 94175,
      "state": "in_position",
      "owner": "wait",
      "rule": "wait"
     },
     {
-     "episode": "E03",
+     "episode": "ep-08",
      "clock": 94200,
      "state": "in_position",
      "owner": "hold",
      "rule": "wait"
     },
     {
-     "episode": "E03",
+     "episode": "ep-08",
      "clock": 94440,
      "state": "in_position",
      "owner": "exit",
      "rule": "wait"
     },
     {
-     "episode": "E03",
+     "episode": "ep-08",
      "clock": 94445,
      "state": "flat",
      "owner": "enter_long",
      "rule": "enter_long"
     },
     {
-     "episode": "E10",
+     "episode": "ep-03",
      "clock": 94175,
      "state": "flat",
      "owner": "enter_short",
      "rule": "enter_short"
     },
     {
-     "episode": "E10",
+     "episode": "ep-03",
      "clock": 94200,
      "state": "in_position",
      "owner": "wait",
      "rule": "wait"
     },
     {
-     "episode": "E12",
+     "episode": "ep-06",
      "clock": 94170,
      "state": "flat",
      "owner": "enter_short",
      "rule": "enter_long"
     },
     {
-     "episode": "E13",
+     "episode": "ep-04",
      "clock": 94175,
      "state": "flat",
      "owner": "wait",
      "rule": "enter_long"
     },
     {
-     "episode": "E13",
+     "episode": "ep-04",
      "clock": 94200,
      "state": "flat",
      "owner": "wait",
      "rule": "enter_long"
     },
     {
-     "episode": "E13",
+     "episode": "ep-04",
      "clock": 94425,
      "state": "flat",
      "owner": "enter_long",
      "rule": "enter_long"
     },
     {
-     "episode": "E14",
+     "episode": "ep-09",
      "clock": 94175,
      "state": "flat",
      "owner": "wait",
      "rule": "enter_long"
     },
     {
-     "episode": "E14",
+     "episode": "ep-09",
      "clock": 94200,
      "state": "flat",
      "owner": "wait",
      "rule": "enter_long"
     },
     {
-     "episode": "E14",
+     "episode": "ep-09",
      "clock": 94230,
      "state": "flat",
      "owner": "enter_long",
      "rule": "enter_long"
     },
     {
-     "episode": "E16",
+     "episode": "ep-01",
      "clock": 94170,
      "state": "flat",
      "owner": "wait",
      "rule": "enter_long"
     },
     {
-     "episode": "E16",
+     "episode": "ep-01",
      "clock": 94175,
      "state": "flat",
      "owner": "wait",
      "rule": "enter_long"
     },
     {
-     "episode": "E16",
+     "episode": "ep-01",
      "clock": 94200,
      "state": "flat",
      "owner": "enter_long",
      "rule": "enter_long"
     },
     {
-     "episode": "E18",
+     "episode": "ep-07",
      "clock": 94170,
      "state": "flat",
      "owner": "enter_short",
      "rule": "enter_long"
     },
     {
-     "episode": "E20",
+     "episode": "ep-02",
      "clock": 94175,
      "state": "flat",
      "owner": "wait",
      "rule": "enter_long"
     },
     {
-     "episode": "E20",
+     "episode": "ep-02",
      "clock": 94200,
      "state": "flat",
      "owner": "enter_long",
@@ -257,19 +246,8 @@
    ]
   },
   "C2": {
-   "fit_episodes": [],
-   "held_out_episodes": [
-    "E01",
-    "E02",
-    "E03",
-    "E10",
-    "E12",
-    "E13",
-    "E14",
-    "E16",
-    "E18",
-    "E20"
-   ],
+   "n_fit_episodes": 0,
+   "n_held_out_episodes": 10,
    "n_decisions": 23,
    "n_decisions_by_level": {
     "checkpoint": 14,
@@ -348,161 +326,161 @@
    "majority_class_in_sample": "enter",
    "per_decision": [
     {
-     "episode": "E01",
+     "episode": "ep-10",
      "clock": 94170,
      "state": "flat",
      "owner": "enter_short",
      "rule": "wait"
     },
     {
-     "episode": "E02",
+     "episode": "ep-05",
      "clock": 94170,
      "state": "flat",
      "owner": "enter_long",
      "rule": "wait"
     },
     {
-     "episode": "E02",
+     "episode": "ep-05",
      "clock": 94175,
      "state": "flat",
      "owner": "enter_long",
      "rule": "wait"
     },
     {
-     "episode": "E03",
+     "episode": "ep-08",
      "clock": 94170,
      "state": "flat",
      "owner": "enter_long",
      "rule": "wait"
     },
     {
-     "episode": "E03",
+     "episode": "ep-08",
      "clock": 94175,
      "state": "in_position",
      "owner": "wait",
      "rule": "wait"
     },
     {
-     "episode": "E03",
+     "episode": "ep-08",
      "clock": 94200,
      "state": "in_position",
      "owner": "hold",
      "rule": "wait"
     },
     {
-     "episode": "E03",
+     "episode": "ep-08",
      "clock": 94440,
      "state": "in_position",
      "owner": "exit",
      "rule": "wait"
     },
     {
-     "episode": "E03",
+     "episode": "ep-08",
      "clock": 94445,
      "state": "flat",
      "owner": "enter_long",
      "rule": "enter_long"
     },
     {
-     "episode": "E10",
+     "episode": "ep-03",
      "clock": 94175,
      "state": "flat",
      "owner": "enter_short",
      "rule": "wait"
     },
     {
-     "episode": "E10",
+     "episode": "ep-03",
      "clock": 94200,
      "state": "in_position",
      "owner": "wait",
      "rule": "wait"
     },
     {
-     "episode": "E12",
+     "episode": "ep-06",
      "clock": 94170,
      "state": "flat",
      "owner": "enter_short",
      "rule": "wait"
     },
     {
-     "episode": "E13",
+     "episode": "ep-04",
      "clock": 94175,
      "state": "flat",
      "owner": "wait",
      "rule": "wait"
     },
     {
-     "episode": "E13",
+     "episode": "ep-04",
      "clock": 94200,
      "state": "flat",
      "owner": "wait",
      "rule": "enter_long"
     },
     {
-     "episode": "E13",
+     "episode": "ep-04",
      "clock": 94425,
      "state": "flat",
      "owner": "enter_long",
      "rule": "enter_long"
     },
     {
-     "episode": "E14",
+     "episode": "ep-09",
      "clock": 94175,
      "state": "flat",
      "owner": "wait",
      "rule": "wait"
     },
     {
-     "episode": "E14",
+     "episode": "ep-09",
      "clock": 94200,
      "state": "flat",
      "owner": "wait",
      "rule": "enter_long"
     },
     {
-     "episode": "E14",
+     "episode": "ep-09",
      "clock": 94230,
      "state": "flat",
      "owner": "enter_long",
      "rule": "enter_long"
     },
     {
-     "episode": "E16",
+     "episode": "ep-01",
      "clock": 94170,
      "state": "flat",
      "owner": "wait",
      "rule": "wait"
     },
     {
-     "episode": "E16",
+     "episode": "ep-01",
      "clock": 94175,
      "state": "flat",
      "owner": "wait",
      "rule": "wait"
     },
     {
-     "episode": "E16",
+     "episode": "ep-01",
      "clock": 94200,
      "state": "flat",
      "owner": "enter_long",
      "rule": "enter_long"
     },
     {
-     "episode": "E18",
+     "episode": "ep-07",
      "clock": 94170,
      "state": "flat",
      "owner": "enter_short",
      "rule": "wait"
     },
     {
-     "episode": "E20",
+     "episode": "ep-02",
      "clock": 94175,
      "state": "flat",
      "owner": "wait",
      "rule": "wait"
     },
     {
-     "episode": "E20",
+     "episode": "ep-02",
      "clock": 94200,
      "state": "flat",
      "owner": "enter_long",

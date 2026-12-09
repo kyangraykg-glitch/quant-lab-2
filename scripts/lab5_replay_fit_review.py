@@ -172,7 +172,9 @@ def main(argv=None) -> int:
     logs = fit_logs(cfg, split, id_map)
     ep_dir = c5.ROOT / cfg["replay.episode_dir"] / "official"
     per = {e: review(lg, json.loads((ep_dir / f"{id_map[e]}.json").read_text(encoding="utf-8"))) for e, lg in logs.items()}
-    out = {"half": "fit", "episodes": sorted(per), "held_out_logs_opened": 0, "summary": summarise(per), "per_episode": per}
+    lab = ra.blind_labels(logs)                    # deviation PD1: no episode ids by group
+    per = {lab[e]: per[e] for e in sorted(per, key=lab.get)}
+    out = {"half": "fit", "n_episodes": len(per), "held_out_logs_opened": 0, "summary": summarise(per), "per_episode": per}
     Path(a.out).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out["summary"], indent=1))
     return 0

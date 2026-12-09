@@ -1,5 +1,7 @@
 # Lab 5 candidate rules: DRAFT for owner review (Q81 step 2)
 
+> **Redacted 2026-12-09 (protocol deviation PD1).** An earlier version of this file named the episodes in this half. They are removed here; the earlier version remains in the Git history and is not rewritten. Redaction does not restore the owner's blinding (see docs/lab5_replay_defects.md, PD1).
+
 These rules were written from the 10 fitting episodes only. Nothing here is frozen yet. No held-out log has been opened by any analysis.
 
 The rules are frozen with a hash once you approve them. After that they are evaluated once on the 10 held-out episodes and are not changed again (Q81, items 2 to 4).
@@ -24,7 +26,7 @@ Both candidates share these parts:
 
 The two candidates differ only in timing:
 - **C1: enter at once.** When flat, it enters in the 4h trend direction at the first decision.
-- **C2: wait out the open.** When flat, it waits until 10:00 and then does the same as C1. This mirrors your waits in E13, E14, E16 and E20.
+- **C2: wait out the open.** When flat, it waits until 10:00 and then does the same as C1. This mirrors your waits in 4 episodes.
 
 ## In-sample description (fitting half, 23 decisions)
 
@@ -42,7 +44,7 @@ These numbers are optimistic by construction: the rules were written from these 
 
 ## What the fitting half does not support
 
-- **Shorts.** You shorted at the open against an up 4h trend in E01, E12 and E18 ("break of trendline", "sweep", "gap fill"). You also went long against a down trend in E02. No simple rule on these 10 episodes separates those fades from your trend trades, so both candidates follow the trend and miss them.
+- **Shorts.** You shorted at the open against an up 4h trend in 3 episodes ("break of trendline", "sweep", "gap fill"). You also went long against a down trend in 1 episode. No simple rule on these 10 episodes separates those fades from your trend trades, so both candidates follow the trend and miss them.
 - **Prices.** Your stops sat a median 6.0 ATR15 away and were not tied to the nearest 4h pivot. Your entries were often limit or stop orders set away from the last close. Neither candidate reproduces your entry, stop or target prices.
 - **Waiting.** C2 waits only by clock time. Your stated reason, "waiting to hit key area", needs a level-proximity rule, and 14 checkpoint answers are too few to set one.
 

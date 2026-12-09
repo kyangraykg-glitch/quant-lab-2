@@ -23,6 +23,18 @@ def G(s, m):
 
 
 # ------------------------------------------------------------------ reading logs
+def blind_labels(logs: dict[str, dict], prefix: str = "ep") -> dict[str, str]:
+    """Report labels that do not reveal episode identity or group membership (deviation PD1).
+
+    Labels are ordered by the sha256 of each log's canonical JSON, not by episode id, so a label
+    cannot be mapped back to an E-ID without the logs themselves."""
+    import hashlib
+    import json
+    key = {e: hashlib.sha256(json.dumps(lg, sort_keys=True).encode()).hexdigest() for e, lg in logs.items()}
+    order = sorted(logs, key=lambda e: key[e])
+    return {e: f"{prefix}-{i + 1:02d}" for i, e in enumerate(order)}
+
+
 def decisions(log: dict) -> list[dict]:
     """One row per decision the owner made: label enter_long / enter_short / wait / skip / hold / exit,
     with the stop, target and fill price of an entry. `level` is "checkpoint" for an answer at a
@@ -217,7 +229,7 @@ def evaluate(cfg, logs: dict[str, dict], episodes: dict[str, dict], split: dict[
                                  tol["anchor_bars"] * 60))
     held = [k for k in test_ids if k in logs]
     levels = Counter(r["level"] for k in held for r in decisions(logs[k]))
-    out = {"fit_episodes": fit_ids, "held_out_episodes": held, "n_decisions": len(y),
+    out = {"n_fit_episodes": len(fit_ids), "n_held_out_episodes": len(held), "n_decisions": len(y),
            "n_decisions_by_level": {"checkpoint": levels["checkpoint"], "episode": levels["episode"]},
            "n_checkpoints_skipped_over_by_play_to_end": sum(len(auto_passed(logs[k])) for k in held),
            "agreement": agreement(y, p),

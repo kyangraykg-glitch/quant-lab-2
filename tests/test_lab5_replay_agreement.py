@@ -90,7 +90,7 @@ def test_fit_sees_fitting_half_only_and_scores_held_out_only():
     rule = Copycat({})
     out = ra.evaluate(CFG, logs, EPS, SPLIT, rule)
     assert rule.seen == ["A", "B"]
-    assert out["held_out_episodes"] == ["C", "D"] and out["n_decisions"] == 4
+    assert out["n_held_out_episodes"] == 2 and out["n_decisions"] == 4
 
 
 def test_overlapping_split_refused():
@@ -212,7 +212,7 @@ def test_cli_maps_neutral_ids_and_excludes_practice(tmp_path):
     rule = Copycat({})
     out = cli.run(CFG, ledger, ld, rule, ed, id_map)
     assert out["excluded_practice_logs"] == ["P1"] and rule.seen == ["A", "B"]
-    assert out["held_out_episodes"] == ["C", "D"] and out["n_decisions"] == 4
+    assert out["n_held_out_episodes"] == 2 and out["n_decisions"] == 4
 
 
 def test_cli_refuses_tampered_and_foreign_logs(tmp_path):
