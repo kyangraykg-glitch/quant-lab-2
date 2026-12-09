@@ -512,7 +512,9 @@ a2:
   context:
     reversal_window_bars_1h: 4         # a 1h CHoCH within this many 1h bars = developing reversal
   transition:                          # H3: lower-timeframe structural break around the level
-    ltf_window_bars_15m: 4             # 15m internal BOS in the event direction within 4 bars
+    ltf_window_bars_15m: 4             # a 15m internal break in the event direction within 4 bars
+    ltf_definition: "S0"               # 15m internal swings of S0 (S2's 15m swings are too sparse: 3% of touches)
+    ltf_kind: "BRK"                    # first close beyond the last internal swing high/low
   ema:
     periods: [5, 9, 20]
     timeframes: ["4h", "1h", "15m"]    # 5m deferred

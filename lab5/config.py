@@ -199,7 +199,7 @@ REQUIRED = (
     "a2.levels.placebo_offset_atr15",
     "a2.levels.placebo_clear_atr15",
     "a2.context.reversal_window_bars_1h",
-    "a2.transition.ltf_window_bars_15m",
+    "a2.transition.ltf_window_bars_15m", "a2.transition.ltf_definition", "a2.transition.ltf_kind",
     "a2.ema.periods",
     "a2.ema.timeframes",
     "a2.ema.warmup_bars",

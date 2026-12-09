@@ -1,0 +1,1279 @@
+{
+ "note": "Outcome-blind: no returns or outcomes. Replay-reserved sessions removed after classification (states are computed on the continuous series so recursion is causal).",
+ "variant": "loose",
+ "k": 2,
+ "by": {
+  "SPY": {
+   "4h": {
+    "bars": 3745,
+    "coverage": {
+     "raw_alignment": 0.9733,
+     "full_classifier": 0.8769,
+     "excluded_primary_after_invalid_bar": 0.0
+    },
+    "state_share": {
+     "weakening+": 0.2254,
+     "aligned+": 0.1266,
+     "established+": 0.1258,
+     "consolidation": 0.1073,
+     "unavailable": 0.0964,
+     "unclassified": 0.0777,
+     "aligned-": 0.0745,
+     "transition+": 0.0515,
+     "transition-": 0.0368,
+     "established-": 0.0342,
+     "warmup": 0.0267,
+     "weakening-": 0.0171
+    },
+    "alignment_share": {
+     "1": 0.6019,
+     "-1": 0.2927,
+     "0": 0.1055
+    },
+    "strict_share_of_aligned": 0.929,
+    "durations_bars": {
+     "aligned+": {
+      "median": 5.0,
+      "mean": 4.94,
+      "episodes": 96
+     },
+     "aligned-": {
+      "median": 5.0,
+      "mean": 4.89,
+      "episodes": 57
+     },
+     "consolidation": {
+      "median": 4.0,
+      "mean": 5.29,
+      "episodes": 76
+     },
+     "established+": {
+      "median": 5.0,
+      "mean": 5.12,
+      "episodes": 92
+     },
+     "established-": {
+      "median": 4.0,
+      "mean": 5.57,
+      "episodes": 23
+     },
+     "transition+": {
+      "median": 2.0,
+      "mean": 2.44,
+      "episodes": 79
+     },
+     "transition-": {
+      "median": 2.0,
+      "mean": 2.42,
+      "episodes": 57
+     },
+     "unavailable": {
+      "median": 361.0,
+      "mean": 361.0,
+      "episodes": 1
+     },
+     "unclassified": {
+      "median": 2.0,
+      "mean": 3.88,
+      "episodes": 75
+     },
+     "warmup": {
+      "median": 100.0,
+      "mean": 100.0,
+      "episodes": 1
+     },
+     "weakening+": {
+      "median": 4.0,
+      "mean": 5.86,
+      "episodes": 144
+     },
+     "weakening-": {
+      "median": 2.0,
+      "mean": 2.91,
+      "episodes": 22
+     }
+    },
+    "transition_matrix": {
+     "aligned+": {
+      "aligned+": 0.797,
+      "consolidation": 0.025,
+      "established+": 0.049,
+      "transition-": 0.015,
+      "weakening+": 0.114
+     },
+     "aligned-": {
+      "aligned-": 0.796,
+      "consolidation": 0.065,
+      "established-": 0.061,
+      "transition+": 0.05,
+      "transition-": 0.004,
+      "unclassified": 0.004,
+      "weakening-": 0.022
+     },
+     "consolidation": {
+      "aligned+": 0.077,
+      "aligned-": 0.042,
+      "consolidation": 0.813,
+      "established+": 0.002,
+      "established-": 0.002,
+      "transition+": 0.02,
+      "transition-": 0.015,
+      "unclassified": 0.025,
+      "weakening+": 0.002
+     },
+     "established+": {
+      "aligned+": 0.004,
+      "consolidation": 0.002,
+      "established+": 0.805,
+      "transition-": 0.004,
+      "unclassified": 0.004,
+      "weakening+": 0.18
+     },
+     "established-": {
+      "consolidation": 0.008,
+      "established-": 0.82,
+      "transition+": 0.047,
+      "weakening-": 0.125
+     },
+     "transition+": {
+      "aligned+": 0.285,
+      "consolidation": 0.047,
+      "transition+": 0.591,
+      "transition-": 0.016,
+      "unclassified": 0.062
+     },
+     "transition-": {
+      "aligned+": 0.007,
+      "aligned-": 0.283,
+      "consolidation": 0.007,
+      "established+": 0.007,
+      "transition+": 0.014,
+      "transition-": 0.587,
+      "unclassified": 0.094
+     },
+     "unavailable": {
+      "unavailable": 0.997,
+      "weakening+": 0.003
+     },
+     "unclassified": {
+      "consolidation": 0.048,
+      "transition+": 0.117,
+      "transition-": 0.082,
+      "unclassified": 0.742,
+      "weakening+": 0.01
+     },
+     "warmup": {
+      "unavailable": 0.01,
+      "warmup": 0.99
+     },
+     "weakening+": {
+      "aligned+": 0.008,
+      "consolidation": 0.02,
+      "established+": 0.079,
+      "established-": 0.001,
+      "transition+": 0.001,
+      "transition-": 0.017,
+      "unclassified": 0.044,
+      "weakening+": 0.829
+     },
+     "weakening-": {
+      "aligned-": 0.016,
+      "consolidation": 0.047,
+      "established-": 0.062,
+      "transition+": 0.219,
+      "weakening-": 0.656
+     }
+    },
+    "transitions": {
+     "bear": {
+      "total": 99,
+      "confirmed": 67,
+      "canceled": 31,
+      "expired": 1,
+      "immediate_alignment": 36,
+      "suppressed_no_initial": 33,
+      "established": 23
+     },
+     "bull": {
+      "total": 150,
+      "confirmed": 108,
+      "canceled": 40,
+      "expired": 2,
+      "immediate_alignment": 78,
+      "suppressed_no_initial": 59,
+      "established": 67
+     }
+    }
+   },
+   "1h": {
+    "bars": 13114,
+    "coverage": {
+     "raw_alignment": 0.9924,
+     "full_classifier": 0.8794,
+     "excluded_primary_after_invalid_bar": 0.0
+    },
+    "state_share": {
+     "weakening+": 0.1877,
+     "aligned+": 0.1248,
+     "unavailable": 0.1129,
+     "consolidation": 0.1091,
+     "established+": 0.0985,
+     "unclassified": 0.0924,
+     "aligned-": 0.0909,
+     "transition+": 0.057,
+     "established-": 0.0458,
+     "transition-": 0.0426,
+     "weakening-": 0.0305,
+     "warmup": 0.0076
+    },
+    "alignment_share": {
+     "1": 0.5503,
+     "-1": 0.3488,
+     "0": 0.101
+    },
+    "strict_share_of_aligned": 0.9176,
+    "durations_bars": {
+     "aligned+": {
+      "median": 5.0,
+      "mean": 5.07,
+      "episodes": 323
+     },
+     "aligned-": {
+      "median": 6.0,
+      "mean": 5.42,
+      "episodes": 220
+     },
+     "consolidation": {
+      "median": 4.0,
+      "mean": 5.36,
+      "episodes": 267
+     },
+     "established+": {
+      "median": 4.0,
+      "mean": 5.09,
+      "episodes": 254
+     },
+     "established-": {
+      "median": 4.0,
+      "mean": 5.32,
+      "episodes": 113
+     },
+     "transition+": {
+      "median": 2.0,
+      "mean": 2.59,
+      "episodes": 289
+     },
+     "transition-": {
+      "median": 2.0,
+      "mean": 2.54,
+      "episodes": 220
+     },
+     "unavailable": {
+      "median": 1481.0,
+      "mean": 1481.0,
+      "episodes": 1
+     },
+     "unclassified": {
+      "median": 2.0,
+      "mean": 5.2,
+      "episodes": 233
+     },
+     "warmup": {
+      "median": 100.0,
+      "mean": 100.0,
+      "episodes": 1
+     },
+     "weakening+": {
+      "median": 6.0,
+      "mean": 6.22,
+      "episodes": 396
+     },
+     "weakening-": {
+      "median": 3.0,
+      "mean": 3.6,
+      "episodes": 111
+     }
+    },
+    "transition_matrix": {
+     "aligned+": {
+      "aligned+": 0.803,
+      "aligned-": 0.001,
+      "consolidation": 0.035,
+      "established+": 0.048,
+      "transition-": 0.012,
+      "unclassified": 0.002,
+      "weakening+": 0.098,
+      "weakening-": 0.001
+     },
+     "aligned-": {
+      "aligned-": 0.816,
+      "consolidation": 0.045,
+      "established-": 0.07,
+      "transition+": 0.042,
+      "unclassified": 0.001,
+      "weakening+": 0.001,
+      "weakening-": 0.026
+     },
+     "consolidation": {
+      "aligned+": 0.08,
+      "aligned-": 0.031,
+      "consolidation": 0.813,
+      "established+": 0.003,
+      "established-": 0.001,
+      "transition+": 0.01,
+      "transition-": 0.031,
+      "unclassified": 0.022,
+      "weakening+": 0.006,
+      "weakening-": 0.001
+     },
+     "established+": {
+      "aligned+": 0.003,
+      "consolidation": 0.012,
+      "established+": 0.803,
+      "transition-": 0.005,
+      "unclassified": 0.001,
+      "weakening+": 0.176
+     },
+     "established-": {
+      "aligned-": 0.002,
+      "consolidation": 0.007,
+      "established-": 0.812,
+      "transition+": 0.053,
+      "weakening-": 0.126
+     },
+     "transition+": {
+      "aligned+": 0.258,
+      "consolidation": 0.063,
+      "transition+": 0.614,
+      "transition-": 0.016,
+      "unclassified": 0.049
+     },
+     "transition-": {
+      "aligned-": 0.299,
+      "consolidation": 0.013,
+      "transition+": 0.025,
+      "transition-": 0.606,
+      "unclassified": 0.057
+     },
+     "unavailable": {
+      "transition+": 0.001,
+      "unavailable": 0.999
+     },
+     "unclassified": {
+      "aligned+": 0.001,
+      "aligned-": 0.001,
+      "consolidation": 0.031,
+      "transition+": 0.086,
+      "transition-": 0.073,
+      "unclassified": 0.808,
+      "weakening-": 0.001
+     },
+     "warmup": {
+      "unavailable": 0.01,
+      "warmup": 0.99
+     },
+     "weakening+": {
+      "aligned+": 0.004,
+      "aligned-": 0.001,
+      "consolidation": 0.016,
+      "established+": 0.069,
+      "transition-": 0.02,
+      "unclassified": 0.05,
+      "weakening+": 0.839
+     },
+     "weakening-": {
+      "aligned-": 0.005,
+      "consolidation": 0.01,
+      "established-": 0.072,
+      "transition+": 0.182,
+      "transition-": 0.003,
+      "unclassified": 0.005,
+      "weakening-": 0.723
+     }
+    },
+    "transitions": {
+     "bear": {
+      "total": 372,
+      "confirmed": 268,
+      "canceled": 102,
+      "expired": 2,
+      "immediate_alignment": 154,
+      "suppressed_no_initial": 126,
+      "established": 99
+     },
+     "bull": {
+      "total": 521,
+      "confirmed": 378,
+      "canceled": 133,
+      "expired": 10,
+      "immediate_alignment": 261,
+      "suppressed_no_initial": 191,
+      "established": 209
+     }
+    }
+   },
+   "15m": {
+    "bars": 48698,
+    "coverage": {
+     "raw_alignment": 0.9979,
+     "full_classifier": 0.8801,
+     "excluded_primary_after_invalid_bar": 0.0022
+    },
+    "state_share": {
+     "weakening+": 0.182,
+     "consolidation": 0.1246,
+     "unavailable": 0.1178,
+     "aligned+": 0.1074,
+     "unclassified": 0.096,
+     "aligned-": 0.0948,
+     "established+": 0.0842,
+     "transition+": 0.0562,
+     "established-": 0.0511,
+     "weakening-": 0.0464,
+     "transition-": 0.0375,
+     "warmup": 0.0021
+    },
+    "alignment_share": {
+     "1": 0.5121,
+     "-1": 0.396,
+     "0": 0.0919
+    },
+    "strict_share_of_aligned": 0.9126,
+    "durations_bars": {
+     "aligned+": {
+      "median": 5.0,
+      "mean": 4.78,
+      "episodes": 1095
+     },
+     "aligned-": {
+      "median": 7.0,
+      "mean": 5.77,
+      "episodes": 801
+     },
+     "consolidation": {
+      "median": 4.0,
+      "mean": 5.67,
+      "episodes": 1070
+     },
+     "established+": {
+      "median": 5.0,
+      "mean": 5.07,
+      "episodes": 809
+     },
+     "established-": {
+      "median": 4.0,
+      "mean": 5.28,
+      "episodes": 471
+     },
+     "transition+": {
+      "median": 2.0,
+      "mean": 2.68,
+      "episodes": 1020
+     },
+     "transition-": {
+      "median": 2.0,
+      "mean": 2.43,
+      "episodes": 752
+     },
+     "unavailable": {
+      "median": 5737.0,
+      "mean": 5737.0,
+      "episodes": 1
+     },
+     "unclassified": {
+      "median": 2.0,
+      "mean": 5.31,
+      "episodes": 880
+     },
+     "warmup": {
+      "median": 100.0,
+      "mean": 100.0,
+      "episodes": 1
+     },
+     "weakening+": {
+      "median": 5.0,
+      "mean": 6.66,
+      "episodes": 1330
+     },
+     "weakening-": {
+      "median": 4.0,
+      "mean": 4.6,
+      "episodes": 491
+     }
+    },
+    "transition_matrix": {
+     "aligned+": {
+      "aligned+": 0.791,
+      "consolidation": 0.043,
+      "established+": 0.043,
+      "established-": 0.0,
+      "transition-": 0.014,
+      "unclassified": 0.001,
+      "weakening+": 0.108
+     },
+     "aligned-": {
+      "aligned-": 0.827,
+      "consolidation": 0.04,
+      "established-": 0.069,
+      "transition+": 0.034,
+      "unclassified": 0.001,
+      "weakening-": 0.03
+     },
+     "consolidation": {
+      "aligned+": 0.069,
+      "aligned-": 0.039,
+      "consolidation": 0.824,
+      "established+": 0.003,
+      "established-": 0.0,
+      "transition+": 0.014,
+      "transition-": 0.024,
+      "unclassified": 0.02,
+      "weakening+": 0.006,
+      "weakening-": 0.001
+     },
+     "established+": {
+      "aligned+": 0.002,
+      "consolidation": 0.009,
+      "established+": 0.803,
+      "transition+": 0.0,
+      "transition-": 0.007,
+      "unclassified": 0.003,
+      "weakening+": 0.177
+     },
+     "established-": {
+      "aligned-": 0.003,
+      "consolidation": 0.008,
+      "established-": 0.811,
+      "transition+": 0.04,
+      "weakening-": 0.139
+     },
+     "transition+": {
+      "aligned+": 0.229,
+      "consolidation": 0.05,
+      "transition+": 0.627,
+      "transition-": 0.016,
+      "unclassified": 0.077
+     },
+     "transition-": {
+      "aligned-": 0.298,
+      "consolidation": 0.027,
+      "transition+": 0.011,
+      "transition-": 0.588,
+      "unclassified": 0.076
+     },
+     "unavailable": {
+      "unavailable": 1.0,
+      "unclassified": 0.0
+     },
+     "unclassified": {
+      "aligned-": 0.0,
+      "consolidation": 0.048,
+      "established+": 0.0,
+      "established-": 0.0,
+      "transition+": 0.077,
+      "transition-": 0.062,
+      "unclassified": 0.812
+     },
+     "warmup": {
+      "unavailable": 0.01,
+      "warmup": 0.99
+     },
+     "weakening+": {
+      "aligned+": 0.005,
+      "aligned-": 0.0,
+      "consolidation": 0.019,
+      "established+": 0.063,
+      "established-": 0.0,
+      "transition-": 0.019,
+      "unclassified": 0.044,
+      "weakening+": 0.85
+     },
+     "weakening-": {
+      "aligned-": 0.007,
+      "consolidation": 0.012,
+      "established+": 0.0,
+      "established-": 0.065,
+      "transition+": 0.133,
+      "unclassified": 0.0,
+      "weakening-": 0.783
+     }
+    },
+    "transitions": {
+     "bear": {
+      "total": 1358,
+      "confirmed": 968,
+      "canceled": 380,
+      "expired": 10,
+      "immediate_alignment": 541,
+      "suppressed_no_initial": 485,
+      "established": 420
+     },
+     "bull": {
+      "total": 1967,
+      "confirmed": 1311,
+      "canceled": 602,
+      "expired": 54,
+      "immediate_alignment": 905,
+      "suppressed_no_initial": 794,
+      "established": 650
+     }
+    }
+   },
+   "joint_4h_1h_15m_top15": {
+    "unavailable|unavailable|unavailable": 0.0929,
+    "unavailable|warmup|unavailable": 0.0193,
+    "weakening+|weakening+|aligned+": 0.0193,
+    "weakening+|established+|established+": 0.0142,
+    "weakening+|aligned+|established+": 0.0142,
+    "consolidation|established+|weakening+": 0.0128,
+    "consolidation|aligned+|weakening+": 0.0116,
+    "weakening+|weakening+|established+": 0.0108,
+    "weakening+|consolidation|aligned+": 0.01,
+    "established+|weakening+|aligned+": 0.0099,
+    "aligned-|established+|weakening+": 0.0099,
+    "aligned-|weakening+|consolidation": 0.0098,
+    "aligned+|established+|weakening+": 0.0097,
+    "consolidation|weakening+|weakening+": 0.0097,
+    "aligned-|aligned+|weakening+": 0.0092
+   },
+   "joint_all_available_share": 0.8766
+  },
+  "QQQ": {
+   "4h": {
+    "bars": 3745,
+    "coverage": {
+     "raw_alignment": 0.9733,
+     "full_classifier": 0.8769,
+     "excluded_primary_after_invalid_bar": 0.0
+    },
+    "state_share": {
+     "weakening+": 0.1981,
+     "aligned+": 0.1415,
+     "consolidation": 0.125,
+     "established+": 0.1146,
+     "unavailable": 0.0964,
+     "unclassified": 0.0822,
+     "aligned-": 0.0785,
+     "transition+": 0.0542,
+     "established-": 0.035,
+     "transition-": 0.031,
+     "warmup": 0.0267,
+     "weakening-": 0.0168
+    },
+    "alignment_share": {
+     "1": 0.5957,
+     "-1": 0.3055,
+     "0": 0.0988
+    },
+    "strict_share_of_aligned": 0.928,
+    "durations_bars": {
+     "aligned+": {
+      "median": 6.0,
+      "mean": 5.35,
+      "episodes": 99
+     },
+     "aligned-": {
+      "median": 5.0,
+      "mean": 5.16,
+      "episodes": 57
+     },
+     "consolidation": {
+      "median": 4.0,
+      "mean": 5.2,
+      "episodes": 90
+     },
+     "established+": {
+      "median": 5.0,
+      "mean": 5.17,
+      "episodes": 83
+     },
+     "established-": {
+      "median": 5.0,
+      "mean": 4.68,
+      "episodes": 28
+     },
+     "transition+": {
+      "median": 2.0,
+      "mean": 2.42,
+      "episodes": 84
+     },
+     "transition-": {
+      "median": 2.0,
+      "mean": 2.32,
+      "episodes": 50
+     },
+     "unavailable": {
+      "median": 361.0,
+      "mean": 361.0,
+      "episodes": 1
+     },
+     "unclassified": {
+      "median": 2.0,
+      "mean": 4.46,
+      "episodes": 69
+     },
+     "warmup": {
+      "median": 100.0,
+      "mean": 100.0,
+      "episodes": 1
+     },
+     "weakening+": {
+      "median": 5.0,
+      "mean": 5.38,
+      "episodes": 138
+     },
+     "weakening-": {
+      "median": 2.0,
+      "mean": 2.52,
+      "episodes": 25
+     }
+    },
+    "transition_matrix": {
+     "aligned+": {
+      "aligned+": 0.813,
+      "consolidation": 0.032,
+      "established+": 0.043,
+      "transition-": 0.006,
+      "weakening+": 0.106
+     },
+     "aligned-": {
+      "aligned-": 0.806,
+      "consolidation": 0.054,
+      "established-": 0.071,
+      "transition+": 0.041,
+      "transition-": 0.007,
+      "weakening-": 0.02
+     },
+     "consolidation": {
+      "aligned+": 0.085,
+      "aligned-": 0.041,
+      "consolidation": 0.808,
+      "established+": 0.006,
+      "transition+": 0.013,
+      "transition-": 0.028,
+      "unclassified": 0.013,
+      "weakening+": 0.004,
+      "weakening-": 0.002
+     },
+     "established+": {
+      "aligned+": 0.002,
+      "consolidation": 0.005,
+      "established+": 0.808,
+      "transition-": 0.002,
+      "weakening+": 0.182
+     },
+     "established-": {
+      "consolidation": 0.008,
+      "established-": 0.786,
+      "transition+": 0.076,
+      "weakening-": 0.13
+     },
+     "transition+": {
+      "aligned+": 0.266,
+      "aligned-": 0.005,
+      "consolidation": 0.039,
+      "established+": 0.005,
+      "transition+": 0.586,
+      "transition-": 0.015,
+      "unclassified": 0.079,
+      "weakening+": 0.005
+     },
+     "transition-": {
+      "aligned-": 0.31,
+      "consolidation": 0.026,
+      "transition+": 0.043,
+      "transition-": 0.569,
+      "unclassified": 0.052
+     },
+     "unavailable": {
+      "aligned+": 0.003,
+      "unavailable": 0.997
+     },
+     "unclassified": {
+      "aligned+": 0.003,
+      "consolidation": 0.055,
+      "transition+": 0.117,
+      "transition-": 0.049,
+      "unclassified": 0.776
+     },
+     "warmup": {
+      "unavailable": 0.01,
+      "warmup": 0.99
+     },
+     "weakening+": {
+      "aligned+": 0.003,
+      "aligned-": 0.001,
+      "consolidation": 0.032,
+      "established+": 0.075,
+      "transition+": 0.001,
+      "transition-": 0.018,
+      "unclassified": 0.054,
+      "weakening+": 0.814,
+      "weakening-": 0.001
+     },
+     "weakening-": {
+      "consolidation": 0.032,
+      "established-": 0.111,
+      "transition+": 0.222,
+      "unclassified": 0.016,
+      "weakening+": 0.016,
+      "weakening-": 0.603
+     }
+    },
+    "transitions": {
+     "bear": {
+      "total": 89,
+      "confirmed": 65,
+      "canceled": 24,
+      "immediate_alignment": 29,
+      "suppressed_no_initial": 31,
+      "established": 24
+     },
+     "bull": {
+      "total": 151,
+      "confirmed": 115,
+      "canceled": 34,
+      "expired": 2,
+      "immediate_alignment": 81,
+      "suppressed_no_initial": 50,
+      "established": 75
+     }
+    }
+   },
+   "1h": {
+    "bars": 13114,
+    "coverage": {
+     "raw_alignment": 0.9924,
+     "full_classifier": 0.8794,
+     "excluded_primary_after_invalid_bar": 0.0016
+    },
+    "state_share": {
+     "weakening+": 0.1929,
+     "aligned+": 0.1172,
+     "unavailable": 0.1129,
+     "established+": 0.1054,
+     "consolidation": 0.1016,
+     "aligned-": 0.0987,
+     "unclassified": 0.0824,
+     "transition+": 0.0569,
+     "established-": 0.0477,
+     "transition-": 0.0404,
+     "weakening-": 0.0363,
+     "warmup": 0.0076
+    },
+    "alignment_share": {
+     "1": 0.5483,
+     "-1": 0.359,
+     "0": 0.0927
+    },
+    "strict_share_of_aligned": 0.9177,
+    "durations_bars": {
+     "aligned+": {
+      "median": 5.0,
+      "mean": 5.14,
+      "episodes": 299
+     },
+     "aligned-": {
+      "median": 7.0,
+      "mean": 5.83,
+      "episodes": 222
+     },
+     "consolidation": {
+      "median": 4.0,
+      "mean": 5.57,
+      "episodes": 239
+     },
+     "established+": {
+      "median": 5.0,
+      "mean": 5.32,
+      "episodes": 260
+     },
+     "established-": {
+      "median": 4.0,
+      "mean": 5.08,
+      "episodes": 123
+     },
+     "transition+": {
+      "median": 2.0,
+      "mean": 2.72,
+      "episodes": 274
+     },
+     "transition-": {
+      "median": 2.5,
+      "mean": 2.6,
+      "episodes": 204
+     },
+     "unavailable": {
+      "median": 1481.0,
+      "mean": 1481.0,
+      "episodes": 1
+     },
+     "unclassified": {
+      "median": 3.0,
+      "mean": 4.98,
+      "episodes": 217
+     },
+     "warmup": {
+      "median": 100.0,
+      "mean": 100.0,
+      "episodes": 1
+     },
+     "weakening+": {
+      "median": 6.0,
+      "mean": 6.39,
+      "episodes": 396
+     },
+     "weakening-": {
+      "median": 3.0,
+      "mean": 3.93,
+      "episodes": 121
+     }
+    },
+    "transition_matrix": {
+     "aligned+": {
+      "aligned+": 0.805,
+      "aligned-": 0.001,
+      "consolidation": 0.034,
+      "established+": 0.053,
+      "transition+": 0.001,
+      "transition-": 0.013,
+      "unclassified": 0.001,
+      "weakening+": 0.092,
+      "weakening-": 0.001
+     },
+     "aligned-": {
+      "aligned-": 0.828,
+      "consolidation": 0.033,
+      "established-": 0.067,
+      "transition+": 0.046,
+      "unclassified": 0.001,
+      "weakening+": 0.001,
+      "weakening-": 0.024
+     },
+     "consolidation": {
+      "aligned+": 0.073,
+      "aligned-": 0.043,
+      "consolidation": 0.821,
+      "established+": 0.004,
+      "established-": 0.002,
+      "transition+": 0.008,
+      "transition-": 0.025,
+      "unclassified": 0.021,
+      "weakening+": 0.005,
+      "weakening-": 0.001
+     },
+     "established+": {
+      "aligned+": 0.001,
+      "consolidation": 0.003,
+      "established+": 0.812,
+      "transition-": 0.003,
+      "unclassified": 0.003,
+      "weakening+": 0.179
+     },
+     "established-": {
+      "aligned+": 0.003,
+      "aligned-": 0.002,
+      "consolidation": 0.006,
+      "established-": 0.803,
+      "transition+": 0.045,
+      "weakening-": 0.141
+     },
+     "transition+": {
+      "aligned+": 0.255,
+      "consolidation": 0.039,
+      "established-": 0.001,
+      "transition+": 0.633,
+      "transition-": 0.021,
+      "unclassified": 0.051
+     },
+     "transition-": {
+      "aligned-": 0.302,
+      "consolidation": 0.019,
+      "transition+": 0.009,
+      "transition-": 0.616,
+      "unclassified": 0.053
+     },
+     "unavailable": {
+      "transition+": 0.001,
+      "unavailable": 0.999
+     },
+     "unclassified": {
+      "aligned+": 0.001,
+      "aligned-": 0.001,
+      "consolidation": 0.046,
+      "transition+": 0.084,
+      "transition-": 0.068,
+      "unclassified": 0.799
+     },
+     "warmup": {
+      "unavailable": 0.01,
+      "warmup": 0.99
+     },
+     "weakening+": {
+      "aligned+": 0.003,
+      "aligned-": 0.0,
+      "consolidation": 0.016,
+      "established+": 0.069,
+      "established-": 0.0,
+      "transition-": 0.023,
+      "unclassified": 0.045,
+      "weakening+": 0.843
+     },
+     "weakening-": {
+      "aligned-": 0.002,
+      "consolidation": 0.015,
+      "established-": 0.067,
+      "transition+": 0.166,
+      "unclassified": 0.004,
+      "weakening-": 0.746
+     }
+    },
+    "transitions": {
+     "bear": {
+      "total": 345,
+      "confirmed": 267,
+      "canceled": 75,
+      "expired": 3,
+      "immediate_alignment": 129,
+      "suppressed_no_initial": 112,
+      "established": 103
+     },
+     "bull": {
+      "total": 492,
+      "confirmed": 356,
+      "canceled": 126,
+      "expired": 10,
+      "immediate_alignment": 227,
+      "suppressed_no_initial": 182,
+      "established": 190
+     }
+    }
+   },
+   "15m": {
+    "bars": 48696,
+    "coverage": {
+     "raw_alignment": 0.9979,
+     "full_classifier": 0.8801,
+     "excluded_primary_after_invalid_bar": 0.0026
+    },
+    "state_share": {
+     "weakening+": 0.1809,
+     "consolidation": 0.1244,
+     "unavailable": 0.1178,
+     "aligned+": 0.1082,
+     "unclassified": 0.1002,
+     "aligned-": 0.0922,
+     "established+": 0.0868,
+     "transition+": 0.0565,
+     "established-": 0.0481,
+     "weakening-": 0.0472,
+     "transition-": 0.0356,
+     "warmup": 0.0021
+    },
+    "alignment_share": {
+     "1": 0.5163,
+     "-1": 0.3922,
+     "0": 0.0915
+    },
+    "strict_share_of_aligned": 0.9163,
+    "durations_bars": {
+     "aligned+": {
+      "median": 5.0,
+      "mean": 4.85,
+      "episodes": 1086
+     },
+     "aligned-": {
+      "median": 7.0,
+      "mean": 5.76,
+      "episodes": 780
+     },
+     "consolidation": {
+      "median": 4.0,
+      "mean": 5.86,
+      "episodes": 1035
+     },
+     "established+": {
+      "median": 5.0,
+      "mean": 5.0,
+      "episodes": 845
+     },
+     "established-": {
+      "median": 4.0,
+      "mean": 5.18,
+      "episodes": 452
+     },
+     "transition+": {
+      "median": 2.0,
+      "mean": 2.6,
+      "episodes": 1059
+     },
+     "transition-": {
+      "median": 2.0,
+      "mean": 2.37,
+      "episodes": 732
+     },
+     "unavailable": {
+      "median": 5737.0,
+      "mean": 5737.0,
+      "episodes": 1
+     },
+     "unclassified": {
+      "median": 3.0,
+      "mean": 5.89,
+      "episodes": 828
+     },
+     "warmup": {
+      "median": 100.0,
+      "mean": 100.0,
+      "episodes": 1
+     },
+     "weakening+": {
+      "median": 5.0,
+      "mean": 6.47,
+      "episodes": 1361
+     },
+     "weakening-": {
+      "median": 3.0,
+      "mean": 4.78,
+      "episodes": 481
+     }
+    },
+    "transition_matrix": {
+     "aligned+": {
+      "aligned+": 0.794,
+      "consolidation": 0.041,
+      "established+": 0.043,
+      "transition-": 0.013,
+      "unclassified": 0.001,
+      "weakening+": 0.107,
+      "weakening-": 0.0
+     },
+     "aligned-": {
+      "aligned-": 0.826,
+      "consolidation": 0.04,
+      "established-": 0.07,
+      "transition+": 0.033,
+      "transition-": 0.0,
+      "unclassified": 0.001,
+      "weakening-": 0.031
+     },
+     "consolidation": {
+      "aligned+": 0.065,
+      "aligned-": 0.039,
+      "consolidation": 0.829,
+      "established+": 0.005,
+      "established-": 0.001,
+      "transition+": 0.015,
+      "transition-": 0.022,
+      "unclassified": 0.016,
+      "weakening+": 0.007,
+      "weakening-": 0.001
+     },
+     "established+": {
+      "aligned+": 0.003,
+      "consolidation": 0.009,
+      "established+": 0.8,
+      "transition+": 0.0,
+      "transition-": 0.005,
+      "unclassified": 0.004,
+      "weakening+": 0.179
+     },
+     "established-": {
+      "aligned-": 0.003,
+      "consolidation": 0.006,
+      "established-": 0.807,
+      "transition+": 0.041,
+      "transition-": 0.0,
+      "weakening-": 0.143
+     },
+     "transition+": {
+      "aligned+": 0.234,
+      "consolidation": 0.056,
+      "transition+": 0.615,
+      "transition-": 0.018,
+      "unclassified": 0.076
+     },
+     "transition-": {
+      "aligned-": 0.304,
+      "consolidation": 0.03,
+      "transition+": 0.016,
+      "transition-": 0.578,
+      "unclassified": 0.072
+     },
+     "unavailable": {
+      "transition-": 0.0,
+      "unavailable": 1.0
+     },
+     "unclassified": {
+      "aligned-": 0.0,
+      "consolidation": 0.035,
+      "established+": 0.0,
+      "transition+": 0.081,
+      "transition-": 0.053,
+      "unclassified": 0.83
+     },
+     "warmup": {
+      "unavailable": 0.01,
+      "warmup": 0.99
+     },
+     "weakening+": {
+      "aligned+": 0.004,
+      "aligned-": 0.0,
+      "consolidation": 0.02,
+      "established+": 0.066,
+      "transition-": 0.022,
+      "unclassified": 0.042,
+      "weakening+": 0.846
+     },
+     "weakening-": {
+      "aligned-": 0.002,
+      "consolidation": 0.013,
+      "established+": 0.001,
+      "established-": 0.059,
+      "transition+": 0.134,
+      "unclassified": 0.001,
+      "weakening-": 0.791
+     }
+    },
+    "transitions": {
+     "bear": {
+      "total": 1318,
+      "confirmed": 947,
+      "canceled": 368,
+      "expired": 3,
+      "immediate_alignment": 516,
+      "suppressed_no_initial": 467,
+      "established": 408
+     },
+     "bull": {
+      "total": 1948,
+      "confirmed": 1288,
+      "canceled": 599,
+      "expired": 61,
+      "immediate_alignment": 927,
+      "suppressed_no_initial": 740,
+      "established": 660
+     }
+    }
+   },
+   "joint_4h_1h_15m_top15": {
+    "unavailable|unavailable|unavailable": 0.0929,
+    "unavailable|warmup|unavailable": 0.0193,
+    "weakening+|aligned+|established+": 0.0168,
+    "weakening+|weakening+|aligned+": 0.0165,
+    "consolidation|aligned+|weakening+": 0.0159,
+    "weakening+|established+|established+": 0.0132,
+    "consolidation|established+|weakening+": 0.0129,
+    "aligned+|aligned+|weakening+": 0.0124,
+    "weakening+|consolidation|aligned+": 0.012,
+    "weakening+|weakening+|established+": 0.0111,
+    "aligned-|aligned+|weakening+": 0.01,
+    "weakening+|aligned+|weakening+": 0.0098,
+    "aligned-|established+|weakening+": 0.0091,
+    "aligned-|weakening+|consolidation": 0.0089,
+    "unclassified|weakening+|aligned-": 0.0089
+   },
+   "joint_all_available_share": 0.8766
+  }
+ }
+}
