@@ -149,6 +149,31 @@ def one_vs_rest(y: list[str], p: list[str], cls: str) -> dict:
     return {"n_true": tp + fn, "precision": prec, "recall": rec, "balanced_accuracy": bal}
 
 
+def balanced_accuracy(y, p):
+    """Mean recall over the classes present in y."""
+    rec = [one_vs_rest(y, p, c)["recall"] for c in CLASSES if c in y]
+    return sum(rec) / len(rec) if rec else None
+
+
+def _episode_ci(y, p, grp, cfg) -> dict:
+    """95% percentile intervals from resampling whole episodes (decisions inside one are dependent)."""
+    reps, seed = cfg["replay.agreement_bootstrap.reps"], cfg["replay.agreement_bootstrap.seed"]
+    eps = sorted(set(grp))
+    if len(eps) < 2:
+        return {"agreement": None, "balanced_accuracy": None}
+    idx = {e: [i for i, g in enumerate(grp) if g == e] for e in eps}
+    rng = np.random.default_rng(seed)
+    ag, ba = [], []
+    for _ in range(reps):
+        ii = [i for e in rng.choice(eps, len(eps)) for i in idx[e]]
+        yy, pp = [y[i] for i in ii], [p[i] for i in ii]
+        ag.append(agreement(yy, pp)); b = balanced_accuracy(yy, pp)
+        if b is not None:
+            ba.append(b)
+    q = lambda v: [float(np.quantile(v, 0.025)), float(np.quantile(v, 0.975))] if v else None
+    return {"agreement": q(ag), "balanced_accuracy": q(ba), "reps": reps, "unit": "episode"}
+
+
 def agreement(y, p):
     return sum(1 for a, b in zip(y, p) if a == b) / len(y) if y else None
 
@@ -201,7 +226,7 @@ def evaluate(cfg, logs: dict[str, dict], episodes: dict[str, dict], split: dict[
     majority = Counter(coarse(r["label"]) for r in fit_rows).most_common(1)[0][0] if fit_rows else "wait"
     y, p, base = [], [], {"majority_class": [], "always_wait": [], "always_skip": [], "trend_1h_direction": []}
     yf, pf, dir_rows, price_rows = [], [], [], []
-    lvl, anc = [], []
+    lvl, anc, grp = [], [], []
     for k in test_ids:
         if k not in logs:
             continue
@@ -209,7 +234,7 @@ def evaluate(cfg, logs: dict[str, dict], episodes: dict[str, dict], split: dict[
         rows = decisions(logs[k])
         for r in rows:
             d = rule.decide(model, r, ep)
-            y.append(coarse(r["label"])); p.append(coarse(d["label"]))
+            y.append(coarse(r["label"])); p.append(coarse(d["label"])); grp.append(k)
             yf.append(r["label"]); pf.append(d["label"])
             base["majority_class"].append(majority)
             base["always_wait"].append("wait")
@@ -233,6 +258,8 @@ def evaluate(cfg, logs: dict[str, dict], episodes: dict[str, dict], split: dict[
            "n_decisions_by_level": {"checkpoint": levels["checkpoint"], "episode": levels["episode"]},
            "n_checkpoints_skipped_over_by_play_to_end": sum(len(auto_passed(logs[k])) for k in held),
            "agreement": agreement(y, p),
+           "balanced_accuracy": balanced_accuracy(y, p),
+           "ci95_episode_bootstrap": _episode_ci(y, p, grp, cfg),
            "baselines": {k: agreement(y, v) for k, v in base.items()},
            "agreement_fine_labels": agreement(yf, pf),
            "per_class": {c: one_vs_rest(y, p, c) for c in CLASSES},

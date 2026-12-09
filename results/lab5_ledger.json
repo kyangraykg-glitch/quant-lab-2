@@ -594,6 +594,23 @@
     "remedy": "redacted (commit 828eadb); history not rewritten; owner blinding not restored",
     "record": "docs/lab5_replay_defects.md"
    }
+  },
+  "candidate_rules_freeze": {
+   "date": "2026-12-09",
+   "rules": [
+    "C1r",
+    "C2r"
+   ],
+   "files": {
+    "config/lab5_candidate_rules.yaml": "4430dcf07d2a158783ea3befa602ded0d813265b06021cf8ea164e95aa113e10",
+    "lab5/replay_rules.py": "4ddea4614cce106345be2e9a23d3806310469247a5525c53e3a60352a67d7853",
+    "lab5/replay_agreement.py": "75999ab8370d5fdf6a31d216b99028ccd8348f1b02eae213461b809c9a577f5f",
+    "scripts/lab5_replay_agreement.py": "55544beb55ca9753df27d9bc5dabea7f11eed99b7a5c2333fd5d2e2c0017987e",
+    "scripts/lab5_candidate_rules_heldout.py": "7e5565460734f290dfc149214996452af4359226c4215c5b0626f97438a721c8"
+   },
+   "metrics": "replay_agreement.evaluate: coarse agreement, balanced accuracy, episode-bootstrap 95% CI, per-class precision/recall/balanced accuracy (enter, wait, skip), long and short accuracy, fine-label agreement, baselines (majority class from the fitting half, always wait, always skip, 1h trend), levels and anchors recall/precision, entry/stop/target within tolerance",
+   "tolerances": "config replay.agreement (level 0.25, entry 0.25, stop/target 0.50 ATR15; anchors 2 bars, 0.25 ATR15)",
+   "held_out_read": false
   }
  },
  "amendment_a2": {

@@ -59,7 +59,7 @@ def trend(ep: dict, g: int, spec: dict) -> int:
     return int(np.sign(c[-1] - c[-1 - t["lookback_bars"]]))
 
 
-def plan(ep: dict, g: int, d: int, spec: dict) -> dict:
+def plan(ep: dict, g: int, d: int, spec: dict, rr_floor: float | None = None) -> dict:
     pl = spec["plan"]
     c5 = completed(ep, "5m", g)["c"]
     entry = float(c5[-1])
@@ -72,14 +72,30 @@ def plan(ep: dict, g: int, d: int, spec: dict) -> dict:
     else:
         stop = entry - d * pl["stop_fallback_atr15"] * a
     ahead = [p for p in lv if (p - entry) * d > 0]
-    target = min(ahead, key=lambda p: p * d) if ahead else entry + d * pl["target_fallback_reward_risk"] * abs(entry - stop)
+    risk = abs(entry - stop)
+    if rr_floor is None:
+        target = min(ahead, key=lambda p: p * d) if ahead else entry + d * pl["target_fallback_reward_risk"] * risk
+    else:
+        far = [p for p in ahead if abs(p - entry) >= rr_floor * risk]
+        target = min(far, key=lambda p: p * d) if far else entry + d * rr_floor * risk
     return {"entry": entry, "stop": float(stop), "target": float(target)}
+
+
+def at_level(ep: dict, g: int, spec: dict) -> bool:
+    """The last completed 5m close lies within the merge tolerance of a 4h pivot level."""
+    c = completed(ep, "5m", g)["c"]
+    a = ra.atr15_at(ep, g)
+    if not len(c) or not np.isfinite(a):
+        return False
+    return any(abs(float(c[-1]) - p) <= spec["structure"]["merge_atr15"] * a for p in pivots(ep, g, spec))
 
 
 class Candidate:
     def __init__(self, name: str, spec: dict | None = None):
         self.name, self.spec = name, spec or load_spec()
-        self.wait_until = self.spec["candidates"][name]["wait_until_minute"]
+        c = self.spec["candidates"][name]
+        self.wait_until, self.wait_for_level = c["wait_until_minute"], c.get("wait_for_level", False)
+        self.rr_floor = self.spec["plan"]["min_reward_risk"] if name.endswith("r") else None
 
     def fit(self, rows, logs, episodes):
         return None                       # no parameter is estimated: the spec is fixed before scoring
@@ -94,7 +110,9 @@ class Candidate:
         d = trend(ep, g, self.spec)
         if d == 0:
             return {"label": "wait"}
-        return {"label": "enter_long" if d == 1 else "enter_short", **plan(ep, g, d, self.spec)}
+        if self.wait_for_level and not at_level(ep, g, self.spec):
+            return {"label": "wait"}
+        return {"label": "enter_long" if d == 1 else "enter_short", **plan(ep, g, d, self.spec, self.rr_floor)}
 
     def levels(self, model, ep):
         """Levels visible at the episode start, when the owner drew most of theirs."""
@@ -104,3 +122,5 @@ class Candidate:
 
 C1 = Candidate("C1")
 C2 = Candidate("C2")
+C1r = Candidate("C1r")
+C2r = Candidate("C2r")

@@ -39,7 +39,7 @@ def main(argv=None) -> int:
     majority = Counter(ra.coarse(r["label"]) for r in rows).most_common(1)[0][0]
     out = {"half": "fit (in sample)", "warning": "In-sample agreement on the episodes the rules were written from. "
            "Optimistic by construction; not evidence for either rule.", "candidates": {}}
-    for name, rule in (("C1", rr.C1), ("C2", rr.C2)):
+    for name, rule in (("C1", rr.C1), ("C2", rr.C2), ("C1r", rr.C1r), ("C2r", rr.C2r)):
         res = ra.evaluate(cfg, logs, eps, scored, rule)
         y = [ra.coarse(r["label"]) for r in rows]
         res["baselines"]["majority_class"] = ra.agreement(y, [majority] * len(y))

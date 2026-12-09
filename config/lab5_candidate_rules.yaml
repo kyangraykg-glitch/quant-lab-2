@@ -17,17 +17,28 @@ state:                            # what is held when the owner is not flat (dec
   in_position: "wait"             # the owner, in a position, answered "wait" 2 times and "hold" once (fitting half)
   order_pending: "wait"
 
-candidates:
-  C1:                             # "4h trend, enter at once": the owner's typical one early order
-    wait_until_minute: null       # enter at the first flat decision
-  C2:                             # "4h trend, wait out the open": the owner's waits in E13, E14, E16, E20
-    wait_until_minute: 600        # 10:00 ET: wait while flat before the first 30 minutes are complete
+candidates:                       # Revised 2026-12-09 (A2 directive): C1r and C2r. Labels: O observed,
+                                  # S owner-stated, I inference, U assumption. No new owner feedback (PD1).
+  C1:                             # original draft, kept for the record
+    wait_until_minute: null
+    wait_for_level: false
+  C2:                             # original draft, kept for the record (clock wait: no basis; retired)
+    wait_until_minute: 600
+    wait_for_level: false
+  C1r:                            # 4h trend at the first flat decision (I: 6 of 8 longs with the trend)
+    wait_until_minute: null
+    wait_for_level: false
+  C2r:                            # 4h trend once price is at a key area (S: "waiting to hit key area")
+    wait_until_minute: null
+    wait_for_level: true          # last close within structure.merge_atr15 of a 4h pivot level (U: reused tolerance)
 
 plan:
   entry: "last_close"             # the entry price is the last completed 5m close at the decision
   stop_beyond_pivot_atr15: 0.25   # stop just beyond the nearest 4h pivot on the adverse side
   stop_fallback_atr15: 6.0        # if no adverse pivot exists: the fitting-half median stop
   target: "next_pivot"            # the nearest 4h pivot beyond the entry in the trade direction
-  target_fallback_reward_risk: 1.8   # if none: the fitting-half median planned reward to risk
+  target_fallback_reward_risk: 1.8   # C1/C2 only: the fitting-half median (O), not a preference
+  min_reward_risk: 1.0            # C1r/C2r: provisional risk constraint (U, owner instruction): the target
+                                  # is at least 1R; with no pivot ahead it is 1R
 
 anchors: []                       # trendlines were too rare in the fitting half (4 in 10 episodes) to define

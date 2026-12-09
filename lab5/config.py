@@ -184,6 +184,7 @@ REQUIRED = (
     "stats.tier1.status",
     "ledgers.B.holm_split.P",
     "ledgers.B.holm_split.I",
+    "replay.agreement_bootstrap.reps", "replay.agreement_bootstrap.seed",
     "a2.definitions.primary",
     "a2.definitions.robust1",
     "a2.definitions.robust2",

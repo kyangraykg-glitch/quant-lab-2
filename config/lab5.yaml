@@ -317,6 +317,9 @@ replay:                                # sequential replay (Revision 3; docs/lab
     modify_effective: "next_1m_bar"
     open_at_end: "unresolved"
     costs_in_tool: "none"
+  agreement_bootstrap:                 # A2: uncertainty for every agreement figure (Q81 item 8)
+    reps: 2000
+    seed: 20261214
   agreement:                           # Part 5 matching tolerances, fixed before any rule is fitted
     level_atr15: 0.25
     anchor_bars: 2

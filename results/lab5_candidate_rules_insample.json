@@ -12,6 +12,19 @@
    },
    "n_checkpoints_skipped_over_by_play_to_end": 106,
    "agreement": 0.6086956521739131,
+   "balanced_accuracy": 0.6111111111111112,
+   "ci95_episode_bootstrap": {
+    "agreement": [
+     0.46153846153846156,
+     0.8095238095238095
+    ],
+    "balanced_accuracy": [
+     0.5,
+     0.8333333333333333
+    ],
+    "reps": 2000,
+    "unit": "episode"
+   },
    "baselines": {
     "majority_class": 0.5217391304347826,
     "always_wait": 0.391304347826087,
@@ -255,6 +268,19 @@
    },
    "n_checkpoints_skipped_over_by_play_to_end": 106,
    "agreement": 0.5217391304347826,
+   "balanced_accuracy": 0.5972222222222222,
+   "ci95_episode_bootstrap": {
+    "agreement": [
+     0.29411764705882354,
+     0.7307692307692307
+    ],
+    "balanced_accuracy": [
+     0.42848214285714287,
+     0.7666964285714284
+    ],
+    "reps": 2000,
+    "unit": "episode"
+   },
    "baselines": {
     "majority_class": 0.5217391304347826,
     "always_wait": 0.391304347826087,
@@ -485,6 +511,518 @@
      "state": "flat",
      "owner": "enter_long",
      "rule": "enter_long"
+    }
+   ]
+  },
+  "C1r": {
+   "n_fit_episodes": 0,
+   "n_held_out_episodes": 10,
+   "n_decisions": 23,
+   "n_decisions_by_level": {
+    "checkpoint": 14,
+    "episode": 9
+   },
+   "n_checkpoints_skipped_over_by_play_to_end": 106,
+   "agreement": 0.6086956521739131,
+   "balanced_accuracy": 0.6111111111111112,
+   "ci95_episode_bootstrap": {
+    "agreement": [
+     0.46153846153846156,
+     0.8095238095238095
+    ],
+    "balanced_accuracy": [
+     0.5,
+     0.8333333333333333
+    ],
+    "reps": 2000,
+    "unit": "episode"
+   },
+   "baselines": {
+    "majority_class": 0.5217391304347826,
+    "always_wait": 0.391304347826087,
+    "always_skip": 0.0,
+    "trend_1h_direction": 0.5217391304347826
+   },
+   "agreement_fine_labels": 0.391304347826087,
+   "per_class": {
+    "enter": {
+     "n_true": 12,
+     "precision": 0.631578947368421,
+     "recall": 1.0,
+     "balanced_accuracy": 0.6818181818181819
+    },
+    "wait": {
+     "n_true": 9,
+     "precision": 0.5,
+     "recall": 0.2222222222222222,
+     "balanced_accuracy": 0.5396825396825397
+    },
+    "skip": {
+     "n_true": 0,
+     "precision": null,
+     "recall": null,
+     "balanced_accuracy": null
+    }
+   },
+   "long_accuracy": {
+    "n": 8,
+    "accuracy": 0.75
+   },
+   "short_accuracy": {
+    "n": 4,
+    "accuracy": 0.25
+   },
+   "levels": {
+    "owner": 32,
+    "rule": 49,
+    "matched": 9,
+    "recall": 0.28125,
+    "precision": 0.1836734693877551
+   },
+   "trendline_anchors": {
+    "owner": 8,
+    "rule": 0,
+    "matched": 0,
+    "recall": 0.0,
+    "precision": null
+   },
+   "prices": {
+    "entry": {
+     "n": 7,
+     "within_tolerance": 0.14285714285714285,
+     "tolerance_atr15": 0.25
+    },
+    "stop": {
+     "n": 7,
+     "within_tolerance": 0.0,
+     "tolerance_atr15": 0.5
+    },
+    "target": {
+     "n": 7,
+     "within_tolerance": 0.14285714285714285,
+     "tolerance_atr15": 0.5
+    }
+   },
+   "note": "No single number here is a stopping criterion (owner decision 7). Components that are independently supported proceed through their own pre-registered gates.",
+   "trend_1h_direction_baseline_note": "Q74: enters in the 1h direction whenever the 1h change is non-zero",
+   "majority_class_in_sample": "enter",
+   "per_decision": [
+    {
+     "episode": "ep-10",
+     "clock": 94170,
+     "state": "flat",
+     "owner": "enter_short",
+     "rule": "enter_long"
+    },
+    {
+     "episode": "ep-05",
+     "clock": 94170,
+     "state": "flat",
+     "owner": "enter_long",
+     "rule": "enter_short"
+    },
+    {
+     "episode": "ep-05",
+     "clock": 94175,
+     "state": "flat",
+     "owner": "enter_long",
+     "rule": "enter_short"
+    },
+    {
+     "episode": "ep-08",
+     "clock": 94170,
+     "state": "flat",
+     "owner": "enter_long",
+     "rule": "enter_long"
+    },
+    {
+     "episode": "ep-08",
+     "clock": 94175,
+     "state": "in_position",
+     "owner": "wait",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-08",
+     "clock": 94200,
+     "state": "in_position",
+     "owner": "hold",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-08",
+     "clock": 94440,
+     "state": "in_position",
+     "owner": "exit",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-08",
+     "clock": 94445,
+     "state": "flat",
+     "owner": "enter_long",
+     "rule": "enter_long"
+    },
+    {
+     "episode": "ep-03",
+     "clock": 94175,
+     "state": "flat",
+     "owner": "enter_short",
+     "rule": "enter_short"
+    },
+    {
+     "episode": "ep-03",
+     "clock": 94200,
+     "state": "in_position",
+     "owner": "wait",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-06",
+     "clock": 94170,
+     "state": "flat",
+     "owner": "enter_short",
+     "rule": "enter_long"
+    },
+    {
+     "episode": "ep-04",
+     "clock": 94175,
+     "state": "flat",
+     "owner": "wait",
+     "rule": "enter_long"
+    },
+    {
+     "episode": "ep-04",
+     "clock": 94200,
+     "state": "flat",
+     "owner": "wait",
+     "rule": "enter_long"
+    },
+    {
+     "episode": "ep-04",
+     "clock": 94425,
+     "state": "flat",
+     "owner": "enter_long",
+     "rule": "enter_long"
+    },
+    {
+     "episode": "ep-09",
+     "clock": 94175,
+     "state": "flat",
+     "owner": "wait",
+     "rule": "enter_long"
+    },
+    {
+     "episode": "ep-09",
+     "clock": 94200,
+     "state": "flat",
+     "owner": "wait",
+     "rule": "enter_long"
+    },
+    {
+     "episode": "ep-09",
+     "clock": 94230,
+     "state": "flat",
+     "owner": "enter_long",
+     "rule": "enter_long"
+    },
+    {
+     "episode": "ep-01",
+     "clock": 94170,
+     "state": "flat",
+     "owner": "wait",
+     "rule": "enter_long"
+    },
+    {
+     "episode": "ep-01",
+     "clock": 94175,
+     "state": "flat",
+     "owner": "wait",
+     "rule": "enter_long"
+    },
+    {
+     "episode": "ep-01",
+     "clock": 94200,
+     "state": "flat",
+     "owner": "enter_long",
+     "rule": "enter_long"
+    },
+    {
+     "episode": "ep-07",
+     "clock": 94170,
+     "state": "flat",
+     "owner": "enter_short",
+     "rule": "enter_long"
+    },
+    {
+     "episode": "ep-02",
+     "clock": 94175,
+     "state": "flat",
+     "owner": "wait",
+     "rule": "enter_long"
+    },
+    {
+     "episode": "ep-02",
+     "clock": 94200,
+     "state": "flat",
+     "owner": "enter_long",
+     "rule": "enter_long"
+    }
+   ]
+  },
+  "C2r": {
+   "n_fit_episodes": 0,
+   "n_held_out_episodes": 10,
+   "n_decisions": 23,
+   "n_decisions_by_level": {
+    "checkpoint": 14,
+    "episode": 9
+   },
+   "n_checkpoints_skipped_over_by_play_to_end": 106,
+   "agreement": 0.4782608695652174,
+   "balanced_accuracy": 0.5833333333333334,
+   "ci95_episode_bootstrap": {
+    "agreement": [
+     0.2777777777777778,
+     0.6842105263157895
+    ],
+    "balanced_accuracy": [
+     0.5,
+     0.7088068181818157
+    ],
+    "reps": 2000,
+    "unit": "episode"
+   },
+   "baselines": {
+    "majority_class": 0.5217391304347826,
+    "always_wait": 0.391304347826087,
+    "always_skip": 0.0,
+    "trend_1h_direction": 0.5217391304347826
+   },
+   "agreement_fine_labels": 0.43478260869565216,
+   "per_class": {
+    "enter": {
+     "n_true": 12,
+     "precision": 1.0,
+     "recall": 0.16666666666666666,
+     "balanced_accuracy": 0.5833333333333334
+    },
+    "wait": {
+     "n_true": 9,
+     "precision": 0.42857142857142855,
+     "recall": 1.0,
+     "balanced_accuracy": 0.5714285714285714
+    },
+    "skip": {
+     "n_true": 0,
+     "precision": null,
+     "recall": null,
+     "balanced_accuracy": null
+    }
+   },
+   "long_accuracy": {
+    "n": 8,
+    "accuracy": 0.0
+   },
+   "short_accuracy": {
+    "n": 4,
+    "accuracy": 0.25
+   },
+   "levels": {
+    "owner": 32,
+    "rule": 49,
+    "matched": 9,
+    "recall": 0.28125,
+    "precision": 0.1836734693877551
+   },
+   "trendline_anchors": {
+    "owner": 8,
+    "rule": 0,
+    "matched": 0,
+    "recall": 0.0,
+    "precision": null
+   },
+   "prices": {
+    "entry": {
+     "n": 1,
+     "within_tolerance": 1.0,
+     "tolerance_atr15": 0.25
+    },
+    "stop": {
+     "n": 1,
+     "within_tolerance": 0.0,
+     "tolerance_atr15": 0.5
+    },
+    "target": {
+     "n": 1,
+     "within_tolerance": 0.0,
+     "tolerance_atr15": 0.5
+    }
+   },
+   "note": "No single number here is a stopping criterion (owner decision 7). Components that are independently supported proceed through their own pre-registered gates.",
+   "trend_1h_direction_baseline_note": "Q74: enters in the 1h direction whenever the 1h change is non-zero",
+   "majority_class_in_sample": "enter",
+   "per_decision": [
+    {
+     "episode": "ep-10",
+     "clock": 94170,
+     "state": "flat",
+     "owner": "enter_short",
+     "rule": "enter_long"
+    },
+    {
+     "episode": "ep-05",
+     "clock": 94170,
+     "state": "flat",
+     "owner": "enter_long",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-05",
+     "clock": 94175,
+     "state": "flat",
+     "owner": "enter_long",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-08",
+     "clock": 94170,
+     "state": "flat",
+     "owner": "enter_long",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-08",
+     "clock": 94175,
+     "state": "in_position",
+     "owner": "wait",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-08",
+     "clock": 94200,
+     "state": "in_position",
+     "owner": "hold",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-08",
+     "clock": 94440,
+     "state": "in_position",
+     "owner": "exit",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-08",
+     "clock": 94445,
+     "state": "flat",
+     "owner": "enter_long",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-03",
+     "clock": 94175,
+     "state": "flat",
+     "owner": "enter_short",
+     "rule": "enter_short"
+    },
+    {
+     "episode": "ep-03",
+     "clock": 94200,
+     "state": "in_position",
+     "owner": "wait",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-06",
+     "clock": 94170,
+     "state": "flat",
+     "owner": "enter_short",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-04",
+     "clock": 94175,
+     "state": "flat",
+     "owner": "wait",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-04",
+     "clock": 94200,
+     "state": "flat",
+     "owner": "wait",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-04",
+     "clock": 94425,
+     "state": "flat",
+     "owner": "enter_long",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-09",
+     "clock": 94175,
+     "state": "flat",
+     "owner": "wait",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-09",
+     "clock": 94200,
+     "state": "flat",
+     "owner": "wait",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-09",
+     "clock": 94230,
+     "state": "flat",
+     "owner": "enter_long",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-01",
+     "clock": 94170,
+     "state": "flat",
+     "owner": "wait",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-01",
+     "clock": 94175,
+     "state": "flat",
+     "owner": "wait",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-01",
+     "clock": 94200,
+     "state": "flat",
+     "owner": "enter_long",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-07",
+     "clock": 94170,
+     "state": "flat",
+     "owner": "enter_short",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-02",
+     "clock": 94175,
+     "state": "flat",
+     "owner": "wait",
+     "rule": "wait"
+    },
+    {
+     "episode": "ep-02",
+     "clock": 94200,
+     "state": "flat",
+     "owner": "enter_long",
+     "rule": "wait"
     }
    ]
   }
