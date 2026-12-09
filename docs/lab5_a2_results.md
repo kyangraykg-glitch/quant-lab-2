@@ -86,3 +86,5 @@ The Ledger B fold signs flip (2019–21 positive, 2022–23 negative).
    - Defer EMA beyond a supporting classifier.
 4. **Evidence for a minimal prototype:** no. Every executable variant has negative net expectancy at base costs, and no model increment clears its cost margin. Predictive information (A09; Q5 as an estimate) is not executable profitability.
 5. **Single most efficient next step:** stop building on level touches. If the work continues, use one preregistered test: does the frozen M2 (level + structure + EMA) Ledger B filter give a positive net expectancy? Run it on a data segment that the owner authorizes as fresh, at the margin above. That needs an owner decision on data, because the legacy holdout cannot be called untouched. No rescue optimization was run.
+
+**Closed 2026-12-09 (owner).** Results accepted as run; no revision or rerun. 2016–2024 is now exploratory data for any new hypothesis; the legacy holdout stays locked.

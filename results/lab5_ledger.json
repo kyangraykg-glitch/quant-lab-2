@@ -691,5 +691,16 @@
     "B05-CTX-TREND": "inconclusive"
    }
   }
+ },
+ "closed": {
+  "date": "2026-12-09",
+  "by": "owner",
+  "status": "closed; results accepted as run, no revision, no rerun",
+  "results": "results/lab5_a2_results.json",
+  "results_sha256": "05399b6c8cbff8de301b220fa3bcef504828f341e0cfbb790334aa7a4e2f9e57",
+  "report": "docs/lab5_a2_results.md",
+  "report_sha256": "6f1cf19f7d71844fc71c600c4d889b6241b696d37bf4ca23cebbd594ab6f626c",
+  "development_data_status": "2016-2024 is exploratory for any new hypothesis; candidates need fresh-data validation",
+  "legacy_holdout": "locked"
  }
 }
