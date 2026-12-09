@@ -23,9 +23,12 @@ import build_official  # noqa: E402
 NODE = shutil.which("node")
 PRACTICE = TOOL / "dist" / "replay_practice.html"
 OB = "replay.official_build."
-# The engine <script> block of the R1 build (16d3f604...) that the owner's approved page carries unchanged.
-ENGINE_BLOCK_SHA256 = "c43d04159e377781335e597ae02f36ff807479db2f62d2b588c343ddee7b01a9"
-ENGINE_JS_SHA256 = "ee6c0d8e5c5c8e3164a38ca62bec56f00617b9c1e08842bcfcf3e6c0d2f16526"
+# The engine of the owner's approved page (R1 build 16d3f604...) was c43d0415... (block) / ee6c0d8e... (engine.js).
+# Q82 (owner request 2026-12-09) changed it: at-price entries, cancel, play to end. Old logs still replay exactly.
+ENGINE_BLOCK_SHA256_R1 = "c43d04159e377781335e597ae02f36ff807479db2f62d2b588c343ddee7b01a9"
+ENGINE_JS_SHA256_R1 = "ee6c0d8e5c5c8e3164a38ca62bec56f00617b9c1e08842bcfcf3e6c0d2f16526"
+ENGINE_BLOCK_SHA256 = "d9831e4b45e14f611756bbe466a909566e48073d416cf87f026413f072199586"
+ENGINE_JS_SHA256 = "1f3b80a8fc53ff2459bccf134bf822ffd6b9f87eb807cb6d19e931ac6254781d"
 # The exact port of the approved page, before the forced-export timing fix.
 APPROVED_PORT_SHA256 = "ebc1c89b4e1521f28862a876aac3fd05c66cc468232efaa08fe35520510edd93"
 FIX_NEW = "setTimeout(forceExport, 0); }  // after the decision dialog closes"
@@ -55,6 +58,10 @@ def test_engine_unchanged_in_every_build(builds):
 
 def test_practice_build_is_the_approved_port_plus_one_fix(builds):
     p = builds["practice"]
+    for before, after in reversed(json.loads((TOOL / "test" / "q82_patch.json").read_text())["pairs"]):   # Q82
+        assert p.count(after) == 1
+        p = p.replace(after, before)
+    assert sha(engine_block(p).encode()) == ENGINE_BLOCK_SHA256_R1
     assert p.count(FIX_NEW) == 1
     p = p.replace(FIX_NEW, FIX_OLD)
     for before, after in json.loads((TOOL / "test" / "d1_patch.json").read_text())["pairs"]:   # the D1 fix

@@ -95,6 +95,7 @@ input[type=number] { width:120px; }
     <button id="btn-add">Add</button>
     <button id="btn-exit">Exit</button>
     <button id="btn-modify">SL / TP</button>
+    <button id="btn-cancel-order">Cancel order</button>
     <button id="btn-wait">Wait</button>
     <button id="btn-skip">Skip</button>
     <button id="btn-hold">Hold</button>
@@ -103,6 +104,7 @@ input[type=number] { width:120px; }
     <button data-adv="5m" class="adv">+5m</button>
     <button data-adv="15m" class="adv">+15m</button>
     <button data-adv="1h" class="adv">+1h</button>
+    <button id="btn-play">Play to end</button>
   </div>
 </footer>
 <div id="toast"></div>
@@ -118,6 +120,13 @@ input[type=number] { width:120px; }
      stop-market and targets limits, a bar opening beyond a level fills at its open, both touched in
      one bar = stop first (ambiguous_bar), the entry bar counts, modifications apply from the next
      1-minute bar.
+   - At-price entries (owner request, Q82): a pending buy/sell limit or stop at a chosen price waits in the
+     queue until a 1-minute bar trades through it. A bar opening beyond the price fills at its open (then
+     the bar counts as for a market fill); a fill inside the bar is at the price, and on that bar the stop
+     counts and the target does not (conservative). Unfilled orders can be cancelled.
+   - Play to end (Q82): the owner may let the episode run to its end; each checkpoint reached is then
+     recorded as auto_checkpoint (no decision by the owner) and the position is managed only by its stop
+     and target.
    - Advancing halts at the requested step, the next required checkpoint, a stop or target fill
      (at the close of the 5m bar holding it) or the session close. A pending checkpoint blocks it.
    - Every action is appended to a hash-chained log before any later bar is revealed. No profit,
@@ -216,7 +225,7 @@ input[type=number] { width:120px; }
   const px = (p) => (Math.round(p * 100) / 100).toFixed(2);
 
   const ACTIONS_USER = new Set(["start", "decide", "enter", "add", "exit", "modify", "advance",
-    "draw_create", "draw_edit", "draw_delete", "undo", "redo", "marker", "note"]);
+    "draw_create", "draw_edit", "draw_delete", "undo", "redo", "marker", "note", "cancel", "autoplay"]);
 
   function prepare(ep) {
     const bars = {};
@@ -361,18 +370,66 @@ input[type=number] { width:120px; }
           if (t.dir === 1 && !(t.stop < t.target)) throw new Error("A long's stop must be below its target.");
           if (t.dir === -1 && !(t.stop > t.target)) throw new Error("A short's stop must be above its target.");
         }
+        const lim = t.order === "limit" || t.order === "stop" ? this._atPrice(t) : null;
         const cp = this.pendingCheckpoint();
         const p = { dir: t.dir, qty: t.qty || 1, intent: t.intent, entryType: t.entryType, context: t.context,
           reasons: t.reasons, confidence: Number(t.confidence), text: t.text,
           stop: t.stop === undefined ? null : t.stop, target: t.target === undefined ? null : t.target,
           noStop: !!t.noStop && (t.stop === undefined || t.stop === null), plannedEntry: t.plannedEntry ?? null,
           reenter: !!t.reenter, checkpoint: cp ? cp.id : null };
+        if (lim) { p.order = lim.order; p.entry = lim.entry; p.reference_close = lim.ref; }   // market orders keep the old record
         const rec = this.log(t.reenter ? "enter" : "enter", p);
-        this.queue.push({ kind: "entry", dir: p.dir, qty: p.qty, stop: p.stop, target: p.target, noStop: p.noStop,
-          intent: p.intent, at: this.clock, seq: rec.seq });
-        this.say((p.dir === 1 ? "buy" : "sell short") + " market order placed; fills at the next 1-minute open"
+        const q = { kind: "entry", dir: p.dir, qty: p.qty, stop: p.stop, target: p.target, noStop: p.noStop,
+          intent: p.intent, at: this.clock, seq: rec.seq };
+        if (lim) { q.order = lim.order; q.entry = lim.entry; }
+        this.queue.push(q);
+        this.say((p.dir === 1 ? "buy" : "sell short") + (lim ? " " + lim.order + " order at " + px(lim.entry)
+          + " placed; fills when a 1-minute bar trades through it" : " market order placed; fills at the next 1-minute open")
           + (p.noStop ? " (NO STOP, flagged)" : ""));
         if (cp) this._clear(cp);
+        return rec;
+      });
+    }
+    _atPrice(t, placed) {           // order type follows the side of the price against the last close
+      const e = Number(t.entry), ref = this.lastClose();
+      if (!isFinite(e) || e <= 0) throw new Error("An at-price order needs an entry price.");
+      if (ref === null) throw new Error("No bar is visible yet.");
+      if (!placed && e === ref) throw new Error("The entry price equals the last close; use a market order.");
+      const below = e < ref;
+      const order = (t.dir === 1) === below ? "limit" : "stop";
+      if (!placed && t.order !== order) throw new Error("At " + px(e) + " against the last close " + px(ref) + " this is a "
+        + (t.dir === 1 ? "buy " : "sell ") + order + ", not a " + t.order + ".");
+      const S = t.stop, T = t.target, has = (x) => x !== undefined && x !== null;
+      if (t.dir === 1 && has(S) && !(S < e)) throw new Error("A long's stop must be below its entry price.");
+      if (t.dir === 1 && has(T) && !(T > e)) throw new Error("A long's target must be above its entry price.");
+      if (t.dir === -1 && has(S) && !(S > e)) throw new Error("A short's stop must be above its entry price.");
+      if (t.dir === -1 && has(T) && !(T < e)) throw new Error("A short's target must be below its entry price.");
+      return { order: order, entry: e, ref: ref };
+    }
+    cancel(t, wall) {               // cancel the unfilled entry order
+      return this._user(wall, () => {
+        this._refuseIfEnded();
+        const q = this.queue.find((x) => x.kind === "entry");
+        if (!q) throw new Error("No unfilled entry order to cancel.");
+        if (!t || !t.text || !String(t.text).trim()) throw new Error("A cancellation needs a one-line reason.");
+        const rec = this.log("cancel", { order_seq: q.seq, text: t.text });
+        this.queue = this.queue.filter((x) => x !== q);
+        this.say("entry order cancelled");
+        return rec;
+      });
+    }
+    autoplay(t, wall) {             // play to the end: checkpoints are passed without the owner's decision
+      return this._user(wall, () => {
+        this._refuseIfEnded();
+        if (!t || !t.text || !String(t.text).trim()) throw new Error("Play to end needs a one-line reason.");
+        const rec = this.log("autoplay", { text: t.text });
+        while (!this.ended) {
+          const cp = this.pendingCheckpoint();
+          if (cp) { this.log("auto_checkpoint", { checkpoint: cp.id }); this._clear(cp); continue; }
+          const before = this.clock;
+          this._reveal("1h");
+          if (this.clock === before && !this.pendingCheckpoint()) throw new Error("Play to end made no progress.");
+        }
         return rec;
       });
     }
@@ -415,6 +472,8 @@ input[type=number] { width:120px; }
         if ("stop" in t) ch.stop = t.stop;
         if ("target" in t) ch.target = t.target;
         if (!Object.keys(ch).length) throw new Error("Nothing to modify.");
+        if (pos.order) this._atPrice({ dir: pos.dir, order: pos.order, entry: pos.entry,   // a pending at-price order
+          stop: "stop" in ch ? ch.stop : pos.stop, target: "target" in ch ? ch.target : pos.target }, true);
         const rec = this.log("modify", { ...ch, tags: t.tags, text: t.text, effective: "next 1-minute bar" });
         Object.assign(pos, ch);
         if ("stop" in ch && ch.stop !== null) pos.noStop = false;
@@ -505,34 +564,38 @@ input[type=number] { width:120px; }
         if (cp) throw new Error("Checkpoint " + cp.id + " needs a decision (wait, skip or an action) first.");
         const b = this.P.bars[tf];
         if (!b || !["5m", "15m", "1h"].includes(tf)) throw new Error("Advance by 5m, 15m or 1h.");
-        let target = null;
-        for (let i = 0; i < b.ge.length; i++) if (b.ge[i] > this.clock && b.s[i] > 0) { target = b.ge[i]; break; }
-        if (target === null) throw new Error("No later bar in this episode.");
-        let stop = target, why = "step";
-        const ncp = this.nextCheckpoint();
-        if (ncp && ncp.g < stop) { stop = ncp.g; why = "checkpoint " + ncp.id; }
-        for (const c of this.P.closes) if (c > this.clock && c < stop) { stop = c; why = "session close"; break; }
-        this.log("advance", { tf: tf, from: this.clock, requested: target });
-        const m = this.P.m1, b5 = this.P.bars["5m"];
-        let j = 0;
-        while (j < m.gs.length && m.gs[j] < this.clock) j++;
-        for (; j < m.gs.length && m.gs[j] + 1 <= stop; j++) {
-          const hit = this._minute(j);
-          if (hit) {
-            for (let k = 0; k < b5.gs.length; k++) {
-              if (b5.gs[k] <= m.gs[j] && m.gs[j] < b5.ge[k]) {
-                if (b5.ge[k] < stop) { stop = b5.ge[k]; why = hit; }
-                break;
-              }
+        return this._reveal(tf, true);
+      });
+    }
+    _reveal(tf, logAdvance) {
+      const b = this.P.bars[tf];
+      let target = null;
+      for (let i = 0; i < b.ge.length; i++) if (b.ge[i] > this.clock && b.s[i] > 0) { target = b.ge[i]; break; }
+      if (target === null) throw new Error("No later bar in this episode.");
+      let stop = target, why = "step";
+      const ncp = this.nextCheckpoint();
+      if (ncp && ncp.g < stop) { stop = ncp.g; why = "checkpoint " + ncp.id; }
+      for (const c of this.P.closes) if (c > this.clock && c < stop) { stop = c; why = "session close"; break; }
+      if (logAdvance) this.log("advance", { tf: tf, from: this.clock, requested: target });
+      const m = this.P.m1, b5 = this.P.bars["5m"];
+      let j = 0;
+      while (j < m.gs.length && m.gs[j] < this.clock) j++;
+      for (; j < m.gs.length && m.gs[j] + 1 <= stop; j++) {
+        const hit = this._minute(j);
+        if (hit) {
+          for (let k = 0; k < b5.gs.length; k++) {
+            if (b5.gs[k] <= m.gs[j] && m.gs[j] < b5.ge[k]) {
+              if (b5.ge[k] < stop) { stop = b5.ge[k]; why = hit; }
+              break;
             }
           }
         }
-        const from = this.clock;
-        this.clock = stop;
-        const at = this.pendingCheckpoint();
-        this.log("reveal", { from: from, to: stop, halted: why, checkpoint: at ? at.id : null });
-        return { halted: why, clock: stop, checkpoint: at ? at.id : null };
-      });
+      }
+      const from = this.clock;
+      this.clock = stop;
+      const at = this.pendingCheckpoint();
+      this.log("reveal", { from: from, to: stop, halted: why, checkpoint: at ? at.id : null });
+      return { halted: why, clock: stop, checkpoint: at ? at.id : null };
     }
 
     _fill(kind, price, extra) {
@@ -543,12 +606,27 @@ input[type=number] { width:120px; }
       const m = this.P.m1, g = m.gs[j], o = m.o[j], h = m.h[j], l = m.l[j];
       let enteredNow = false, halt = null;
       // market orders queued at or before this minute fill at its open
-      const ready = this.queue.filter((q) => q.at <= g);
-      this.queue = this.queue.filter((q) => q.at > g);
+      const touch = (q) => {        // an at-price entry: null (not reached), "open" (gap) or "bar"
+        const lo = (q.dir === 1) === (q.order === "limit");     // fills when the price falls to it
+        if (lo ? o <= q.entry : o >= q.entry) return "open";
+        if (lo ? l <= q.entry : h >= q.entry) return "bar";
+        return null;
+      };
+      const how = new Map();
+      for (const q of this.queue) if (q.at <= g && q.order) how.set(q, touch(q));
+      const ready = this.queue.filter((q) => q.at <= g && (!q.order || how.get(q)));
+      this.queue = this.queue.filter((q) => !ready.includes(q));
       const saveClock = this.clock;
       this.clock = g;
+      let inBar = false;
       for (const q of ready) {
-        if (q.kind === "entry") {
+        if (q.kind === "entry" && q.order) {
+          const gap = how.get(q) === "open", f = gap ? o : q.entry;
+          this.position = { dir: q.dir, qty: q.qty, avg: f, stop: q.stop, target: q.target, noStop: q.noStop, intent: q.intent };
+          enteredNow = true; inBar = !gap; halt = "entry fill";
+          this._fill("entry", f, { dir: q.dir, qty: q.qty, order_seq: q.seq, order: q.order, gap: gap });
+          this.say((q.dir === 1 ? "buy " : "sell ") + q.order + " filled at " + px(f) + (gap ? " (gap through the price)" : ""));
+        } else if (q.kind === "entry") {
           this.position = { dir: q.dir, qty: q.qty, avg: o, stop: q.stop, target: q.target, noStop: q.noStop, intent: q.intent };
           enteredNow = true;
           this._fill("entry", o, { dir: q.dir, qty: q.qty, order_seq: q.seq });
@@ -567,8 +645,8 @@ input[type=number] { width:120px; }
       const p = this.position;
       if (p) {
         const long = p.dir === 1;
-        const sOpen = p.stop !== null && (long ? o <= p.stop : o >= p.stop);
-        const tOpen = p.target !== null && (long ? o >= p.target : o <= p.target);
+        const sOpen = !inBar && p.stop !== null && (long ? o <= p.stop : o >= p.stop);
+        const tOpen = !inBar && p.target !== null && (long ? o >= p.target : o <= p.target);
         if (sOpen || tOpen) {
           const kind = sOpen ? "stop" : "target";
           this._fill(kind, o, { gap: true, ambiguous_bar: false, qty: p.qty });
@@ -576,7 +654,7 @@ input[type=number] { width:120px; }
           this.position = null; halt = kind + " fill";
         } else {
           const sT = p.stop !== null && (long ? l <= p.stop : h >= p.stop);
-          const tT = p.target !== null && (long ? h >= p.target : l <= p.target);
+          const tT = !inBar && p.target !== null && (long ? h >= p.target : l <= p.target);   // Q82: no target on an in-bar fill
           if (sT) {
             this._fill("stop", p.stop, { gap: false, ambiguous_bar: tT, qty: p.qty, entry_bar: enteredNow });
             this.say("stop filled at " + px(p.stop) + (tT ? " (stop and target in one bar: stop taken first, flagged)" : ""));
@@ -596,8 +674,10 @@ input[type=number] { width:120px; }
       this.ended = true;
       this.status = this.position ? "unresolved" : "flat";
       const pendingExit = this.queue.some((q) => q.kind === "exit");
-      this.log("episode_end", { status: this.status, position: this.position ? { ...this.position } : null,
-        exit_order_unfilled: pendingExit });
+      const params = { status: this.status, position: this.position ? { ...this.position } : null,
+        exit_order_unfilled: pendingExit };
+      if (this.queue.some((q) => q.kind === "entry" && q.order)) params.entry_order_unfilled = true;
+      this.log("episode_end", params);
       this.say(this.status === "unresolved" ? "episode ended with an open position: recorded as unresolved"
         : "episode ended");
     }
@@ -634,6 +714,8 @@ input[type=number] { width:120px; }
         else if (r.action === "redo") e.redo(w);
         else if (r.action === "marker") e.marker({ kind: a.kind, price: a.price, g: a.g }, w);
         else if (r.action === "note") e.note(a.text, w);
+        else if (r.action === "cancel") e.cancel({ text: a.text }, w);
+        else if (r.action === "autoplay") e.autoplay({ text: a.text }, w);
       }
       const head = e.records[e.records.length - 1].hash;
       if (e.records.length !== log.records.length || head !== log.head)
@@ -879,6 +961,7 @@ input[type=number] { width:120px; }
       }
       for (const q of engine.queue) {
         if (q.kind === "entry") { this.level(c, q.stop, COL.stop, "STOP (pending)", [2, 4]); this.level(c, q.target, COL.target, "TARGET (pending)", [2, 4]); }
+        if (q.kind === "entry" && q.order) this.level(c, q.entry, COL.entry, orderName(q).toUpperCase() + " (pending)", [2, 4]);
       }
       this.level(c, plan.entry, COL.plan, "plan entry", [2, 3]);
       this.level(c, plan.stop, COL.plan, "plan stop", [2, 3]);
@@ -1013,13 +1096,15 @@ input[type=number] { width:120px; }
     else { const n = engine.nextCheckpoint(); el.textContent = n ? "next checkpoint " + n.id : ""; el.className = "pill"; }
     const p = engine.position, q = engine.queue;
     let s = p ? (p.dir === 1 ? "Long " : "Short ") + p.qty + " @ " + fmt(p.avg) + " | stop " + (p.stop === null ? "none" : fmt(p.stop)) + " | target " + fmt(p.target) : "Flat";
-    if (q.length) s += " | pending: " + q.map((x) => x.kind).join(", ");
+    if (q.length) s += " | pending: " + q.map((x) => (x.order ? orderName(x) + " " + fmt(x.entry) : x.kind)).join(", ");
     $("#pos").textContent = s;
     const blocked = !!cp || engine.ended;
     $$(".adv").forEach((b) => (b.disabled = blocked));
     $("#btn-long").disabled = $("#btn-short").disabled = engine.ended || !!p || q.some((x) => x.kind === "entry");
     $("#btn-add").disabled = engine.ended || !p;
-    $("#btn-exit").disabled = engine.ended || (!p && !q.length);
+    $("#btn-exit").disabled = engine.ended || (!p && !q.some((x) => !x.order));
+    $("#btn-cancel-order").disabled = engine.ended || !q.some((x) => x.kind === "entry");
+    $("#btn-play").disabled = engine.ended;
     $("#btn-modify").disabled = engine.ended || (!p && !q.some((x) => x.kind === "entry"));
     $("#btn-hold").disabled = engine.ended || !p || !cp;
     $("#btn-wait").disabled = $("#btn-skip").disabled = engine.ended;
@@ -1064,15 +1149,39 @@ input[type=number] { width:120px; }
     const k = pick; pick = null;
     plan[k.field] = Math.round(p * 100) / 100;
     guard(() => engine.marker({ kind: k.field, price: plan[k.field], g: g }));
-    k.reopen();
+    afterRelease(k.reopen);
+  }
+  // The pick happens on pointer-down; the click that follows the release would land on the reopened
+  // ticket (on "Place & play to end"). Swallow that click, reopen after it (or after REOPEN_MS).
+  const REOPEN_MS = 600, SWALLOW_MS = 1500;
+  function afterRelease(fn) {
+    let opened = false;
+    const go = () => { if (!opened) { opened = true; fn(); } };
+    const swallow = (e) => { e.stopPropagation(); e.preventDefault(); stop(); setTimeout(go, 0); };
+    const stop = () => window.removeEventListener("click", swallow, true);
+    window.addEventListener("click", swallow, true);
+    setTimeout(go, REOPEN_MS); setTimeout(stop, SWALLOW_MS);
   }
   $("#btn-cancel-pick").addEventListener("click", () => { const k = pick; pick = null; $("#pickhint").hidden = true; if (k) k.reopen(); });
 
+  const orderName = (q) => (q.dir === 1 ? "buy " : "sell ") + q.order;
+  function orderFor(dir, entry) {          // the order an entry price makes against the last close (engine rule, Q82)
+    const ref = engine.lastClose();
+    if (entry === null || ref === null || entry === ref) return null;
+    return (dir === 1) === (entry < ref) ? "limit" : "stop";
+  }
+  function sideCheck(dir, ref, t) {        // D4: a stop and a target must sit on their own side of the fill price
+    const has = (x) => x !== undefined && x !== null, L = dir === 1, what = t.order ? "entry price" : "current price " + fmt(ref);
+    if (has(t.stop) && (L ? !(t.stop < ref) : !(t.stop > ref))) throw new Error("The stop must be " + (L ? "below" : "above") + " the " + what + ".");
+    if (has(t.target) && (L ? !(t.target > ref) : !(t.target < ref))) throw new Error("The target must be " + (L ? "above" : "below") + " the " + what + ".");
+  }
   function ticket(kind, dir, keep) {
     keep = keep || {};
     const isAdd = kind === "add";
+    const atPrice = !isAdd && keep.market !== true;
     const title = isAdd ? "Add to position" : (dir === 1 ? "Long entry" : "Short entry") + (keep.reenter ? " (re-enter)" : "");
-    const html = `<h3>${title} <span class="flag">market order: fills at the next 1-minute open</span></h3>
+    const html = `<h3>${title} <span class="flag">${atPrice ? "at your entry price: waits until the price trades there" : "market order: fills at the next 1-minute open"}</span></h3>
+      ${isAdd ? "" : `<div class="row"><span class="lab">Order</span><button type="button" class="chip${atPrice ? " on" : ""}" id="o-at">At entry price</button><button type="button" class="chip${atPrice ? "" : " on"}" id="o-mkt">Market (now)</button></div>`}
       <div class="row"><span class="lab">Intent</span>${chips("intent", TAGS.intent, false, keep.intent)}</div>
       <div class="row"><span class="lab">Entry type</span>${chips("entryType", TAGS.entry_type, false, keep.entryType)}</div>
       <div class="row"><span class="lab">Context</span>${chips("context", TAGS.context, false, keep.context)}</div>
@@ -1081,10 +1190,10 @@ input[type=number] { width:120px; }
       ${isAdd ? "" : `<div class="row"><span class="lab">Stop</span><input type="number" step="0.01" id="t-stop" value="${plan.stop ?? ""}"><button type="button" id="pk-stop">Tap chart</button>
         <label><input type="checkbox" id="t-nostop"${keep.noStop ? " checked" : ""}> no stop <span class="flag">(flagged)</span></label></div>
       <div class="row"><span class="lab">Target</span><input type="number" step="0.01" id="t-target" value="${plan.target ?? ""}"><button type="button" id="pk-target">Tap chart</button></div>
-      <div class="row"><span class="lab">Planned entry</span><input type="number" step="0.01" id="t-entry" value="${plan.entry ?? ""}"><button type="button" id="pk-entry">Tap chart</button></div>`}
+      <div class="row"><span class="lab">${atPrice ? "Entry price" : "Planned entry"}</span><input type="number" step="0.01" id="t-entry" value="${plan.entry ?? ""}"><button type="button" id="pk-entry">Tap chart</button> <span class="flag" id="t-kind"></span></div>`}
       <div class="row"><span class="lab">Size (units)</span><input type="number" min="1" step="1" id="t-qty" value="${keep.qty || 1}"></div>
       <div class="row"><span class="lab">Reasoning</span><input type="text" id="t-text" maxlength="200" placeholder="one line" value="${(keep.text || "").replace(/"/g, "&quot;")}"></div>
-      <div class="actions"><button type="button" id="t-cancel">Cancel</button><button type="button" class="primary" id="t-ok">Place order</button></div>`;
+      <div class="actions"><button type="button" id="t-cancel">Cancel</button><button type="button" id="t-ok">Place order</button>${isAdd ? "" : `<button type="button" class="primary" id="t-play">Place &amp; play to end</button>`}</div>`;
     open(html, (card) => {
       chipBind(card, ["reasons"]);
       const read = () => ({ dir: dir, intent: chosen(card, "intent")[0], entryType: chosen(card, "entryType")[0],
@@ -1092,31 +1201,66 @@ input[type=number] { width:120px; }
         text: card.querySelector("#t-text").value, qty: Math.max(1, Math.round(num(card.querySelector("#t-qty").value) || 1)),
         stop: isAdd ? undefined : num(card.querySelector("#t-stop").value), target: isAdd ? undefined : num(card.querySelector("#t-target").value),
         plannedEntry: isAdd ? undefined : num(card.querySelector("#t-entry").value), noStop: !isAdd && card.querySelector("#t-nostop").checked,
-        reenter: keep.reenter });
+        reenter: keep.reenter, market: !atPrice });
+      const kindEl = card.querySelector("#t-kind");
+      const showKind = () => {
+        if (!kindEl || !atPrice) return;
+        const o = orderFor(dir, num(card.querySelector("#t-entry").value));
+        kindEl.textContent = o ? (dir === 1 ? "buy " : "sell ") + o : "";
+      };
+      if (kindEl) { card.querySelector("#t-entry").addEventListener("input", showKind); showKind(); }
+      for (const [id, m] of [["#o-at", false], ["#o-mkt", true]]) {
+        const b = card.querySelector(id);
+        if (b) b.addEventListener("click", () => { const st = read(); st.market = m; plan.entry = st.plannedEntry ?? undefined; plan.stop = st.stop ?? undefined; plan.target = st.target ?? undefined; ticket(kind, dir, st); });
+      }
+      const order = () => {               // the engine ticket, with the D4 side checks
+        const t = read();
+        if (isAdd) return t;
+        const ref = engine.lastClose();
+        if (atPrice) {
+          if (t.plannedEntry === null) throw new Error("Set the entry price (or choose Market).");
+          t.order = orderFor(dir, t.plannedEntry);
+          if (!t.order) throw new Error("The entry price is the current price; choose Market.");
+          t.entry = t.plannedEntry;
+          sideCheck(dir, t.entry, t);
+        } else sideCheck(dir, ref, t);
+        delete t.market;
+        return t;
+      };
       for (const f of ["stop", "target", "entry"]) {
         const b = card.querySelector("#pk-" + f);
         if (b) b.addEventListener("click", () => { const st = read(); startPick(f, () => ticket(kind, dir, st)); });
       }
       card.querySelector("#t-cancel").addEventListener("click", () => { plan = {}; close(); renderAll(); });
       card.querySelector("#t-ok").addEventListener("click", () => {
-        const t = read();
-        const ok = guard(() => (isAdd ? engine.add(t) : engine.enter(t)));
+        const ok = guard(() => (isAdd ? engine.add(order()) : engine.enter(order())));
         if (ok) { plan = {}; close(); renderAll(); }
+      });
+      const pl = card.querySelector("#t-play");
+      if (pl) pl.addEventListener("click", () => {
+        const ok = guard(() => engine.enter(order()));
+        if (!ok) return;
+        plan = {}; close();
+        guard(() => engine.autoplay({ text: PLAY_TEXT }));
       });
     });
   }
 
+  const PLAY_TEXT = "placed the order; play to end";
   function reasonDialog(kind) {
-    const lab = { wait: "Wait", skip: "Skip", hold: "Hold the position", exit: "Exit (market order at the next 1-minute open)" }[kind];
+    const lab = { wait: "Wait", skip: "Skip", hold: "Hold the position", exit: "Exit (market order at the next 1-minute open)",
+      cancel: "Cancel the unfilled entry order", play: "Play to the end (stop and target manage the trade; no more checkpoints)" }[kind];
+    const pre = kind === "play" ? "play to end" : "";
     open(`<h3>${lab}</h3>
       <div class="row"><span class="lab">Tags (optional)</span>${chips("tags", TAGS.reason, true, [])}</div>
-      <div class="row"><span class="lab">Reason</span><input type="text" id="r-text" maxlength="200" placeholder="one line (required)"></div>
+      <div class="row"><span class="lab">Reason</span><input type="text" id="r-text" maxlength="200" placeholder="one line (required)" value="${pre}"></div>
       <div class="actions"><button type="button" id="r-cancel">Cancel</button><button type="button" class="primary" id="r-ok">Record</button></div>`, (card) => {
       chipBind(card, ["tags"]);
       card.querySelector("#r-cancel").addEventListener("click", close);
       card.querySelector("#r-ok").addEventListener("click", () => {
         const t = { kind: kind, tags: chosen(card, "tags"), text: card.querySelector("#r-text").value };
-        const ok = guard(() => (kind === "exit" ? engine.exit(t) : engine.decide(t)));
+        const ok = guard(() => (kind === "exit" ? engine.exit(t) : kind === "cancel" ? engine.cancel(t)
+          : kind === "play" ? engine.autoplay(t) : engine.decide(t)));
         if (ok) close();
       });
       setTimeout(() => { const t = card.querySelector("#r-text"); if (t) t.focus(); }, 50);
@@ -1282,6 +1426,8 @@ input[type=number] { width:120px; }
     $("#btn-skip").addEventListener("click", () => reasonDialog("skip"));
     $("#btn-hold").addEventListener("click", () => reasonDialog("hold"));
     $("#btn-modify").addEventListener("click", () => modifyDialog());
+    $("#btn-cancel-order").addEventListener("click", () => reasonDialog("cancel"));
+    $("#btn-play").addEventListener("click", () => reasonDialog("play"));
     $$(".adv").forEach((b) => b.addEventListener("click", () => guard(() => {
       const r = engine.advance(b.dataset.adv);
       if (r.halted !== "step") toast("halted: " + r.halted);

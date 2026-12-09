@@ -17,7 +17,8 @@ import sys
 GENESIS = "0" * 64
 RECORD_KEYS = {"seq", "clock", "clock_label", "wall", "action", "params", "snapshot", "prev", "hash"}
 ACTIONS = {"start", "decide", "enter", "add", "exit", "modify", "advance", "reveal", "fill", "episode_end",
-           "draw_create", "draw_edit", "draw_delete", "undo", "redo", "marker", "note"}
+           "draw_create", "draw_edit", "draw_delete", "undo", "redo", "marker", "note",
+           "cancel", "autoplay", "auto_checkpoint"}
 
 
 def _num(x) -> str:

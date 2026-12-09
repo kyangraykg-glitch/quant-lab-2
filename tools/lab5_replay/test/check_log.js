@@ -24,6 +24,8 @@ try {
   out.end_status = e.status;
   out.checkpoints_total = cps.length;
   out.checkpoints_answered = cps.filter((c) => e.decided.has(c)).length;
+  const auto = new Set(log.records.filter((r) => r.action === "auto_checkpoint").map((r) => r.params.checkpoint));
+  out.checkpoints_passed_by_play_to_end = auto.size;          // included in checkpoints_answered
   out.head = log.head;
   out.ok = true;
 } catch (err) {

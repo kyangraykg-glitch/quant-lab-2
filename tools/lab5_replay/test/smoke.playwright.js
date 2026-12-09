@@ -58,6 +58,7 @@ const BAD = [/p&l/i, /\bpnl\b/i, /profit/i, /\bloss(es)?\b/i, /r-multiple/i, /\b
   // a long ticket: tags, stop by tap, target typed
   if (await page.textContent("#cp").then((t) => /Checkpoint/.test(t))) { await page.tap("#btn-wait"); await page.fill("#r-text", "w"); await page.tap("#r-ok"); }
   await page.tap("#btn-long");
+  await page.tap("#o-mkt");                                         // a market order (Q82: at price is the default)
   for (const sel of ['[data-g="intent"][data-v="intraday"]', '[data-g="entryType"][data-v="close_beyond_structure"]',
     '[data-g="context"][data-v="continuation"]', '[data-g="reasons"][data-v="range_break"]', '[data-g="confidence"][data-v="3"]']) await page.tap(sel);
   await page.fill("#t-text", "break of the morning range");

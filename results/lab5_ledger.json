@@ -278,16 +278,17 @@
    "engine_js_sha256": "ee6c0d8e5c5c8e3164a38ca62bec56f00617b9c1e08842bcfcf3e6c0d2f16526"
   },
   "official_build": {
-   "date": "2026-12-08",
+   "date": "2026-12-09",
    "single": {
     "path": "tools/lab5_replay/dist/replay_official.html",
-    "sha256": "78cb7dc2b60a41a65ab7cb7d35d9f66cc7f00c434410fca29f3b2a7189abbc7d",
-    "bytes": 4858398
+    "bytes": 4868548,
+    "sha256": "1719a22b94b13593689227ed0aa1b2219e3729e393b6c925ed17961ba0a7fa5a",
+    "publishable": true
    },
    "split_code": {
     "path": "tools/lab5_replay/dist_split/replay.html",
-    "sha256": "069f7d938292e43f4c0493ce4d47a78682f27f3f940a9ecef470d220521a5c38",
-    "bytes": 77335
+    "bytes": 87485,
+    "sha256": "2370e4768a9a914492fc6a25e80922444a67775db3dc70149dc0eb895757b475"
    },
    "split_episodes": {
     "path": "tools/lab5_replay/dist_split/episodes_official.json",
@@ -321,6 +322,20 @@
       "path": "tools/lab5_replay/dist_split/replay.html",
       "sha256": "5f86a6f4d204cbcd3ea4c71dc7349e0fae56b679548d1eaa17e7b2903d2670c7",
       "bytes": 76038
+     }
+    },
+    {
+     "reason": "Q82 play to end",
+     "date": "2026-12-09",
+     "single": {
+      "path": "tools/lab5_replay/dist/replay_official.html",
+      "sha256": "78cb7dc2b60a41a65ab7cb7d35d9f66cc7f00c434410fca29f3b2a7189abbc7d",
+      "bytes": 4858398
+     },
+     "split_code": {
+      "path": "tools/lab5_replay/dist_split/replay.html",
+      "sha256": "069f7d938292e43f4c0493ce4d47a78682f27f3f940a9ecef470d220521a5c38",
+      "bytes": 77335
      }
     }
    ],
@@ -374,6 +389,24 @@
      "head": "234608b21618b68b02a5eaea6a1e65eac68ceedac9d8d1909143fda87077a03a"
     }
    ]
+  },
+  "play_to_end": {
+   "requested": "2026-12-09",
+   "rule": "Q82",
+   "files": [
+    "tools/lab5_replay/src/engine.js",
+    "tools/lab5_replay/src/ui.js",
+    "tools/lab5_replay/src/index.html",
+    "scripts/lab5_replay_verify.py",
+    "tools/lab5_replay/test/check_log.js"
+   ],
+   "engine_changed": true,
+   "engine_js_sha256_before": "ee6c0d8e5c5c8e3164a38ca62bec56f00617b9c1e08842bcfcf3e6c0d2f16526",
+   "engine_js_sha256": "1f3b80a8fc53ff2459bccf134bf822ffd6b9f87eb807cb6d19e931ac6254781d",
+   "stored_logs_replay_exactly": true,
+   "episodes_order_split_unchanged": true,
+   "d4_ui_side_checks": true,
+   "d5_fix": true
   }
  }
 }

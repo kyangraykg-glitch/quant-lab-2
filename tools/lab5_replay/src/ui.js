@@ -229,6 +229,7 @@
       }
       for (const q of engine.queue) {
         if (q.kind === "entry") { this.level(c, q.stop, COL.stop, "STOP (pending)", [2, 4]); this.level(c, q.target, COL.target, "TARGET (pending)", [2, 4]); }
+        if (q.kind === "entry" && q.order) this.level(c, q.entry, COL.entry, orderName(q).toUpperCase() + " (pending)", [2, 4]);
       }
       this.level(c, plan.entry, COL.plan, "plan entry", [2, 3]);
       this.level(c, plan.stop, COL.plan, "plan stop", [2, 3]);
@@ -363,13 +364,15 @@
     else { const n = engine.nextCheckpoint(); el.textContent = n ? "next checkpoint " + n.id : ""; el.className = "pill"; }
     const p = engine.position, q = engine.queue;
     let s = p ? (p.dir === 1 ? "Long " : "Short ") + p.qty + " @ " + fmt(p.avg) + " | stop " + (p.stop === null ? "none" : fmt(p.stop)) + " | target " + fmt(p.target) : "Flat";
-    if (q.length) s += " | pending: " + q.map((x) => x.kind).join(", ");
+    if (q.length) s += " | pending: " + q.map((x) => (x.order ? orderName(x) + " " + fmt(x.entry) : x.kind)).join(", ");
     $("#pos").textContent = s;
     const blocked = !!cp || engine.ended;
     $$(".adv").forEach((b) => (b.disabled = blocked));
     $("#btn-long").disabled = $("#btn-short").disabled = engine.ended || !!p || q.some((x) => x.kind === "entry");
     $("#btn-add").disabled = engine.ended || !p;
-    $("#btn-exit").disabled = engine.ended || (!p && !q.length);
+    $("#btn-exit").disabled = engine.ended || (!p && !q.some((x) => !x.order));
+    $("#btn-cancel-order").disabled = engine.ended || !q.some((x) => x.kind === "entry");
+    $("#btn-play").disabled = engine.ended;
     $("#btn-modify").disabled = engine.ended || (!p && !q.some((x) => x.kind === "entry"));
     $("#btn-hold").disabled = engine.ended || !p || !cp;
     $("#btn-wait").disabled = $("#btn-skip").disabled = engine.ended;
@@ -414,15 +417,39 @@
     const k = pick; pick = null;
     plan[k.field] = Math.round(p * 100) / 100;
     guard(() => engine.marker({ kind: k.field, price: plan[k.field], g: g }));
-    k.reopen();
+    afterRelease(k.reopen);
+  }
+  // The pick happens on pointer-down; the click that follows the release would land on the reopened
+  // ticket (on "Place & play to end"). Swallow that click, reopen after it (or after REOPEN_MS).
+  const REOPEN_MS = 600, SWALLOW_MS = 1500;
+  function afterRelease(fn) {
+    let opened = false;
+    const go = () => { if (!opened) { opened = true; fn(); } };
+    const swallow = (e) => { e.stopPropagation(); e.preventDefault(); stop(); setTimeout(go, 0); };
+    const stop = () => window.removeEventListener("click", swallow, true);
+    window.addEventListener("click", swallow, true);
+    setTimeout(go, REOPEN_MS); setTimeout(stop, SWALLOW_MS);
   }
   $("#btn-cancel-pick").addEventListener("click", () => { const k = pick; pick = null; $("#pickhint").hidden = true; if (k) k.reopen(); });
 
+  const orderName = (q) => (q.dir === 1 ? "buy " : "sell ") + q.order;
+  function orderFor(dir, entry) {          // the order an entry price makes against the last close (engine rule, Q82)
+    const ref = engine.lastClose();
+    if (entry === null || ref === null || entry === ref) return null;
+    return (dir === 1) === (entry < ref) ? "limit" : "stop";
+  }
+  function sideCheck(dir, ref, t) {        // D4: a stop and a target must sit on their own side of the fill price
+    const has = (x) => x !== undefined && x !== null, L = dir === 1, what = t.order ? "entry price" : "current price " + fmt(ref);
+    if (has(t.stop) && (L ? !(t.stop < ref) : !(t.stop > ref))) throw new Error("The stop must be " + (L ? "below" : "above") + " the " + what + ".");
+    if (has(t.target) && (L ? !(t.target > ref) : !(t.target < ref))) throw new Error("The target must be " + (L ? "above" : "below") + " the " + what + ".");
+  }
   function ticket(kind, dir, keep) {
     keep = keep || {};
     const isAdd = kind === "add";
+    const atPrice = !isAdd && keep.market !== true;
     const title = isAdd ? "Add to position" : (dir === 1 ? "Long entry" : "Short entry") + (keep.reenter ? " (re-enter)" : "");
-    const html = `<h3>${title} <span class="flag">market order: fills at the next 1-minute open</span></h3>
+    const html = `<h3>${title} <span class="flag">${atPrice ? "at your entry price: waits until the price trades there" : "market order: fills at the next 1-minute open"}</span></h3>
+      ${isAdd ? "" : `<div class="row"><span class="lab">Order</span><button type="button" class="chip${atPrice ? " on" : ""}" id="o-at">At entry price</button><button type="button" class="chip${atPrice ? "" : " on"}" id="o-mkt">Market (now)</button></div>`}
       <div class="row"><span class="lab">Intent</span>${chips("intent", TAGS.intent, false, keep.intent)}</div>
       <div class="row"><span class="lab">Entry type</span>${chips("entryType", TAGS.entry_type, false, keep.entryType)}</div>
       <div class="row"><span class="lab">Context</span>${chips("context", TAGS.context, false, keep.context)}</div>
@@ -431,10 +458,10 @@
       ${isAdd ? "" : `<div class="row"><span class="lab">Stop</span><input type="number" step="0.01" id="t-stop" value="${plan.stop ?? ""}"><button type="button" id="pk-stop">Tap chart</button>
         <label><input type="checkbox" id="t-nostop"${keep.noStop ? " checked" : ""}> no stop <span class="flag">(flagged)</span></label></div>
       <div class="row"><span class="lab">Target</span><input type="number" step="0.01" id="t-target" value="${plan.target ?? ""}"><button type="button" id="pk-target">Tap chart</button></div>
-      <div class="row"><span class="lab">Planned entry</span><input type="number" step="0.01" id="t-entry" value="${plan.entry ?? ""}"><button type="button" id="pk-entry">Tap chart</button></div>`}
+      <div class="row"><span class="lab">${atPrice ? "Entry price" : "Planned entry"}</span><input type="number" step="0.01" id="t-entry" value="${plan.entry ?? ""}"><button type="button" id="pk-entry">Tap chart</button> <span class="flag" id="t-kind"></span></div>`}
       <div class="row"><span class="lab">Size (units)</span><input type="number" min="1" step="1" id="t-qty" value="${keep.qty || 1}"></div>
       <div class="row"><span class="lab">Reasoning</span><input type="text" id="t-text" maxlength="200" placeholder="one line" value="${(keep.text || "").replace(/"/g, "&quot;")}"></div>
-      <div class="actions"><button type="button" id="t-cancel">Cancel</button><button type="button" class="primary" id="t-ok">Place order</button></div>`;
+      <div class="actions"><button type="button" id="t-cancel">Cancel</button><button type="button" id="t-ok">Place order</button>${isAdd ? "" : `<button type="button" class="primary" id="t-play">Place &amp; play to end</button>`}</div>`;
     open(html, (card) => {
       chipBind(card, ["reasons"]);
       const read = () => ({ dir: dir, intent: chosen(card, "intent")[0], entryType: chosen(card, "entryType")[0],
@@ -442,31 +469,66 @@
         text: card.querySelector("#t-text").value, qty: Math.max(1, Math.round(num(card.querySelector("#t-qty").value) || 1)),
         stop: isAdd ? undefined : num(card.querySelector("#t-stop").value), target: isAdd ? undefined : num(card.querySelector("#t-target").value),
         plannedEntry: isAdd ? undefined : num(card.querySelector("#t-entry").value), noStop: !isAdd && card.querySelector("#t-nostop").checked,
-        reenter: keep.reenter });
+        reenter: keep.reenter, market: !atPrice });
+      const kindEl = card.querySelector("#t-kind");
+      const showKind = () => {
+        if (!kindEl || !atPrice) return;
+        const o = orderFor(dir, num(card.querySelector("#t-entry").value));
+        kindEl.textContent = o ? (dir === 1 ? "buy " : "sell ") + o : "";
+      };
+      if (kindEl) { card.querySelector("#t-entry").addEventListener("input", showKind); showKind(); }
+      for (const [id, m] of [["#o-at", false], ["#o-mkt", true]]) {
+        const b = card.querySelector(id);
+        if (b) b.addEventListener("click", () => { const st = read(); st.market = m; plan.entry = st.plannedEntry ?? undefined; plan.stop = st.stop ?? undefined; plan.target = st.target ?? undefined; ticket(kind, dir, st); });
+      }
+      const order = () => {               // the engine ticket, with the D4 side checks
+        const t = read();
+        if (isAdd) return t;
+        const ref = engine.lastClose();
+        if (atPrice) {
+          if (t.plannedEntry === null) throw new Error("Set the entry price (or choose Market).");
+          t.order = orderFor(dir, t.plannedEntry);
+          if (!t.order) throw new Error("The entry price is the current price; choose Market.");
+          t.entry = t.plannedEntry;
+          sideCheck(dir, t.entry, t);
+        } else sideCheck(dir, ref, t);
+        delete t.market;
+        return t;
+      };
       for (const f of ["stop", "target", "entry"]) {
         const b = card.querySelector("#pk-" + f);
         if (b) b.addEventListener("click", () => { const st = read(); startPick(f, () => ticket(kind, dir, st)); });
       }
       card.querySelector("#t-cancel").addEventListener("click", () => { plan = {}; close(); renderAll(); });
       card.querySelector("#t-ok").addEventListener("click", () => {
-        const t = read();
-        const ok = guard(() => (isAdd ? engine.add(t) : engine.enter(t)));
+        const ok = guard(() => (isAdd ? engine.add(order()) : engine.enter(order())));
         if (ok) { plan = {}; close(); renderAll(); }
+      });
+      const pl = card.querySelector("#t-play");
+      if (pl) pl.addEventListener("click", () => {
+        const ok = guard(() => engine.enter(order()));
+        if (!ok) return;
+        plan = {}; close();
+        guard(() => engine.autoplay({ text: PLAY_TEXT }));
       });
     });
   }
 
+  const PLAY_TEXT = "placed the order; play to end";
   function reasonDialog(kind) {
-    const lab = { wait: "Wait", skip: "Skip", hold: "Hold the position", exit: "Exit (market order at the next 1-minute open)" }[kind];
+    const lab = { wait: "Wait", skip: "Skip", hold: "Hold the position", exit: "Exit (market order at the next 1-minute open)",
+      cancel: "Cancel the unfilled entry order", play: "Play to the end (stop and target manage the trade; no more checkpoints)" }[kind];
+    const pre = kind === "play" ? "play to end" : "";
     open(`<h3>${lab}</h3>
       <div class="row"><span class="lab">Tags (optional)</span>${chips("tags", TAGS.reason, true, [])}</div>
-      <div class="row"><span class="lab">Reason</span><input type="text" id="r-text" maxlength="200" placeholder="one line (required)"></div>
+      <div class="row"><span class="lab">Reason</span><input type="text" id="r-text" maxlength="200" placeholder="one line (required)" value="${pre}"></div>
       <div class="actions"><button type="button" id="r-cancel">Cancel</button><button type="button" class="primary" id="r-ok">Record</button></div>`, (card) => {
       chipBind(card, ["tags"]);
       card.querySelector("#r-cancel").addEventListener("click", close);
       card.querySelector("#r-ok").addEventListener("click", () => {
         const t = { kind: kind, tags: chosen(card, "tags"), text: card.querySelector("#r-text").value };
-        const ok = guard(() => (kind === "exit" ? engine.exit(t) : engine.decide(t)));
+        const ok = guard(() => (kind === "exit" ? engine.exit(t) : kind === "cancel" ? engine.cancel(t)
+          : kind === "play" ? engine.autoplay(t) : engine.decide(t)));
         if (ok) close();
       });
       setTimeout(() => { const t = card.querySelector("#r-text"); if (t) t.focus(); }, 50);
@@ -632,6 +694,8 @@
     $("#btn-skip").addEventListener("click", () => reasonDialog("skip"));
     $("#btn-hold").addEventListener("click", () => reasonDialog("hold"));
     $("#btn-modify").addEventListener("click", () => modifyDialog());
+    $("#btn-cancel-order").addEventListener("click", () => reasonDialog("cancel"));
+    $("#btn-play").addEventListener("click", () => reasonDialog("play"));
     $$(".adv").forEach((b) => b.addEventListener("click", () => guard(() => {
       const r = engine.advance(b.dataset.adv);
       if (r.halted !== "step") toast("halted: " + r.halted);

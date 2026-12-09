@@ -5,6 +5,13 @@
      stop-market and targets limits, a bar opening beyond a level fills at its open, both touched in
      one bar = stop first (ambiguous_bar), the entry bar counts, modifications apply from the next
      1-minute bar.
+   - At-price entries (owner request, Q82): a pending buy/sell limit or stop at a chosen price waits in the
+     queue until a 1-minute bar trades through it. A bar opening beyond the price fills at its open (then
+     the bar counts as for a market fill); a fill inside the bar is at the price, and on that bar the stop
+     counts and the target does not (conservative). Unfilled orders can be cancelled.
+   - Play to end (Q82): the owner may let the episode run to its end; each checkpoint reached is then
+     recorded as auto_checkpoint (no decision by the owner) and the position is managed only by its stop
+     and target.
    - Advancing halts at the requested step, the next required checkpoint, a stop or target fill
      (at the close of the 5m bar holding it) or the session close. A pending checkpoint blocks it.
    - Every action is appended to a hash-chained log before any later bar is revealed. No profit,
@@ -103,7 +110,7 @@
   const px = (p) => (Math.round(p * 100) / 100).toFixed(2);
 
   const ACTIONS_USER = new Set(["start", "decide", "enter", "add", "exit", "modify", "advance",
-    "draw_create", "draw_edit", "draw_delete", "undo", "redo", "marker", "note"]);
+    "draw_create", "draw_edit", "draw_delete", "undo", "redo", "marker", "note", "cancel", "autoplay"]);
 
   function prepare(ep) {
     const bars = {};
@@ -248,18 +255,66 @@
           if (t.dir === 1 && !(t.stop < t.target)) throw new Error("A long's stop must be below its target.");
           if (t.dir === -1 && !(t.stop > t.target)) throw new Error("A short's stop must be above its target.");
         }
+        const lim = t.order === "limit" || t.order === "stop" ? this._atPrice(t) : null;
         const cp = this.pendingCheckpoint();
         const p = { dir: t.dir, qty: t.qty || 1, intent: t.intent, entryType: t.entryType, context: t.context,
           reasons: t.reasons, confidence: Number(t.confidence), text: t.text,
           stop: t.stop === undefined ? null : t.stop, target: t.target === undefined ? null : t.target,
           noStop: !!t.noStop && (t.stop === undefined || t.stop === null), plannedEntry: t.plannedEntry ?? null,
           reenter: !!t.reenter, checkpoint: cp ? cp.id : null };
+        if (lim) { p.order = lim.order; p.entry = lim.entry; p.reference_close = lim.ref; }   // market orders keep the old record
         const rec = this.log(t.reenter ? "enter" : "enter", p);
-        this.queue.push({ kind: "entry", dir: p.dir, qty: p.qty, stop: p.stop, target: p.target, noStop: p.noStop,
-          intent: p.intent, at: this.clock, seq: rec.seq });
-        this.say((p.dir === 1 ? "buy" : "sell short") + " market order placed; fills at the next 1-minute open"
+        const q = { kind: "entry", dir: p.dir, qty: p.qty, stop: p.stop, target: p.target, noStop: p.noStop,
+          intent: p.intent, at: this.clock, seq: rec.seq };
+        if (lim) { q.order = lim.order; q.entry = lim.entry; }
+        this.queue.push(q);
+        this.say((p.dir === 1 ? "buy" : "sell short") + (lim ? " " + lim.order + " order at " + px(lim.entry)
+          + " placed; fills when a 1-minute bar trades through it" : " market order placed; fills at the next 1-minute open")
           + (p.noStop ? " (NO STOP, flagged)" : ""));
         if (cp) this._clear(cp);
+        return rec;
+      });
+    }
+    _atPrice(t, placed) {           // order type follows the side of the price against the last close
+      const e = Number(t.entry), ref = this.lastClose();
+      if (!isFinite(e) || e <= 0) throw new Error("An at-price order needs an entry price.");
+      if (ref === null) throw new Error("No bar is visible yet.");
+      if (!placed && e === ref) throw new Error("The entry price equals the last close; use a market order.");
+      const below = e < ref;
+      const order = (t.dir === 1) === below ? "limit" : "stop";
+      if (!placed && t.order !== order) throw new Error("At " + px(e) + " against the last close " + px(ref) + " this is a "
+        + (t.dir === 1 ? "buy " : "sell ") + order + ", not a " + t.order + ".");
+      const S = t.stop, T = t.target, has = (x) => x !== undefined && x !== null;
+      if (t.dir === 1 && has(S) && !(S < e)) throw new Error("A long's stop must be below its entry price.");
+      if (t.dir === 1 && has(T) && !(T > e)) throw new Error("A long's target must be above its entry price.");
+      if (t.dir === -1 && has(S) && !(S > e)) throw new Error("A short's stop must be above its entry price.");
+      if (t.dir === -1 && has(T) && !(T < e)) throw new Error("A short's target must be below its entry price.");
+      return { order: order, entry: e, ref: ref };
+    }
+    cancel(t, wall) {               // cancel the unfilled entry order
+      return this._user(wall, () => {
+        this._refuseIfEnded();
+        const q = this.queue.find((x) => x.kind === "entry");
+        if (!q) throw new Error("No unfilled entry order to cancel.");
+        if (!t || !t.text || !String(t.text).trim()) throw new Error("A cancellation needs a one-line reason.");
+        const rec = this.log("cancel", { order_seq: q.seq, text: t.text });
+        this.queue = this.queue.filter((x) => x !== q);
+        this.say("entry order cancelled");
+        return rec;
+      });
+    }
+    autoplay(t, wall) {             // play to the end: checkpoints are passed without the owner's decision
+      return this._user(wall, () => {
+        this._refuseIfEnded();
+        if (!t || !t.text || !String(t.text).trim()) throw new Error("Play to end needs a one-line reason.");
+        const rec = this.log("autoplay", { text: t.text });
+        while (!this.ended) {
+          const cp = this.pendingCheckpoint();
+          if (cp) { this.log("auto_checkpoint", { checkpoint: cp.id }); this._clear(cp); continue; }
+          const before = this.clock;
+          this._reveal("1h");
+          if (this.clock === before && !this.pendingCheckpoint()) throw new Error("Play to end made no progress.");
+        }
         return rec;
       });
     }
@@ -302,6 +357,8 @@
         if ("stop" in t) ch.stop = t.stop;
         if ("target" in t) ch.target = t.target;
         if (!Object.keys(ch).length) throw new Error("Nothing to modify.");
+        if (pos.order) this._atPrice({ dir: pos.dir, order: pos.order, entry: pos.entry,   // a pending at-price order
+          stop: "stop" in ch ? ch.stop : pos.stop, target: "target" in ch ? ch.target : pos.target }, true);
         const rec = this.log("modify", { ...ch, tags: t.tags, text: t.text, effective: "next 1-minute bar" });
         Object.assign(pos, ch);
         if ("stop" in ch && ch.stop !== null) pos.noStop = false;
@@ -392,34 +449,38 @@
         if (cp) throw new Error("Checkpoint " + cp.id + " needs a decision (wait, skip or an action) first.");
         const b = this.P.bars[tf];
         if (!b || !["5m", "15m", "1h"].includes(tf)) throw new Error("Advance by 5m, 15m or 1h.");
-        let target = null;
-        for (let i = 0; i < b.ge.length; i++) if (b.ge[i] > this.clock && b.s[i] > 0) { target = b.ge[i]; break; }
-        if (target === null) throw new Error("No later bar in this episode.");
-        let stop = target, why = "step";
-        const ncp = this.nextCheckpoint();
-        if (ncp && ncp.g < stop) { stop = ncp.g; why = "checkpoint " + ncp.id; }
-        for (const c of this.P.closes) if (c > this.clock && c < stop) { stop = c; why = "session close"; break; }
-        this.log("advance", { tf: tf, from: this.clock, requested: target });
-        const m = this.P.m1, b5 = this.P.bars["5m"];
-        let j = 0;
-        while (j < m.gs.length && m.gs[j] < this.clock) j++;
-        for (; j < m.gs.length && m.gs[j] + 1 <= stop; j++) {
-          const hit = this._minute(j);
-          if (hit) {
-            for (let k = 0; k < b5.gs.length; k++) {
-              if (b5.gs[k] <= m.gs[j] && m.gs[j] < b5.ge[k]) {
-                if (b5.ge[k] < stop) { stop = b5.ge[k]; why = hit; }
-                break;
-              }
+        return this._reveal(tf, true);
+      });
+    }
+    _reveal(tf, logAdvance) {
+      const b = this.P.bars[tf];
+      let target = null;
+      for (let i = 0; i < b.ge.length; i++) if (b.ge[i] > this.clock && b.s[i] > 0) { target = b.ge[i]; break; }
+      if (target === null) throw new Error("No later bar in this episode.");
+      let stop = target, why = "step";
+      const ncp = this.nextCheckpoint();
+      if (ncp && ncp.g < stop) { stop = ncp.g; why = "checkpoint " + ncp.id; }
+      for (const c of this.P.closes) if (c > this.clock && c < stop) { stop = c; why = "session close"; break; }
+      if (logAdvance) this.log("advance", { tf: tf, from: this.clock, requested: target });
+      const m = this.P.m1, b5 = this.P.bars["5m"];
+      let j = 0;
+      while (j < m.gs.length && m.gs[j] < this.clock) j++;
+      for (; j < m.gs.length && m.gs[j] + 1 <= stop; j++) {
+        const hit = this._minute(j);
+        if (hit) {
+          for (let k = 0; k < b5.gs.length; k++) {
+            if (b5.gs[k] <= m.gs[j] && m.gs[j] < b5.ge[k]) {
+              if (b5.ge[k] < stop) { stop = b5.ge[k]; why = hit; }
+              break;
             }
           }
         }
-        const from = this.clock;
-        this.clock = stop;
-        const at = this.pendingCheckpoint();
-        this.log("reveal", { from: from, to: stop, halted: why, checkpoint: at ? at.id : null });
-        return { halted: why, clock: stop, checkpoint: at ? at.id : null };
-      });
+      }
+      const from = this.clock;
+      this.clock = stop;
+      const at = this.pendingCheckpoint();
+      this.log("reveal", { from: from, to: stop, halted: why, checkpoint: at ? at.id : null });
+      return { halted: why, clock: stop, checkpoint: at ? at.id : null };
     }
 
     _fill(kind, price, extra) {
@@ -430,12 +491,27 @@
       const m = this.P.m1, g = m.gs[j], o = m.o[j], h = m.h[j], l = m.l[j];
       let enteredNow = false, halt = null;
       // market orders queued at or before this minute fill at its open
-      const ready = this.queue.filter((q) => q.at <= g);
-      this.queue = this.queue.filter((q) => q.at > g);
+      const touch = (q) => {        // an at-price entry: null (not reached), "open" (gap) or "bar"
+        const lo = (q.dir === 1) === (q.order === "limit");     // fills when the price falls to it
+        if (lo ? o <= q.entry : o >= q.entry) return "open";
+        if (lo ? l <= q.entry : h >= q.entry) return "bar";
+        return null;
+      };
+      const how = new Map();
+      for (const q of this.queue) if (q.at <= g && q.order) how.set(q, touch(q));
+      const ready = this.queue.filter((q) => q.at <= g && (!q.order || how.get(q)));
+      this.queue = this.queue.filter((q) => !ready.includes(q));
       const saveClock = this.clock;
       this.clock = g;
+      let inBar = false;
       for (const q of ready) {
-        if (q.kind === "entry") {
+        if (q.kind === "entry" && q.order) {
+          const gap = how.get(q) === "open", f = gap ? o : q.entry;
+          this.position = { dir: q.dir, qty: q.qty, avg: f, stop: q.stop, target: q.target, noStop: q.noStop, intent: q.intent };
+          enteredNow = true; inBar = !gap; halt = "entry fill";
+          this._fill("entry", f, { dir: q.dir, qty: q.qty, order_seq: q.seq, order: q.order, gap: gap });
+          this.say((q.dir === 1 ? "buy " : "sell ") + q.order + " filled at " + px(f) + (gap ? " (gap through the price)" : ""));
+        } else if (q.kind === "entry") {
           this.position = { dir: q.dir, qty: q.qty, avg: o, stop: q.stop, target: q.target, noStop: q.noStop, intent: q.intent };
           enteredNow = true;
           this._fill("entry", o, { dir: q.dir, qty: q.qty, order_seq: q.seq });
@@ -454,8 +530,8 @@
       const p = this.position;
       if (p) {
         const long = p.dir === 1;
-        const sOpen = p.stop !== null && (long ? o <= p.stop : o >= p.stop);
-        const tOpen = p.target !== null && (long ? o >= p.target : o <= p.target);
+        const sOpen = !inBar && p.stop !== null && (long ? o <= p.stop : o >= p.stop);
+        const tOpen = !inBar && p.target !== null && (long ? o >= p.target : o <= p.target);
         if (sOpen || tOpen) {
           const kind = sOpen ? "stop" : "target";
           this._fill(kind, o, { gap: true, ambiguous_bar: false, qty: p.qty });
@@ -463,7 +539,7 @@
           this.position = null; halt = kind + " fill";
         } else {
           const sT = p.stop !== null && (long ? l <= p.stop : h >= p.stop);
-          const tT = p.target !== null && (long ? h >= p.target : l <= p.target);
+          const tT = !inBar && p.target !== null && (long ? h >= p.target : l <= p.target);   // Q82: no target on an in-bar fill
           if (sT) {
             this._fill("stop", p.stop, { gap: false, ambiguous_bar: tT, qty: p.qty, entry_bar: enteredNow });
             this.say("stop filled at " + px(p.stop) + (tT ? " (stop and target in one bar: stop taken first, flagged)" : ""));
@@ -483,8 +559,10 @@
       this.ended = true;
       this.status = this.position ? "unresolved" : "flat";
       const pendingExit = this.queue.some((q) => q.kind === "exit");
-      this.log("episode_end", { status: this.status, position: this.position ? { ...this.position } : null,
-        exit_order_unfilled: pendingExit });
+      const params = { status: this.status, position: this.position ? { ...this.position } : null,
+        exit_order_unfilled: pendingExit };
+      if (this.queue.some((q) => q.kind === "entry" && q.order)) params.entry_order_unfilled = true;
+      this.log("episode_end", params);
       this.say(this.status === "unresolved" ? "episode ended with an open position: recorded as unresolved"
         : "episode ended");
     }
@@ -521,6 +599,8 @@
         else if (r.action === "redo") e.redo(w);
         else if (r.action === "marker") e.marker({ kind: a.kind, price: a.price, g: a.g }, w);
         else if (r.action === "note") e.note(a.text, w);
+        else if (r.action === "cancel") e.cancel({ text: a.text }, w);
+        else if (r.action === "autoplay") e.autoplay({ text: a.text }, w);
       }
       const head = e.records[e.records.length - 1].hash;
       if (e.records.length !== log.records.length || head !== log.head)

@@ -2,7 +2,7 @@
 
 Approved 2026-12-08 (gate G-R2).
 
-- **Page:** "Lab 5 replay (official)", SHA-256 78cb7dc2… (with the D1 fix)
+- **Page:** "Lab 5 replay (official)", SHA-256 1719a22b… (with the D1 fix and Q82, play to end)
 - **Fallback:** the split build `tools/lab5_replay/dist_split/replay.html` with `episodes_official.json`.
 
 ## Before you start
@@ -14,7 +14,14 @@ Approved 2026-12-08 (gate G-R2).
 ## During an episode
 
 - Work as you normally would. Every drawing, edit, delete, undo, entry, add, exit, stop/target change, wait, skip and hold is a record in the hash-chained log **at the moment you make it**, before any further candles appear.
-- Each checkpoint (first bar, 10:00, 14:00, last bar of each session) must be answered before the clock can move.
+- Each checkpoint (first bar, 10:00, 14:00, last bar of each session) must be answered before the clock can move, unless you use Play to end.
+- **Orders (Q82, 2026-12-09):**
+  - **Long / Short** opens the ticket. *At entry price* (the default): set the entry price, stop and target (type them or tap the chart). The ticket says whether that is a buy/sell **limit** or **stop**; it waits until the price trades there. *Market (now)* fills at the next 1-minute open.
+  - The stop and target must sit on their own side of the entry price (or of the current price for a market order); the ticket refuses otherwise.
+  - **Place & play to end** places the order and runs the episode to its end: the stop and target manage the trade, and the checkpoints are passed for you (recorded as passed by Play to end, not as your decisions). **Place order** places it and leaves the clock to you.
+  - **Play to end** (bottom bar) does the same at any time, with a one-line reason. **Cancel order** removes an unfilled entry order, with a reason.
+  - E01, E02 and E03 each hold an unfilled market order from before this change (nothing has been revealed): tap **Cancel order**, then place your order again.
+  - Play to end means the analysis has no checkpoint-by-checkpoint holding or management decisions for that episode; use the manual clock where you would manage the trade yourself.
 - Reasons:
   - Use the tags and one line of text.
   - Name the things you actually used, where they apply: the level or zone, the trendline and its anchors, internal or external structure, momentum, why this entry bar, why that stop and target, and why you waited or skipped.
@@ -34,7 +41,7 @@ Approved 2026-12-08 (gate G-R2).
 - Send each **finished** episode's log as a file attachment, or paste it into the chat. You can send several at once, or all at the end; unfinished ones can be sent as checkpoints.
 - I run `scripts/lab5_replay_check_logs.py --accept` on each log. It reports only:
   - **integrity:** the hash chain verifies, and the approved engine re-runs every record to the same head hash;
-  - **completeness:** the episode ended, and every checkpoint was answered;
+  - **completeness:** the episode ended, and every checkpoint was answered or passed by Play to end;
   - **progress:** episodes complete, in progress and not started.
 - Accepted logs are stored in `data/replay/logs/` and committed to the private repository (owner approved 2026-12-09); their SHA-256 goes into the ledger. Keep your own exported copies as well.
 - A later log for the same episode must contain every stored record unchanged, or it is refused.
