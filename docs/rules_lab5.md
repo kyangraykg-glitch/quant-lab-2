@@ -639,6 +639,18 @@ Monte Carlo SE of 0.05), event counts and power per test, and the frozen spec (r
 lab5_stage2_spec.json) with its hash. The outcome guard stays closed until the owner approves the
 pre-outcome gate.
 
+**16.11 Run conventions (fixed before the lock opened, 2026-12-09).** Confirmatory: the 6 tests that
+passed the gate; Holm within each ledger's pooled family over its 3 confirmatory tests at 1.75%;
+verdict intervals at 1.75% / 3 (the Bonferroni bound); every other figure is an estimate with a 95%
+interval. Bootstrap blocks: 1 calendar week for Ledger A and Q4, 2 calendar weeks for Ledger B (a
+5-session window can cross a week boundary); SPY and QQQ events of the same week share a block.
+Ledger B reprices risk, R and costs from the actual fill (first 1m open after the decision); a fill
+already beyond the stop or target is not taken (counted). Q4 controls: non-transition 15m closes
+matched on instrument, time-of-day bucket, 2-year band and ATR bin, each evaluated in its event's
+direction. Models (estimation only): Ledger A from t1 within the session; Ledger B from t1 with the
+event's stop and target. Runner: scripts/lab5_a2_run.py, lab5/analysis_a2.py, hashed into the
+guard spec.
+
 ## 15. Revision history
 | Version | Date | Change | Outcomes seen? |
 | --- | --- | --- | --- |

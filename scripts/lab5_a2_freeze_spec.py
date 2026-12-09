@@ -19,6 +19,7 @@ HASH = c5.ROOT / "results" / "lab5_stage2_spec.sha256"
 CODE = ["lab5/allocation.py", "lab5/events.py", "lab5/matching.py", "lab5/stats_a2.py", "lab5/ema/core.py",
         "lab5/ema/spec.py", "lab5/costs.py", "lab5/outcomes.py", "lab5/ledgers.py", "lab5/power.py",
         "scripts/lab5_a2_build.py", "scripts/lab5_a2_power.py", "scripts/lab5_ema_census.py",
+        "lab5/analysis_a2.py", "scripts/lab5_a2_run.py", "results/lab5_a2_power.json",
         "config/lab5.yaml", "docs/rules_lab5.md", "results/lab5_plan.md"]
 
 
@@ -26,6 +27,8 @@ def main() -> int:
     c5.check_rules_hash()
     pw = json.loads((c5.ROOT / "results" / "lab5_a2_power.json").read_text(encoding="utf-8"))
     nc = json.loads((c5.ROOT / "results" / "lab5_a2_null_check.json").read_text(encoding="utf-8"))
+    na = json.loads((c5.ROOT / "results" / "lab5_a2_null_alpha.json").read_text(encoding="utf-8"))
+    nc["all_pass"] = nc["all_pass"] and na["all_pass"]
     gate = {r["test"]: r for r in pw["tests"]}
     tests = []
     for t in al.tests():
@@ -39,6 +42,8 @@ def main() -> int:
             status = "confirmatory" if g and g["powered"] else "failed_gate_estimation_only"
         tests.append({**t, "status": status, "n": g["n"] if g else None, "required": g["required"] if g else None})
     conf = [t for t in tests if t["status"] == "confirmatory"]
+    if not nc["all_pass"]:
+        raise SystemExit("Refused: a null-data check failed.")
     spec = {"frozen": str(date.today()), "outcomes_seen": False, "null_check_all_pass": nc["all_pass"],
             "definitions": c5.load()["a2.definitions"], "ledgers": {k: c5.load()[f"ledgers.{k}.holm_split"] for k in ("A", "B")},
             "confirmatory": len(conf), "by_status": {s: sum(t["status"] == s for t in tests) for s in sorted({t["status"] for t in tests})},
