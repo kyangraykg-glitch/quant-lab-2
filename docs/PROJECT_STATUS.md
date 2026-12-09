@@ -64,3 +64,7 @@ Frozen in `results/strategy_v2_rules.sha256`. Rules: `strategy/rules_v2.yaml`. M
 3. Run it once with "Run workflow" and check `results/prospective/v2_runs.jsonl`.
 
 Until then, running `python scripts/strategy_v2_prospective.py` by hand after any close records the same events. Missed days are recovered on the next run and flagged `late_record`.
+
+## V3 proposal (not run)
+
+`docs/strategy_v3_plan.md` sets out the V2_6 diagnostic review and up to three proposed rule changes with a 4-configuration plan. No V3 experiment runs until the owner approves.
