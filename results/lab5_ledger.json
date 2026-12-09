@@ -348,6 +348,16 @@
   "rule_elicitation_protocol": {
    "approved": "2026-12-08",
    "rules": "Q79, Q81"
+  },
+  "official_logs": {
+   "E01": [
+    {
+     "sha256": "f7d13cf4764342d709773d9fe31abb693c0a7012a9ed5059f76dbc45b72dea93",
+     "records": 21,
+     "complete": false,
+     "head": "e49ea2d743f6784cbdb07f0a14290ca4375a145321568966fa3d15b06021aa18"
+    }
+   ]
   }
  }
 }
