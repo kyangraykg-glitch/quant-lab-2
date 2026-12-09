@@ -59,7 +59,8 @@ def test_thresholds_kept_unchanged():
 
 def test_ledger_allocations_proposed():
     assert CFG["ledgers.A.fwer"] + CFG["ledgers.B.fwer"] == pytest.approx(CFG["ledgers.fwer_combined"])
-    hs = CFG["ledgers.A.holm_split"]
-    assert hs["P"] + hs["I"] == pytest.approx(CFG["ledgers.A.fwer"])
-    assert hs["P"] / hs["I"] == pytest.approx(0.035 / 0.015)
-    assert CFG["ledgers.status"].startswith("proposed")
+    for k in ("A", "B"):                        # Amendment A2: 2.5% each, 70/30 split
+        hs = CFG[f"ledgers.{k}.holm_split"]
+        assert hs["P"] + hs["I"] == pytest.approx(CFG[f"ledgers.{k}.fwer"])
+        assert hs["P"] / hs["I"] == pytest.approx(0.035 / 0.015)
+    assert CFG["ledgers.status"].startswith("approved_a2")

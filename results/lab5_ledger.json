@@ -129,7 +129,8 @@
   },
   "total": 84,
   "running_total_after_lab5": 564,
-  "test_ids": "results/lab5_plan.md section 5 (generated from config/lab5.yaml block tests)"
+  "test_ids": "results/lab5_plan.md section 5 (generated from config/lab5.yaml block tests)",
+  "status": "superseded_by_amendment_a2"
  },
  "data_layers": [
   {
@@ -585,6 +586,65 @@
    "owner": "Approved, start the outcome review",
    "order": "Q81: behavioural and outcome review of the 10 fitting episodes first; candidate rules frozen with a hash; only then the 10 held-out logs are read once for the agreement evaluation; a descriptive summary of all 20 follows and cannot change the frozen rules",
    "note": "The held-out logs were seen verbatim when they were received and stored (integrity checks only). No held-out log is opened by any analysis before the rules are frozen."
+  },
+  "protocol_deviations": {
+   "PD1": {
+    "date": "2026-12-09",
+    "what": "fitting/held-out membership disclosed to the owner in reports and chat",
+    "remedy": "redacted (commit 828eadb); history not rewritten; owner blinding not restored",
+    "record": "docs/lab5_replay_defects.md"
+   }
   }
+ },
+ "amendment_a2": {
+  "approved": "2026-12-09",
+  "source": "owner directive 'Lab 5 Final Consolidated Execution Directive' and LAB5_CONSOLIDATED_EXECUTION_PROMPT.md",
+  "rules": "docs/rules_lab5.md section 16",
+  "config": "config a2:, ledgers:",
+  "allocation": {
+   "total": 101,
+   "base": {
+    "A": 12,
+    "B": 10
+   },
+   "A": {
+    "P": 12,
+    "I": 18,
+    "T2": 24
+   },
+   "B": {
+    "P": 10,
+    "I": 16,
+    "T2": 21
+   },
+   "ema_base_tests": 3
+  },
+  "ledgers": {
+   "A": {
+    "fwer": 0.025,
+    "P": 0.0175,
+    "I": 0.0075
+   },
+   "B": {
+    "fwer": 0.025,
+    "P": 0.0175,
+    "I": 0.0075
+   },
+   "tier2": "BY FDR 0.10"
+  },
+  "retired_or_merged": {
+   "H2": "merged into A01/A02 and B01/B02 (swing levels and zones)",
+   "H3": "merged: protected levels are a subset of swing levels; 'protected' is a descriptive label",
+   "H6": "deferred: break-and-retest is an entry style for the strategy prototype",
+   "H8": "deferred: correction is a context label (H2 context), not a separate test",
+   "H1": "merged into A05/B05 (direction-normalised)",
+   "H4": "merged into A06, A07, B06 (direction-normalised)"
+  },
+  "detector_slots": {
+   "primary": "S2",
+   "robust1": "S0",
+   "robust2": "S1"
+  },
+  "outcomes_seen": false
  }
 }

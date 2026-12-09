@@ -262,9 +262,10 @@ H2 and H6 is a major (1h) swing under that definition.
 | V (economic value) | mean over events of [O_i(60) - round-trip base cost of event i in ATR15] | ATR15 |
 | V at twice the cost (the 2x check) | mean over events of [O_i(60) - 2 x round-trip base cost of event i in ATR15] = the stress round trip | ATR15 |
 
-F is the split factor at the trade time (Lab 4 Q1; 1 unless a split is found). The economic gate
-subtracts the round-trip cost once (V, reported) and again at twice the cost (the 2x check, which
-must stay positive). "Twice the cost" is twice the base case, which equals the stress case (4 cents
+F is the split factor at the trade time (Lab 4 Q1; 1 unless a split is found). Outcomes are stored
+gross. Each figure applies exactly one named cost schedule, once, to the gross outcome: V uses the
+base round trip, and the 2x check (which must stay positive) uses twice the base round trip instead
+(A2; never V minus a second cost). "Twice the cost" is twice the base case, which equals the stress case (4 cents
 round trip); it is not twice the stress case. Worked example: price 400, ATR15(t) = 0.60 dollars =
 60 cents, F = 1: stress round trip = 4 / 60 = 0.0667 ATR15; base round trip = 2 / 60 = 0.0333 ATR15.
 The price itself does not enter the cost (costs are per share, not a percentage).
@@ -555,6 +556,83 @@ The price itself does not enter the cost (costs are per share, not a percentage)
 | Q81 | Rule elicitation and the held-out evaluation (owner, 2026-12-08) | (1) Behaviour is discovered and candidate rules developed from the 10 fitting episodes only. (2) All candidate rules, definitions, parameters and the agreement criteria are frozen and hashed before any held-out log is read. (3) The frozen rules are evaluated on the 10 held-out episodes once. (4) If agreement is insufficient, the reasons are documented; rules are not modified and retested on the same held-out episodes. (5) If the fitting episodes do not represent the owner's style well enough, new independent discovery episodes are proposed (a new draw, with its own exclusion); held-out episodes are never used for development. (6) Behavioural agreement is reported separately from profitability: reproducing the owner's decisions is not evidence of an edge. (7) Trade and no-trade decisions are both evaluated: direction, market context, key levels, trendlines, entry timing, stops, targets, holding periods and trade management. (8) Uncertainty and sample-size limits are reported with every figure (10 episodes per half). No research or strategy development starts until all 20 episodes are complete and the owner approves it separately |
 | Q82 | At-price entries and play to end (owner request, 2026-12-09; replay tool) | The owner asked that, once an entry area, stop and target are set, the episode plays to its end without manual advancing. Added to the engine: (a) an at-price entry, a buy or sell limit or stop at the owner's price (its type follows the side of the price against the last visible close), waiting in the queue until a 1-minute bar trades through it; a bar opening beyond the price fills at its open and then counts as for a market fill; a fill inside the bar is at the price, and on that bar the stop counts and the target does not (conservative); the stop and target must sit on their own side of the entry price; (b) `cancel`, which removes an unfilled entry order with a reason; (c) `autoplay` (Play to end), which reveals the rest of the episode; every checkpoint reached is recorded as `auto_checkpoint`, not as an owner decision, and the position is managed only by its stop and target. An order never reached is recorded at the end as `entry_order_unfilled`. Market orders, their records and every earlier log are unchanged (the stored logs replay to their exact head). The UI also refuses a market ticket whose stop or target is on the wrong side of the current price (defect D4). This deviates from protocol section 7 (market orders only; a decision at every checkpoint); the frozen protocol file is not edited. Analysis consequence: after Play to end there are no checkpoint-by-checkpoint holding or management decisions; `auto_checkpoint` records are not owner decisions and are reported apart |
 
+## 16. Amendment A2 (owner directive, 2026-12-09)
+Supersedes section 5's test list, section 8's Tier 1 budget and every conflicting addendum text. The
+84-test list stays on record as retired or merged (lab5/allocation.py `RETIRED`). Values: config `a2:`.
+
+**16.1 Research focus.** H1 significant levels (family A: 1h and 4h swing levels, merged into zones;
+family B: previous-day and previous-week highs and lows), H2 context as a conditioning variable,
+H3 structural transitions and entry timing. EMA is supporting, at most 3 base tests; trendlines
+deferred.
+
+**16.2 Allocation and budget.** Ledger A (intraday, 60-minute outcome) 12 base tests, 54 inferential
+tests; Ledger B (multi-session, 5-session first passage) 10 base tests, 47; total 101 of the 144
+ceiling. Each ledger 2.5% family-wise error, split P 1.75% / I 0.75%, Holm within family; Tier 2
+(robustness and regime) Benjamini-Yekutieli at 10%. The table is generated by lab5/allocation.py. One
+reserved base test per ledger for a replay-derived hypothesis. No slot moves between ledgers.
+
+**16.3 Detectors.** S0 to S6 are not validated. Slots fixed without outcomes: primary S2 (ATR zigzag,
+significance in ATR units), robust1 S0, robust2 S1. Status per component is recorded separately:
+implemented and causal; frozen (hashed); behavioural agreement; statistical value (only from the
+outcome run).
+
+**16.4 Level events.** A live swing level is a major (1h) or context (4h) swing of the primary
+definition confirmed within 20 sessions and at least 8 15m bars before t; swings within 0.25 ATR15
+merge into a zone (mean price, touch count). Reference levels: previous regular-session day and week
+high and low. Event: the first 15m close whose bar comes within 0.25 ATR15 of the level from the
+acting side, with the previous close beyond it (support from above, d = +1; resistance from below,
+d = -1). Controls: placebo levels 0.75 ATR15 away and 0.25 ATR15 clear of any live level, touched
+the same way, matched by section 7.
+
+**16.5 Outcomes.** Ledger A: O(60) as section 6. Ledger B: entry at the next 1m open; invalidation
+0.25 ATR15 beyond the level; target the nearest opposing live level at least 1R away (1R if none,
+flagged; the 1:1 floor is a provisional risk constraint); first passage over 5 sessions counting the
+entry session (Q65): gaps fill at the open, a 1m bar touching both is a stop and flagged ambiguous
+(excluded from the primary analysis, counted), an open position at the end is right-censored, marked
+at the last close and flagged. 1 and 3 sessions are descriptive. MFE, MAE, delay, target room and
+frequency are descriptive. Costs: section 6, once.
+
+**16.6 Context (H2).** 1h and 4h structure state (bullish, bearish, neutral = consolidation),
+with-trend / counter-trend relative to d, developing reversal (a 1h CHoCH within 4 1h bars),
+external level (the current major leg's extreme) vs internal, EMA state. Context conditions the
+level tests; the only confirmatory context tests are A08 and B07.
+
+**16.7 Transitions and timing (H3).** Transition feature: a 15m internal BOS in direction d within 4
+15m bars after the touch. Models M0 level only, M1 + transition, M2 + EMA, M3 both: ridge, penalty
+chosen by inner CV inside each training fold; expanding chronological walk-forward, test years 2019
+to 2024, 5 sessions purged; policy: trade when the predicted gross outcome exceeds the stress round
+trip, chosen inside the training fold. Confirmatory: M1-M0 (A09, B08), M2-M0 (A10, Q9). M3 and
+aggressive-vs-confirmed entry comparisons are descriptive. Leave-one-year-out is descriptive only.
+Test: one permutation test (labels shuffled within day blocks and structure strata, refit each
+time); interval from a session-cluster bootstrap.
+
+**16.8 EMA.** Periods 5, 9, 20 on closed 4h, 1h, 15m bars. Loose (primary, asymmetric): bullish 5
+above both 9 and 20; bearish 20 above both 5 and 9. Strict 5 > 9 > 20 and 20 > 9 > 5 (budgeted
+comparison through Tier 2 only where a test has one; otherwise descriptive). k = 2 primary, 3
+comparison. Constants: warm-up 100 bars, slope lookback 5, crossing window 20 with at least 3
+crossings, compression and flat-slope thresholds at the trailing 250-session 25th percentile,
+established 10 bars (descriptive only), transition window 5 bars, hysteresis 2 bars. Precedence:
+warm-up, consolidation, initial transition, weakening, established, confirmed alignment,
+unclassified. Four timestamps: raw crossover, initial transition, confirmed alignment, established.
+Q4: risk difference, margin 0.05, window 4 completed 1h bars (crossing sessions; overnight is not a
+bar). Q5: AUC change, margin 0.03 (classification convention, not profitability); unresolved kept
+and reported; ambiguous excluded from the primary run. Missing session: warm-up restarts. Invalid
+bar (under 50% of its minutes): no update, next 20 bars out of primary tests; partial bars flagged.
+Percentile history unavailable: state unavailable, never shortened or backfilled. Implementation
+conventions: lab5/ema/spec.py.
+
+**16.9 Verdicts (first match wins).** Failed gate; meaningful harm (interval upper end <= -M);
+supported (positive pass, lower end >= +M); detectable below margin (positive pass, lower end < +M);
+negligible (interval inside (-M, +M)); inconclusive (anything else; a negative pass above -M is
+flagged reverse-sign). Margins: Delta tests, 2 x the mean stress round trip (section 9 delta); model
+tests, one stress round trip per event; Q4 0.05; Q5 0.03 AUC. Bullish and bearish always reported
+separately.
+
+**16.10 Before any outcome.** Synthetic null checks of the bootstrap and permutation (size within 2
+Monte Carlo SE of 0.05), event counts and power per test, and the frozen spec (results/
+lab5_stage2_spec.json) with its hash. The outcome guard stays closed until the owner approves the
+pre-outcome gate.
+
 ## 15. Revision history
 | Version | Date | Change | Outcomes seen? |
 | --- | --- | --- | --- |
@@ -572,3 +650,4 @@ The price itself does not enter the cost (costs are per share, not a percentage)
 | v1.0, official replay | 2026-12-08 | G-R2 passed; owner approval to begin; Q79, Q80 | No. Log receipt and checks only |
 | v1.0, D1 fix | 2026-12-08 | Q81 (rule-elicitation requirements); D1 fix approved: Start fresh disabled for official episodes with saved progress | No. Tool fix only (UI), engine, episodes, order and split unchanged |
 | v1.0, play to end | 2026-12-09 | Q82 (owner request): at-price entries, cancel, play to end; D4 side checks in the UI | No. Engine and UI changed; episodes, order and split unchanged; stored logs replay exactly |
+| v1.0, Amendment A2 | 2026-12-09 | Section 16 (owner directive): allocation 101 tests, ledgers 2.5% / 2.5%, H1 to H3 focus, detector slots, EMA spec; H1 to H8 test list retired or merged; cost wording (section 6) clarified, no formula changed | No. No outcome computed |

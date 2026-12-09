@@ -89,7 +89,7 @@ test that fails the balance check is reported as "not testable: controls not bal
 slot. Secondary horizons, delay curves, bucket splits, IWM and DIA, the SPY-versus-QQQ comparison
 and lags are descriptive (intervals, no tests). Any new test needs a new, separately counted plan.
 
-## 5. The 84 tests
+## 5. The 84 tests (RETIRED by Amendment A2: see rules section 16 and lab5/allocation.py)
 Every test: horizon 60 elapsed trading minutes; statistic Delta = mean over events of (event
 outcome minus the mean of its 20 matched controls), outcome O(60) = d x (P(t + 60) - P(t)) /
 ATR15(t); two-sided p-value from the week-block bootstrap of the studentized statistic (10,000
@@ -267,3 +267,4 @@ episodes, 2 practice) comes before any new detector.
 - [x] Replay tool development approved; Stage 1B may continue (2026-12-08).
 - [ ] Owner tests the practice replay build and approves the interface (gate G-R1). The official
   replay does not start before this.
+- [x] Amendment A2 (2026-12-09): allocation of 101 tests, ledgers 2.5% / 2.5% (rules section 16).

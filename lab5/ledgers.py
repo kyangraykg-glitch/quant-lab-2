@@ -31,16 +31,17 @@ class Ledger:
 
 
 def from_config(cfg, families: dict[str, dict[str, list[str]]] | None = None) -> dict[str, Ledger]:
-    """Ledger A (families P and I by default) and Ledger B (one family) from config, with optional
+    """Ledgers A and B, each with families P and I (A2), from config, with optional
     test lists. Budgets above the combined family-wise error are refused."""
     a, b = cfg["ledgers.A.fwer"], cfg["ledgers.B.fwer"]
     if a + b > cfg["ledgers.fwer_combined"] + 1e-12:
         raise ValueError("ledger budgets exceed the combined family-wise error")
     fam = families or {}
-    split = cfg["ledgers.A.holm_split"]
-    out = {"A": Ledger(cfg["ledgers.A.name"], a, {k: Family(k, float(v), list(fam.get("A", {}).get(k, [])))
-                                                  for k, v in split.items()}),
-           "B": Ledger(cfg["ledgers.B.name"], b, {"B": Family("B", b, list(fam.get("B", {}).get("B", [])))})}
+    out = {}
+    for k in ("A", "B"):
+        split = cfg[f"ledgers.{k}.holm_split"]
+        out[k] = Ledger(cfg[f"ledgers.{k}.name"], cfg[f"ledgers.{k}.fwer"],
+                        {f: Family(f, float(v), list(fam.get(k, {}).get(f, []))) for f, v in split.items()})
     for led in out.values():
         led.check()
     return out

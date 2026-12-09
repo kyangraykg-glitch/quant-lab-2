@@ -19,9 +19,9 @@ MAXS = CFG["outcomes.multi_session.max_sessions"]
 
 # ---------------------------------------------------------------- ledgers
 def test_ledgers_from_config_and_scaling():
-    led = lg.from_config(CFG, {"A": {"P": ["a1", "a2"], "I": ["i1"]}, "B": {"B": ["b1"]}})
-    assert led["A"].alpha == 0.04 and led["B"].alpha == 0.01
-    assert led["A"].families["P"].alpha == pytest.approx(0.028)
+    led = lg.from_config(CFG, {"A": {"P": ["a1", "a2"], "I": ["i1"]}, "B": {"P": ["b1"]}})
+    assert led["A"].alpha == led["B"].alpha == 0.025          # Amendment A2
+    assert led["A"].families["P"].alpha == pytest.approx(0.0175)
     assert lg.scale_split({"P": 0.035, "I": 0.015}, 0.04) == pytest.approx({"P": 0.028, "I": 0.012})
 
 
@@ -40,9 +40,9 @@ def test_holm_and_by():
 
 
 def test_families_evaluated_independently():
-    led = lg.from_config(CFG, {"A": {"P": ["a1"], "I": ["i1", "i2"]}, "B": {"B": ["b1"]}})
+    led = lg.from_config(CFG, {"A": {"P": ["a1"], "I": ["i1", "i2"]}, "B": {"P": ["b1"]}})
     res = lg.evaluate(led, {"a1": 0.001, "i1": 0.9, "i2": 0.8, "b1": 0.002})
-    assert res["A.P"] == {"a1": True} and res["B.B"] == {"b1": True}
+    assert res["A.P"] == {"a1": True} and res["B.P"] == {"b1": True}
     assert res["A.I"] == {"i1": False, "i2": False}
 
 
@@ -51,11 +51,11 @@ def test_power_ceilings_monotone():
     rows = power.ceiling_table(CFG)
     a = {r["ceiling"]: r["events_required"] for r in rows if r["ledger"] == "A"}
     b = {r["ceiling"]: r["events_required"] for r in rows if r["ledger"] == "B"}
-    assert a[96] < a[120] < a[144] and all(b[m] > a[m] for m in a)
+    assert a[96] < a[120] < a[144] and all(b[m] == a[m] for m in a)   # equal ledgers (A2)
     # planning check against the closed form
     from statistics import NormalDist
     z = NormalDist().inv_cdf
-    want = int(np.ceil(1.3 * ((z(1 - 0.04 / 144 / 2) + z(0.8)) * 1.5 / 0.15) ** 2))
+    want = int(np.ceil(1.3 * ((z(1 - 0.025 / 144 / 2) + z(0.8)) * 1.5 / 0.15) ** 2))
     assert a[144] == want
 
 
