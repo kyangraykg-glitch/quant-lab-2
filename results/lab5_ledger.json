@@ -610,7 +610,8 @@
    },
    "metrics": "replay_agreement.evaluate: coarse agreement, balanced accuracy, episode-bootstrap 95% CI, per-class precision/recall/balanced accuracy (enter, wait, skip), long and short accuracy, fine-label agreement, baselines (majority class from the fitting half, always wait, always skip, 1h trend), levels and anchors recall/precision, entry/stop/target within tolerance",
    "tolerances": "config replay.agreement (level 0.25, entry 0.25, stop/target 0.50 ATR15; anchors 2 bars, 0.25 ATR15)",
-   "held_out_read": false
+   "held_out_read": true,
+   "result": "results/lab5_candidate_rules_heldout.json"
   }
  },
  "amendment_a2": {
