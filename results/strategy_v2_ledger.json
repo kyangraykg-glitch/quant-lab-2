@@ -1,0 +1,21 @@
+{
+ "stage": "strategy_v2",
+ "log": [],
+ "verify_charts": {
+  "when": "2026-12-09T16:00:49.775920+00:00",
+  "files": [
+   "verify_SPY_A_long.png",
+   "verify_SPY_A_short.png",
+   "verify_SPY_B_long.png",
+   "verify_SPY_B_short.png",
+   "verify_SPY_C_long.png",
+   "verify_SPY_C_short.png",
+   "verify_QQQ_A_long.png",
+   "verify_QQQ_A_short.png",
+   "verify_QQQ_B_long.png",
+   "verify_QQQ_B_short.png",
+   "verify_QQQ_C_long.png",
+   "verify_QQQ_C_short.png"
+  ]
+ }
+}
