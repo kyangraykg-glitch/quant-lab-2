@@ -1,0 +1,424 @@
+{
+ "definition": "S2",
+ "note": "Counts and blind quantities only. 'powered' = confirmatory; otherwise failed gate (estimation only). Reserved slots A10/B08 are unnamed and not gated.",
+ "excluded": {
+  "gap_through_touches": 0
+ },
+ "tests": [
+  {
+   "test": "A01-LVL-SW:pooled",
+   "n_events": 2042,
+   "n": 1667,
+   "required": 1899,
+   "powered": false,
+   "margin": 0.1597,
+   "units": "ATR15",
+   "balance_smd": {
+    "atr_pct": 0.002,
+    "tod_bucket": 0.0,
+    "year": 0.007,
+    "state_4h": 0.004,
+    "regime": 0.035
+   }
+  },
+  {
+   "test": "A01-LVL-SW:SPY",
+   "n_events": 1029,
+   "n": 839,
+   "required": 2620,
+   "powered": false,
+   "margin": 0.1474,
+   "units": "ATR15",
+   "balance_smd": null
+  },
+  {
+   "test": "A01-LVL-SW:QQQ",
+   "n_events": 1013,
+   "n": 828,
+   "required": 1918,
+   "powered": false,
+   "margin": 0.1722,
+   "units": "ATR15",
+   "balance_smd": null
+  },
+  {
+   "test": "A02-LVL-REF:pooled",
+   "n_events": 3594,
+   "n": 3234,
+   "required": 1782,
+   "powered": true,
+   "margin": 0.1649,
+   "units": "ATR15",
+   "balance_smd": {
+    "atr_pct": 0.003,
+    "tod_bucket": 0.0,
+    "year": 0.005,
+    "state_4h": 0.007,
+    "regime": 0.021
+   }
+  },
+  {
+   "test": "A02-LVL-REF:SPY",
+   "n_events": 1776,
+   "n": 1600,
+   "required": 2482,
+   "powered": false,
+   "margin": 0.1514,
+   "units": "ATR15",
+   "balance_smd": null
+  },
+  {
+   "test": "A02-LVL-REF:QQQ",
+   "n_events": 1818,
+   "n": 1634,
+   "required": 1794,
+   "powered": false,
+   "margin": 0.1781,
+   "units": "ATR15",
+   "balance_smd": null
+  },
+  {
+   "test": "B01-LVL-SW:pooled",
+   "n_events": 1467,
+   "n": 990,
+   "required": 953,
+   "powered": true,
+   "margin": 0.2709,
+   "units": "R",
+   "balance_smd": {
+    "atr_pct": 0.006,
+    "tod_bucket": 0.0,
+    "year": 0.007,
+    "state_4h": 0.006,
+    "regime": 0.041
+   }
+  },
+  {
+   "test": "B01-LVL-SW:SPY",
+   "n_events": 751,
+   "n": 498,
+   "required": 1341,
+   "powered": false,
+   "margin": 0.2478,
+   "units": "R",
+   "balance_smd": null
+  },
+  {
+   "test": "B01-LVL-SW:QQQ",
+   "n_events": 716,
+   "n": 492,
+   "required": 972,
+   "powered": false,
+   "margin": 0.2942,
+   "units": "R",
+   "balance_smd": null
+  },
+  {
+   "test": "B02-LVL-REF:pooled",
+   "n_events": 2440,
+   "n": 2019,
+   "required": 1117,
+   "powered": true,
+   "margin": 0.2618,
+   "units": "R",
+   "balance_smd": {
+    "atr_pct": 0.004,
+    "tod_bucket": 0.0,
+    "year": 0.005,
+    "state_4h": 0.005,
+    "regime": 0.037
+   }
+  },
+  {
+   "test": "B02-LVL-REF:SPY",
+   "n_events": 1231,
+   "n": 1029,
+   "required": 1468,
+   "powered": false,
+   "margin": 0.2495,
+   "units": "R",
+   "balance_smd": null
+  },
+  {
+   "test": "B02-LVL-REF:QQQ",
+   "n_events": 1209,
+   "n": 990,
+   "required": 1206,
+   "powered": false,
+   "margin": 0.2745,
+   "units": "R",
+   "balance_smd": null
+  },
+  {
+   "test": "A03-STR-EXT:pooled",
+   "n_events": 1225,
+   "n": 1050,
+   "required": 2011,
+   "powered": false,
+   "margin": 0.1552,
+   "units": "ATR15",
+   "balance_smd": {
+    "atr_pct": 0.0,
+    "tod_bucket": 0.0,
+    "year": 0.003,
+    "state_4h": 0.026,
+    "regime": 0.025
+   }
+  },
+  {
+   "test": "A03-STR-EXT:SPY",
+   "n_events": 614,
+   "n": 525,
+   "required": 2781,
+   "powered": false,
+   "margin": 0.143,
+   "units": "ATR15",
+   "balance_smd": null
+  },
+  {
+   "test": "A03-STR-EXT:QQQ",
+   "n_events": 611,
+   "n": 525,
+   "required": 2030,
+   "powered": false,
+   "margin": 0.1674,
+   "units": "ATR15",
+   "balance_smd": null
+  },
+  {
+   "test": "A04-STR-BOS:pooled",
+   "n_events": 525,
+   "n": 68,
+   "required": 1994,
+   "powered": false,
+   "margin": 0.1559,
+   "units": "ATR15",
+   "balance_smd": {
+    "atr_pct": 0.044,
+    "tod_bucket": 0.0,
+    "year": 0.006,
+    "state_4h": 0.185,
+    "regime": 0.151
+   }
+  },
+  {
+   "test": "A04-STR-BOS:SPY",
+   "n_events": 259,
+   "n": 25,
+   "required": 4505,
+   "powered": false,
+   "margin": 0.1124,
+   "units": "ATR15",
+   "balance_smd": null
+  },
+  {
+   "test": "A04-STR-BOS:QQQ",
+   "n_events": 266,
+   "n": 43,
+   "required": 1734,
+   "powered": false,
+   "margin": 0.1812,
+   "units": "ATR15",
+   "balance_smd": null
+  },
+  {
+   "test": "A05-STR-CHOCH:pooled",
+   "n_events": 132,
+   "n": 12,
+   "required": 2188,
+   "powered": false,
+   "margin": 0.1488,
+   "units": "ATR15",
+   "balance_smd": {
+    "atr_pct": 0.001,
+    "tod_bucket": 0.0,
+    "year": 0.039,
+    "state_4h": 0.304,
+    "regime": 0.41
+   }
+  },
+  {
+   "test": "A05-STR-CHOCH:SPY",
+   "n_events": 62,
+   "n": 6,
+   "required": 2862,
+   "powered": false,
+   "margin": 0.141,
+   "units": "ATR15",
+   "balance_smd": null
+  },
+  {
+   "test": "A05-STR-CHOCH:QQQ",
+   "n_events": 70,
+   "n": 6,
+   "required": 2320,
+   "powered": false,
+   "margin": 0.1566,
+   "units": "ATR15",
+   "balance_smd": null
+  },
+  {
+   "test": "A06-CTX-TREND:pooled",
+   "n_with": 1936,
+   "n_counter": 1769,
+   "n": 3538,
+   "required": 3524,
+   "powered": true
+  },
+  {
+   "test": "A06-CTX-TREND:SPY",
+   "n_with": 949,
+   "n_counter": 840,
+   "n": 1680,
+   "required": 4984,
+   "powered": false
+  },
+  {
+   "test": "A06-CTX-TREND:QQQ",
+   "n_with": 987,
+   "n_counter": 929,
+   "n": 1858,
+   "required": 3530,
+   "powered": false
+  },
+  {
+   "test": "A07-M1-M0:pooled",
+   "n": 3403,
+   "required": 17592,
+   "powered": false,
+   "margin": 0.0512,
+   "units": "ATR15"
+  },
+  {
+   "test": "A08-EMA-M2-M0:pooled",
+   "n": 3398,
+   "required": 17553,
+   "powered": false,
+   "margin": 0.0513,
+   "units": "ATR15"
+  },
+  {
+   "test": "A09-EMA-Q4:pooled",
+   "n": 4095,
+   "required": 2153,
+   "powered": true,
+   "margin": 0.05,
+   "units": "risk difference"
+  },
+  {
+   "test": "B03-STR-EXT:pooled",
+   "n_events": 1225,
+   "n": 1050,
+   "required": 1353,
+   "powered": false,
+   "margin": 0.1901,
+   "units": "R",
+   "balance_smd": {
+    "atr_pct": 0.0,
+    "tod_bucket": 0.0,
+    "year": 0.003,
+    "state_4h": 0.026,
+    "regime": 0.025
+   }
+  },
+  {
+   "test": "B03-STR-EXT:SPY",
+   "n_events": 614,
+   "n": 525,
+   "required": 2022,
+   "powered": false,
+   "margin": 0.1701,
+   "units": "R",
+   "balance_smd": null
+  },
+  {
+   "test": "B03-STR-EXT:QQQ",
+   "n_events": 611,
+   "n": 525,
+   "required": 1313,
+   "powered": false,
+   "margin": 0.2102,
+   "units": "R",
+   "balance_smd": null
+  },
+  {
+   "test": "B04-STR-CHOCH:pooled",
+   "n_events": 132,
+   "n": 12,
+   "required": 925,
+   "powered": false,
+   "margin": 0.2245,
+   "units": "R",
+   "balance_smd": {
+    "atr_pct": 0.001,
+    "tod_bucket": 0.0,
+    "year": 0.039,
+    "state_4h": 0.304,
+    "regime": 0.41
+   }
+  },
+  {
+   "test": "B04-STR-CHOCH:SPY",
+   "n_events": 62,
+   "n": 6,
+   "required": 2229,
+   "powered": false,
+   "margin": 0.1583,
+   "units": "R",
+   "balance_smd": null
+  },
+  {
+   "test": "B04-STR-CHOCH:QQQ",
+   "n_events": 70,
+   "n": 6,
+   "required": 654,
+   "powered": false,
+   "margin": 0.2907,
+   "units": "R",
+   "balance_smd": null
+  },
+  {
+   "test": "B05-CTX-TREND:pooled",
+   "n_with": 1286,
+   "n_counter": 1222,
+   "n": 2444,
+   "required": 2124,
+   "powered": true
+  },
+  {
+   "test": "B05-CTX-TREND:SPY",
+   "n_with": 659,
+   "n_counter": 623,
+   "n": 1246,
+   "required": 2570,
+   "powered": false
+  },
+  {
+   "test": "B05-CTX-TREND:QQQ",
+   "n_with": 627,
+   "n_counter": 599,
+   "n": 1198,
+   "required": 2488,
+   "powered": false
+  },
+  {
+   "test": "B06-M1-M0:pooled",
+   "n": 2621,
+   "required": 10265,
+   "powered": false,
+   "margin": 0.0847,
+   "units": "R"
+  },
+  {
+   "test": "B07-EMA-Q5:pooled",
+   "n": 2617,
+   "required": 2800,
+   "powered": false,
+   "margin": 0.03,
+   "units": "AUC",
+   "note": "resolved events only at the run; n is the upper bound"
+  }
+ ],
+ "powered": 6,
+ "gated": 38
+}

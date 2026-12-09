@@ -233,6 +233,7 @@ def annotate(cfg, ev: pd.DataFrame, bars: dict, tl1h: pd.DataFrame, tl4h: pd.Dat
     s = pd.DatetimeIndex(sess[j])
     ev["session"] = s
     ev["year"], ev["weekday"] = t.year, t.weekday
+    ev["year_band"] = (t.year - cfg["a2.matching.first_year"]) // cfg["a2.matching.year_band"]
     ev["tod_bucket"] = ((t.hour * 60 + t.minute) - (9 * 60 + 30)) // cfg["controls.tod_bucket_min"]
     ev["regime"] = sf["regime"].reindex(s).to_numpy()
     ev["gap_state"] = sf["gap_state"].reindex(s).to_numpy()
@@ -263,5 +264,5 @@ def annotate(cfg, ev: pd.DataFrame, bars: dict, tl1h: pd.DataFrame, tl4h: pd.Dat
             tg.append(float(cl[i] + d[i] * rr * risk[i])); fb.append(True)
     ev["stop"], ev["target"], ev["target_fallback_1r"] = stop, tg, fb
     ev["risk_atr15"] = risk / ev["atr15"].to_numpy()
-    ev["invalid_at_t"] = (ev["close"].to_numpy() - stop) * d <= 0       # closed beyond invalidation: no Ledger B entry
+    ev["invalid_at_t"] = (ev["close"].to_numpy() - ev["level"].to_numpy()) * d < 0   # closed beyond the level: no Ledger B entry
     return ev

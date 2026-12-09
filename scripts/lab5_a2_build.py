@@ -22,7 +22,7 @@ from lab5 import structure as st  # noqa: E402
 
 CACHE = c5.ROOT / "data" / "cache" / "lab5" / "a2"
 OUT = c5.ROOT / "results" / "lab5_a2_counts.json"
-KEYS = ["instrument", "tod_bucket", "year", "state_1h", "gap_state", "atr_bin"]
+KEYS = ["instrument", "tod_bucket", "year_band", "state_1h", "gap_state", "atr_bin"]
 
 
 def structure_events(cfg, s1h: pd.DataFrame, sint: pd.DataFrame, bars: dict) -> pd.DataFrame:

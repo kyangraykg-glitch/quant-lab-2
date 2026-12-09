@@ -509,6 +509,9 @@ a2:
     min_reward_risk: 1.0               # provisional risk constraint, not an edge
     placebo_offset_atr15: 0.75         # = controls.H2.placebo_offset_atr
     placebo_clear_atr15: 0.25          # = controls.H2.placebo_clear_atr
+  matching:                            # exact cells (rules 16.4); year in 2-year bands, balance on year by SMD
+    first_year: 2016
+    year_band: 2
   context:
     reversal_window_bars_1h: 4         # a 1h CHoCH within this many 1h bars = developing reversal
   transition:                          # H3: lower-timeframe structural break around the level
@@ -549,5 +552,9 @@ a2:
     descriptive_sessions: [1, 3]
   null_check:
     sims: 400
+    boot_reps: 999
+    perm_reps: 199
+    model_sims: 100
+    model_perm_reps: 99
     tolerance_se: 2
     seed: 20261213

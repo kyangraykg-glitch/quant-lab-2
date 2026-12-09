@@ -10,9 +10,9 @@ CFG = c5.load()
 
 def test_counts_and_ceiling():
     c = al.counts()
-    assert c["total"] == 101 <= CFG["ledgers.test_ceiling"]
-    assert c["base"] == {"A": 12, "B": 10}
-    assert c["A"] == {"P": 12, "I": 18, "T2": 24} and c["B"] == {"P": 10, "I": 16, "T2": 21}
+    assert c["total"] == 77 <= CFG["ledgers.test_ceiling"]
+    assert c["base"] == {"A": 10, "B": 8}
+    assert c["A"] == {"P": 10, "I": 14, "T2": 18} and c["B"] == {"P": 8, "I": 12, "T2": 15}
     assert c["ema_base_tests"] <= 3
     assert len({r["test_id"] for r in al.tests()}) == c["total"]
 
@@ -27,4 +27,4 @@ def test_reservation_and_levels_kept():
     for k in ("A", "B"):
         bases = [b[0] for b in al.BASE[k]]
         assert sum("RESERVED" in b for b in bases) == 1
-        assert sum("-LVL-" in b for b in bases) == 4
+        assert sum("-LVL-" in b for b in bases) == 2

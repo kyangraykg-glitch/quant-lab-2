@@ -11,32 +11,31 @@ ONE = (("P", "pooled"),)
 
 BASE = {
     "A": [
-        ("A01-LVL-SW-SUP", "H1 levels", "first touch of a swing-based support level or zone, 60 min", FULL),
-        ("A02-LVL-SW-RES", "H1 levels", "first touch of a swing-based resistance level or zone, 60 min", FULL),
-        ("A03-LVL-REF-SUP", "H1 levels", "first touch of PDL or PWL from above, 60 min", FULL),
-        ("A04-LVL-REF-RES", "H1 levels", "first touch of PDH or PWH from below, 60 min", FULL),
-        ("A05-STR-EXT", "H2 structure", "major (external) break vs matched internal break, direction-normalised (merges H1-UP/DN)", FULL),
-        ("A06-STR-BOS", "H3 transitions", "1h BOS vs near-miss, direction-normalised (merges H4-BOSU/BOSD)", FULL),
-        ("A07-STR-CHOCH", "H3 transitions", "1h CHoCH vs near-miss, direction-normalised (merges H4-CHU/CHD)", FULL),
-        ("A08-CTX-TREND", "H2 context", "level-touch Delta, with-trend minus counter-trend (1h state)", CTX),
-        ("A09-M1-M0", "H3 transitions", "walk-forward net per event, level + structural transition vs level only", ONE),
-        ("A10-EMA-M2-M0", "EMA (Q9)", "walk-forward net per event, level + EMA context vs level only", ONE),
-        ("A11-EMA-Q4", "EMA (Q4)", "15m EMA transition precedes a 1h swing confirmation, risk difference vs controls", ONE),
-        ("A12-RESERVED", "replay", "reserved for one replay-derived hypothesis, unnamed", FULL),
+        ("A01-LVL-SW", "H1 levels", "first touch of a swing-based level or zone, support and resistance direction-normalised, 60 min", FULL),
+        ("A02-LVL-REF", "H1 levels", "first touch of PDH/PDL/PWH/PWL, direction-normalised, 60 min", FULL),
+        ("A03-STR-EXT", "H2 structure", "major (external) break vs matched internal break, direction-normalised (merges H1-UP/DN)", FULL),
+        ("A04-STR-BOS", "H3 transitions", "1h BOS vs near-miss, direction-normalised (merges H4-BOSU/BOSD)", FULL),
+        ("A05-STR-CHOCH", "H3 transitions", "1h CHoCH vs near-miss, direction-normalised (merges H4-CHU/CHD)", FULL),
+        ("A06-CTX-TREND", "H2 context", "level-touch Delta, with-trend minus counter-trend (1h state)", CTX),
+        ("A07-M1-M0", "H3 transitions", "walk-forward net per event, level + structural transition vs level only", ONE),
+        ("A08-EMA-M2-M0", "EMA (Q9)", "walk-forward net per event, level + EMA context vs level only", ONE),
+        ("A09-EMA-Q4", "EMA (Q4)", "15m EMA transition precedes a 1h swing confirmation, risk difference vs controls", ONE),
+        ("A10-RESERVED", "replay", "reserved for one replay-derived hypothesis, unnamed", FULL),
     ],
     "B": [
-        ("B01-LVL-SW-SUP", "H1 levels", "swing-based support: R at first passage, structural target vs invalidation, 5 sessions", FULL),
-        ("B02-LVL-SW-RES", "H1 levels", "swing-based resistance, 5-session first passage", FULL),
-        ("B03-LVL-REF-SUP", "H1 levels", "PDL/PWL support, 5-session first passage", FULL),
-        ("B04-LVL-REF-RES", "H1 levels", "PDH/PWH resistance, 5-session first passage", FULL),
-        ("B05-STR-EXT", "H2 structure", "major break continuation vs internal break, 5-session first passage", FULL),
-        ("B06-STR-CHOCH", "H3 transitions", "1h CHoCH reversal vs near-miss, 5-session first passage", FULL),
-        ("B07-CTX-TREND", "H2 context", "level R, with-trend minus counter-trend (4h state)", CTX),
-        ("B08-M1-M0", "H3 transitions", "walk-forward R per event, level + transition vs level only, 5 sessions", ONE),
-        ("B09-EMA-Q5", "EMA (Q5)", "walk-forward AUC change for reversal vs resumption, EMA + structure vs structure", ONE),
-        ("B10-RESERVED", "replay", "reserved for one replay-derived hypothesis, unnamed", FULL),
+        ("B01-LVL-SW", "H1 levels", "swing-based levels, direction-normalised: R at first passage, structural target vs invalidation, 5 sessions", FULL),
+        ("B02-LVL-REF", "H1 levels", "PDH/PDL/PWH/PWL, direction-normalised, 5-session first passage", FULL),
+        ("B03-STR-EXT", "H2 structure", "major break continuation vs internal break, 5-session first passage", FULL),
+        ("B04-STR-CHOCH", "H3 transitions", "1h CHoCH reversal vs near-miss, 5-session first passage", FULL),
+        ("B05-CTX-TREND", "H2 context", "level R, with-trend minus counter-trend (4h state)", CTX),
+        ("B06-M1-M0", "H3 transitions", "walk-forward R per event, level + transition vs level only, 5 sessions", ONE),
+        ("B07-EMA-Q5", "EMA (Q5)", "walk-forward AUC change for target vs invalidation, EMA + structure vs structure", ONE),
+        ("B08-RESERVED", "replay", "reserved for one replay-derived hypothesis, unnamed", FULL),
     ],
 }
+
+# Support versus resistance (and bullish versus bearish) is reported for every level test as
+# descriptive estimates with intervals; pooling doubles the events per test (power gate, 2026-12-09).
 
 RETIRED = {
     "H2": "merged into A01/A02 and B01/B02 (swing levels and zones)",

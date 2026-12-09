@@ -198,7 +198,7 @@ REQUIRED = (
     "a2.levels.min_reward_risk",
     "a2.levels.placebo_offset_atr15",
     "a2.levels.placebo_clear_atr15",
-    "a2.context.reversal_window_bars_1h",
+    "a2.matching.first_year", "a2.matching.year_band", "a2.context.reversal_window_bars_1h",
     "a2.transition.ltf_window_bars_15m", "a2.transition.ltf_definition", "a2.transition.ltf_kind",
     "a2.ema.periods",
     "a2.ema.timeframes",
@@ -227,7 +227,7 @@ REQUIRED = (
     "a2.q5.margin_auc",
     "a2.multi_session.max_sessions",
     "a2.multi_session.descriptive_sessions",
-    "a2.null_check.sims",
+    "a2.null_check.sims", "a2.null_check.boot_reps", "a2.null_check.perm_reps", "a2.null_check.model_sims", "a2.null_check.model_perm_reps",
     "a2.null_check.tolerance_se",
     "a2.null_check.seed",
 )
