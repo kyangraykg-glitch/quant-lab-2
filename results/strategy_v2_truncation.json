@@ -1,0 +1,18 @@
+{
+ "SPY": {
+  "full": 233,
+  "truncated": 233,
+  "common_identical": true,
+  "only_in_full": [],
+  "only_in_truncated": []
+ },
+ "QQQ": {
+  "full": 256,
+  "truncated": 255,
+  "common_identical": true,
+  "only_in_full": [
+   "A+1:48568:364.11"
+  ],
+  "only_in_truncated": []
+ }
+}

@@ -289,6 +289,35 @@ Lab 5 coverage (`docs/lab5_stage1a_report.md`): 2,264 sessions per symbol with n
   - MFE and MAE were not recorded in V1.
 - **Owner requirement for future work:** evaluate every qualifying setup independently at the setup level, separately from portfolio-level executable results.
 
+## 10b. Strategy V2 (added 2026-12-09): unified framework, developmental
+
+**Sources:** `strategy/rules_v2.yaml`, `strategy/engine_v2.py`, `scripts/strategy_v2.py`, `docs/strategy_v2_results.md`, `docs/strategy_v2_playbook.md`, `results/strategy_v2*.json`.
+
+- **Design:**
+  - four families (A breakout, B continuation, C reversal, D countertrend), each run as an opportunity lifecycle;
+  - a bounded area inventory, 15m or 5m confirmation, M_A/M_B/M_C management;
+  - every qualifying setup evaluated at the setup level, with no frequency caps.
+- **Budget:** 6 configurations (V2_1–V2_5 plus the refinement V2_6: early exit at +1R, one entry per opportunity). On 2016–2021 every configuration's all-cell total was flat to negative, and shorts lost again.
+- **Frozen:** V2_6 with the long cells A and B. It was the only eligible configuration.
+
+| V2_6 frozen, setup level | Trades | Win rate | 2× net [95% CI] | PF base | Max DD |
+|---|---|---|---|---|---|
+| 2016–2021 design (selection-biased) | 720 | 50.0% | +0.079R [−0.029, 0.197] | 1.27 | 31.3R |
+| 2022–2024 single evaluation | 367 | 58.6% | +0.232R [+0.092, +0.408] | 1.66 | 10.1R |
+
+- **Evaluation result:**
+  - all six pre-declared criteria passed;
+  - 100th percentile against matched random long entries with the same management;
+  - portfolio level +0.16R at 2× cost.
+- **Caveats:**
+  - 2022–2024 had been seen in the V1 evaluation;
+  - the refinement was chosen after the design runs;
+  - the design-period interval includes 0;
+  - 2016 and 2017 lost;
+  - the win rate is below the 65–75% goal.
+- **Look-ahead check:** the truncation rerun at 2023-06-15 reproduced 488 of 489 trades, outcomes included (`results/strategy_v2_truncation.json`).
+- **Recommendation:** independent validation is justified; the strategy is not validated.
+
 ---
 
 ## 11. Cross-lab synthesis
@@ -365,5 +394,6 @@ Lab 5 coverage (`docs/lab5_stage1a_report.md`): 2,264 sessions per symbol with n
 | Lab 4 | `docs/rules_lab4.md`, `docs/lab4_findings.md`, `results/lab4_train.json` |
 | Lab 5 | `docs/rules_lab5.md`, `results/lab5_plan.md`, `results/lab5_ledger.json`, `docs/lab5_*_report.md`, `docs/lab5_replay_*.md`, `docs/lab5_a2_results.md`, `results/lab5_a2_*.json`, `results/lab5_candidate_rules_heldout.json`, `lab5/` |
 | Lab 6 | `docs/rules_lab6.md`, `config/lab6.yaml`, `docs/lab6_results.md`, `results/lab6_*.json`, `lab6/features.py`, `scripts/lab6_run.py` |
+| Strategy V2 | `strategy/rules_v2.yaml`, `strategy/engine_v2.py`, `scripts/strategy_v2*.py`, `docs/strategy_v2_*.md`, `docs/playbook_v2/`, `results/strategy_v2*.json`, `tests/test_strategy_v2.py` |
 | Strategy V1 | `strategy/`, `scripts/strategy_v1*.py`, `docs/strategy_v1_results.md`, `docs/strategy_playbook.md`, `docs/playbook/`, `results/strategy_v1*.json`, `results/strategy_ledger.json` |
 | Key commits | Lab 5 lock `67bb5c0`, results `d48128b`; Lab 6 freeze `6beae3c`, run `1144c2a`; V1 freeze `c228c1b`, evaluation `b0aa936` |
