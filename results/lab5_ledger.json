@@ -676,6 +676,10 @@
     "tier2_exploratory_fdr": 9
    },
    "guard_open": false
+  },
+  "outcome_run": {
+   "started": "2026-12-09T13:43:51.635417+00:00",
+   "spec_sha256": "bcfcf241eca977ff7ca205d418da73362fa19625664303cba09e6d3ae34ff5c4"
   }
  }
 }
