@@ -95,3 +95,16 @@ def test_changes_behave_and_are_causal(setup):
         a = early[k].reset_index(drop=True)
         b = trp[trp["opp"].isin(early["opp"])][k].reset_index(drop=True)
         pd.testing.assert_frame_equal(a, b, check_exact=False)
+
+
+def test_pa_measures():
+    from strategy import pa
+    cx = pd.DataFrame({"O": [100.0, 100.2, 101.0, 100.5], "H": [101.0, 101.2, 101.2, 101.0],
+                       "L": [99.8, 100.0, 100.4, 100.2], "C": [100.9, 100.4, 100.6, 100.9], "A": [1.0] * 4})
+    c = pa.candle(cx, 0, 1)
+    assert abs(c["body"] - 0.75) < 1e-9 and abs(c["close_loc"] - 1.1 / 1.2) < 1e-9 and abs(c["adverse_wick"] - 0.1 / 1.2) < 1e-9
+    assert pa.candle(cx, 0, -1)["body"] < 0
+    a = pa.acceptance(cx, {"j0": 0, "level": 100.5, "d": 1}, 3)
+    assert a["closes_back_inside"] == 1 and a["bars_since_break"] == 3
+    r = pa.correction(cx, {"d": 1, "leg_i": 1, "leg_px": 101.2}, 3)
+    assert abs(r["retrace"] - 1.0 / 1.4) < 1e-9 and abs(r["recovery"] - 0.7) < 1e-9
