@@ -90,6 +90,27 @@
    "pf_base": 1.405,
    "pf_x2": 1.31,
    "dd_x2": 30.48
+  },
+  {
+   "when": "2026-12-09T17:51:40.996279+00:00",
+   "stage": "cycle2",
+   "config": "V3_E",
+   "changes": [
+    "displacement",
+    "structural_stop",
+    "exit_opposing_only",
+    "acceptance"
+   ],
+   "rules_v3_sha256": "69bc3e9afffc578635136fa965c4410e3c23faad11efab73a45e8619fcc92c7e",
+   "engine_v3_sha256": "0b9c5ab03f3c2a3f1ac64149441177ad4dcbc7936e468deeefa74a8d62cd9108",
+   "pa_sha256": "b8853fb94641c6445956e219acfaf57172b9145286e7167b1ad3af647de4f3a4",
+   "n": 422,
+   "win_rate": 0.5616,
+   "x2": 0.2038,
+   "total_x2": 86.0,
+   "pf_base": 1.524,
+   "pf_x2": 1.422,
+   "dd_x2": 30.82
   }
  ],
  "cycle1": {
@@ -107,5 +128,33 @@
  "cycle2_diagnostics": {
   "when": "2026-12-09T17:47:01.888801+00:00",
   "n": 564
+ },
+ "cycle2": {
+  "when": "2026-12-09T17:51:40.998914+00:00",
+  "config": "V3_D",
+  "changes": [
+   "displacement",
+   "structural_stop",
+   "exit_opposing_only"
+  ]
+ },
+ "frozen": {
+  "when": "2026-12-09T17:51:40.998967+00:00",
+  "config": "V3_D",
+  "changes": [
+   "displacement",
+   "structural_stop",
+   "exit_opposing_only"
+  ],
+  "hashes": {
+   "strategy/rules_v3.yaml": "69bc3e9afffc578635136fa965c4410e3c23faad11efab73a45e8619fcc92c7e",
+   "strategy/engine_v3.py": "0b9c5ab03f3c2a3f1ac64149441177ad4dcbc7936e468deeefa74a8d62cd9108",
+   "strategy/pa.py": "b8853fb94641c6445956e219acfaf57172b9145286e7167b1ad3af647de4f3a4",
+   "scripts/strategy_v3.py": "3aca06a31a106bdfeec6c23ea634c21a16645002be231ef68e8c55abb8f6130f"
+  }
+ },
+ "reference": {
+  "started": "2026-12-09T17:51:50.274739+00:00",
+  "finished": "2026-12-09T17:53:07.609137+00:00"
  }
 }

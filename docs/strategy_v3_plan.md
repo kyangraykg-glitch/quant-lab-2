@@ -1,4 +1,4 @@
-# Strategy V3: V2_6 diagnostic review and bounded plan
+# Strategy V3: V2_6 diagnostic review and bounded plan (executed; results: docs/strategy_v3_results.md)
 
 This review is descriptive only. It reran frozen V2_6 with no rule change, and no V3 experiment has been run. The source is `scripts/strategy_v2_diagnostics.py`, which writes `results/strategy_v2_diagnostics.json`.
 

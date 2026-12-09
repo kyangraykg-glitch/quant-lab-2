@@ -65,6 +65,23 @@ Frozen in `results/strategy_v2_rules.sha256`. Rules: `strategy/rules_v2.yaml`. M
 
 Until then, running `python scripts/strategy_v2_prospective.py` by hand after any close records the same events. Missed days are recovered on the next run and flagged `late_record`.
 
-## V3 proposal (not run)
+## Strategy V3_D (current development benchmark, frozen)
 
-`docs/strategy_v3_plan.md` sets out the V2_6 diagnostic review and up to three proposed rule changes with a 4-configuration plan. No V3 experiment runs until the owner approves.
+Frozen in `results/strategy_v3_rules.sha256`. Summary and manual rules are in `docs/strategy_v3_results.md`. V3_D is V2_6 plus three rules:
+- a displacement entry rule (trigger close at least 0.5 ATR above the 15m EMA20, and no 15m consolidation);
+- the structural stop only (never widened to the floor);
+- an early exit only when the 15m EMAs turn against the trade.
+
+| Period | Trades | Win rate | 2× net | 95% CI | PF 2× | Max DD |
+|---|---|---|---|---|---|---|
+| 2016–2021 (design) | 564 | 55% | +0.15R | [+0.03, +0.28] | 1.31 | 30.5R |
+| 2022–2024 (reference, previously examined) | 301 | 63% | +0.31R | [+0.15, +0.50] | 1.79 | 9.5R |
+
+V3_D beats V2_6 on every headline measure in both periods, and is at the 100th percentile of matched random entries.
+
+The authorised cycles are complete:
+- cycle 1 ran 4 configurations;
+- cycle 2 ran 1 of 3, because the evidence supported only one entry rule and no management rule;
+- V3_E (adding breakout acceptance) was rejected under the declared rule.
+
+V2_6 remains the prospective benchmark: the logger and its protocol are unchanged. Adding V3_D to prospective logging needs its own frozen protocol (owner decision).
