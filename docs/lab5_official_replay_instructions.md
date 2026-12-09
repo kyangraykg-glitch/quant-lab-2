@@ -36,7 +36,7 @@ Approved 2026-12-08 (gate G-R2).
   - **integrity:** the hash chain verifies, and the approved engine re-runs every record to the same head hash;
   - **completeness:** the episode ended, and every checkpoint was answered;
   - **progress:** episodes complete, in progress and not started.
-- Accepted logs are stored in `data/replay/logs/` (not in git), and their SHA-256 goes into the ledger.
+- Accepted logs are stored in `data/replay/logs/` and committed to the private repository (owner approved 2026-12-09); their SHA-256 goes into the ledger. Keep your own exported copies as well.
 - A later log for the same episode must contain every stored record unchanged, or it is refused.
 - When all 20 are complete, the ledger's `official_replay_completed` is set. Only then does analysis begin.
 
