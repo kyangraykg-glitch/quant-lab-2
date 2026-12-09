@@ -1,0 +1,23 @@
+{
+ "per_test_alpha": 0.005833333333333334,
+ "family_alpha": 0.0175,
+ "sims": 2000,
+ "reps": 1999,
+ "results": {
+  "iid": {
+   "rejection_at_per_test_alpha": 0.0055,
+   "expected": 0.005833333333333334,
+   "pass": true,
+   "holm_family_error": 0.014,
+   "family_pass": true
+  },
+  "clustered": {
+   "rejection_at_per_test_alpha": 0.0055,
+   "expected": 0.005833333333333334,
+   "pass": true,
+   "holm_family_error": 0.017,
+   "family_pass": true
+  }
+ },
+ "all_pass": true
+}

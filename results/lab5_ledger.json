@@ -666,7 +666,7 @@
   "outcomes_seen": false,
   "stage2_spec": {
    "file": "results/lab5_stage2_spec.json",
-   "sha256": "d7a125d853b34fbd012d3deeb30305dfd7da78b70b6c52b726d86e7c89f07a75",
+   "sha256": "6a6654ca0095c7568568171c4723116897280daaba35876eea05cb930fe483e0",
    "confirmatory": 6,
    "by_status": {
     "confirmatory": 6,

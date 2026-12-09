@@ -965,8 +965,11 @@
   "scripts/lab5_a2_build.py": "f23a861fa10de575d458f3d9a520dd6ef254090bbb75ede3b694e5dbe5b2d85d",
   "scripts/lab5_a2_power.py": "40722a62fe47fac15ad3bd684683d0d70be7b8f5ab7653593cc697849bada236",
   "scripts/lab5_ema_census.py": "7ecd9f805cc3b195c51b700edb7a7772c465821ed5f594cb707207ea53890b01",
+  "lab5/analysis_a2.py": "c5f94c047ae583e6eafa68f8cb262924cfb892dc6d40451d79470f22af7c1dc2",
+  "scripts/lab5_a2_run.py": "b28a57acdee433e7c54200cc2ee273803046947337a6ba7d07a0005424e1a34a",
+  "results/lab5_a2_power.json": "d68fdc97902151ea9ddb61e0c21f1436861840e96e2076754089de8c2c365032",
   "config/lab5.yaml": "47716f79983ddc6fc9cd413178c9cd0ce7f831fee7dee8f2d4019d9c55d3b93e",
-  "docs/rules_lab5.md": "b81e94881a59333eb205a6b5c88f059bb39283daf890c24965290d30e849b620",
+  "docs/rules_lab5.md": "23910f4a8ec3e940832b26d3ef46ccc09a29bf1cefcb9a8f627b35a433e19600",
   "results/lab5_plan.md": "8782876aee659c98272b13b8cac941c58947be5036422e4301a8d1a09435238d"
  }
 }
