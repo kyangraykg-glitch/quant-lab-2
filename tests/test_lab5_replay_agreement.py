@@ -175,11 +175,15 @@ def test_anchor_agreement_uses_time_and_price():
     assert m["matched"] == 1
 
 
-def test_cli_refuses_before_official_replay_completed(tmp_path):
+def test_cli_refuses_before_official_replay_completed(tmp_path, monkeypatch):
+    # The real ledger has been marked complete since 2026-12-09; the refusal is tested on a copy without the flag.
     ledger = json.loads(cli.LEDGER.read_text())
-    assert ledger["replay"].get(CFG["replay.agreement_completed_flag"]) is not True
+    ledger["replay"].pop(CFG["replay.agreement_completed_flag"], None)
     with pytest.raises(cli.Refused, match="not complete"):
         cli.gate(CFG, ledger)
+    fake = tmp_path / "ledger.json"
+    fake.write_text(json.dumps(ledger))
+    monkeypatch.setattr(cli, "LEDGER", fake)
     with pytest.raises(SystemExit):
         cli.main(["--logs", str(tmp_path), "--rule", "nonexistent:X"])   # refused before the rule is imported
 
