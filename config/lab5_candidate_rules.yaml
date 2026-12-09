@@ -1,0 +1,33 @@
+# Lab 5 candidate rules (Q81 step 2). DRAFT: written from the 10 fitting episodes only; frozen with a
+# hash (results/lab5_candidate_rules.sha256) once the owner approves, before any held-out log is read.
+# Parameters were set from the fitting-half review's descriptions, not searched or tuned for agreement.
+# Units: ATR15 = Wilder ATR(14) of completed 15m bars at the decision; 4h bars are the tool's 4h bars.
+
+structure:
+  timeframe: "4h"                 # the owner drew almost only on 4h (fitting review)
+  pivot_bars: 2                   # a swing high/low has this many lower highs/higher lows on each side
+  lookback_bars: 20               # pivots from the last 20 completed 4h bars count as levels
+  merge_atr15: 0.25               # pivots closer than this merge into one level (the level-match tolerance)
+
+trend:
+  timeframe: "4h"
+  lookback_bars: 6                # direction = sign of the 4h close change over the last 6 completed 4h bars
+
+state:                            # what is held when the owner is not flat (decided from the log snapshot)
+  in_position: "wait"             # the owner, in a position, answered "wait" 2 times and "hold" once (fitting half)
+  order_pending: "wait"
+
+candidates:
+  C1:                             # "4h trend, enter at once": the owner's typical one early order
+    wait_until_minute: null       # enter at the first flat decision
+  C2:                             # "4h trend, wait out the open": the owner's waits in E13, E14, E16, E20
+    wait_until_minute: 600        # 10:00 ET: wait while flat before the first 30 minutes are complete
+
+plan:
+  entry: "last_close"             # the entry price is the last completed 5m close at the decision
+  stop_beyond_pivot_atr15: 0.25   # stop just beyond the nearest 4h pivot on the adverse side
+  stop_fallback_atr15: 6.0        # if no adverse pivot exists: the fitting-half median stop
+  target: "next_pivot"            # the nearest 4h pivot beyond the entry in the trade direction
+  target_fallback_reward_risk: 1.8   # if none: the fitting-half median planned reward to risk
+
+anchors: []                       # trendlines were too rare in the fitting half (4 in 10 episodes) to define

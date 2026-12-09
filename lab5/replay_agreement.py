@@ -27,7 +27,8 @@ def decisions(log: dict) -> list[dict]:
     """One row per decision the owner made: label enter_long / enter_short / wait / skip / hold / exit,
     with the stop, target and fill price of an entry. `level` is "checkpoint" for an answer at a
     checkpoint and "episode" for a decision logged with no checkpoint (made at the episode's start or
-    between checkpoints; its `checkpoint` is None). Checkpoints passed by Play to end
+    between checkpoints; its `checkpoint` is None). `state` is what the owner had when deciding (flat,
+    order_pending or in_position), read from the record's snapshot, which is taken before the action. Checkpoints passed by Play to end
     (`auto_checkpoint` records) are not owner decisions and give no row: see `auto_passed`."""
     rows, fills = [], {}
     for r in log["records"]:
@@ -44,7 +45,10 @@ def decisions(log: dict) -> list[dict]:
         else:
             label = "enter_long" if p["dir"] == 1 else "enter_short"
         cp = p.get("checkpoint") or None
+        snap = r.get("snapshot") or {}
+        state = "in_position" if snap.get("position") else ("order_pending" if snap.get("queue") else "flat")
         rows.append({"episode": log["episode"], "checkpoint": cp, "level": "checkpoint" if cp else "episode",
+                     "state": state,
                      "clock": r["clock"], "label": label,
                      "stop": p.get("stop"), "target": p.get("target"), "entry": fills.get(r["seq"]),
                      "planned_entry": p.get("plannedEntry")})
