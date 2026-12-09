@@ -578,6 +578,13 @@
     "new_sha256": "29b893bf086ba551ebcc0d0f2ea26cef9ce388169230e07861812c1731ceaa68",
     "reason": "Owner approved 2026-12-09: the restarted E01 log (52 records) replaces the stored partial log (21 records, no bar revealed); see defect D6"
    }
-  ]
+  ],
+  "official_replay_completed": true,
+  "post_replay_approval": {
+   "date": "2026-12-09",
+   "owner": "Approved, start the outcome review",
+   "order": "Q81: behavioural and outcome review of the 10 fitting episodes first; candidate rules frozen with a hash; only then the 10 held-out logs are read once for the agreement evaluation; a descriptive summary of all 20 follows and cannot change the frozen rules",
+   "note": "The held-out logs were seen verbatim when they were received and stored (integrity checks only). No held-out log is opened by any analysis before the rules are frozen."
+  }
  }
 }

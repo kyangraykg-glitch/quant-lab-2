@@ -1,0 +1,918 @@
+{
+ "half": "fit",
+ "episodes": [
+  "E01",
+  "E02",
+  "E03",
+  "E10",
+  "E12",
+  "E13",
+  "E14",
+  "E16",
+  "E18",
+  "E20"
+ ],
+ "held_out_logs_opened": 0,
+ "summary": {
+  "episodes": 10,
+  "episodes_with_an_order": 10,
+  "orders": 12,
+  "orders_filled": 9,
+  "orders_by_type": {
+   "stop": 6,
+   "market": 2,
+   "limit": 4
+  },
+  "orders_by_direction": {
+   "short": 4,
+   "long": 8
+  },
+  "orders_by_level": {
+   "episode": 8,
+   "checkpoint": 4
+  },
+  "orders_flagged_d4": 1,
+  "ends": {
+   "entry order unfilled at episode end": 3,
+   "target": 3,
+   "exit": 1,
+   "stop": 2,
+   "open at episode end, marked at the last close": 3
+  },
+  "result_r_each": [
+   0.0,
+   0.42,
+   -1.0,
+   1.73,
+   0.72,
+   -1.0,
+   -0.24,
+   0.31,
+   -0.46
+  ],
+  "result_r_sum": 0.48,
+  "median_stop_atr15": 5.975,
+  "median_target_atr15": 9.651,
+  "median_planned_reward_risk": 1.785,
+  "median_mfe_r": 0.51,
+  "median_mae_r": -0.4,
+  "checkpoints_answered_by_owner": 14,
+  "checkpoints_passed_by_play_to_end": 106,
+  "note": "Ten episodes and a dozen orders: every figure here is anecdotal, with no inferential weight. An order whose stop or target was on the wrong side of its fill (defect D4) ends at once; it is flagged per trade."
+ },
+ "per_episode": {
+  "E01": {
+   "records": 52,
+   "end_status": "flat",
+   "decisions": [
+    {
+     "clock": "D1 09:30",
+     "level": "episode",
+     "checkpoint": null,
+     "label": "enter_short"
+    }
+   ],
+   "decision_texts": [],
+   "checkpoints_answered_by_owner": 0,
+   "checkpoints_passed_by_play_to_end": 12,
+   "bars_stepped_before_first_order": 0,
+   "drawings": {
+    "standing_at_end": 3,
+    "by_kind": {
+     "trend": 1,
+     "hline": 2
+    },
+    "by_timeframe": {
+     "4h": 3
+    },
+    "edits": 0,
+    "markers": {
+     "stop": 1,
+     "target": 1,
+     "entry": 1
+    }
+   },
+   "trades": [
+    {
+     "decision_clock": "D1 09:30",
+     "level": "episode",
+     "checkpoint": null,
+     "dir": "short",
+     "order": "stop",
+     "intent": "intraday",
+     "entry_type": "other",
+     "context": "range_breakout",
+     "reasons": [
+      "trendline_break"
+     ],
+     "confidence": 4,
+     "text": "break of trendline, entering for a short",
+     "atr15": 0.1013,
+     "entry_vs_close_atr15": 7.006,
+     "stop_atr15": 3.75,
+     "target_atr15": 13.124,
+     "planned_reward_risk": 3.5,
+     "nearest_drawn_level_atr15": {
+      "entry": 6.695,
+      "stop": 10.445,
+      "target": 2.834
+     },
+     "filled": false,
+     "end": "entry order unfilled at episode end"
+    }
+   ]
+  },
+  "E02": {
+   "records": 59,
+   "end_status": "flat",
+   "decisions": [
+    {
+     "clock": "D1 09:30",
+     "level": "episode",
+     "checkpoint": null,
+     "label": "enter_long"
+    },
+    {
+     "clock": "D1 09:35",
+     "level": "checkpoint",
+     "checkpoint": "S1-first_bar",
+     "label": "enter_long"
+    }
+   ],
+   "decision_texts": [],
+   "checkpoints_answered_by_owner": 1,
+   "checkpoints_passed_by_play_to_end": 11,
+   "bars_stepped_before_first_order": 0,
+   "drawings": {
+    "standing_at_end": 2,
+    "by_kind": {
+     "trend": 1,
+     "hline": 1
+    },
+    "by_timeframe": {
+     "4h": 2
+    },
+    "edits": 2,
+    "markers": {
+     "stop": 2,
+     "target": 2,
+     "entry": 2
+    }
+   },
+   "trades": [
+    {
+     "decision_clock": "D1 09:30",
+     "level": "episode",
+     "checkpoint": null,
+     "dir": "long",
+     "order": "market",
+     "intent": "swing",
+     "entry_type": "other",
+     "context": "continuation",
+     "reasons": [
+      "other"
+     ],
+     "confidence": 4,
+     "text": "trendline contiunation, entry after confirm break of prevs intraday higer high",
+     "atr15": 0.1437,
+     "entry_vs_close_atr15": null,
+     "stop_atr15": 6.264,
+     "target_atr15": 42.872,
+     "planned_reward_risk": 6.84,
+     "nearest_drawn_level_atr15": {
+      "entry": 1.109,
+      "stop": 5.154,
+      "target": 43.981
+     },
+     "filled": true,
+     "stop_or_target_on_wrong_side_of_fill": true,
+     "ambiguous_bar": false,
+     "gap": true,
+     "fill_clock": "D1 09:30",
+     "fill_vs_planned_atr15": 46.838,
+     "end": "target",
+     "exit_clock": "D1 09:30",
+     "result_r": 0.0,
+     "mfe_r": null,
+     "mae_r": null,
+     "holding_minutes_elapsed": 0,
+     "sessions_spanned": 1
+    },
+    {
+     "decision_clock": "D1 09:35",
+     "level": "checkpoint",
+     "checkpoint": "S1-first_bar",
+     "dir": "long",
+     "order": "limit",
+     "intent": "swing",
+     "entry_type": "close_beyond_structure",
+     "context": "continuation",
+     "reasons": [
+      "range_break"
+     ],
+     "confidence": 4,
+     "text": "break of prevs higher high, enter in for continuation",
+     "atr15": 0.1437,
+     "entry_vs_close_atr15": -44.756,
+     "stop_atr15": 8.004,
+     "target_atr15": 25.125,
+     "planned_reward_risk": 3.14,
+     "nearest_drawn_level_atr15": {
+      "entry": 2.78,
+      "stop": 5.224,
+      "target": 27.904
+     },
+     "filled": false,
+     "end": "entry order unfilled at episode end"
+    }
+   ]
+  },
+  "E03": {
+   "records": 71,
+   "end_status": "flat",
+   "decisions": [
+    {
+     "clock": "D1 09:30",
+     "level": "episode",
+     "checkpoint": null,
+     "label": "enter_long"
+    },
+    {
+     "clock": "D1 09:35",
+     "level": "checkpoint",
+     "checkpoint": "S1-first_bar",
+     "label": "wait"
+    },
+    {
+     "clock": "D1 10:00",
+     "level": "checkpoint",
+     "checkpoint": "S1-10:00",
+     "label": "hold"
+    },
+    {
+     "clock": "D1 14:00",
+     "level": "checkpoint",
+     "checkpoint": "S1-14:00",
+     "label": "exit"
+    },
+    {
+     "clock": "D1 14:05",
+     "level": "episode",
+     "checkpoint": null,
+     "label": "enter_long"
+    }
+   ],
+   "decision_texts": [
+    "breaking range",
+    "still working"
+   ],
+   "checkpoints_answered_by_owner": 3,
+   "checkpoints_passed_by_play_to_end": 9,
+   "bars_stepped_before_first_order": 0,
+   "drawings": {
+    "standing_at_end": 2,
+    "by_kind": {
+     "hline": 1,
+     "zone": 1
+    },
+    "by_timeframe": {
+     "4h": 2
+    },
+    "edits": 1,
+    "markers": {
+     "stop": 2,
+     "target": 2,
+     "entry": 2
+    }
+   },
+   "trades": [
+    {
+     "decision_clock": "D1 09:30",
+     "level": "episode",
+     "checkpoint": null,
+     "dir": "long",
+     "order": "market",
+     "intent": "swing",
+     "entry_type": "close_beyond_structure",
+     "context": "range_breakout",
+     "reasons": [
+      "range_break"
+     ],
+     "confidence": 3,
+     "text": "break out of consolidation zone on 4hour",
+     "atr15": 0.2091,
+     "entry_vs_close_atr15": null,
+     "stop_atr15": 4.975,
+     "target_atr15": 8.706,
+     "planned_reward_risk": 1.75,
+     "nearest_drawn_level_atr15": {
+      "entry": 0.79,
+      "stop": 2.482,
+      "target": 9.496
+     },
+     "filled": true,
+     "stop_or_target_on_wrong_side_of_fill": false,
+     "ambiguous_bar": null,
+     "gap": null,
+     "fill_clock": "D1 09:30",
+     "fill_vs_planned_atr15": -2.178,
+     "end": "exit",
+     "exit_clock": "D1 14:00",
+     "result_r": 0.42,
+     "mfe_r": 0.86,
+     "mae_r": -0.44,
+     "holding_minutes_elapsed": 270,
+     "sessions_spanned": 1
+    },
+    {
+     "decision_clock": "D1 14:05",
+     "level": "episode",
+     "checkpoint": null,
+     "dir": "long",
+     "order": "stop",
+     "intent": "swing",
+     "entry_type": "close_beyond_structure",
+     "context": "other",
+     "reasons": [
+      "range_break"
+     ],
+     "confidence": 4,
+     "text": "break of range",
+     "atr15": 0.2135,
+     "entry_vs_close_atr15": 1.039,
+     "stop_atr15": 5.575,
+     "target_atr15": 11.337,
+     "planned_reward_risk": 2.03,
+     "nearest_drawn_level_atr15": {
+      "entry": 0.82,
+      "stop": 2.132,
+      "target": 12.157
+     },
+     "filled": true,
+     "stop_or_target_on_wrong_side_of_fill": false,
+     "ambiguous_bar": false,
+     "gap": false,
+     "fill_clock": "D1 14:30",
+     "fill_vs_planned_atr15": 0.0,
+     "end": "stop",
+     "exit_clock": "D2 11:40",
+     "result_r": -1.0,
+     "mfe_r": 0.52,
+     "mae_r": -0.94,
+     "holding_minutes_elapsed": 1270,
+     "sessions_spanned": 2
+    }
+   ]
+  },
+  "E10": {
+   "records": 86,
+   "end_status": "flat",
+   "decisions": [
+    {
+     "clock": "D1 09:35",
+     "level": "checkpoint",
+     "checkpoint": "S1-first_bar",
+     "label": "enter_short"
+    },
+    {
+     "clock": "D1 10:00",
+     "level": "checkpoint",
+     "checkpoint": "S1-10:00",
+     "label": "wait"
+    }
+   ],
+   "decision_texts": [
+    "okay to prpceed"
+   ],
+   "checkpoints_answered_by_owner": 2,
+   "checkpoints_passed_by_play_to_end": 10,
+   "bars_stepped_before_first_order": 1,
+   "drawings": {
+    "standing_at_end": 4,
+    "by_kind": {
+     "hline": 3,
+     "trend": 1
+    },
+    "by_timeframe": {
+     "4h": 2,
+     "1h": 2
+    },
+    "edits": 5,
+    "markers": {
+     "stop": 1,
+     "target": 1,
+     "entry": 1
+    }
+   },
+   "trades": [
+    {
+     "decision_clock": "D1 09:35",
+     "level": "checkpoint",
+     "checkpoint": "S1-first_bar",
+     "dir": "short",
+     "order": "stop",
+     "intent": "swing",
+     "entry_type": "close_beyond_structure",
+     "context": "countertrend_correction",
+     "reasons": [
+      "level_reclaim"
+     ],
+     "confidence": 3,
+     "text": "making higher low then lower low next",
+     "atr15": 0.46,
+     "entry_vs_close_atr15": 0.153,
+     "stop_atr15": 2.717,
+     "target_atr15": 4.695,
+     "planned_reward_risk": 1.73,
+     "nearest_drawn_level_atr15": {
+      "entry": 0.462,
+      "stop": 1.877,
+      "target": 4.233
+     },
+     "filled": true,
+     "stop_or_target_on_wrong_side_of_fill": false,
+     "ambiguous_bar": false,
+     "gap": false,
+     "fill_clock": "D1 09:35",
+     "fill_vs_planned_atr15": -0.0,
+     "end": "target",
+     "exit_clock": "D1 10:42",
+     "result_r": 1.73,
+     "mfe_r": 1.7,
+     "mae_r": -0.17,
+     "holding_minutes_elapsed": 67,
+     "sessions_spanned": 1
+    }
+   ]
+  },
+  "E12": {
+   "records": 55,
+   "end_status": "unresolved",
+   "decisions": [
+    {
+     "clock": "D1 09:30",
+     "level": "episode",
+     "checkpoint": null,
+     "label": "enter_short"
+    }
+   ],
+   "decision_texts": [],
+   "checkpoints_answered_by_owner": 0,
+   "checkpoints_passed_by_play_to_end": 12,
+   "bars_stepped_before_first_order": 0,
+   "drawings": {
+    "standing_at_end": 2,
+    "by_kind": {
+     "hline": 2
+    },
+    "by_timeframe": {
+     "4h": 2
+    },
+    "edits": 2,
+    "markers": {
+     "stop": 1,
+     "target": 1,
+     "entry": 1
+    }
+   },
+   "trades": [
+    {
+     "decision_clock": "D1 09:30",
+     "level": "episode",
+     "checkpoint": null,
+     "dir": "short",
+     "order": "stop",
+     "intent": "intraday",
+     "entry_type": "other",
+     "context": "potential_reversal",
+     "reasons": [
+      "sweep"
+     ],
+     "confidence": 3,
+     "text": "sweep",
+     "atr15": 0.129,
+     "entry_vs_close_atr15": 7.287,
+     "stop_atr15": 17.287,
+     "target_atr15": 31.473,
+     "planned_reward_risk": 1.82,
+     "nearest_drawn_level_atr15": {
+      "entry": 8.606,
+      "stop": 8.681,
+      "target": 16.574
+     },
+     "filled": true,
+     "stop_or_target_on_wrong_side_of_fill": false,
+     "fill_clock": "D1 10:01",
+     "fill_vs_planned_atr15": -0.0,
+     "end": "open at episode end, marked at the last close",
+     "exit_clock": "D3 16:00",
+     "result_r": 0.72,
+     "mfe_r": 0.83,
+     "mae_r": -0.11,
+     "holding_minutes_elapsed": 3239,
+     "sessions_spanned": 3
+    }
+   ]
+  },
+  "E13": {
+   "records": 92,
+   "end_status": "flat",
+   "decisions": [
+    {
+     "clock": "D1 09:35",
+     "level": "checkpoint",
+     "checkpoint": "S1-first_bar",
+     "label": "wait"
+    },
+    {
+     "clock": "D1 10:00",
+     "level": "checkpoint",
+     "checkpoint": "S1-10:00",
+     "label": "wait"
+    },
+    {
+     "clock": "D1 13:45",
+     "level": "episode",
+     "checkpoint": null,
+     "label": "enter_long"
+    }
+   ],
+   "decision_texts": [
+    "waiting to hit key area",
+    "waiting"
+   ],
+   "checkpoints_answered_by_owner": 2,
+   "checkpoints_passed_by_play_to_end": 10,
+   "bars_stepped_before_first_order": 18,
+   "drawings": {
+    "standing_at_end": 4,
+    "by_kind": {
+     "hline": 2,
+     "zone": 2
+    },
+    "by_timeframe": {
+     "4h": 3,
+     "1h": 1
+    },
+    "edits": 4,
+    "markers": {
+     "stop": 1,
+     "target": 1,
+     "entry": 1
+    }
+   },
+   "trades": [
+    {
+     "decision_clock": "D1 13:45",
+     "level": "episode",
+     "checkpoint": null,
+     "dir": "long",
+     "order": "limit",
+     "intent": "intraday",
+     "entry_type": "break_and_retest",
+     "context": "potential_reversal",
+     "reasons": [
+      "range_break"
+     ],
+     "confidence": 2,
+     "text": "long",
+     "atr15": 0.2338,
+     "entry_vs_close_atr15": -1.546,
+     "stop_atr15": 9.155,
+     "target_atr15": 5.091,
+     "planned_reward_risk": 0.56,
+     "nearest_drawn_level_atr15": {
+      "entry": 0.12,
+      "stop": 0.054,
+      "target": 0.078
+     },
+     "filled": true,
+     "stop_or_target_on_wrong_side_of_fill": false,
+     "ambiguous_bar": false,
+     "gap": false,
+     "fill_clock": "D1 14:30",
+     "fill_vs_planned_atr15": 0.0,
+     "end": "stop",
+     "exit_clock": "D3 09:38",
+     "result_r": -1.0,
+     "mfe_r": 0.5,
+     "mae_r": -1.0,
+     "holding_minutes_elapsed": 2588,
+     "sessions_spanned": 3
+    }
+   ]
+  },
+  "E14": {
+   "records": 71,
+   "end_status": "unresolved",
+   "decisions": [
+    {
+     "clock": "D1 09:35",
+     "level": "checkpoint",
+     "checkpoint": "S1-first_bar",
+     "label": "wait"
+    },
+    {
+     "clock": "D1 10:00",
+     "level": "checkpoint",
+     "checkpoint": "S1-10:00",
+     "label": "wait"
+    },
+    {
+     "clock": "D1 10:30",
+     "level": "episode",
+     "checkpoint": null,
+     "label": "enter_long"
+    }
+   ],
+   "decision_texts": [
+    "thinking longs but not sure",
+    "waiting"
+   ],
+   "checkpoints_answered_by_owner": 2,
+   "checkpoints_passed_by_play_to_end": 10,
+   "bars_stepped_before_first_order": 5,
+   "drawings": {
+    "standing_at_end": 4,
+    "by_kind": {
+     "hline": 4
+    },
+    "by_timeframe": {
+     "4h": 3,
+     "1h": 1
+    },
+    "edits": 3,
+    "markers": {
+     "stop": 1,
+     "target": 1,
+     "entry": 1
+    }
+   },
+   "trades": [
+    {
+     "decision_clock": "D1 10:30",
+     "level": "episode",
+     "checkpoint": null,
+     "dir": "long",
+     "order": "limit",
+     "intent": "intraday",
+     "entry_type": "other",
+     "context": "continuation",
+     "reasons": [
+      "other"
+     ],
+     "confidence": 3,
+     "text": "go",
+     "atr15": 0.2489,
+     "entry_vs_close_atr15": -3.533,
+     "stop_atr15": 9.643,
+     "target_atr15": 5.505,
+     "planned_reward_risk": 0.57,
+     "nearest_drawn_level_atr15": {
+      "entry": 1.098,
+      "stop": 1.979,
+      "target": 0.446
+     },
+     "filled": true,
+     "stop_or_target_on_wrong_side_of_fill": false,
+     "fill_clock": "D2 09:31",
+     "fill_vs_planned_atr15": 0.0,
+     "end": "open at episode end, marked at the last close",
+     "exit_clock": "D3 16:00",
+     "result_r": -0.24,
+     "mfe_r": 0.14,
+     "mae_r": -0.36,
+     "holding_minutes_elapsed": 1829,
+     "sessions_spanned": 2
+    }
+   ]
+  },
+  "E16": {
+   "records": 68,
+   "end_status": "flat",
+   "decisions": [
+    {
+     "clock": "D1 09:30",
+     "level": "episode",
+     "checkpoint": null,
+     "label": "wait"
+    },
+    {
+     "clock": "D1 09:35",
+     "level": "checkpoint",
+     "checkpoint": "S1-first_bar",
+     "label": "wait"
+    },
+    {
+     "clock": "D1 10:00",
+     "level": "checkpoint",
+     "checkpoint": "S1-10:00",
+     "label": "enter_long"
+    }
+   ],
+   "decision_texts": [
+    "Waiting to hit key area",
+    "Waiting"
+   ],
+   "checkpoints_answered_by_owner": 2,
+   "checkpoints_passed_by_play_to_end": 10,
+   "bars_stepped_before_first_order": 3,
+   "drawings": {
+    "standing_at_end": 4,
+    "by_kind": {
+     "hline": 2,
+     "trend": 1,
+     "zone": 1
+    },
+    "by_timeframe": {
+     "4h": 3,
+     "1h": 1
+    },
+    "edits": 5,
+    "markers": {
+     "stop": 1,
+     "target": 1,
+     "entry": 1
+    }
+   },
+   "trades": [
+    {
+     "decision_clock": "D1 10:00",
+     "level": "checkpoint",
+     "checkpoint": "S1-10:00",
+     "dir": "long",
+     "order": "limit",
+     "intent": "intraday",
+     "entry_type": "other",
+     "context": "continuation",
+     "reasons": [
+      "momentum"
+     ],
+     "confidence": 2,
+     "text": "Quick trade",
+     "atr15": 0.141,
+     "entry_vs_close_atr15": -0.963,
+     "stop_atr15": 15.74,
+     "target_atr15": 4.821,
+     "planned_reward_risk": 0.31,
+     "nearest_drawn_level_atr15": {
+      "entry": 9.437,
+      "stop": 2.881,
+      "target": 14.259
+     },
+     "filled": true,
+     "stop_or_target_on_wrong_side_of_fill": false,
+     "ambiguous_bar": false,
+     "gap": false,
+     "fill_clock": "D1 10:02",
+     "fill_vs_planned_atr15": 0.0,
+     "end": "target",
+     "exit_clock": "D1 15:53",
+     "result_r": 0.31,
+     "mfe_r": 0.28,
+     "mae_r": -0.07,
+     "holding_minutes_elapsed": 351,
+     "sessions_spanned": 1
+    }
+   ]
+  },
+  "E18": {
+   "records": 59,
+   "end_status": "flat",
+   "decisions": [
+    {
+     "clock": "D1 09:30",
+     "level": "episode",
+     "checkpoint": null,
+     "label": "enter_short"
+    }
+   ],
+   "decision_texts": [],
+   "checkpoints_answered_by_owner": 0,
+   "checkpoints_passed_by_play_to_end": 12,
+   "bars_stepped_before_first_order": 0,
+   "drawings": {
+    "standing_at_end": 4,
+    "by_kind": {
+     "hline": 3,
+     "zone": 1
+    },
+    "by_timeframe": {
+     "4h": 4
+    },
+    "edits": 5,
+    "markers": {
+     "stop": 1,
+     "target": 1,
+     "entry": 2
+    }
+   },
+   "trades": [
+    {
+     "decision_clock": "D1 09:30",
+     "level": "episode",
+     "checkpoint": null,
+     "dir": "short",
+     "order": "stop",
+     "intent": "swing",
+     "entry_type": "other",
+     "context": "other",
+     "reasons": [
+      "other"
+     ],
+     "confidence": 4,
+     "text": "Gap fill",
+     "atr15": 0.1935,
+     "entry_vs_close_atr15": 2.636,
+     "stop_atr15": 5.686,
+     "target_atr15": 10.596,
+     "planned_reward_risk": 1.86,
+     "nearest_drawn_level_atr15": {
+      "entry": 0.009,
+      "stop": 5.695,
+      "target": 2.671
+     },
+     "filled": false,
+     "end": "entry order unfilled at episode end"
+    }
+   ]
+  },
+  "E20": {
+   "records": 54,
+   "end_status": "unresolved",
+   "decisions": [
+    {
+     "clock": "D1 09:35",
+     "level": "checkpoint",
+     "checkpoint": "S1-first_bar",
+     "label": "wait"
+    },
+    {
+     "clock": "D1 10:00",
+     "level": "checkpoint",
+     "checkpoint": "S1-10:00",
+     "label": "enter_long"
+    }
+   ],
+   "decision_texts": [
+    "Wait"
+   ],
+   "checkpoints_answered_by_owner": 2,
+   "checkpoints_passed_by_play_to_end": 10,
+   "bars_stepped_before_first_order": 2,
+   "drawings": {
+    "standing_at_end": 2,
+    "by_kind": {
+     "hline": 2
+    },
+    "by_timeframe": {
+     "4h": 2
+    },
+    "edits": 0,
+    "markers": {
+     "stop": 1,
+     "target": 1,
+     "entry": 1
+    }
+   },
+   "trades": [
+    {
+     "decision_clock": "D1 10:00",
+     "level": "checkpoint",
+     "checkpoint": "S1-10:00",
+     "dir": "long",
+     "order": "stop",
+     "intent": "intraday",
+     "entry_type": "break_and_retest",
+     "context": "range_breakout",
+     "reasons": [
+      "range_break"
+     ],
+     "confidence": 2,
+     "text": "Momentum",
+     "atr15": 0.3305,
+     "entry_vs_close_atr15": 0.407,
+     "stop_atr15": 5.537,
+     "target_atr15": 3.026,
+     "planned_reward_risk": 0.55,
+     "nearest_drawn_level_atr15": {
+      "entry": 1.2,
+      "stop": 4.205,
+      "target": 4.226
+     },
+     "filled": true,
+     "stop_or_target_on_wrong_side_of_fill": false,
+     "fill_clock": "D1 10:21",
+     "fill_vs_planned_atr15": 0.0,
+     "end": "open at episode end, marked at the last close",
+     "exit_clock": "D3 16:00",
+     "result_r": -0.46,
+     "mfe_r": 0.1,
+     "mae_r": -0.74,
+     "holding_minutes_elapsed": 3219,
+     "sessions_spanned": 3
+    }
+   ]
+  }
+ }
+}
