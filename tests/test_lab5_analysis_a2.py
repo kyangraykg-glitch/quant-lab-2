@@ -20,7 +20,8 @@ def m1(n=780, seed=0):
     return pd.DataFrame({"open": o, "high": h, "low": l, "close": c, "session": sess}, index=idx)
 
 
-def test_guard_refuses_real_data_before_freeze():
+def test_guard_refuses_real_data_before_freeze(monkeypatch):
+    monkeypatch.setattr(oc, "_frozen", lambda cfg: False)   # the lock is open since the run; simulate pre-freeze
     with pytest.raises(oc.OutcomeRefused):
         an.o60(CFG, pd.DataFrame({"close": [1.0], "atr": [1.0], "session": [0]}), np.array([0]), np.array([1]), "real")
 
