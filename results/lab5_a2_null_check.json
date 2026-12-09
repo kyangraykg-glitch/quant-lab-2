@@ -1,0 +1,38 @@
+{
+ "alpha": 0.05,
+ "sims": 400,
+ "tolerance": 0.0218,
+ "results": {
+  "iid:week_block_bootstrap_t": {
+   "rejection_rate": 0.0625,
+   "pass": true
+  },
+  "iid:within_day_permutation": {
+   "rejection_rate": 0.0475,
+   "pass": true
+  },
+  "ar1:week_block_bootstrap_t": {
+   "rejection_rate": 0.03,
+   "pass": true
+  },
+  "ar1:within_day_permutation": {
+   "rejection_rate": 0.045,
+   "pass": true
+  },
+  "clustered:week_block_bootstrap_t": {
+   "rejection_rate": 0.0525,
+   "pass": true
+  },
+  "clustered:within_day_permutation": {
+   "rejection_rate": 0.0475,
+   "pass": true
+  },
+  "walk_forward_policy_permutation": {
+   "rejection_rate": 0.02,
+   "sims": 100,
+   "tolerance": 0.0436,
+   "pass": true
+  }
+ },
+ "all_pass": true
+}

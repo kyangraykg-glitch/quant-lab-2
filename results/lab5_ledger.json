@@ -620,20 +620,20 @@
   "rules": "docs/rules_lab5.md section 16",
   "config": "config a2:, ledgers:",
   "allocation": {
-   "total": 101,
+   "total": 77,
    "base": {
-    "A": 12,
-    "B": 10
+    "A": 10,
+    "B": 8
    },
    "A": {
-    "P": 12,
-    "I": 18,
-    "T2": 24
+    "P": 10,
+    "I": 14,
+    "T2": 18
    },
    "B": {
-    "P": 10,
-    "I": 16,
-    "T2": 21
+    "P": 8,
+    "I": 12,
+    "T2": 15
    },
    "ema_base_tests": 3
   },
@@ -663,6 +663,19 @@
    "robust1": "S0",
    "robust2": "S1"
   },
-  "outcomes_seen": false
+  "outcomes_seen": false,
+  "stage2_spec": {
+   "file": "results/lab5_stage2_spec.json",
+   "sha256": "d7a125d853b34fbd012d3deeb30305dfd7da78b70b6c52b726d86e7c89f07a75",
+   "confirmatory": 6,
+   "by_status": {
+    "confirmatory": 6,
+    "estimation_only": 18,
+    "failed_gate_estimation_only": 32,
+    "reserved_unnamed": 12,
+    "tier2_exploratory_fdr": 9
+   },
+   "guard_open": false
+  }
  }
 }
