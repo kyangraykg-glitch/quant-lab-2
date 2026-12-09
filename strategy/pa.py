@@ -55,5 +55,27 @@ def correction(cx, o, q, lookback=26):
             "corr_bars": ic + 1, "recovery": float((C[q] - cl) * d / depth) if depth > 0 else 1.0}
 
 
-ENTRY_CHECKS: dict = {}
+def _p(R3):
+    return R3["changes_cycle2"]["acceptance"]
+
+
+def chk_trigger_close(R3, X, q, d, trig):
+    """Temporary: a trigger close in the adverse half of its bar is not yet accepted."""
+    if candle(X["cx"], q, d)["close_loc"] <= _p(R3)["min_close_loc"]:
+        return "incomplete: trigger bar closed in the adverse half"
+    return None
+
+
+def chk_break_bar(R3, X, opp, ent):
+    """Family A: the break bar must show commitment (body and close location)."""
+    if opp["fam"] != "A":
+        return None
+    c = candle(X["cx"], int(opp["j0"]), opp["d"])
+    if c["body"] < _p(R3)["min_body"] or c["close_loc"] <= _p(R3)["min_close_loc"]:
+        return "rejected: breakout not accepted (weak break bar)"
+    return None
+
+
+ENTRY_CHECKS: dict = {"acceptance": chk_trigger_close}
+QUAL_CHECKS: dict = {"acceptance": chk_break_bar}
 EXITS: dict = {}

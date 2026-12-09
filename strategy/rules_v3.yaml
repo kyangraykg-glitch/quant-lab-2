@@ -37,3 +37,20 @@ cycle2_diagnostics:
   entry_measures: "trigger candle; acceptance (A); correction (B), in fixed buckets; no search over thresholds"
   exit_measures: "15m bar of each opposing-alignment exit: candle body, range, close vs the fill and vs I; whether the trade later reached +1R before the stop"
   rule_basis: "a cycle-2 rule is declared only if its measure separates outcomes in the same direction on win rate and 2x net expectancy, affects >= 30 trades, and has a price-action rationale; at most one entry and one management rule"
+cycle2:                    # declared after reading results/strategy_v3_cycle2_diagnostics.json (2016-2021 only)
+  benchmark: "V3_D"
+  evidence:
+    break_bar_body_le_0.3: "A, n 69: win 49% vs 58%, 2x net -0.03R vs +0.20R"
+    break_bar_close_lower_half: "A, n 52: win 52%, 2x net 0.00R"
+    trigger_close_lower_half: "A+B, n 107: win 50.5% vs 56.5%, 2x net -0.02R vs +0.19R"
+    not_used: "B correction measures (n 59, buckets < 30, no consistent direction); exit-bar measures (only 23 opposing-alignment exits under V3_D): no management rule is justified"
+  configurations:          # budget 3; evidence supports one
+    V3_E: [displacement, structural_stop, exit_opposing_only, acceptance]
+  justified: "vs V3_D on the same design trades: the cycle-1 'justified' test with V3_D in place of V2_6"
+  freeze: "V3_E if justified, else V3_D"
+changes_cycle2:
+  acceptance:
+    break_bar: "family A: the bar that broke the edge must have body >= 0.3 of its range and close in the upper half (lower half for shorts); otherwise the breakout is not accepted and the attempt is rejected"
+    trigger_bar: "every entry: the 15m trigger bar must close in the favourable half of its range; otherwise incomplete (keep monitoring)"
+    min_body: 0.3
+    min_close_loc: 0.5

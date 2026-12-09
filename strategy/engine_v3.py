@@ -41,6 +41,7 @@ def chk_structural_stop(R, ent, I, d):
 
 
 RISK_CHECKS = {"structural_stop": chk_structural_stop}
+QUAL_CHECKS: dict = {}                     # (R3, X, opp, ent) -> reason or None; cycle-2 price-action checks
 
 
 # ------------------------------------------------------------------ management variants
@@ -55,6 +56,7 @@ EXITS = {"exit_opposing_only": det_opposing_only}
 def register_pa():
     """Contextual price-action changes (cycle 2) live in strategy/pa.py; registered here by name."""
     ENTRY_CHECKS.update(pa.ENTRY_CHECKS)
+    QUAL_CHECKS.update(pa.QUAL_CHECKS)
     EXITS.update(pa.EXITS)
 
 
@@ -64,13 +66,14 @@ register_pa()
 @contextmanager
 def applied(R3, changes):
     """Run engine_v2 with the named changes in place; always restores the frozen functions."""
-    unknown = [c for c in changes if c not in ENTRY_CHECKS and c not in RISK_CHECKS and c not in EXITS]
+    unknown = [c for c in changes if c not in ENTRY_CHECKS and c not in RISK_CHECKS and c not in EXITS and c not in QUAL_CHECKS]
     if unknown:
         raise ValueError(f"undeclared change(s): {unknown}")
-    if any(c not in R3["changes"] for c in changes):
+    if any(c not in R3["changes"] and c not in R3.get("changes_cycle2", {}) for c in changes):
         raise ValueError("change not declared in rules_v3.yaml")
     ent_c = [ENTRY_CHECKS[c] for c in changes if c in ENTRY_CHECKS]
     risk_c = [RISK_CHECKS[c] for c in changes if c in RISK_CHECKS]
+    qual_c = [QUAL_CHECKS[c] for c in changes if c in QUAL_CHECKS]
     ex = [EXITS[c] for c in changes if c in EXITS]
     if len(ex) > 1:
         raise ValueError("at most one management change per configuration")
@@ -91,6 +94,10 @@ def applied(R3, changes):
             return ent, why
         for f in risk_c:
             r = f(R, ent, I, opp["d"])
+            if r:
+                return None, r
+        for f in qual_c:
+            r = f(R3, X, opp, ent)
             if r:
                 return None, r
         return ent, why

@@ -103,5 +103,9 @@
  },
  "notes": [
   "The first --cycle1 attempt crashed in the decision-accounting helper (opportunity ids repeat across SPY and QQQ) after the V3_A run, before anything was written; the helper was keyed by instrument|opp and the cycle rerun unchanged. No rule changed."
- ]
+ ],
+ "cycle2_diagnostics": {
+  "when": "2026-12-09T17:47:01.888801+00:00",
+  "n": 564
+ }
 }

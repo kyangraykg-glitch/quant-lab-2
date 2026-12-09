@@ -108,3 +108,28 @@ def test_pa_measures():
     assert a["closes_back_inside"] == 1 and a["bars_since_break"] == 3
     r = pa.correction(cx, {"d": 1, "leg_i": 1, "leg_px": 101.2}, 3)
     assert abs(r["retrace"] - 1.0 / 1.4) < 1e-9 and abs(r["recovery"] - 0.7) < 1e-9
+
+
+def test_acceptance_rule():
+    from strategy import pa
+    cx = pd.DataFrame({"O": [100.0, 100.9], "H": [101.0, 101.0], "L": [99.0, 100.0], "C": [100.9, 100.2], "A": [1.0, 1.0]})
+    X = {"cx": cx}
+    assert pa.chk_trigger_close(R3, X, 0, 1, None) is None
+    assert "adverse half" in pa.chk_trigger_close(R3, X, 1, 1, None)
+    assert pa.chk_break_bar(R3, X, {"fam": "A", "j0": 0, "d": 1}, None) is None
+    assert "not accepted" in pa.chk_break_bar(R3, X, {"fam": "A", "j0": 1, "d": 1}, None)
+    assert pa.chk_break_bar(R3, X, {"fam": "B", "j0": 1, "d": 1}, None) is None
+
+
+def test_acceptance_in_run_is_causal(setup):
+    cfg, sess, m, bars, X = setup
+    mm = G.minute_arrays(bars, sess, R)
+    opps = V.opportunities(R, X)
+    al = np.ones(len(X["cx"]), bool)
+    tr, lg = E3.run(R, R3, X, mm, opps, CFG, al, ["acceptance"])
+    from strategy import pa
+    assert all(pa.candle(X["cx"], int(q), int(d))["close_loc"] > 0.5 for q, d in zip(tr["jd"], tr["d"]))
+    byid = {o["id"]: o for o in opps}
+    for r in tr[tr["fam"] == "A"].itertuples():
+        c = pa.candle(X["cx"], int(byid[r.opp]["j0"]), int(r.d))
+        assert c["body"] >= 0.3 and c["close_loc"] > 0.5

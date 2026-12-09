@@ -178,5 +178,140 @@ def cycle1():
     print(json.dumps(out["selected"]))
 
 
+# ------------------------------------------------------------------ cycle 2 diagnostics (design only)
+def _features(R, P, tr):
+    from strategy import pa
+    rows = {}
+    for sym, g in tr.groupby("instrument"):
+        X, m = P[sym]["X"], P[sym]["m"]
+        cx = X["cx"]
+        byid = {o["id"]: o for o in P[sym]["opps"]}
+        t15 = cx["t"].to_numpy()
+        for i, r in g.iterrows():
+            o, q, d = byid[r.opp], int(r.jd), int(r.d)
+            f = {f"trig_{k}": v for k, v in pa.candle(cx, q, d).items()}
+            if r.fam == "A":
+                a = pa.acceptance(cx, o, q)
+                f.update({"acc_back_inside": a["closes_back_inside"], "acc_min_beyond_atr": a["min_close_beyond_atr"],
+                          "acc_bars": a["bars_since_break"], **{f"break_{k}": v for k, v in a["break_bar"].items()}})
+            else:
+                c = pa.correction(cx, o, q) or {}
+                f.update({f"corr_{k}": v for k, v in c.items()})
+            if r.why == "deterioration":
+                k = min(int(np.searchsorted(t15, m["t"][int(r.xi)], "right")) - 1, len(cx) - 1)
+                k = k if t15[k] < m["t"][int(r.xi)] or k == 0 else k - 1
+                f.update({f"exit_{k2}": v for k2, v in pa.candle(cx, k, d).items()})
+                f["exit_close_vs_fill_R"] = float((cx["C"].iat[k] - r.fill) * d / r.risk)
+                f["exit_close_vs_I_atr"] = float((cx["C"].iat[k] - r.I) * d / cx["A"].iat[k])
+            rows[i] = f
+    return tr.join(pd.DataFrame.from_dict(rows, orient="index"))
+
+
+def diagnose():
+    L = ledger()
+    if not L.get("cycle1") or L.get("cycle2_diagnostics"):
+        raise SystemExit("Refused: needs cycle 1, runs once.")
+    R, R3, P, reserved, sess = setup()
+    tr, _ = run(R, R3, P, reserved, sess, L["cycle1"]["changes"], R3["cycle1"]["design_years"])
+    tr = _features(R, P, tr)
+    tr["net"] = S.net_R(R, tr, 2.0)
+    tr["grp"] = np.where(tr.net > 0, "win", np.where(tr.mfe_R < 0.2, "immediate_loss", "other_loss"))
+
+    def grp(g, col, bins):
+        x = pd.cut(g[col], bins)
+        return {str(k): {"n": int(len(v)), "win": round(v.net.gt(0).mean(), 3), "net2x": round(v.net.mean(), 3),
+                         "immediate_loss_share": round((v.grp == "immediate_loss").mean(), 3)} for k, v in g.groupby(x, observed=True)}
+    A, B, D = tr[tr.fam == "A"], tr[tr.fam == "B"], tr[tr.why == "deterioration"]
+    out = {"n": len(tr), "groups": tr.grp.value_counts().to_dict(),
+           "group_medians": tr.groupby("grp")[[c for c in tr.columns if c.startswith(("trig_", "acc_", "break_", "corr_"))]].median().round(3).to_dict("index"),
+           "trigger": {c: grp(tr, f"trig_{c}", b) for c, b in (("body", [-1.01, 0, .3, .6, 1.01]), ("close_loc", [-.01, .5, .75, 1.01]),
+                                                                ("range_atr", [0, .5, 1, 1.5, 99]), ("adverse_wick", [-.01, .1, .25, 1.01]))},
+           "A_acceptance": {"back_inside": grp(A, "acc_back_inside", [-1, 0, 1, 99]), "min_beyond_atr": grp(A, "acc_min_beyond_atr", [-9, 0, .15, .3, 9]),
+                            "break_body": grp(A, "break_body", [-1.01, .3, .6, 1.01]), "break_close_loc": grp(A, "break_close_loc", [-.01, .5, .75, 1.01])},
+           "B_correction": {"retrace": grp(B, "corr_retrace", [0, .382, .5, .618, 1, 99]), "recovery": grp(B, "corr_recovery", [-9, .5, .75, 1, 99]),
+                            "corr_bars": grp(B, "corr_corr_bars", [0, 3, 6, 12, 99])},
+           "exits": {"n": len(D), "later_1R_before_stop": round(float(D["p1.0_after_exit"].mean()), 3) if len(D) else None}}
+    for c, b in (("exit_body", [-1.01, -.6, -.3, 1.01]), ("exit_range_atr", [0, .75, 1.25, 99]), ("exit_close_vs_fill_R", [-9, -.5, 0, 9]),
+                 ("exit_close_vs_I_atr", [-9, 0, .5, 9])):
+        x = pd.cut(D[c], b)
+        out["exits"][c] = {str(k): {"n": int(len(v)), "exit_net2x": round(v.net.mean(), 3), "later_1R_share": round(float(v["p1.0_after_exit"].mean()), 3)}
+                           for k, v in D.groupby(x, observed=True)}
+    L["cycle2_diagnostics"] = {"when": pd.Timestamp.now("UTC").isoformat(), "n": len(tr)}
+    save(ROOT / "results" / "strategy_v3_cycle2_diagnostics.json", out)
+    save(LEDGER, L)
+    print(json.dumps(out, default=str))
+
+
+# ------------------------------------------------------------------ cycle 2, freeze
+FROZEN = ROOT / "results" / "strategy_v3_rules.sha256"
+
+
+def cycle2():
+    L = ledger()
+    if not L.get("cycle2_diagnostics") or L.get("cycle2"):
+        raise SystemExit("Refused: needs the cycle-2 diagnostics; runs once.")
+    R, R3, P, reserved, sess = setup()
+    yrs = R3["cycle1"]["design_years"]
+    bch = L["cycle1"]["changes"]
+    base, _ = run(R, R3, P, reserved, sess, bch, yrs)
+    kb = key(R, base)
+    res = json.loads(DESIGN.read_text())
+    assert kb == res["cycle1"]["configs"][L["cycle1"]["benchmark"]]["key"], "V3_D benchmark does not reproduce"
+    out = {"benchmark": L["cycle1"]["benchmark"], "configs": {}}
+    pick = None
+    for name, ch in R3["cycle2"]["configurations"].items():
+        tr, lg = run(R, R3, P, reserved, sess, ch, yrs)
+        k = key(R, tr)
+        ok = justified(k, kb, R3)
+        out["configs"][name] = {"changes": ch, "key": k, "justified": ok, "decisions": decisions(R, base, tr), "report": summary(R, tr),
+                                "funnel_incomplete": lg["incomplete"].value_counts().to_dict(),
+                                "rejections": pd.Series(sum(lg["rejections"].tolist(), [])).value_counts().to_dict()}
+        log(L, "cycle2", name, ch, k)
+        print(name, k, ok)
+        pick = (name, ch) if ok else pick
+    fz = pick or (L["cycle1"]["benchmark"], bch)
+    out["frozen"] = {"config": fz[0], "changes": fz[1]}
+    res["cycle2"] = out
+    save(DESIGN, res)
+    FROZEN.write_text("".join(f"{S.sha(f)}  {f}\n" for f in FROZEN_FILES))
+    L["cycle2"] = {"when": pd.Timestamp.now("UTC").isoformat(), **out["frozen"]}
+    L["frozen"] = {"when": pd.Timestamp.now("UTC").isoformat(), **out["frozen"], "hashes": {f: S.sha(f) for f in FROZEN_FILES}}
+    save(LEDGER, L)
+    print(json.dumps(out["frozen"]))
+
+
+# ------------------------------------------------------------------ reference (once, after freezing)
+def reference():
+    L = ledger()
+    fz = L.get("frozen")
+    if not fz or L.get("reference"):
+        raise SystemExit("Refused: freeze first; the reference run happens once.")
+    if any(S.sha(f) != h for f, h in fz["hashes"].items()):
+        raise SystemExit("Refused: frozen V3 files changed.")
+    L["reference"] = {"started": pd.Timestamp.now("UTC").isoformat()}
+    save(LEDGER, L)
+    R, R3, P, reserved, sess = setup()
+    cfg = R["configurations"][R3["base"]["config"]]
+    out = {"frozen": fz, "note": "2022-2024 was examined before (V2 evaluation); not out-of-sample", "periods": {}}
+    for tag, yrs in (("design_2016_2021", [2016, 2021]), ("reference_2022_2024", [2022, 2024])):
+        b, _ = run(R, R3, P, reserved, sess, [], yrs)
+        v, _ = run(R, R3, P, reserved, sess, fz["changes"], yrs)
+        with E3.applied(R3, fz["changes"]):
+            sims = S.matched_random(R, P, v, cfg)
+        x2 = S.metrics(R, v, 2.0, False)["expectancy_R"]
+        n2 = pd.Series(S.net_R(R, v, 2.0), index=v.index)
+        out["periods"][tag] = {"V2_6": {"key": key(R, b), "report": summary(R, b), "portfolio": S.portfolio(R, b)},
+                               fz["config"]: {"key": key(R, v), "report": summary(R, v), "portfolio": S.portfolio(R, v),
+                                              "decisions_vs_V2_6": decisions(R, b, v),
+                                              "x2_by_year": {int(k): round(x, 4) for k, x in n2.groupby(S._et(v["t"]).year).mean().items()},
+                                              "x2_by_instrument": {k: round(x, 4) for k, x in n2.groupby(v["instrument"]).mean().items()},
+                                              "matched_random_2x": {"mean": round(float(sims.mean()), 4), "p95": round(float(np.percentile(sims, 95)), 4),
+                                                                    "strategy_percentile": round(float((sims < x2).mean() * 100), 1)}}}
+        print(tag, "V2_6", key(R, b), fz["config"], key(R, v), out["periods"][tag][fz["config"]]["matched_random_2x"])
+    save(OUT, out)
+    L["reference"]["finished"] = pd.Timestamp.now("UTC").isoformat()
+    save(LEDGER, L)
+
+
 if __name__ == "__main__":
-    {"--cycle1": cycle1}[sys.argv[1]]()
+    {"--cycle1": cycle1, "--diagnose": diagnose, "--cycle2": cycle2, "--reference": reference}[sys.argv[1]]()
