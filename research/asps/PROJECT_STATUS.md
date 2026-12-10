@@ -47,3 +47,12 @@ Frozen source snapshot: local commit 1f5dbee18d5bed11f981f021649779d4130400a9. T
   - stops are wide from boundary construction;
   - target room is lost to band geometry.
 - Proposed direction (not implemented): area-first, context-gated 15m local structure shift.
+
+## 2026-12-10: ASRM (area-first local structural rejection), stopped at feasibility
+- Pre-registration 503b54a: one configuration, `research/asps/asrm/`.
+- Outcome-blind feasibility (`asrm/REPORT.md`):
+  - 1,853 bullish interactions; 72% close through the area within about 1 bar;
+  - 587 confirmed local lows, 151 recoveries above the local lower high, 68 context-eligible, 41 ready, **8 qualified** (needed ≥ 100, ≥ 25 per ETF).
+- Causal verification (151/151) and prefix invariance (710 interactions) pass.
+- Recovery needs about 3 ATR of displacement from the low, so ρ is 2.2 ATR and the target room is 0.87R (median, qualified).
+- No profitability test. Awaiting review.

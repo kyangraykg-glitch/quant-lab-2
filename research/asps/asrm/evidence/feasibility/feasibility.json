@@ -1,0 +1,486 @@
+{
+ "freeze_sha256": "39f3a0b2d7ffe37b0f8e8589b075061192d101d076e7e143a712c41e815aafc3",
+ "asrm_source_sha256": "4e9d3a34eeaa93b5954b579df9c50398843990c0a65a90cf8c6697e5f83abe4c",
+ "interactions": {
+  "bullish": {
+   "n": 1853,
+   "by_instrument": {
+    "SPY": 936,
+    "QQQ": 917
+   },
+   "end": {
+    "area broken": 1329,
+    "session end": 373,
+    "recovery": 151
+   },
+   "start_in_eligible_session": 1499
+  },
+  "bearish": {
+   "n": 2599,
+   "by_instrument": {
+    "SPY": 1346,
+    "QQQ": 1253
+   },
+   "end": {
+    "area broken": 1912,
+    "session end": 443,
+    "recovery": 244
+   },
+   "start_in_eligible_session": 2130
+  }
+ },
+ "areas": {
+  "distinct_frozen_areas_bullish": 999,
+  "area_strength_bullish": {
+   "2.0": 734,
+   "3.0": 556,
+   "4.0": 243,
+   "5.0": 169,
+   "6.0": 73,
+   "7.0": 33,
+   "8.0": 21,
+   "9.0": 12,
+   "10.0": 4,
+   "11.0": 4,
+   "12.0": 3,
+   "15.0": 1
+  },
+  "area_kinds_bullish": {
+   "1h_low": 1718,
+   "4h_low": 903,
+   "PDL": 535,
+   "PWL": 334
+  }
+ },
+ "recovery_events": {
+  "bullish": 151,
+  "bearish": 244
+ },
+ "bearish_mirror_contexts": {
+  "excluded|1H and 4H structure both opposing": 10,
+  "excluded|4H strongly opposing": 36,
+  "excluded|opposing 1H trend": 50,
+  "range|area not at the defended range boundary": 9,
+  "range|eligible": 16,
+  "transition|eligible": 46,
+  "transition|transition area strength < 3": 27,
+  "trend|eligible": 46,
+  "trend|protected 1H swing broken": 4
+ },
+ "attrition": {
+  "bullish interactions": 1853,
+  "with a confirmed local low": 587,
+  "recovery (decision)": 151,
+  "context eligible": 68,
+  "ready (context + readiness)": 41,
+  "qualified (plan passed)": 8
+ },
+ "no_lower_high_endings": 0,
+ "qualification_reasons": {
+  "context: opposing 1H trend": 38,
+  "context: transition area strength < 3": 32,
+  "plan: planned risk exceeds 2.5 ATR": 27,
+  "readiness: outside decision window or final 60 minutes": 15,
+  "readiness: ineligible session": 12,
+  "qualified": 8,
+  "context: area not at the defended range boundary": 7,
+  "context: 1H and 4H structure both opposing": 4,
+  "plan: stressed cost >= 10% of planned risk": 3,
+  "plan: no positive target distance": 2,
+  "context: 4H strongly opposing": 2,
+  "plan: target under 0.5R": 1
+ },
+ "context_of_decisions": {
+  "excluded|1H and 4H structure both opposing": 4,
+  "excluded|4H strongly opposing": 2,
+  "excluded|opposing 1H trend": 38,
+  "range|area not at the defended range boundary": 7,
+  "range|eligible": 9,
+  "transition|eligible": 42,
+  "transition|transition area strength < 3": 32,
+  "trend|eligible": 17
+ },
+ "qualified": {
+  "distinct": 8,
+  "by_instrument": {
+   "QQQ": 5,
+   "SPY": 3
+  },
+  "by_context": {
+   "transition": 6,
+   "trend": 2
+  },
+  "by_year": {
+   "2016": 3,
+   "2017": 1,
+   "2018": 1,
+   "2019": 1,
+   "2021": 2
+  },
+  "by_instrument_year": {
+   "QQQ|2016": 1,
+   "QQQ|2017": 1,
+   "QQQ|2018": 1,
+   "QQQ|2021": 2,
+   "SPY|2016": 2,
+   "SPY|2019": 1
+  },
+  "by_context_instrument": {
+   "transition|QQQ": 4,
+   "transition|SPY": 2,
+   "trend|QQQ": 1,
+   "trend|SPY": 1
+  }
+ },
+ "delay_all_bullish_decisions": {
+  "bars_start_to_low": {
+   "n": 151,
+   "p10": 0.0,
+   "p25": 0.0,
+   "median": 0.0,
+   "p75": 1.0,
+   "p90": 3.0,
+   "mean": 0.9602649006622517
+  },
+  "bars_low_to_decision": {
+   "n": 151,
+   "p10": 2.0,
+   "p25": 3.0,
+   "median": 5.0,
+   "p75": 9.0,
+   "p90": 16.0,
+   "mean": 6.947019867549669
+  },
+  "bars_start_to_decision": {
+   "n": 151,
+   "p10": 2.0,
+   "p25": 4.0,
+   "median": 6.0,
+   "p75": 11.0,
+   "p90": 17.0,
+   "mean": 7.9072847682119205
+  },
+  "minutes_low_to_decision": {
+   "n": 151,
+   "p10": 30.0,
+   "p25": 45.0,
+   "median": 75.0,
+   "p75": 135.0,
+   "p90": 240.0,
+   "mean": 104.20529801324503
+  },
+  "bars_lh_to_low": {
+   "n": 151,
+   "p10": 1.0,
+   "p25": 2.0,
+   "median": 3.0,
+   "p75": 5.0,
+   "p90": 7.0,
+   "mean": 3.609271523178808
+  }
+ },
+ "geometry_all_bullish_decisions": {
+  "displacement_atr": {
+   "n": 151,
+   "p10": 1.8738370350435665,
+   "p25": 2.28679007869662,
+   "median": 3.0225303764395854,
+   "p75": 3.8865294357781246,
+   "p90": 5.041754117766219,
+   "mean": 3.271156735404376
+  },
+  "close_beyond_lh_atr": {
+   "n": 151,
+   "p10": 0.04938444021573825,
+   "p25": 0.13696047254053031,
+   "median": 0.32091729365786,
+   "p75": 0.5701560230982734,
+   "p90": 0.9070519058672152,
+   "mean": 0.4351109328293909
+  },
+  "lh_height_atr": {
+   "n": 151,
+   "p10": 1.4834665715637256,
+   "p25": 1.9378665823280397,
+   "median": 2.6374330137102957,
+   "p75": 3.442115329584871,
+   "p90": 4.390897595629592,
+   "mean": 2.836045802574985
+  },
+  "close_vs_area_atr": {
+   "n": 151,
+   "p10": 1.6588819812118205,
+   "p25": 1.9578673464033987,
+   "median": 2.4451799492253703,
+   "p75": 3.2968860239242854,
+   "p90": 4.110084377304409,
+   "mean": 2.7230248559155883
+  },
+  "extreme_vs_area_far_atr": {
+   "n": 151,
+   "p10": -1.0185019734903251,
+   "p25": -0.6456625414743411,
+   "median": -0.35867358277043454,
+   "p75": -0.09636171222454387,
+   "p90": 0.10612419821020476,
+   "mean": -0.43071306279185995
+  }
+ },
+ "delay_qualified": {
+  "bars_start_to_low": {
+   "n": 8,
+   "p10": 0.0,
+   "p25": 0.0,
+   "median": 0.0,
+   "p75": 1.25,
+   "p90": 4.099999999999999,
+   "mean": 1.5
+  },
+  "bars_low_to_decision": {
+   "n": 8,
+   "p10": 2.0,
+   "p25": 2.75,
+   "median": 4.0,
+   "p75": 4.25,
+   "p90": 5.0,
+   "mean": 3.625
+  },
+  "bars_start_to_decision": {
+   "n": 8,
+   "p10": 3.7,
+   "p25": 4.0,
+   "median": 4.5,
+   "p75": 5.0,
+   "p90": 6.799999999999999,
+   "mean": 5.125
+  },
+  "minutes_low_to_decision": {
+   "n": 8,
+   "p10": 30.0,
+   "p25": 41.25,
+   "median": 60.0,
+   "p75": 63.75,
+   "p90": 75.0,
+   "mean": 54.375
+  },
+  "bars_lh_to_low": {
+   "n": 8,
+   "p10": 1.7000000000000002,
+   "p25": 2.75,
+   "median": 3.0,
+   "p75": 3.0,
+   "p90": 3.3,
+   "mean": 2.75
+  }
+ },
+ "geometry_qualified": {
+  "displacement_atr": {
+   "n": 8,
+   "p10": 1.8874172033781529,
+   "p25": 1.9887626707399364,
+   "median": 2.126440523742124,
+   "p75": 2.1687185951984276,
+   "p90": 2.2947519132734544,
+   "mean": 2.0862862807898743
+  },
+  "close_beyond_lh_atr": {
+   "n": 8,
+   "p10": 0.03016591718132922,
+   "p25": 0.06465519504898273,
+   "median": 0.17169533705733672,
+   "p75": 0.28568833887885425,
+   "p90": 0.36795767223559117,
+   "mean": 0.18940493905118683
+  },
+  "lh_height_atr": {
+   "n": 8,
+   "p10": 1.593113247211678,
+   "p25": 1.8192232051151132,
+   "median": 1.9224274621812394,
+   "p75": 2.0589950930589977,
+   "p90": 2.1532075379291293,
+   "mean": 1.896881341738688
+  },
+  "close_vs_area_atr": {
+   "n": 8,
+   "p10": 1.406329849471427,
+   "p25": 1.6340524049634855,
+   "median": 1.8384669681742456,
+   "p75": 1.984058458470372,
+   "p90": 2.0591299287341376,
+   "mean": 1.7609385438873617
+  },
+  "extreme_vs_area_far_atr": {
+   "n": 8,
+   "p10": -0.6058671688105731,
+   "p25": -0.4438835092593296,
+   "median": -0.20114030727031817,
+   "p75": -0.09722269496779914,
+   "p90": -0.06860715579110772,
+   "mean": -0.2859246913198569
+  }
+ },
+ "risk_target_qualified": {
+  "rho_atr": {
+   "n": 8,
+   "p10": 2.008231631533662,
+   "p25": 2.097039915744411,
+   "median": 2.2129539891524734,
+   "p75": 2.2595712814050324,
+   "p90": 2.3722166984225574,
+   "mean": 2.181993403707153
+  },
+  "rho_usd": {
+   "n": 8,
+   "p10": 0.5912666748015681,
+   "p25": 0.7511397533403716,
+   "median": 1.0767076834542308,
+   "p75": 1.356846471579935,
+   "p90": 1.5898511056177425,
+   "mean": 1.096972415554939
+  },
+  "close_to_stop_atr": {
+   "n": 8,
+   "p10": 1.9374172033781285,
+   "p25": 2.038762670739917,
+   "median": 2.176440523742093,
+   "p75": 2.2187185951984336,
+   "p90": 2.344751913273456,
+   "mean": 2.1362862807898635
+  },
+  "target_R": {
+   "n": 8,
+   "p10": 0.66234605915001,
+   "p25": 0.743438878972519,
+   "median": 0.8706743762797525,
+   "p75": 0.9774880813236166,
+   "p90": 1.0627434113391294,
+   "mean": 0.8715674681204312
+  },
+  "target_dist_atr": {
+   "n": 8,
+   "p10": 1.5316145868006237,
+   "p25": 1.5920249714295882,
+   "median": 1.9301468259241206,
+   "p75": 2.030090111413111,
+   "p90": 2.2058880776222725,
+   "mean": 1.8907004237692089
+  },
+  "cost_share_of_rho": {
+   "n": 8,
+   "p10": 0.02547809800261544,
+   "p25": 0.029542416268991692,
+   "median": 0.03850701705734566,
+   "p75": 0.05400641882780009,
+   "p90": 0.06777577975092593,
+   "mean": 0.043012938911303186
+  },
+  "target_source": {
+   "opposing area": 7,
+   "hi1h": 1
+  },
+  "stop_below_area_lo_atr": {
+   "n": 8,
+   "p10": 0.11860715579106326,
+   "p25": 0.14722269496779022,
+   "median": 0.2511403072702941,
+   "p75": 0.4938835092593252,
+   "p90": 0.6558671688105762,
+   "mean": 0.33592469131984565
+  },
+  "geometric_hit_rate_rho_over_rho_plus_D": 0.538499415986493
+ },
+ "diagnostics_qualified": {
+  "ema15": {
+   "bullish": 6,
+   "mixed": 2
+  },
+  "ema15_at_start": {
+   "bullish": 5,
+   "mixed": 2,
+   "bearish": 1
+  },
+  "ema5m": {
+   "bullish": 8
+  },
+  "al15_start": {
+   "1.0": 5,
+   "-1.0": 2,
+   "0.0": 1
+  },
+  "al15_decision": {
+   "1.0": 7,
+   "-1.0": 1
+  },
+  "al15_changes": {
+   "n": 8,
+   "p10": 0.0,
+   "p25": 0.0,
+   "median": 1.0,
+   "p75": 2.0,
+   "p90": 2.0,
+   "mean": 1.0
+  },
+  "decision_body": {
+   "n": 8,
+   "p10": 0.5000000000000013,
+   "p25": 0.5184782608695991,
+   "median": 0.6563436563436119,
+   "p75": 0.8056072282753411,
+   "p90": 0.8647635814889489,
+   "mean": 0.6731953165356075
+  },
+  "decision_close_loc": {
+   "n": 8,
+   "p10": 0.676660079051428,
+   "p25": 0.7897727272727655,
+   "median": 0.8789308176100853,
+   "p75": 0.9481746246710624,
+   "p90": 0.9566746633647998,
+   "mean": 0.8445387726198803
+  },
+  "decision_range_atr": {
+   "n": 8,
+   "p10": 0.6103181541498762,
+   "p25": 0.7787261919757118,
+   "median": 0.92894681158288,
+   "p75": 1.0707816609857632,
+   "p90": 1.2610349153683653,
+   "mean": 0.9480534035274589
+  },
+  "decision_adverse_wick": {
+   "n": 8,
+   "p10": 0.043325336635200225,
+   "p25": 0.05182537532893758,
+   "median": 0.12106918238991472,
+   "p75": 0.21022727272723454,
+   "p90": 0.323339920948572,
+   "mean": 0.1554612273801197
+  },
+  "low_bar_rejection_wick": {
+   "n": 8,
+   "p10": 0.19077829542338784,
+   "p25": 0.24351257356875117,
+   "median": 0.3914473684210763,
+   "p75": 0.705828445747805,
+   "p90": 0.7367741935483895,
+   "mean": 0.4455587833265636
+  },
+  "low_bar_close_loc": {
+   "n": 8,
+   "p10": 0.19077829542338784,
+   "p25": 0.24351257356875117,
+   "median": 0.3914473684210763,
+   "p75": 0.7322580645161295,
+   "p90": 0.8463636363636492,
+   "mean": 0.47680878332655957
+  }
+ },
+ "causal_verification": {
+  "bullish_decisions_checked": 151,
+  "failures": {},
+  "pass": true
+ },
+ "feasibility_pass": false,
+ "proceed_to_profitability": false
+}

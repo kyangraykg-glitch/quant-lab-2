@@ -27,7 +27,8 @@ def verify(R, P, e, refs_cache):
     X, m, _, mask = P[e["instrument"]]
     cx = X["cx"]
     H, L, C, A = (cx[c].to_numpy(float) for c in ("H", "L", "C", "A"))
-    k, i, h, j = e["start_q"], e["local_i"], e["lh_i"], e["decision_q"]
+    k, i, h, j = (int(e[c]) for c in ("start_q", "local_i", "lh_i", "decision_q"))   # float after DataFrame round-trip
+    e = {**e, "arm_q": int(e["arm_q"])}
     bad = []
     z = X["zones"][k - 1]
     hit = (np.abs(z[:, 0] - e["area_lo"]) < 1e-12) & (np.abs(z[:, 1] - e["area_hi"]) < 1e-12) & (z[:, 2] >= 2)
@@ -71,7 +72,8 @@ def chart(X, e, path):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     cx = X["cx"]
-    j, i, h, k = e["decision_q"], e["local_i"], e["lh_i"], e["start_q"]
+    j, i, h, k = (int(e[c]) for c in ("decision_q", "local_i", "lh_i", "start_q"))
+    e = {**e, "arm_q": int(e["arm_q"])}
     a = max(0, min(e["arm_q"], h) - 12)
     w = cx.iloc[a:j + 1]                         # nothing after the decision bar is drawn
     fig, ax = plt.subplots(figsize=(12, 5.5))
