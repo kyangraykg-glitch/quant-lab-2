@@ -56,3 +56,10 @@ Frozen source snapshot: local commit 1f5dbee18d5bed11f981f021649779d4130400a9. T
 - Causal verification (151/151) and prefix invariance (710 interactions) pass.
 - Recovery needs about 3 ATR of displacement from the low, so ρ is 2.2 ATR and the target room is 0.87R (median, qualified).
 - No profitability test. Awaiting review.
+
+## 2026-12-10: playbook visual review (descriptive; for external analysis)
+- Data allocation committed first (662f77c). IWM 2016–2021 added to development; GLD/TLT/XLE 2016–2024 and IWM 2022–2024 sealed for validation.
+- 14,635 area interactions: 34.5% rejected, 60.4% accepted through, 5.1% chop. 60% of zones are single-price lines.
+- Entry-bar close location (AUC 0.76) and approach speed separate the label. Context and area strength do not.
+- No decision-time feature or trigger moves the ±1 ATR excursion race far from 50/50. T3 (15m structure shift) is 0.47, but needs about 2.7 ATR to the invalidation.
+- Candidate rules H1–H6 are unvalidated. Deliverables in `research/asps/playbook_review/output/`. Stopped.
