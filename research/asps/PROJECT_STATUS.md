@@ -77,3 +77,8 @@ Frozen source snapshot: local commit 1f5dbee18d5bed11f981f021649779d4130400a9. T
 - Entry location is no better than matched random nearby bars (A p = 0.34, B p = 0.26). C beats random only between two negative values.
 - Management differences (B−A +0.033, C−A +0.030) are not significant.
 - Status: **not promoted; do not trade.** Stopped after delivery. See `mpo/REPORT.md`.
+
+## Rule attribution (2026-12-10)
+- Existing ledgers re-aggregated only; no new runs. Report: `rule_attribution/REPORT.md`.
+- Recommended single foundation: immediate structural breakout under the corrected contract with the capped entry (close + 0.25ρ). Least-refuted, not validated: portfolio +0.033R (CI spans zero), 2016 −11R.
+- Retest, Family B continuation, MPO and standalone Strategy A remain rejected. Stopped after delivery.
