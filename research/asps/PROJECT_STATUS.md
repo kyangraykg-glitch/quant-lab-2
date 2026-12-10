@@ -63,3 +63,9 @@ Frozen source snapshot: local commit 1f5dbee18d5bed11f981f021649779d4130400a9. T
 - Entry-bar close location (AUC 0.76) and approach speed separate the label. Context and area strength do not.
 - No decision-time feature or trigger moves the ±1 ATR excursion race far from 50/50. T3 (15m structure shift) is 0.47, but needs about 2.7 ATR to the invalidation.
 - Candidate rules H1–H6 are unvalidated. Deliverables in `research/asps/playbook_review/output/`. Stopped.
+
+## 2026-12-10: multi-strategy system, Strategy A (continuation_a)
+- Step 1 choice of A (with-trend T3 continuation) was made from the playbook-review evidence. Pre-registered in 711274b; feasibility in d7b3a88 (374 distinct qualified).
+- Standalone portfolio: 251 trades, +0.057R stressed, PF 1.14, win rate 53.8%, beats matched random (p = 0.006).
+- **Fails the lower-CI gate** (−0.080). The setup book is −0.020R (PF 0.96). The TP1 partial is negative; all-runner would have been +0.10R portfolio, but that is a control only and is not promoted.
+- Status: **failed standalone; may not initiate trades.** Stopped for review: no variants, no second strategy, no decision engine. See `continuation_a/REPORT.md`.
