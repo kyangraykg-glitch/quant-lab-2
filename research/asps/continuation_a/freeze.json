@@ -1,0 +1,44 @@
+{
+ "system": "ASPS multi-strategy collaborative system, Step 1-2: first standalone strategy",
+ "strategy": "A: directional continuation (with-trend pullback into a significant area, joined on the 15m structure shift)",
+ "registered": "2026-12-10, before any Strategy A count, feasibility tabulation or outcome",
+ "configurations": 1,
+ "data": "development only: SPY, QQQ, IWM 2016-2021, non-reserved sessions. Sealed validation (GLD/TLT/XLE 2016-2024, IWM 2022-2024) and 2025-2026 untouched.",
+ "shared_intelligence": "engine context X (15m OHLC/ATR, 1H/4H structure st1h/st4h, router strategy.engine.condition, zones with strength, 15m 2-bar fractals, previous day/week levels) and the playbook-review interaction definition, unchanged",
+ "interaction": "identical to research/asps/playbook_review/detect.py: bar k (eligible session) reaches the near edge of the nearest significant zone (strength >= 2) of Z[k-1] lying beyond close[k-1], after a close >= 0.5 ATR beyond that edge since the latest earlier interaction on an overlapping area (0.25 ATR) and within 78 bars; one per bar and side; both sides",
+ "context": "at k: router trend with st1h in the side's direction (long: st1h bullish and al1h +1; short: st1h bearish and al1h -1)",
+ "trigger": "T3 (15m structure shift): the first completed 15m close beyond the latest confirmed 15m fractal pivot against the side (long: fractal high) whose extreme precedes the running interaction extreme; searched from k until two consecutive closes beyond the area's far edge or the last bar of the following session",
+ "readiness": "decision bar in an eligible session, not the session's last 15m bar, decision bar end 09:45-15:30 ET",
+ "identity_and_duplicates": "opportunity = interaction (instrument|side|t[k]); one decision per interaction; signals of different interactions on the same symbol, side and decision bar are one signal (first kept, others flagged duplicate_signal_same_bar)",
+ "plan": {
+  "anchor": "close + 0.02 (side-normalised)",
+  "stop": "running interaction extreme - 0.05 ATR (ATR at the decision bar). Natural structural stop; never widened.",
+  "rho": "anchor - stop",
+  "minimum_risk": "reject if close - stop < max(0.4 ATR, $0.20)",
+  "maximum_risk": "none (the review's natural invalidation is a median 2.7 ATR from T3; a cap would select atypical cases)",
+  "cost": "reject if 0.04 / rho >= 0.10",
+  "TP1": "near edge of the nearest significant zone (strength >= 2) with near edge beyond the close, at the decision bar; required; TP1 - anchor > 0; 50% of the position",
+  "runner": "nearest of: near edges of significant zones beyond the TP1 zone's far edge, and 1H swing, 4H swing, previous-day and previous-week extremes on the target side beyond the TP1 zone's far edge; none -> runner leg has no target (exits on stop or horizon); 50% of the position",
+  "cap": "close + min(0.25 rho, 0.25 (TP1 - anchor))"
+ },
+ "execution": {
+  "contract": "execution_foundation/contract.json: 1-minute latency, entry debit 0.02, exit slippage 0.02, target trade-through 0.01, stressed round trip 0.04 per share",
+  "entry": "cancel if arrival open + 0.02 > cap; else fill at open + 0.02",
+  "legs": "same fixed stop for both legs; stop-first within a minute; adverse stop gaps at the open - 0.02; target fills only on trade-through, at the target; target gaps capped at the target; no breakeven, no trailing",
+  "horizon": "both legs flat at the calendar-aware flat bar (5 minutes before close) of the session after the entry session (2-session holding window, as measured in the review)",
+  "R": "R = 0.5 R1 + 0.5 R2 on rho; stressed net = R - 0.04 / rho",
+  "portfolio": "chronological: 15-minute duplicate window per symbol, 1 open position per symbol, 2 in total (existing rules); setup book: no capacity, no duplicate window",
+  "shorts": "identical code on negated prices"
+ },
+ "feasibility": {"min_qualified": 150, "min_per_symbol": 30, "rule": "distinct qualified decisions (setup level); below either threshold, or if the interactions or T3 triggers disagree with the committed playbook-review evidence, stop without testing"},
+ "gates": {"min_trades": 150, "min_per_symbol": 30, "max_realized_dd": 15.0, "max_marked_dd": 18.0, "min_positive_years": 4},
+ "gate_definitions": "portfolio book, stressed net R: >= 150 trades and >= 30 per symbol; stressed expectancy > 0 pooled and on >= 2 of 3 symbols; lower bound of the 95% week-block bootstrap expectancy CI > 0; beats matched random entries (> 95th percentile); realized drawdown <= 15R and RTH-close-marked drawdown <= 18R; >= 4 of 6 years with positive net R",
+ "random_benchmark": {
+  "construction": "for each portfolio trade: every other bar of the same interaction from k to the end of its trigger-search span (acceptance or the following session's last bar) that passes readiness; each uses the trade's own rho, TP1 and runner offsets from the anchor and cap offset from the close, same execution, legs, horizon and costs, no capacity. Matches area, context, timing window, stops, targets and costs.",
+  "seed": 20261211, "replications": 2000,
+  "criterion": "pass if the strategy's stressed expectancy (trades with a non-empty pool) exceeds the 95th percentile of 2000 resampled random mean expectancies (one random filled candidate per trade per replication)"
+ },
+ "management_controls": "reported, not gates: the same fills with all-at-TP1 and all-runner exits",
+ "aspirational_not_gates": {"win_rate": "65-75%", "expectancy": "+0.30R", "profit_factor": "1.75-2.00"},
+ "forbidden": ["sweeps or variants", "threshold optimisation", "post-hoc subset removal", "validation or holdout data"]
+}
