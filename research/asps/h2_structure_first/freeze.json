@@ -1,0 +1,40 @@
+{
+ "hypothesis": "H2 structure-first bullish range fade (successor to H1; isolated change: opportunity recognition)",
+ "registered": "2026-12-10, before any H2 recognition count, feasibility tabulation or outcome",
+ "configurations": 1,
+ "scope": "recognition and outcome-blind feasibility on SPY/QQQ 2016-2021 development data only; no profitability backtest",
+ "unit": "ATR = 15m ATR at the bar in question; t = 15m bar end; a 1H swing is known at bar q when its confirmation time c <= t_q",
+ "structure": "latest four confirmed alternated 1H swings (S2 detector, same alternation as lab5.events.structure_pass: a same-type swing replaces the previous one only if more extreme). Two highs H_old,H_new and two lows L_old,L_new. U = max(highs), Lb = min(lows), W = U - Lb, tol = 0.25 W.",
+ "labels": {
+  "trend_up": "H_new - H_old > tol and L_new - L_old > tol",
+  "trend_down": "H_new - H_old < -tol and L_new - L_old < -tol",
+  "transition": "otherwise when highs or lows are not equal (|dH| > tol or |dL| > tol)",
+  "correction_in_trend": "highs and lows equal, but 4H structure trending with 1H EMA alignment in the same direction (st4h bullish & al1h = +1, or st4h bearish & al1h = -1)",
+  "range_too_narrow": "equal, not a correction, W < 3 ATR",
+  "range_immature": "equal, not a correction, width ok, fewer than 26 15m bars between the first and last swing extremes",
+  "range": "highs equal, lows equal, not a correction in trend, W >= 3 ATR, span >= 26 bars"
+ },
+ "establishment": "evaluated only at a bar where the alternated swing set changes; requires label range, no active range, at least one of the four swings confirmed after the previous range's invalidation, and Lb < close < U. Boundaries are frozen at establishment. One active range per instrument. Interactions start on the next bar.",
+ "bands": {"lower": "[Lb - 0.25 ATR_e, max(two lows) + 0.25 ATR_e]", "upper": "[min(two highs) - 0.25 ATR_e, U + 0.25 ATR_e]", "ATR_e": "ATR at establishment", "midpoint": "(Lb + U)/2"},
+ "significance": "a boundary is significant if a zone of strength >= 2 intersects its band at establishment (frozen). Opportunities require a significant boundary.",
+ "invalidation": ["the newest alternated swing (new or extended) lies outside [Lb - 0.25 ATR_e, U + 0.25 ATR_e]", "a 15m close < Lb - 0.25 ATR or > U + 0.25 ATR (acceptance outside)", "30 sessions after establishment"],
+ "interaction": "lower: bar low <= lower band top while the side is ready; ready at establishment if close >= Lb + 0.25 W, and again only after a close >= Lb + 0.25 W following the previous episode (reset); one episode at a time per side. Upper mirrored (high >= upper band bottom; reset close <= U - 0.25 W). Probe = lowest low (highest high) of the episode.",
+ "rejection_recovery": "lower: within the start bar and the next 8 bars, the first completed 15m bar with close > lower band top, close > open and close in the upper half of its range. Upper mirrored. Otherwise the episode expires; range invalidation ends it.",
+ "identity": "range id = instrument|R:establishment bar:Lb-U; opportunity id = range id|L<n> (n-th lower interaction); at most one decision per interaction; duplicates prevented by one-episode-at-a-time and the reset rule",
+ "readiness": "decision bar = rejection bar; eligible (non-reserved development) session; significant boundary; not the last bar; 09:45-15:30 ET; decision t + 1 min <= flat - 60 min (flat = 5 min before that session's close, calendar-aware); bearish side recognition only",
+ "plan": {
+  "anchor": "close + 0.02",
+  "stop": "min(Lb, probe) - 0.05 ATR (structural, beyond the lower boundary and the probe), never widened",
+  "rho": "anchor - stop",
+  "kept_checks": "close - stop >= max(0.4 ATR, $0.20); rho <= 2.5 ATR",
+  "cost": "0.04 / rho < 0.10",
+  "target": "min(lowest lower edge of strength>=2 zones with upper edge > close and lower edge > lower band top, midpoint); fixed; never extended",
+  "target_min": "target - anchor >= 0.5 rho"
+ },
+ "execution_for_later_profitability_test_not_run_now": {
+  "allowance": "H1 frozen rule, inherited verbatim: cancel if arrival open + 0.02 > close + 0.25 * (target - anchor); fill = open + 0.02. (Directive wording '0.25R capped entry'; H1's frozen form is preserved so that recognition is the only change; flagged for owner review.)",
+  "engine": "h1_range_fade/h1.replay_generic with h1.exit_same_session (same-session, no EMA exit, stop-first, conservative target fills, adverse gaps), corrected contract, existing costs, sizing on rho, arbitration and capacity (1 per ETF, 2 total)"
+ },
+ "feasibility_report": "ranges by instrument/year, labels, interactions, rejections, qualified opportunities, attrition, range duration/width, invalidation distance, target room, cost/rho, boundary-vs-interior verification, deterministic charts (first qualified per ETF in 2016, 2018, 2020; bars only up to the decision)",
+ "forbidden": ["outcomes, MFE, MAE or P&L", "2022-2024 reference", "2025-2026 holdout", "sealed materials", "prospective evidence", "H1 reopening or loosening", "sweeps of any definition"]
+}
