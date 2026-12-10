@@ -1,5 +1,32 @@
 # Independent Review
 
+## Revision 4 — post-test review (authorization §11)
+
+The full review is in `HISTORICAL_EVALUATION.md`.
+
+**Recurring problems, classified:**
+- **Resolved:** sample size; the A-R3-1 rule question.
+- **Partially resolved:** missing or invalid stops.
+- **Recurring:**
+  - negative gross edge;
+  - low target attainment (8.6%) and deadline-dominated exits;
+  - re-break churn (subsequent breakouts −0.167 R);
+  - shorts;
+  - the swing horizon in the portfolio;
+  - tight stops;
+  - deterioration in 2020–2021;
+  - actual RR below 1 on 51% of fills.
+- **Unverified:**
+  - retest execution (not authorized);
+  - rejection counterfactuals (none computed);
+  - the older-reference-after-post-break-failure subgroup (no fills).
+
+**Findings by type:**
+- **Defects:** none found.
+- **Statistical uncertainty:** the paired management differences include zero (intraday −0.013 [−0.029, +0.003]; swing +0.016 [−0.083, +0.106]).
+- **Hypotheses:** recorded only. None is adopted.
+
+
 ## Revision 3 — final regression review (audit §14)
 
 **Ground rules:**

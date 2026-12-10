@@ -16,7 +16,7 @@ This package implements OD-1 … OD-14 (revision 1, `aa47ea8`), the *Independent
 
 - It covers implementation, synthetic verification and the limited development-data assembly check, which was
   authorized under audit §15.
-- **No historical testing.** `historical_testing_authorized` is false.
+- **One frozen development evaluation was run (revision 4)** — results in `HISTORICAL_EVALUATION.md`; verdict: not credible. No rerun is authorized.
 
 | # | Deliverable (revision 3) | File |
 |---|---|---|

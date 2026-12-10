@@ -1,0 +1,90 @@
+{
+ "authorized_by": "owner per ASPS Revision 3 Final Approval and Historical Testing Authorization section 6",
+ "authorization": {
+  "authority": "ASPS Revision 3 Final Approval and Historical Testing Authorization, section 6 (baseline 14352d5)",
+  "scope": "one frozen evaluation: SPY, QQQ (primary), IWM (secondary diagnostic); 2016-01 to 2021-12; long and short; existing development masks; intraday and swing setup books; capacity-aware portfolio; comparisons 1-3",
+  "execution": "existing contract: 1-minute latency, capped entries, adverse slippage, conservative gaps, stop-first intrabar, stress and base costs; underlying prices only, no options proxies",
+  "safeguards": "assembly preflight (exact 18 files, pinned checksums, fresh cache, instrument scope), spec record, benchmark checksum and keys, clean tree and commit, new output directory, context invariants incl. date bounds, cache deleted afterwards",
+  "not_authorized": "sweeps, optimisation, variants, benchmark replays, unrequested reruns, retest execution, reserved validation, 2022-2024 reference, 2025-2026 holdout, sealed chart review, options simulations, paper or live orders, modification of frozen evidence"
+ },
+ "implementation_commit": "c9827aa3c0dcc999133e835d4d07b36615f23c77",
+ "spec": {
+  "spec_sha256": "c433da1f43aeacc69b35a9c620df42643396f884db3bc36594923a37d9f1e272",
+  "record": "spec_rev4.sha256",
+  "revision": 4
+ },
+ "benchmark_sha256": "ee0b24bf446372ec4d5388c8dbfbd2ca0f5b47a5130f427ecd7d6d951ba883e3",
+ "benchmark_keys_verified": 16,
+ "preflight": {
+  "instruments": [
+   "SPY",
+   "QQQ",
+   "IWM"
+  ],
+  "years": [
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021
+  ],
+  "files_verified": 18,
+  "file_set_exact": true,
+  "reserved_sessions_masked_by": "playbook_review.load (S.allowed_mask)",
+  "cache_fresh": true,
+  "loader_scope": "playbook_review.load requires exactly 2016-2021 per instrument"
+ },
+ "input_sha256": {
+  "IWM_sip_split_1m_2016.csv.gz": "9f486a59684028dc1899cc1c511d189aa0ef7129f510935f57666dfd13addc70",
+  "IWM_sip_split_1m_2017.csv.gz": "5950ea5f54ee731950fa4ff1e22795fe3a92d7a4fbea4c2e5c8aae54f4699192",
+  "IWM_sip_split_1m_2018.csv.gz": "a5a39f3d6c2e660f6bc659a9bb8a0d9bade2c9d77f15acec8f487813c1ca592d",
+  "IWM_sip_split_1m_2019.csv.gz": "3996fe2cd4890c8313a1e06dc69d8136e17126c21a0ac45e5dee6c4583d264ea",
+  "IWM_sip_split_1m_2020.csv.gz": "a221e66ad5bb881beddd2a4eb947a37389f11df930e0086066636946f6c9626b",
+  "IWM_sip_split_1m_2021.csv.gz": "3ffbe75de766fdd7b695f9f3571d27b5094d073d1e693cb253b8cae2b19835f4",
+  "QQQ_sip_split_1m_2016.csv.gz": "5e1c858b14c91162c75bdc5410d4f17c565eff5daf0d843190db668b4595ee62",
+  "QQQ_sip_split_1m_2017.csv.gz": "be75de27cb812e51270df08b6978fff527f811c8d5d1cd79d669a498a1aed66d",
+  "QQQ_sip_split_1m_2018.csv.gz": "e5e3f2de856c684de50a89c0c58dc1290db5343aaa3093a416d3b6b1f4feb351",
+  "QQQ_sip_split_1m_2019.csv.gz": "d258c0b0fbd050d01474781c43bb26891b6872353fffd5c6ae417c842358b6c2",
+  "QQQ_sip_split_1m_2020.csv.gz": "c7d4d113b791e244550f84c37059bd82c6c34a33faf6a220041f03dac0f1a728",
+  "QQQ_sip_split_1m_2021.csv.gz": "beb3f5c703f1e9d6f83d9566523023383eb8f3ffbc6839de141464ee333b4917",
+  "SPY_sip_split_1m_2016.csv.gz": "6d3aef040f5dcd27a5c10ea4e9a61e94dd993a6005038cb81ceda2b80e787157",
+  "SPY_sip_split_1m_2017.csv.gz": "6dd5cecc4e7c7f63cd6cb291e58648edef89d189dd1107b3762261074ca7e5ae",
+  "SPY_sip_split_1m_2018.csv.gz": "0d8d26342e15ea1dff1212e1a60197e2bc9cfd26fb905341b3b88d49d3be6684",
+  "SPY_sip_split_1m_2019.csv.gz": "a96b92fa5b09cb00952a35ead95c0c06f72c4463e367ccbf2670013002931dc9",
+  "SPY_sip_split_1m_2020.csv.gz": "9312145fa22f87e1359e824b808333c8d0ab1702f74dca1fe01fb87c3c2f43c0",
+  "SPY_sip_split_1m_2021.csv.gz": "63aeda59a88e332889c28cb072a272da5c3e5b45232402f34e470162ad5fd0c8"
+ },
+ "date_bounds_utc": [
+  "2016-01-01",
+  "2022-01-01"
+ ],
+ "cache": "/tmp/claude-0/s/491195502001/scratchpad/hist_cache",
+ "output": "evidence/hist_rev4",
+ "context_invariants": {
+  "SPY_+1": {
+   "failures": [],
+   "n15": 39142
+  },
+  "SPY_-1": {
+   "failures": [],
+   "n15": 39142
+  },
+  "QQQ_+1": {
+   "failures": [],
+   "n15": 39140
+  },
+  "QQQ_-1": {
+   "failures": [],
+   "n15": 39140
+  },
+  "IWM_+1": {
+   "failures": [],
+   "n15": 39142
+  },
+  "IWM_-1": {
+   "failures": [],
+   "n15": 39142
+  }
+ }
+}

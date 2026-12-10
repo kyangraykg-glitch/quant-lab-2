@@ -1,5 +1,23 @@
 # Implementation Readiness Verdict
 
+## Revision 4 — frozen development evaluation
+
+**Verdict: NOT CREDIBLE.** The single authorized evaluation (implementation commit c9827aa, spec `spec_rev4.sha256`) ran operationally clean, but the strategy fails.
+
+- Passed: sample size, with 616 portfolio fills (SPY 207, QQQ 211).
+- Failed, all other criteria:
+  - stressed expectancy −0.104 R, CI [−0.161, −0.053];
+  - PF 0.63;
+  - drawdown 67.8 R;
+  - 0 of 6 years profitable;
+  - SPY and QQQ both negative.
+- No implementation defect was found.
+- The strategy is **not ready** for validation, paper trading or live use.
+- No rule was changed after the results.
+
+Details are in `HISTORICAL_EVALUATION.md` and `evidence/hist_rev4/`. Any further revision or validation needs separate approval.
+
+
 ## Revision 3
 
 **Verdict: the corrections are verified, and the limited development-data assembly check PASSED on all 6 contexts.
