@@ -1,0 +1,57 @@
+{
+ "hypothesis": "H1 bullish structural range fade (range pathway of strategy.engine.condition router)",
+ "registered": "2026-12-10, before any H1 run, feasibility count or outcome",
+ "configurations": 1,
+ "data": {"development": "SPY, QQQ 2016-2021 RTH 1m, reserved-session convention", "forbidden": ["2025-2026 holdout", "sealed chart materials", "prospective evidence"]},
+ "context": {
+  "market_state": "strategy.engine.condition(cx,q) == 'range' (range = 1H EMA state 'consolidation' or (1H structure neutral and 1H EMA alignment 0); trend = 1H structure bull/bear with matching alignment; else transition). No entries in trend or transition.",
+  "strongly_bearish_4h": "st4h == 'bearish' (last two 4H S2 pivots LH+LL) and close_q < (hi4h+lo4h)/2 of the latest confirmed 4H swings; if that range is unavailable, st4h == 'bearish' alone. Entries require NOT strongly bearish.",
+  "active_range": "[lo1h, hi1h] = latest confirmed alternated S2 1H swing low and high at q; both finite and hi > lo; midpoint (lo+hi)/2",
+  "location": "the family-C support zone (frozen at the arm; strength >= 2) contains lo1h within 0.25 ATR_q: zone_lo - 0.25A <= lo1h <= zone_hi + 0.25A. Zones not containing the boundary are interior and do not qualify.",
+  "inside": "lo1h < close_q < hi1h"
+ },
+ "arm_trigger": {
+  "arm": "engine_v2.fam_cd d=+1 unchanged: bearish 15m alignment within the last 9 bars; prior close > zone_hi + 0.25A and bar low reaches zone_hi + 0.25A; arm rows while close >= zone_lo and bearish momentum weakening or alignment lost; T = 15m fractal high formed since k-10 else max high since touch; I = lowest low since touch",
+  "invalidation": "close < zone_lo - 0.25A (inherited); expiry after 12 bars (inherited); model.terminal(corrected=True)",
+  "trigger": "engine_v2._trigger 15m (V2, without V3 breakout entry changes): completed 15m close q=j+1 > T, EMA5 > EMA9, close - T <= 0.5 ATR_q",
+  "identity": "instrument|family-C id (C+1:k:zone mid); one fill per opportunity; inherited repeat-touch dedupe (8 bars, 0.25 ATR); inherited rearm rule (T and I change >= 0.1 arm ATR after a rejected or submitted attempt); 15-minute per-instrument duplicate window in the portfolio; setup book without the duplicate window"
+ },
+ "plan": {
+  "anchor": "close_q + 0.02",
+  "stop": "zone_lo - 0.05 * ATR_q (existing buffer), never widened",
+  "planned_R": "rho = anchor - stop",
+  "existing_checks_kept": "close - stop >= max(0.4 ATR, $0.20); rho <= 2.5 ATR (reject, never widen)",
+  "replaced_for_H1": "1 ATR natural minimum and 1R room requirement",
+  "cost": "0.04 / rho < 0.10",
+  "target": "min(lowest lower edge of significant zones (strength>=2) with upper edge > close and lower edge > support zone_hi, range midpoint), fixed at decision, never extended",
+  "target_min": "target - anchor >= 0.5 rho"
+ },
+ "execution": {
+  "contract": "execution_foundation/contract.json (latency 1 min, $0.02 debit, $0.02 base / $0.04 stressed round trip, $0.02 market exit slippage, $0.01 target trade-through)",
+  "allowance": "cancel if arrival_open + 0.02 > close_q + 0.25 * (target - anchor); fill = arrival_open + 0.02",
+  "planned_R_denominator": "rho, never fill-based; diagnostics: fill risk (fill-stop)/rho, remaining reward (target-fill)/rho",
+  "decision_window": "09:45 ET to 15:30 ET (inherited) and decision t + 1 min <= flat - 60 min",
+  "exit": "fixed stop and target; stop-first; adverse opens at or beyond stop fill at the open - 0.02; target only on +0.01 trade-through, filled at target; target gaps capped at target; otherwise market exit at the open of the calendar-aware flat bar (5 min before that session's close). Same session only, no overnight.",
+  "ema_exit": "NOT applied. Frozen reason: the inherited 15m EMA exit leaves on any adverse 15m alignment, which by construction is present at a range-fade entry after a decline into support; it would act as an immediate exit. H1 exits only on stop, target or session exit.",
+  "management": "no partials, breakeven, trailing or overnight management",
+  "portfolio": "chronological, 1 per ETF and 2 total; inherited arbitration (time, instrument, id)"
+ },
+ "gates": {"min_trades": 100, "min_per_etf": 25, "min_win_rate": 0.65, "win_definition": "stressed net R > 0",
+           "positive_expectancy": ["SPY", "QQQ", "pooled"], "lower_week_block_ci95_gt": 0, "min_pf": 1.20,
+           "min_positive_years": 4, "max_realized_drawdown": 15, "max_marked_drawdown": 18, "beats_random": true},
+ "random_benchmark": {
+  "seed": 20261210, "replications": 2000, "window_sessions": 10,
+  "candidates": "for each H1 portfolio trade: every completed 15m bar of the same ETF within +/-10 sessions with the same context filter (router range, not strongly bearish 4H, active range, close in the lower half of the range), decision window and final-60-min rule, eligible session, excluding the trade's own decision bar; no zone, rejection or trigger requirement",
+  "geometry": "identical bracket of the matched trade in dollars: anchor' = close' + 0.02, stop' = anchor' - rho_i, target' = anchor' + D_i; same allowance (cancel if open + 0.02 > close' + 0.25 D_i; canceled candidates excluded), same exits, same stressed costs, R in rho_i",
+  "statistic": "per replication one uniform candidate per trade; mean stressed net R",
+  "criterion": "H1 portfolio stressed expectancy (on trades with a non-empty pool) > 95th percentile of the replication means (one-sided p < 0.05)"
+ },
+ "feasibility": "outcome-blind count of distinct opportunities with >= 1 signal passing context, timing and plan; stop if < 100 or < 25 per ETF",
+ "confirmation_if_all_gates_pass": {
+  "reference": "freeze and hash H1, run once unchanged on SPY/QQQ 2022-2024 (reference only)",
+  "primary": "GLD, TLT, IWM, XLE 2016-2024 1m RTH split-adjusted from Alpaca with the environment key (never printed or committed), same calendar handling, cache and SHA256 manifest",
+  "cost_model": "per symbol stressed round trip = max($0.04/share, 2 x median quoted spread if quotes are available), base = half; frozen from quotes before any outcome; costs reported in R and bp",
+  "if_any_gate_fails": "run neither; no data download"
+ },
+ "bearish_mirror": "family C d=-1 with mirrored context (router range, 4H not strongly bullish, resistance zone containing hi1h, inside range, 15m trigger d=-1) logged for recognition counts only; no short execution"
+}
