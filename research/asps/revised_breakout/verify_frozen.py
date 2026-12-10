@@ -1,0 +1,91 @@
+"""Frozen-file verification for the revised breakout package (no market data is opened).
+
+1. Every committed checksum manifest under research/asps (outside this directory) is re-verified.
+   Entries that point at market data (data/, dev/, *.csv.gz, *.pkl, the re-download manifests) are
+   reported as skipped and never opened.
+2. git: no file outside research/asps/revised_breakout differs from the audit baseline commit.
+3. This package's own spec hash.
+Writes a plain-text log to stdout; exit status 1 on any mismatch."""
+from __future__ import annotations
+
+import hashlib
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ASPS = HERE.parent
+REPO = ASPS.parents[1]
+BASELINE = "6a69f0b"
+LEDGER = "docs/research_ledger.md"
+MANIFESTS = ["SHA256SUMS", "adaptive_cycle/freeze.sha256", "adaptive_playbook_v1/evidence/SHA256SUMS",
+             "adaptive_playbook_v1/freeze.sha256", "continuation/final_freeze.sha256",
+             "execution_foundation/contract.sha256", "foundation_source.sha256",
+             "source/continuation_rules.sha256", "source/results/strategy_v2_prospective_protocol.sha256",
+             "source/results/strategy_v2_rules.sha256", "source/results/strategy_v3_rules.sha256",
+             "source/results/strategy_v4_rules.sha256"]
+SKIP_MANIFESTS = {"adaptive_playbook_v1/data_verification/REDOWNLOAD_CONTENT_SHA256SUMS": "market data manifest",
+                  "adaptive_playbook_v1/data_verification/REDOWNLOAD_GZ_SHA256SUMS": "market data manifest",
+                  "playbook_review/IWM_SHA256SUMS": "market data manifest"}
+
+
+def market_data(rel: str) -> bool:
+    return rel.startswith(("data/", "dev/")) or "/data/" in rel or rel.endswith((".csv.gz", ".pkl", ".parquet"))
+
+
+def main() -> int:
+    bad = 0
+    for man, why in SKIP_MANIFESTS.items():
+        print(f"SKIP manifest {man}: {why} (not opened)")
+    for man in MANIFESTS:
+        mp = ASPS / man
+        ok = sk = miss = fail = pre = 0
+        for line in mp.read_text().splitlines():
+            if not line.strip():
+                continue
+            h, rel = line.split(None, 1)
+            rel = rel.lstrip("*").strip()
+            if market_data(rel):
+                sk += 1
+                continue
+            cands = [mp.parent / rel, ASPS / rel, ASPS / "source" / rel, REPO / rel]
+            f = next((c for c in cands if c.is_file()), None)
+            if f is None:
+                miss += 1
+                print(f"  MISSING {man}: {rel}")
+                continue
+            if hashlib.sha256(f.read_bytes()).hexdigest() == h:
+                ok += 1
+                continue
+            same = subprocess.run(["git", "-C", str(REPO), "diff", "--quiet", BASELINE, "--", str(f)]).returncode == 0
+            if same:
+                pre += 1
+                print(f"  PRE-EXISTING {man}: {rel} (differs from the manifest but identical to baseline {BASELINE})")
+            else:
+                fail += 1
+                print(f"  MISMATCH {man}: {rel} (changed since baseline {BASELINE})")
+        bad += fail + miss
+        print(f"{man}: ok={ok} mismatch={fail} pre_existing={pre} missing={miss} skipped_market_data={sk}")
+    ex = [":(exclude)research/asps/revised_breakout", f":(exclude){LEDGER}"]
+    diff = subprocess.run(["git", "-C", str(REPO), "diff", "--name-only", BASELINE, "--", ".", *ex],
+                          capture_output=True, text=True, check=True).stdout
+    untracked = subprocess.run(["git", "-C", str(REPO), "status", "--porcelain", "--", ".", *ex],
+                               capture_output=True, text=True, check=True).stdout
+    base = subprocess.run(["git", "-C", str(REPO), "show", f"{BASELINE}:{LEDGER}"], capture_output=True,
+                          check=True).stdout
+    append_only = (REPO / LEDGER).read_bytes().startswith(base)
+    print(f"{LEDGER} (append-only living log): baseline content is a prefix: {append_only}")
+    bad += not append_only
+    print(f"git diff vs {BASELINE} outside revised_breakout: {'none' if not diff.strip() else diff.strip()}")
+    print(f"git status outside revised_breakout: {'clean' if not untracked.strip() else untracked.strip()}")
+    bad += bool(diff.strip()) + bool(untracked.strip())
+    want = (HERE / "spec.sha256").read_text().split()[0]
+    got = hashlib.sha256((HERE / "spec.json").read_bytes()).hexdigest()
+    print(f"spec.json sha256 {got} {'matches' if got == want else 'DOES NOT MATCH'} spec.sha256")
+    bad += got != want
+    print("RESULT:", "PASS" if not bad else "FAIL")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

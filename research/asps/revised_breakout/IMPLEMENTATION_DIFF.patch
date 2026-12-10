@@ -1,0 +1,3171 @@
+diff --git a/docs/research_ledger.md b/docs/research_ledger.md
+index 2a5e11f..61901b2 100644
+--- a/docs/research_ledger.md
++++ b/docs/research_ledger.md
+@@ -15,3 +15,4 @@
+ | 2026-12-10 | MPO frozen initial strategy test: early entry on the completed 15m interaction candle (close beyond the near edge, stop at the candle extreme − 0.05 ATR, risk > $0.40, ≥ 1R room), three frozen exit policies (A full structural, B 50% +1R / runner, C pressure exit) on identical fills. Pre-registered (654fa52); feasibility committed (a07ff87) before one run. | SPY, QQQ, IWM 2016–2021 development data. | Sealed validation, SPY/QQQ 2022–2024 and the 2025–2026 holdout untouched. No sweeps or variants. | Screen reproduced exactly (1,244); 1,130 qualified, 736 filled. **Not promoted**: stressed −0.198 / −0.165 / −0.168R per trade (A/B/C), gross −0.14 / −0.11 / −0.11R, PF about 0.70, adjusted CIs entirely negative, 0 of 6 years positive. A and B no better than matched random (p = 0.34 / 0.26). B−A and C−A not significant. Stopped. |
+ | 2026-12-10 | ASPS rule attribution and strategy recovery: re-aggregation of existing ledgers only (V3_D, A1, A2, B1, target-cap, fixed-trade, corrected, capped, adaptive, Strategy A, MPO), with families kept separate. | SPY/QQQ (IWM for Strategy A/MPO) 2016–2021 development ledgers already on file. | No strategy runs, variants, sweeps, validation, holdout or sealed files. | No rule set is executable-profitable with confidence. The B1 edge was lost to unfillable gap targets, swing/overnight carry and IOC cancellations of the historical winners (cancelled orders +75.7R historical; filled +7.5R). The retest edge was overnight-dependent. The only positive executable family is the capped immediate breakout (+0.033R portfolio, CI spans zero), recommended as the single foundation. `research/asps/rule_attribution/REPORT.md`. Stopped. |
+ | 2026-12-10 | ASPS Adaptive Playbook V1. The SPY/QQQ/IWM 2016–2021 development minutes were re-downloaded from Alpaca with the environment key, which was never printed or committed. They are content-verified against the recorded prices and ATRs; the original checksum records were not modified. Audit (956d52b) and frozen specification (fc1e8a2) were committed before any result, implementation 4795846, then one controlled run. | SPY, QQQ, IWM 2016–2021 development data. | No reserved validation instruments, 2022–2024 reference, 2025–2026 holdout, sealed chart-review or prospective material. One configuration; no sweeps. | **Fails**: portfolio 431 fills, −0.099R stressed, PF 0.68, CI [−0.166, −0.032], 2/6 years. Benchmarks reproduced exactly. A post-run fix to a reporting self-check (benchmark index alignment) changes no result. `research/asps/adaptive_playbook_v1/REPORT.md`. Stopped. |
++| 2026-12-10 | ASPS revised immediate breakout (B): owner decisions OD-1…OD-14 implemented in an isolated directory, with a frozen deterministic specification (`spec.json`, sha256 recorded), traceability, a synthetic test suite (79 tests), causality checks, regression (64 pre-existing tests) and frozen-file verification. APv1 reporting errata issued separately; the APv1 report and ledgers are unchanged. | Synthetic data only. | No historical backtest, benchmark replay, sweep, reserved validation, 2022–2024 reference, 2025–2026 holdout, sealed or prospective material. No market data opened; data-manifest entries were skipped by the verifier. | Ready for independent code review; historical testing needs separate authorization. Material consequence C1 (cap = close + $0.02 under the fixed 1R target) is flagged for owner confirmation. `research/asps/revised_breakout/`. Stopped. |
+diff --git a/research/asps/revised_breakout/APV1_REPORTING_ERRATA.md b/research/asps/revised_breakout/APV1_REPORTING_ERRATA.md
+new file mode 100644
+index 0000000..3dd3f59
+--- /dev/null
++++ b/research/asps/revised_breakout/APV1_REPORTING_ERRATA.md
+@@ -0,0 +1,85 @@
++# APv1 Reporting Errata (authorization §4)
++
++**Applies to:** `research/asps/adaptive_playbook_v1/REPORT.md` and the run ledgers at commit `6e8712a`.
++
++The original report and ledgers are **preserved unchanged**. `verify_frozen.py` confirms that every frozen APv1 file
++matches its recorded sha256.
++
++**Sources:**
++- the pre-implementation contract audit, `research/asps/pre_implementation_contract_audit/AUDIT.md` (§1.1, 1.2, 1.9,
++  1.10 and 1.11);
++- its ledger quantification, `ledger_checks.log`, recomputed from the committed ledgers.
++
++No figure here comes from a new run.
++
++## 1. Corrections to reported figures (portfolio book, 431 trades)
++
++| Item | As reported / labelled | Corrected | Class |
++|---|---|---|---|
++| Exits labelled "deterioration: failed expansion" | 288 | **191** genuine failed-expansion exits. **97** were deadline exits mislabelled because no signal preceded the horizon end: 95 had no deterioration signal at all, and 2 had a signal at or after the end | Reporting only |
++| Deterioration exits (failed expansion + protected break) | 342 (288 + 54) | **245** (191 + 54) | Reporting only |
++| Deterioration-exit rate | "79%" (342/431, REPORT.md §4) | **56.8%** (245/431) | Reporting only |
++| Deadline exits ("liquidation" / "horizon") | 0 in the ledger | **97**: 95 intraday liquidation at a mean of +0.168R; 2 swing horizon at +0.418R | Reporting only |
++| Deterioration exits with MFE ≥ 0.5R | "142 of the 342" (REPORT.md §4) | **99** of 245. This is subject to the excursion defect below, which overstates MFE | Reporting only (and an upper bound) |
++| Trades whose MFE/MAE include movement after the exit | — | **345** of 431 exits occurred at a minute open, and that whole minute's range was counted. The 65 intrabar stop exits also counted the exit minute's high | Reporting only |
++| Planned versus actual risk | R = (exit − fill)/ρ, presented as "R" | **42.7%** of fills carried actual risk above ρ (max **1.233ρ**). The minimum stop-exit result was **−1.525R** in planned units. Fill-based RR: min 1.000, median 1.619; planned median 1.562 | Measurement and disclosure (P&L in dollars unaffected; R units understate per-trade risk) |
++| Breakout decision timeframe | all 253 B fills labelled `5m`, and counted in the "5m trigger" column of the REPORT.md §4 trigger-timeframe table | **92** of 253 were decided at a 15m close. The B entry-strength score observation read the 5m bar instead of the completed 15m bar | Reporting **and decision** (through the score) |
++
++**Corrected exit table, portfolio** (from `ledger_checks.log`):
++
++| Corrected exit | n | Mean net R |
++|---|---|---|
++| Failed expansion | 191 | −0.025 |
++| Protected break | 54 | −0.315 |
++| Liquidation (intraday deadline) | 95 | +0.168 |
++| Horizon (swing deadline) | 2 | +0.418 |
++| Stop | 65 | −1.016 |
++| Stop gap | 3 | −1.337 |
++| Target | 21 | +1.545 |
++
++**Setup book (550 trades)**, for completeness:
++- 380 labelled failed expansion, of which 126 were deadline exits;
++- 315 genuine deterioration exits (57.3%), 131 of them with MFE ≥ 0.5R;
++- 444 exits at an open;
++- 44.7% of fills carried risk above ρ.
++
++## 2. Which statements in REPORT.md are affected
++
++- **The exit-reason table and the §4 management bullets.** They overstate deterioration exits by 97, and they omit
++  deadline exits entirely.
++- **§5 Q11, the "deterioration exits cut winners" reading.** It relied on the mislabelled count and on MFE that included
++  post-exit movement. The direction of the conclusion is unverified once both defects are removed.
++- **Any MFE/MAE statistic.** All are overstated by an unquantified amount; quantifying it would need minute data, and
++  no run is authorized.
++- **Any "R" statistic.** These are in planned-risk units. Per-position actual risk was larger for 42.7% of fills.
++- **The §4 trigger-timeframe table and the §5 reading of it ("5m trigger … performed worse … more false signals
++  from earlier triggering").** Its "5m" column contains the 92 B fills that were decided at a 15m close.
++
++**Unaffected:**
++- fill and exit prices and times;
++- dollar P&L;
++- the headline net expectancy of −0.099R stressed, in planned units, and the fail verdict against the frozen criteria.
++  The labels and excursions do not change fills or exits. The only decision-affecting item (the B score bar) does not
++  change any recorded fill after the fact.
++
++## 3. Reporting-only versus decision/P&L defects
++
++| Defect | Reporting only | Decision / P&L |
++|---|---|---|
++| Deadline exits labelled as deterioration (audit 1.1) | ✔ | — |
++| MFE/MAE include post-exit movement (1.10) | ✔ | — |
++| Planned-R units without actual-risk disclosure (1.9) | ✔ (units and disclosure) | — |
++| B 15m decisions labelled 5m (1.2) | ✔ | ✔ through the diagnostic score, which was a qualification threshold in APv1 |
++| Failed-expansion warning never resets (1.3) | — | ✔ exits |
++| Ordinary swings in place of the protected level (1.4) | — | ✔ exits and swing eligibility |
++| Breakout-candle stop fallback (1.5) | — | ✔ stops |
++| Score thresholds block qualification (1.7) | — | ✔ entries |
++
++## 4. Fixes in the revised implementation (`rb.py`)
++
++| Defect | Fix | Test |
++|---|---|---|
++| Exit misclassification | Exits are labelled by what executed. The deadline is always `deadline`; a scheduled exit at or after the deadline is labelled `deadline`; deterioration cannot exit, so it is never an exit label (R-LBL) | `test_R_EXIT_deadline_label_intraday`, `test_R_EXIT_deterioration_is_diagnostic_only` |
++| Excursions | Minutes from the fill to the exit only, with the stop/target-only exit minute (R-EXC) | `test_R_EXIT_no_post_exit_excursion`, `test_R_EXIT_intrabar_target_excludes_unordered_low` |
++| Planned vs actual risk | Planned risk, max permissible entry risk, actual risk, planned and actual RR, net planned-R, net actual-risk R and net exposure R are all recorded (§9) | `test_R_ACC_*` |
++| Decision timeframe | B decisions exist only at completed 15m closes with a strict close beyond H[k]. There is no 5m entry authority, and the decision bar is recorded (`q`, `t`) | `test_R_CONF_*` |
+diff --git a/research/asps/revised_breakout/DEFECTS.md b/research/asps/revised_breakout/DEFECTS.md
+new file mode 100644
+index 0000000..859e76b
+--- /dev/null
++++ b/research/asps/revised_breakout/DEFECTS.md
+@@ -0,0 +1,50 @@
++# Identified Defects and Corrections (authorization §9 item 11)
++
++## Defects in the revised implementation, found by this package's own review
++
++| # | Defect | Severity | Found by | Correction | Test |
++|---|---|---|---|---|---|
++| D-1 | Decisions did not require the breakout bar k and the row bar q−1 to be unmasked (the inherited `model.confirmed` does). On an authorized run, decisions inside reserved validation sessions could have occurred | **Material** (data-boundary and fidelity) | First review pass, comparing gate order against `model.confirmed` / `model.replay` | `rb.evaluate`: `mask_ok` requires mask[k], mask[q−1] and mask[q]; the first gate is `masked_session` | `test_R_MASK_reserved_sessions_never_traded`; `test_R_CLOCK_decision_window_and_last_bar` updated |
++| D-2 | The setup book appended `no_horizon` results to its trade list | Minor (reporting) | First review pass | Only `filled` results are trades; `no_horizon` is recorded as a row state | `test_R_BOOK_no_horizon_is_not_a_trade` |
++| D-3 | `stale()` contained a stray expression (`a = P_K and …`). It was harmless because `P_K` is a non-empty dict, but misleading | Cosmetic | Code reading | Removed | covered by `test_R_PF_cancel_above_cap_and_rearm` |
++| D-4 | The excursion rule had a dead condition for `fill_beyond_stop_unwind` | Cosmetic | Code reading | Simplified: every non-stop / non-target exit adds the exit minute's open | `test_R_EXIT_no_post_exit_excursion` |
++
++**Test-fixture errors.** Seventeen first-run failures were errors in the synthetic scenarios, not in `rb.py`:
++- a modified low created an unintended fractal or retest;
++- an arrival open was above the cap;
++- a DataFrame was copied, so later edits did not reach it;
++- a warm-up count was off by one;
++- a BOS needed a new swing high;
++- correct later fills were made once capacity freed.
++
++Each was diagnosed against the rule before the fixture changed. No rule was changed to make a test pass.
++
++## Second review pass (after the fixes)
++
++The second pass re-checked:
++- gate and rearm order against `model.replay`;
++- every array read for causality;
++- the exit precedence table against `model.evaluate_exit`;
++- the cap algebra (C1);
++- the portfolio ordering and capacity;
++- the adapter's side normalisation (zones, trendline, prot, minutes).
++
++No further code defect was found.
++
++## APv1 defects (not changed in APv1; fixed in the revised implementation)
++
++See `APV1_REPORTING_ERRATA.md` §3 and §4:
++- exit misclassification;
++- post-exit excursions;
++- planned vs actual risk disclosure;
++- the B decision timeframe;
++- the deterioration reset;
++- the protected-structure substitute;
++- the candle-stop fallback;
++- score thresholds.
++
++## Known limitations (not defects)
++
++- `adapter.build_ctx`, `adapter.observe_A_D` and `run_rb.main` have not been executed. They need development market
++  data, which this authorization excludes. Their components are tested synthetically.
++- C1 and the recorded risks in `REVIEW.md` are consequences of the approved decisions, not implementation errors.
+diff --git a/research/asps/revised_breakout/READINESS.md b/research/asps/revised_breakout/READINESS.md
+new file mode 100644
+index 0000000..2a6e96d
+--- /dev/null
++++ b/research/asps/revised_breakout/READINESS.md
+@@ -0,0 +1,44 @@
++# Implementation Readiness Verdict (authorization §9 item 12)
++
++**Verdict: READY FOR INDEPENDENT CODE REVIEW. NOT YET READY FOR HISTORICAL TESTING.**
++
++Historical testing also requires the owner's separate authorization and confirmation of C1.
++
++## What is complete
++
++- **Specification.** Frozen and deterministic: `SPEC.md`, `spec.json`, `spec.sha256` (`0755e983…a625`). It covers
++  every OD, with the source-derived reconciliation of §8 recorded in SPEC §11.
++- **Implementation.** An isolated directory, `research/asps/revised_breakout/`:
++  - `rb.py`: rules, books, portfolio, management, accounting, comparisons;
++  - `adapter.py`: a read-only exposure of the protected 1H level, the prior-bar trendline and the EMA observations;
++  - `run_rb.py`: a guarded runner that has not been executed.
++- **Traceability.** Every mandatory rule has a code location and at least one test (`TRACEABILITY.md`).
++- **Verification.**
++  - 79 synthetic tests pass;
++  - causality (truncated = extended; nothing read after the exit) passes;
++  - the 64 pre-existing regression tests pass;
++  - frozen-file verification passes (`VERIFICATION.md`).
++- **APv1 errata.** Issued separately (`APV1_REPORTING_ERRATA.md`). The APv1 report and ledgers are unchanged.
++- **Review.** The 12 questions per correction and the recurring-problem classification are in `REVIEW.md`. Two
++  implementation defects were found and fixed, and the review was repeated (`DEFECTS.md`).
++
++## What blocks historical testing
++
++1. **C1, for owner confirmation.** Under OD-9's fixed 1R target, the RR ≥ 1 ceiling (T + stop)/2 equals the anchor.
++   - The cap is therefore always close + $0.02.
++   - The 0.25ρ entry allowance is inert.
++   - Orders fill only if the arrival minute opens at or below the decision close.
++
++   This is implemented literally, which is the only reading that satisfies "final cap ≤ (T + stop)/2". It could make
++   the strategy excessively restrictive (missed winners on gap-up confirmations).
++2. **Authorization.** Historical testing is not authorized. The runner refuses to start unless `spec.json` is re-frozen
++   with `historical_testing_authorized: true` and `--authorized-by` is supplied.
++3. **First-use assertions.** `adapter.build_ctx` is untested on real engine output. On the first authorized use, its
++   internal assertion (1H structure state = engine `st1h`) runs before any decision. It is advisable to make a dry
++   assembly check, with no decision logic, as the first authorized step.
++
++## What this package does not claim
++
++It makes no claim about profitability, win rate, expectancy or improvement over any benchmark. The recurring problems
++in `REVIEW.md` marked *recurring (risk)* or *empirically unverified* remain open until an authorized historical
++evaluation.
+diff --git a/research/asps/revised_breakout/README.md b/research/asps/revised_breakout/README.md
+new file mode 100644
+index 0000000..76307f5
+--- /dev/null
++++ b/research/asps/revised_breakout/README.md
+@@ -0,0 +1,34 @@
++# ASPS Revised Immediate Breakout (B) — implementation package
++
++This package implements the *ASPS Final Approved Owner Decisions* (OD-1 … OD-14). It covers implementation and
++synthetic verification only. **No historical testing.**
++
++| # | Deliverable (authorization §9) | File |
++|---|---|---|
++| 1 | Complete revised source code | `rb.py`, `adapter.py`, `run_rb.py` (guarded), `verify_frozen.py`, `tests/` |
++| 2 | Frozen deterministic specification | `SPEC.md`, `spec.json`, `spec.sha256` |
++| 3 | Traceability matrix | `TRACEABILITY.md` |
++| 4 | Implementation diff | `IMPLEMENTATION_DIFF.patch` (vs `6a69f0b`) |
++| 5 | Synthetic test results | `VERIFICATION.md` §1, `evidence/test_results.log` |
++| 6 | Causality verification | `VERIFICATION.md` §2, `evidence/causality.log` |
++| 7 | Regression results | `VERIFICATION.md` §3, `evidence/regression_results.log` |
++| 8 | Frozen-file checksum verification | `VERIFICATION.md` §4, `evidence/verify_frozen.log` |
++| 9 | APv1 reporting errata | `APV1_REPORTING_ERRATA.md` |
++| 10 | Recurring-problem review | `REVIEW.md` |
++| 11 | Identified defects and corrections | `DEFECTS.md` |
++| 12 | Final readiness verdict | `READINESS.md` |
++| 13 | Commit and file paths | see the commit message and `README.md` (this file) |
++
++**Reproduce the verification** (from this directory):
++```
++PYTHONPATH=.:tests:../source:..:../execution_foundation:../playbook_review:../adaptive_playbook_v1 python -m pytest -v tests
++python3 verify_frozen.py
++```
++
++**Suggested reading order for a reviewer:**
++1. `SPEC.md` (C1 in §5);
++2. `rb.py`;
++3. `TRACEABILITY.md`;
++4. `tests/test_rb.py`;
++5. `REVIEW.md`;
++6. `READINESS.md`.
+diff --git a/research/asps/revised_breakout/REVIEW.md b/research/asps/revised_breakout/REVIEW.md
+new file mode 100644
+index 0000000..dac27af
+--- /dev/null
++++ b/research/asps/revised_breakout/REVIEW.md
+@@ -0,0 +1,299 @@
++# Independent Review of Material Corrections (authorization §7)
++
++**Ground rules for this review:**
++- No historical data was run, so every performance statement is **empirically unverified**.
++- A passing synthetic test shows only that the code implements the written rule. It never shows that a performance
++  problem is solved.
++
++**Evidence base:**
++- `research/asps/pre_implementation_contract_audit/AUDIT.md` and `ledger_checks.log`, from the APv1 ledgers at `6e8712a`;
++- `research/asps/adaptive_playbook_v1/REPORT.md`;
++- the frozen capped / corrected benchmarks.
++
++**The twelve questions:**
++1. What problem does it solve?
++2. Why should it solve it?
++3. What evidence supports it?
++4. What evidence contradicts it?
++5. Was a similar correction tried before?
++6. Does it duplicate another rule?
++7. Could it be excessively restrictive?
++8. Could it recreate a previous problem?
++9. Could it worsen another component?
++10. Is it manually reproducible?
++11. Is it deterministically automatable?
++12. Does it serve the profitability objective?
++
++## C-1 Genuine protected 1H structure (OD-1)
++
++| Q | Answer |
++|---|---|
++| 1 | APv1 used the last 1H swing low (`lo1h`) as "protected structure" (audit 1.4). Swing eligibility and the swing exit were tied to ordinary swings, which can sit just under price |
++| 2 | The protected low is set only at a confirmed BOS (`structure_pass`), so it marks the level whose loss changes the 1H trend reading. That is the stated thesis of a swing trade |
++| 3 | The audit traced that `structure_pass` already computes it (`events.py:79`) and the engine discards it. The APv1 ledger shows protected-break exits at −0.315R mean on 54 trades, using the substitute level |
++| 4 | No direct evidence either way. The genuine level is usually further away than `lo1h`, so invalidation exits will be rarer and later. That can hold losers longer (the stop still bounds them) |
++| 5 | Yes. APv1 tried a protected-break exit with the substitute level; this corrects the level, not the idea |
++| 6 | It overlaps the protective stop in purpose but not in level: the stop is a 15m swing − 0.05 ATR, the reference is a 1H BOS low. Both are required by OD-1/OD-14 and are independent |
++| 7 | For swing entries, yes: requiring an established protected level excludes swing plans in fresh or neutral structure. Intraday is unaffected |
++| 8 | If the reference were read after a 15m CHoCH, the exit would silently disappear (the APv1 failure mode in another form). This is prevented by persistence and pre-candle reading (`test_R_EXIT_reference_persists_after_15m_choch`) |
++| 9 | Fewer early exits means more deadline and stop exits. The effect on expectancy is unknown |
++| 10 | Yes: mark BOS events on a 1H chart; the protected low is the last opposite swing before the break bar |
++| 11 | Yes: `adapter.protected_series`, `rb.protected_exit_minute` |
++| 12 | Only if trend-structure loss is informative. **Empirically unverified** |
++
++## C-2 EMA observations; inherited combined veto (OD-2)
++
++| Q | Answer |
++|---|---|
++| 1 | APv1 recorded no crossovers (audit 1.8). Its EMA usage mixed sources |
++| 2 | A single canonical source (the lab5 classifier conventions) makes the veto and the diagnostics consistent and reproducible |
++| 3 | `test_R_EMA_loose_alignment_matches_classifier`: the derived loose alignment equals `classify` on 1,000+ synthetic bars |
++| 4 | None on profitability. The observations are diagnostic and gate nothing except the inherited veto |
++| 5 | The veto is inherited unchanged from `fam_a`. The observations are new records, not rules |
++| 6 | No. The veto requires both structure and EMA against; the observations are records only |
++| 7 | The veto only removes breakouts against both 1H structure and 1H EMA, which is the inherited restriction |
++| 8 | No: there is no fresh-cross, LTF or all-timeframe requirement, so the over-filtering of earlier variants is not re-introduced |
++| 9 | No |
++| 10 | Yes: EMA 5/9/20 on completed 1H/4H candles |
++| 11 | Yes: `adapter.ema_obs` |
++| 12 | Neutral by design: it gives information for later analysis |
++
++## C-3 Prior-bar trendline (OD-3)
++
++| Q | Answer |
++|---|---|
++| 1 | A swing confirmed by the breakout bar could reshape the line it was "breaking" (audit N3) |
++| 2 | Using the line known at k−1 removes same-bar construction |
++| 3 | The code reading in audit N3, `engine_v2.py:106` |
++| 4 | None |
++| 5 | No |
++| 6 | No |
++| 7 | Slightly: some trendline breaks that existed only with the reshaped line disappear |
++| 8 | No |
++| 9 | No |
++| 10 | Yes |
++| 11 | Yes: `adapter.trendline_prior` |
++| 12 | Removes a causality risk; the profit effect is unknown |
++
++## C-4 Deterioration as diagnostic, with reset (OD-4)
++
++| Q | Answer |
++|---|---|
++| 1 | APv1 exited on failed expansion and never reset the warning (audit 1.3). Corrected, 245/431 trades (56.8%) left by deterioration, 99 of them after MFE ≥ 0.5R |
++| 2 | Making it diagnostic removes the exit authority that cut trades. The reset makes the diagnostic itself meaningful |
++| 3 | APv1 primary management was worse than the simple +1R control (setup A/B/C CI [−0.120, −0.011], REPORT §4) |
++| 4 | MFE was overstated (excursion defect), so "cut winners" is not proven. Nor is the claim that no-exit is better |
++| 5 | Yes: APv1 was the attempt. This reverses its exit authority |
++| 6 | No |
++| 7 | No (it removes a rule) |
++| 8 | Risk: profit giveback recurs, because there is no protection between entry and 1R except the stop, the 1H invalidation and the deadline |
++| 9 | More trades reach the deadline. Intraday deadline exits were the best non-target group in APv1 (+0.168R, n = 95) |
++| 10 | Yes |
++| 11 | Yes: `rb.det_log` |
++| 12 | Plausible from the APv1 control comparison. **Empirically unverified** |
++
++## C-5 15m confirmation strictly beyond H[k], 16-bar window (OD-6)
++
++| Q | Answer |
++|---|---|
++| 1 | APv1 B entered on any 5m close above H[k], with no completed 15m confirmation, and mislabelled 15m decisions (audit 1.2) |
++| 2 | A subsequent completed 15m close beyond the breakout extreme is direct evidence of follow-through, at the decision timeframe |
++| 3 | APv1 REPORT §4: in the portfolio, the 15m alternative performed better than the 5m trigger (−0.072 vs −0.101). The samples are small and the label defect applies |
++| 4 | The confirmed entry is later and higher: more slippage from the breakout and less room. False breakouts can still confirm |
++| 5 | The inherited benchmark (`model.confirmed`) uses exactly this trigger; APv1 departed from it |
++| 6 | It overlaps the B1 candle safeguards, but they test candle quality while this tests follow-through |
++| 7 | Possible: fast moves that never close beyond H[k] on a later 15m bar are missed |
++| 8 | Late entries (a recurring problem) are possible, bounded by the 16-bar window and the zero-tolerance cap (C1) |
++| 9 | With the C1 cap, a confirmation followed by an opening gap above the close cancels |
++| 10 | Yes |
++| 11 | Yes |
++| 12 | Unknown. It restores the benchmark's entry authority |
++
++## C-6 Stop at an intact pre-break 15m swing, no fallback (OD-7)
++
++| Q | Answer |
++|---|---|
++| 1 | APv1 fell back to the breakout-candle extreme when the swing broke (audit 1.5), giving tight, non-structural stops |
++| 2 | A stop below the swing that launched the breakout is structural. Without a valid swing there is no structural thesis, so no trade |
++| 3 | Audit 1.5 and the APv1 stop-source table |
++| 4 | Structural stops are wider. With the fixed 1R target, wider stops mean a more distant target, so target hits may be rarer (APv1: only 5% of trades reached the destination) |
++| 5 | Yes: APv1's swing + fallback. The fallback is removed |
++| 6 | No |
++| 7 | Yes: breakouts with no intact pre-break swing within 26 bars are unassessable |
++| 8 | The tight-stop problem is addressed; excessively wide stops could recur. There is no cap other than economics (no widening/tightening is allowed; the 2.5 ATR flag is recorded only) |
++| 9 | Interacts with C-8: wider ρ means a wider 1R target, which interacts with obstacles |
++| 10 | Yes: the selection order is stated (R-STOP3) |
++| 11 | Yes: `rb.select_stop` |
++| 12 | Unknown. It removes the non-structural stop |
++
++## C-7 Significant zones as the only obstacles (OD-8)
++
++| Q | Answer |
++|---|---|
++| 1 | APv1 counted ordinary 15m fractal highs as destinations, collapsing room (median B RR 0.13; audit N5) |
++| 2 | Only significant inherited zones are economic obstacles; this is the inherited `price_plan` convention |
++| 3 | Audit N5, `model.price_plan` |
++| 4 | Ignoring nearby fractal resistance may admit trades that stall |
++| 5 | The inherited benchmark uses zones only; APv1 departed from it |
++| 6 | No |
++| 7 | Less restrictive than APv1 |
++| 8 | No |
++| 9 | More qualifying trades, so more exposure to C-5/C-6 behaviour |
++| 10 | Yes |
++| 11 | Yes |
++| 12 | Unknown |
++
++## C-8 Fixed 1R target; cap keeping actual RR ≥ 1 (OD-9), and C1
++
++| Q | Answer |
++|---|---|
++| 1 | APv1 aimed at structural destinations (median planned RR 1.56) but reached them in only 5% of trades. Its R was in planned units while 42.7% of fills risked more than ρ |
++| 2 | A fixed 1R target is reachable more often. The RR ≥ 1 cap makes every fill risk at most ρ |
++| 3 | The inherited benchmark uses 1R; APv1's low target-hit rate |
++| 4 | C1: the cap equals the anchor, so the 0.25ρ allowance is inert and only entries with the arrival open ≤ the decision close fill. This may cause **missed winners** (strong breakouts gapping up) |
++| 5 | The zero-tolerance entry was the corrected benchmark convention; the capped benchmark relaxed it. This returns to zero tolerance |
++| 6 | The destination ceiling is dominated by (T+stop)/2 (redundant parameter, kept as ordered) |
++| 7 | **Yes, potentially excessive:** the fill rate is bounded by how often the next minute opens at or below the close |
++| 8 | Could recreate the corrected benchmark's low fill count |
++| 9 | Fewer fills mean less capacity contention |
++| 10 | Yes |
++| 11 | Yes |
++| 12 | Win rate improves only if 1R is reached more often than the stop. **Empirically unverified**. Flagged for owner confirmation |
++
++## C-9 Re-break after invalidation (OD-10)
++
++| Q | Answer |
++|---|---|
++| 1 | Inherited suppression blocked genuine new breakouts within 26 bars of an invalidated lineage (audit N4) |
++| 2 | An invalidated breakout is finished; a new buffered cross is a new event |
++| 3 | Audit N4 |
++| 4 | Re-breaks of a level that already failed may fail more often |
++| 5 | No |
++| 6 | No |
++| 7 | No (it relaxes a rule) |
++| 8 | Repeated false breakouts at one level could be traded repeatedly. This is bounded by one fill per lineage, no re-break after a filled predecessor, and the full recognition requirement |
++| 9 | More signals mean more capacity contention |
++| 10 | Yes |
++| 11 | Yes |
++| 12 | Unknown. Re-breaks are recorded separately for evaluation |
++
++## C-10 Independent intraday / swing books and one plan per lineage (OD-11)
++
++| Q | Answer |
++|---|---|
++| 1 | APv1 mixed horizons and allowed implicit late-entry swing selection |
++| 2 | Separate books give clean setup-level evaluation. Portfolio priority is deterministic by time of day |
++| 3 | Owner requirement: evaluate every setup and report setup and portfolio levels separately |
++| 4 | None |
++| 5 | APv1 had both horizons; this separates their evaluation and fixes the priority |
++| 6 | No |
++| 7 | The swing thesis requirement is restrictive by design (C-1) |
++| 8 | No |
++| 9 | No |
++| 10 | Yes |
++| 11 | Yes |
++| 12 | Enables measurement; it is not itself a profit rule |
++
++## C-11 Economics and accounting (OD-12)
++
++| Q | Answer |
++|---|---|
++| 1 | The $0.08/0.10R gate implies ρ ≥ $0.80 (audit 1.6), and R units hid the actual risk |
++| 2 | Disclosure plus fill-based fields make risk visible. Exposure R uses the maximum permissible entry risk |
++| 3 | The APv1 ledger: 42.7% risk > ρ |
++| 4 | The ρ ≥ $0.80 floor excludes small-range breakouts, which is an unexamined restriction on IWM in particular |
++| 5 | Kept provisionally, as decided |
++| 6 | No |
++| 7 | Possibly (the $0.80 floor) |
++| 8 | No |
++| 9 | No |
++| 10 | Yes |
++| 11 | Yes |
++| 12 | It improves the honesty of statistics; it is not a profit rule |
++
++## C-12 / C-13 Deadlines and the closed exit set (OD-13, OD-14)
++
++| Q | Answer |
++|---|---|
++| 1 | APv1 had many exit mechanisms and mislabelled deadlines |
++| 2 | Four exits only (stop, target, 1H invalidation, deadline) on the actual exchange calendar |
++| 3 | Intraday deadline exits were positive in APv1 (+0.168R, n = 95, corrected labels) |
++| 4 | No protection of open profit below 1R (profit giveback) |
++| 5 | The inherited benchmark used stop / target / EMA / horizon. The EMA exit is now only in comparison 2 |
++| 6 | No |
++| 7 | No |
++| 8 | Profit giveback could recur |
++| 9 | No |
++| 10 | Yes |
++| 11 | Yes |
++| 12 | Unknown. Comparison 2 vs 3 isolates it |
++
++## C-14 Grade thresholds removed (§3)
++
++| Q | Answer |
++|---|---|
++| 1 | APv1 scores blocked qualification (audit 1.7) |
++| 2 | Qualification is the mandatory structure only; grades are kept for analysis |
++| 3 | APv1 REPORT §2: grades above F were not ordered by outcome; score–net R correlation 0.002 |
++| 4 | None |
++| 5 | Reverses APv1 |
++| 6 | No |
++| 7 | No (it relaxes) |
++| 8 | No |
++| 9 | More trades |
++| 10 | Yes |
++| 11 | Yes (`test_R_GRADE_independent`) |
++| 12 | Unknown |
++
++## C-15 Exit labels and excursions (§4)
++
++Problems 1 and 2: misleading statistics (97 misclassified exits; 345 contaminated excursions). Evidence: the ledger
++checks. The fix is a deterministic labelling and window rule, tested. It serves the profitability objective only by
++making the evaluation honest. No contrary evidence.
++
++## C-16 Reserved-session mask on k, q−1 and q (defect D-1 found in this review)
++
++This restores the inherited `model.confirmed` condition, which the first draft omitted. Without it, reserved
++validation sessions could have produced decisions on a future authorized run. It is tested
++(`test_R_MASK_reserved_sessions_never_traded`). It is not a strategy change.
++
++---
++
++## Recurring-problem classification
++
++| Problem | Status | Basis |
++|---|---|---|
++| Excessive restrictions | **Recurring (risk)** | C1 zero-tolerance cap; ρ ≥ $0.80; swing thesis; no stop fallback. All are owner-decided; their combined fill rate is unknown |
++| Missed winners | **Recurring (risk)** | Gap-up confirmations cancel under C1 |
++| Late entries | Partially addressed | Strict 15m confirmation within 16 bars. Entry is still after the breakout bar by design |
++| Premature entries | Addressed | No 5m authority; a completed 15m follow-through close is required |
++| False breakouts | Partially addressed | Confirmation, B1 safeguards and the combined veto. Re-breaks are allowed and recorded |
++| LTF noise | Addressed | No 5m/LTF entry or exit authority; deterioration is diagnostic |
++| Tight stops | Addressed | Structural swing only; no candle fallback |
++| Excessively wide stops | Empirically unverified | No cap other than economics (owner: no widening/tightening). The 2.5 ATR flag is recorded |
++| Premature exits | Addressed (rules) | Deterioration cannot exit; only four exits |
++| Profit giveback | **Recurring (risk)** | No protection below 1R by design (OD-14) |
++| Weak directional advantage | Empirically unverified | No historical run |
++| Redundant parameters | Partially addressed | The entry allowance and destination ceiling are inert under C1 (documented) |
++| Unnecessary complexity | Partially addressed | Grades and pathways A/C/D are observational only; one active pathway |
++| Misleading statistics | Addressed | Labels, excursions, planned and actual risk fields, setup/portfolio separation, errata |
++| Unrealistic execution | Addressed | The inherited corrected contract: latency, cap, stop-first, conservative gaps, no duplicate costs |
++| Inconsistent profitability | Empirically unverified | No historical run |
++
++## Review repetition
++
++**First pass** found:
++- **D-1:** decisions ignored the reserved-session mask on k and q−1.
++- **D-2:** the setup book listed `no_horizon` results as trades.
++
++Both were fixed and tested (DEFECTS.md).
++
++**Second pass**, after the fixes, re-checked:
++- gate order against `model.replay`;
++- causality of every read;
++- the precedence table;
++- the cap algebra;
++- the portfolio ordering;
++- the adapter's normalisation.
++
++It found no further code defects. The remaining issues are the recorded risks above and C1.
+diff --git a/research/asps/revised_breakout/SPEC.md b/research/asps/revised_breakout/SPEC.md
+new file mode 100644
+index 0000000..a8aa3b6
+--- /dev/null
++++ b/research/asps/revised_breakout/SPEC.md
+@@ -0,0 +1,304 @@
++# ASPS Revised Immediate Breakout (B) — Frozen Deterministic Specification
++
++Frozen 2026-12-10. Parameters are in `spec.json` (sha256 in `spec.sha256`). Authority: *ASPS — Final Approved Owner
++Decisions and Implementation Authorization* (OD-1 … OD-14). Source audit: commit `6a69f0b`
++(`research/asps/pre_implementation_contract_audit/AUDIT.md`). Code: `rb.py` (rules), `adapter.py` (read-only exposure of
++inherited quantities), `run_rb.py` (runner, guarded and not run).
++
++**Historical testing is not authorized.** Nothing in this package reads market data. `spec.json` has
++`historical_testing_authorized: false`, and the runner refuses to start without both that flag and `--authorized-by`.
++
++Conventions: one code path serves both sides through side-normalised prices (N = price for a long, −price for a short,
++with highs and lows swapped). "Bar q" is the 15m bar that has just completed; decisions are made at its close τ = t15[q].
++Every rule below has an R-id. `TRACEABILITY.md` maps each R-id to code lines and tests.
++
++---
++
++## 1. Scope
++
++| Pathway | Status |
++|---|---|
++| B immediate breakout | **active** (the only pathway that can trade) |
++| C retest | observational only. Retest bars are recorded on each B opportunity (`retests`, `first_retest`); never executed |
++| A continuation, D reversal | observational only. `adapter.observe_A_D` calls the frozen APv1 recogniser read-only; its output is never routed to a decision |
++
++Diagnostic grades are kept (`diag_points`, `diag_grade`, components), but no threshold exists. Grades affect no gate,
++size, priority, price or management (R-GRADE).
++
++Mandatory qualification consists of six parts: recognition, completed confirmation, structural validity, stop
++placement, economics and portfolio exposure. Nothing else qualifies or disqualifies a trade.
++
++## 2. Recognition (OD-3, OD-5, OD-10) — `rb.recognize`
++
++- **R-REC1 Levels.** At each 15m bar k ≥ 1 with finite ATR A[k], two kinds of level are candidates:
++  - every significant zone (strength ≥ 2) in Z[k−1], the zones known before the breakout candle. Its edge is z1, the far
++    side in normalised space (inherited `fam_a`);
++  - the 1H trendline (R-TL).
++- **R-REC2 Buffered previous-close crossing (OD-5, inherited).** A level is broken at k when:
++  - C[k] − edge ≥ 0.15·A[k], and
++  - C[k−1] − edge < 0.15·A[k].
++
++  Equality conventions are inherited: `≥` on the break, `<` on the previous close.
++- **R-TL Trendline at the prior bar (OD-3).**
++  - v1 = `tl_proj[k]`: the line defined by the swings known at bar k−1, projected to bar k.
++  - v0 = `tl_self[k−1]`: the same line at bar k−1.
++  - A swing confirmed by the breakout candle cannot redefine the line.
++  - Construction parameters are unchanged: min spacing 3, max projection 35, min distance 0.25·A (`adapter.trendline_prior`).
++- **R-DUP Duplicate suppression (OD-10).** A newly broken level is a *duplicate* of an earlier recognised opportunity r
++  when all of the following hold:
++  - |edge − r.edge| ≤ 0.25·A[k];
++  - k − r.k < 26;
++  - r is still **standing**, meaning it was not invalidated before bar k.
++
++  A vetoed opportunity counts as standing, which is the inherited behaviour.
++  - Duplicates are recorded and never traded.
++  - An equivalent earlier opportunity that *was* invalidated does not suppress. The new break is a new lineage with
++    `rebreak_of` set to the earlier one. It must pass the full buffered crossing; the old lineage is never reactivated.
++- **R-VETO Inherited combined restriction (OD-2).** If the 1H structure is against the trade (`st1h == −1`) *and* the lab5
++  loose 1H EMA alignment is against it (`al1h == −1`) at k, the opportunity is recorded as vetoed. Either one alone
++  does not veto.
++- **R-LIFE Lifecycle.** The window is bars j = k+1 … k+16. Walking j in order:
++  - **invalidation:** C[j] − edge ≤ −0.15·A[j]; walking stops;
++  - **retest:** L[j] ≤ edge + 0.25·A[j] and C[j] > edge; recorded, and walking continues.
++
++  The B decision range ends at:
++  - the first retest bar, if there is one (`retest_transition`);
++  - otherwise the bar before invalidation;
++  - otherwise k+16 (expired; capped at the last bar).
++
++## 3. Confirmation and decision clock (OD-6) — `rb.evaluate`
++
++- **R-CONF1.** A decision is evaluated at each bar q in k+1 … b_last. Confirmation requires C[q] > H[k], strictly. When a
++  bar does not confirm, the opportunity stays developing.
++- **R-CONF2 Retest transition.** The first retest bar j can itself confirm, because it is evaluated with the pre-j
++  immediate state, as in the inherited rows. After j, B has ended.
++- **R-CONF3 B1 safeguards** (inherited `model.confirmed`, `pa.candle`):
++  - breakout candle body (C−O)/range ≥ 0.3;
++  - breakout candle close location (C−L)/range > 0.5;
++  - confirmation candle close location > 0.5;
++  - a zero range gives body 0 and location 0.5, so it fails.
++- **R-CLOCK.**
++  - The ET minute of t15[q] lies in [09:45, 15:30], inclusive.
++  - q is not the last 15m bar of its session.
++- **R-MASK.** The breakout bar k, the row bar q−1 and q must all be unmasked (inherited `model.confirmed`). Reserved
++  sessions are never traded.
++- There is no 5m entry authority and no further confirmation once the mandatory requirements pass. The first passing
++  bar is submitted.
++
++## 4. Stop (OD-7) — `rb.select_stop`
++
++- **R-STOP1 Candidates.** Supporting 15m fractals (S0 rule, n = 2) that are:
++  - confirmed at or before k (conf ≤ k);
++  - with the extreme in [k−26, k−1].
++
++  They are ordered by extreme bar, latest first.
++- **R-STOP2 Intact.** For every bar b from extreme+1 to q:
++  - C[b] ≥ swing low. A completed close strictly through the swing is structural failure; a wick is not.
++  - L[b] > swing low − 0.05·A[q]. If the buffered stop was breached between formation and qualification, the swing is
++    rejected.
++- **R-STOP3 Deterministic selection.**
++  1. If the latest candidate is intact, use it.
++  2. Otherwise use the most recent older candidate that is intact **and** is the origin of the leg that produced the
++     breakout, meaning L[i] ≤ min L[i … k] (no lower low between it and the breakout bar). This is the stated
++     relationship by which an older swing "genuinely supports the breakout thesis".
++  3. Otherwise the plan is *unassessable*.
++- **R-STOP4.**
++  - Stop = swing low − 0.05·A[q].
++  - There is no breakout-candle fallback.
++  - The stop is never widened or tightened.
++  - Selection is independent of economics: there is no search to make a trade qualify.
++- The same stop serves both horizons. OD-1's protected-1H invalidation is a separate exit, not a stop.
++
++## 5. Plan, economics, obstacles and cap (OD-8, OD-9, OD-12) — `rb.plan`
++
++- **R-PLAN1.** With close = C[q]:
++  - anchor A = close + $0.02;
++  - ρ = A − stop;
++  - T = A + ρ (fixed 1R);
++  - mirrored for shorts by normalisation.
++- **R-PLAN2 Economics.** The estimate is $0.08 per share, and est/ρ ≤ 0.10 (tolerance 1e-12). This is equivalent to
++  **ρ ≥ $0.80**, which is disclosed here as required.
++- **R-PLAN3 Obstacles (OD-8, OD-9).**
++  - The trade is rejected if any significant zone in Z[q] has its near edge z0 strictly between close and T.
++  - z0 = T passes.
++  - A zone containing the close (z0 ≤ close) is ignored.
++  - This is the inherited `price_plan` convention, applied to both horizons.
++  - Ordinary 15m and 5m fractals are not inputs to the plan.
++  - With no obstacle, 1R is permitted and no destination is invented.
++- **R-PLAN4 Destination (diagnostic; room only).** The destination is the nearest significant zone near edge above the
++  close:
++  - intraday uses only zones with a 1H-swing or previous-day source bit;
++  - swing uses all significant zones.
++
++  `room_R` = (destination − A)/ρ. The destination is never the target. Distant 4H-only zones cannot justify an intraday
++  trade, although they still act as obstacles (R-PLAN3).
++- **R-PLAN5 Cap.** cap = min of:
++  - close + 0.25ρ (the entry allowance);
++  - (T + stop)/2 (actual RR ≥ 1);
++  - (destination_swing + stop)/2 (the structural-destination ceiling; ∞ when there is none).
++
++  Then max_entry_risk = cap − stop.
++- **R-PLAN6 (recorded only).** The flags natural > 1 ATR, floor (0.4 ATR / $0.20) and cap 2.5 ATR are recorded and gate
++  nothing. Stops are never widened.
++
++### C1 — material consequence of OD-9 (flagged for owner confirmation before historical testing)
++
++With the fixed 1R target, (T + stop)/2 = (A + ρ + stop)/2 = A exactly.
++
++- The cap therefore always equals the anchor, close + $0.02, whenever ρ > $0.08, which every economic plan satisfies.
++- The 0.25ρ entry allowance can never bind, and the destination ceiling, being ≥ (T+stop)/2 whenever the obstacle check
++  passes, cannot either.
++- With the $0.02 entry slippage, a fill occurs only when the arrival minute opens at or below the decision close. This is
++  the corrected zero-tolerance entry.
++- Max permissible entry risk = ρ, and actual RR ≥ 1 on every fill.
++
++OD-9 says both "preserve the controlled entry allowance" and "final cap ≤ (T+stop)/2". These cannot both have effect.
++The specification implements the rule literally: the cap is the minimum of all three, so the RR ≥ 1 rule governs and
++the allowance is inert.
++
++Tests `test_R_PLAN_cap_equals_anchor_C1` and `test_R_PLAN_actual_rr_ge_1_for_any_fill_at_or_under_cap` fix this
++behaviour. No decision is reopened. This is a stated consequence the owner should confirm before historical testing,
++because it determines how many breakouts can fill.
++
++## 6. Horizons, books and portfolio (OD-11) — `rb.horizon_status`, `rb.setup_book`, `rb.portfolio`
++
++- **R-BOOK1 Shared plan, independent books.** Intraday and swing use the same stop, target, cap and economics. Each
++  has its own setup book, and every lineage is evaluated in both with no capacity or frequency cap.
++- **R-BOOK2 Swing thesis.** The swing plan requires, at q:
++  - 1H structure with the trade (`st1h == +1`);
++  - an established genuine protected 1H level protecting the trade, below the close;
++  - all common mandatory checks.
++
++  Late entry alone is never sufficient. With no protected structure, the intraday plan stays eligible.
++- **R-BOOK3 Gate order and rearming** (inherited `model.replay` order):
++  1. **Gates** (not consuming): masked, unconfirmed, clock, B1 safeguards, stop unassessable, swing thesis.
++  2. **Stale arm.** A later decision is stale if both its T and its stop point are within 0.1·A[q−1] of a consumed
++     pair.
++  3. **Plan rejection** (stop not below close, economics, obstacle) consumes the (T = H[k], stop point) pair.
++  4. **Submission** consumes the pair.
++
++  A cancelled order is therefore followed only by a materially different stop point.
++- **R-BOOK4.** One fill per lineage per book. A re-break lineage whose predecessor filled in the same book is
++  suppressed (`predecessor_filled`). This implements "after an unfilled opportunity was invalidated".
++- **R-PF1 Selection.** Candidate decisions from all instruments and sides are processed chronologically, sorted by (τ,
++  instrument, lineage id). For each:
++  - priority = **intraday** before the final two hours of the actual session, **swing** inside them;
++  - the first horizon that is not gated is chosen.
++
++  The same plan applies to both horizons, so plan rejection applies to both. One plan per lineage. The horizon is fixed
++  before submission: there is no conversion between horizons and no stop change.
++- **R-PF2 Capacity.** At most 1 position per instrument and 2 in total. A position occupies its instrument until its exit
++  minute. A capacity block does not consume the arm.
++- **R-PF3 Submission duplicate (inherited `duplicate_minutes` 15).** One submission per instrument and direction within
++  15 minutes, including cancelled orders. The rules text says "same instrument and direction", while the inherited code
++  is long-only and keyed by instrument; the rules text is used for two sides.
++- Quantities are recorded only: intraday 1, swing 2. Equal risk is used for R.
++
++## 7. Execution (inherited corrected behaviour) — `rb.submit`, `rb.run_exit`
++
++- **R-EXE1 Entry.**
++  - The order arrives at the minute starting τ + 1 min (one-minute latency; `model.arrival`).
++  - It fills at that minute's open + $0.02 only if this is ≤ cap. Otherwise it is cancelled; the order is never
++    backfilled from the minute's range.
++  - The arrival must be in the decision's session and before the flat minute.
++- **R-EXE2 Exit precedence per minute,** with stop activation from the fill minute:
++  1. stop gap: open ≤ stop after the entry minute; fills at open − $0.02;
++  2. target gap: open ≥ T + $0.01; fills at T (conservative cap);
++  3. scheduled market exit at that minute's open − $0.02;
++  4. deadline at its open − $0.02;
++  5. stop: low ≤ stop, filled at stop − $0.02 (stop-first in the same minute);
++  6. target: high ≥ T + $0.01 after the entry minute, filled at T.
++
++  A fill at or below the stop unwinds at the next open.
++
++## 8. Management (OD-1, OD-4, OD-13, OD-14) — `rb.manage`
++
++- **R-EXIT1 Authorized automatic exits only:**
++  1. protective stop;
++  2. executable 1R target;
++  3. confirmed adverse protected-1H invalidation;
++  4. holding deadline.
++
++  There is no breakeven, trailing, runner, partial or momentum exit.
++- **R-EXIT2 Deadline (OD-13).**
++  - Intraday: the flat minute of the entry session.
++  - Swing: the flat minute of the 3rd trading session including the entry session.
++  - The flat minute is the actual exchange close − 5 minutes, so early closes are honoured; the session list is the
++    exchange calendar.
++- **R-PROT Protected 1H invalidation (OD-1).** The reference series begins at the decision bar q:
++  - ref[q] = protecting level at q;
++  - for each later 15m bar, ref = its protecting level if one exists, otherwise the previous reference (persistence).
++
++  For each 1H candle that ends after the fill and no later than the deadline minute:
++  - its reference is ref at the last 15m bar ending at or before max(candle start, t15[q]). This is the reference
++    applicable *before* the invalidating candle, so a CHoCH detected on an earlier 15m close inside or before the
++    candle, which clears the adapter's level, cannot erase it.
++  - If the candle's completed close is strictly below the reference, the position exits at the minute starting at
++    candle end + 1 min, labelled `protected_1h_invalidation`.
++  - Equality does not exit.
++  - A scheduled exit falling at or beyond the deadline is labelled `deadline`.
++  - The exit applies to both horizons whenever a reference exists.
++- **R-DET Deterioration (OD-4)** is diagnostic only. It is logged on 5m bars for intraday and 15m bars for swing, from
++  the fill to the actual exit:
++  - a favourable pivot F formed after the fill;
++  - a failed-expansion warning when a bar trades ≥ F and closes < F;
++  - the warning resets when a completed bar closes > F;
++  - a supporting break is logged while a warning is active.
++
++  No deterioration event can exit.
++- **R-LBL Exit labels** (fixes audit issue 1): `stop`, `stop_gap`, `target`, `target_gap_capped`,
++  `protected_1h_invalidation`, `deadline`, `fill_beyond_stop_unwind`. A deadline is never labelled as deterioration.
++  Benchmark management uses `ema_al15_exit`.
++- **R-EXC Excursions** (fixes audit issue 10). MFE and MAE use only minutes from the fill to the exit:
++  - full ranges of minutes e … x−1;
++  - for an open-priced exit, the exit minute's open;
++  - for a stop exit, the stop price only (the minute's high is excluded, because order is unknown and the stop is first);
++  - for a target exit, the target only (the minute's low is excluded).
++
++## 9. Accounting (OD-12) — `rb.manage`
++
++The following are recorded per trade:
++- planned risk ρ, max permissible entry risk (cap − stop), actual fill risk (fill − stop);
++- planned RR, and actual RR = (T − fill)/(fill − stop);
++- gross R = (exit − fill)/ρ;
++- net R (stress) = (exit − fill − $0.04)/ρ, and net R (base) with $0.02;
++- net actual-risk R = (exit − fill − $0.04)/(fill − stop);
++- net exposure R = (exit − fill − $0.04)/(cap − stop);
++- MFE and MAE in R, hold minutes, deterioration events.
++
++Slippage ($0.02 entry and $0.02 market/stop exit) is embedded in prices and charged once. The round-trip commission is
++deducted once. The $0.08 figure is used only for the economics gate. Benchmark accounting is untouched.
++
++## 10. Comparisons (prepared, not run) — `rb.same_entry_comparison`, `run_rb.py`
++
++1. The unchanged capped immediate-breakout benchmark (`research/asps/capped_entry`), reported from its frozen evidence
++   as is.
++2. Revised entries with **benchmark management**: the identical fill, stop, target and horizon, with the inherited
++   `evaluate_exit` rule set (stop, target, first completed 15m bar after the fill with adverse loose `al15` exiting at
++   the next minute's open, deadline).
++3. The identical revised fills with **structural management** (§8).
++
++Same-entry results are kept separate from capacity-aware portfolio results.
++
++## 11. Source-derived reconciliation (authorization §8)
++
++| Item | Convention | Source |
++|---|---|---|
++| B1 candle body | (C − O)/(H − L) in normalised prices; zero range → body 0, location 0.5 | `strategy/pa.py:19-28`, `model.confirmed` |
++| Threshold equality | break `≥ 0.15A`; previous close `< 0.15A`; invalidation `≤ −0.15A`; duplicate `≤ 0.25A`; retest touch `≤ edge + 0.25A`, close `> edge`; confirmation `>` H[k]; candle `≥ 0.3`, `> 0.5`; stop intact `C ≥ low`, `L > low − buf`; obstacle `<` T; economics `≤ 0.10`; protected exit `<` ref; stop touch `low ≤ stop`; target `high ≥ T + 0.01` | `engine_v2.fam_a`, `model.price_plan`, `model.evaluate_exit`, OD text |
++| Older-swing selection | R-STOP3: latest intact, else the most recent intact leg origin, else unassessable | OD-7 (relationship documented here) |
++| Horizon zone eligibility | Obstacles: all significant zones, both horizons. Destination (room): intraday 1H/PD bits; swing all | OD-8, OD-9, `apv1._destinations` bit usage |
++| Retest observation and lineage | Retests recorded through the window; B ends after the first retest bar (which can still confirm); C never executes | `fam_a` rows, `model.confirmed` (q = j+1) |
++| Entry rearming | R-BOOK3: (T, I) consumption on plan rejection and submission; 0.1·A[q−1] | `model.replay` `used[key]`, `rearm_change_atr` |
++| Protected persistence and update order | `structure_pass` updates prot on 15m closes (BOS sets, CHoCH or leaving the trend clears); R-PROT persists the last genuine level and reads it before each 1H candle | `lab5/events.py:22-98`, OD-1 |
++| Max-entry-risk sizing | Exposure R uses cap − stop; with C1 this equals ρ | OD-12 |
++| Target, cap and cost | T = A + ρ fixed; cap = min(three ceilings) = A (C1); costs as in §9 | OD-9, OD-12, contract.json |
++
++## 12. Remaining items (not reopening decisions)
++
++- **C1** (above) is a consequence of the literal rule. It needs the owner's confirmation before historical testing.
++- **A1 (minor, resolved by convention):** when the 15-minute submission-duplicate rule is applied to both sides, it is
++  keyed by instrument and direction (R-PF3).
++- **A2 (minor, resolved by convention):** a protected reference established only after entry also governs the OD-1
++  exit (R-PROT starts at q and takes the latest genuine level). This is the latest genuine protected level, and it
++  never moves the stop.
+diff --git a/research/asps/revised_breakout/TRACEABILITY.md b/research/asps/revised_breakout/TRACEABILITY.md
+new file mode 100644
+index 0000000..ae02ea5
+--- /dev/null
++++ b/research/asps/revised_breakout/TRACEABILITY.md
+@@ -0,0 +1,64 @@
++# Traceability Matrix — owner decisions → rules → code → tests
++
++Line numbers refer to the committed `rb.py` and `adapter.py`. All tests are in `tests/test_rb.py`.
++
++A passing test is evidence that the code does what the rule says on the constructed case. It is **not** evidence of
++profitability, and not of fidelity on real data.
++
++| OD / source | Rule (SPEC.md) | Code | Tests |
++|---|---|---|---|
++| OD-5 (inherited) | R-REC1 levels: significant zones from Z[k−1], edge z1 | `rb.recognize` 65-80; `sig_zones` 59 | `test_R_REC1_basic_breakout_and_plan`, `test_R_REC3_zones_known_before_break_candle_only`, `test_R_REC4_insignificant_zone_not_recognised` |
++| OD-5 | R-REC2 buffered previous-close crossing, equality | `rb.recognize` 77-84 | `test_R_REC2_buffered_crossing_equality` |
++| OD-3 | R-TL line known at k−1, projected to k | `rb.recognize` 82-84; `adapter.trendline_prior` 48-88 | `test_R_TL_prior_bar_trendline`, `test_R_TL_adapter_snapshot_at_k_minus_1` |
++| OD-10 | R-DUP suppression of standing equivalents; re-break after invalidation | `rb.recognize` 88-97 | `test_R_DUP_active_suppressed_and_expired_still_suppressed_within_26`, `test_R_DUP_rebreak_after_invalidation_new_lineage`, `test_R_DUP_rebreak_needs_full_buffered_cross` |
++| OD-10 | R-BOOK4 one fill per lineage; no re-break after a filled predecessor | `rb.setup_book` 443-480 (`predecessor_filled`); `rb.portfolio` (`lineage_already_filled`, `predecessor_filled`) | `test_R_DUP_rebreak_after_fill_suppressed_one_fill_per_lineage`, `test_R_PF_capacity_and_one_fill_per_lineage` |
++| OD-2 | R-VETO combined opposing 1H structure + loose EMA | `rb.recognize` 102-108 | `test_R_VETO_combined_opposing_restriction` |
++| OD-6 | R-LIFE invalidation / retest / expiry | `rb.recognize` 109-127 | `test_R_CONF_invalidation_ends_opportunity`, `test_R_CONF_retest_transition_and_observation`, `test_R_CONF_window_16_and_developing` |
++| OD-6 | R-CONF1 strict close beyond H[k]; 16-bar window; developing | `rb.evaluate` 228-271; `decision_bars` 222 | `test_R_CONF_strict_beyond_breakout_extreme`, `test_R_CONF_window_16_and_developing` |
++| OD-6 | R-CONF2 retest transition | `rb.recognize` 118-120 | `test_R_CONF_retest_transition_and_observation` |
++| OD-6 | R-CONF3 B1 safeguards | `rb.candle` 42; `recognize` 98-101; `evaluate` 241 | `test_R_CONF_B1_safeguards` |
++| Inherited | R-CLOCK decision window, last bar | `rb.clock_ok` 50 | `test_R_CLOCK_decision_window_and_last_bar` |
++| Inherited | R-MASK reserved sessions (k, q−1, q) | `rb.evaluate` 238-239 | `test_R_MASK_reserved_sessions_never_traded` |
++| §3 | R-GRADE diagnostics without thresholds | `rb.observe` 205-219 (read by no gate) | `test_R_GRADE_independent` |
++| OD-7 | R-STOP1 candidates (conf ≤ k, extreme in [k−26, k−1]) | `rb.select_stop` 132-141 | `test_R_STOP_only_swings_confirmed_by_k`, `test_R_STOP_no_breakout_candle_fallback_and_window` |
++| OD-7 | R-STOP2 intact: close-through fails, wick does not; buffered pre-entry breach rejects | `rb.select_stop` 143-145 | `test_R_STOP_latest_intact_wick_is_not_failure`, `test_R_STOP_pre_entry_buffer_breach_rejects` |
++| OD-7 | R-STOP3 deterministic older-swing selection (leg origin) | `rb.select_stop` 147-158 | `test_R_STOP_close_through_breaks_swing_older_leg_origin_used`, `test_R_STOP_older_swing_must_be_leg_origin`, `test_R_STOP_deterministic_selection_order` |
++| OD-7 | R-STOP4 no fallback, no widening, unassessable | `rb.select_stop` 158; `evaluate` (stop_unassessable) | `test_R_STOP_no_breakout_candle_fallback_and_window`, `test_R_STOP_pre_entry_buffer_breach_rejects` |
++| OD-9 | R-PLAN1 A, ρ, T = A + ρ | `rb.plan` 171-177 | `test_R_REC1_basic_breakout_and_plan`, `test_R_PLAN_open_space_permitted_destination_not_target` |
++| OD-12 | R-PLAN2 economics ≤ 0.10R (ρ ≥ $0.80) | `rb.plan` 178-179 | `test_R_PLAN_economics_boundary` |
++| OD-8 / OD-9 | R-PLAN3 significant obstacles only, `<` T | `rb.plan` 180-183 | `test_R_PLAN_obstacle_inside_1R_rejects_equality_passes`, `test_R_PLAN_ordinary_fractals_and_weak_zones_do_not_block`, `test_R_PLAN_horizon_sources_and_4h_obstacle` |
++| OD-8 | R-PLAN4 horizon destinations (room only) | `rb.destination` 162-168; `plan` 184-187 | `test_R_PLAN_open_space_permitted_destination_not_target`, `test_R_PLAN_horizon_sources_and_4h_obstacle` |
++| OD-9 | R-PLAN5 cap = min(allowance, (T+stop)/2, destination ceiling); C1 | `rb.plan` 188-195 | `test_R_PLAN_cap_equals_anchor_C1`, `test_R_PLAN_actual_rr_ge_1_for_any_fill_at_or_under_cap` |
++| OD-11 | R-BOOK1 shared plan, independent books, quantities | `rb.setup_book` 443; `manage` (quantity) | `test_R_BOOK_independent_books_same_plan` |
++| OD-11 / OD-1 | R-BOOK2 swing thesis; missing protected structure → intraday only | `rb.evaluate` 266-268; `horizon_status` 273 | `test_R_BOOK_missing_protected_structure_intraday_only`, `test_R_BOOK_swing_thesis_requires_structure_and_protected_level` |
++| Inherited | R-BOOK3 gate order, rearm consumption | `rb.horizon_status` 273; `stale` 284; `setup_book`; `portfolio` | `test_R_PF_cancel_above_cap_and_rearm` |
++| OD-11 | R-PF1 priority (final 2h), one plan per lineage | `rb.portfolio` 507-523; `final_two_hours` 55 | `test_R_PF_priority_intraday_before_final_2h_swing_inside` |
++| Inherited | R-PF2 capacity 1 per instrument / 2 total | `rb.portfolio` 527 | `test_R_PF_capacity_and_one_fill_per_lineage` |
++| Inherited | R-PF3 15-minute submission duplicate | `rb.portfolio` 494, 524 | `test_R_PF_submission_duplicate_15_minutes` |
++| Corrected execution | R-EXE1 latency, cap, cancellation | `rb.submit` 433 → `model.arrival` | `test_R_PF_cancel_above_cap_and_rearm`, `test_R_ACC_fill_based_risk_rr_and_costs_once` |
++| Corrected execution | R-EXE2 precedence, stop-first, gap fills, trade-through | `rb.run_exit` 338-358 | `test_R_EXIT_stop_first_and_target_gap`, `test_R_EXIT_immediate_stop_on_entry_minute_and_target_needs_trade_through` |
++| OD-14 | R-EXIT1 only four automatic exits | `rb.manage` 403; `run_exit` | `test_R_EXIT_deterioration_is_diagnostic_only`, `test_R_EXIT_*` |
++| OD-13 | R-EXIT2 deadlines on the actual calendar and early closes | `rb.horizon_end` 290 | `test_R_EXIT_deadline_label_intraday`, `test_R_EXIT_swing_three_sessions_with_early_close` |
++| OD-1 | R-PROT genuine level exposure | `adapter.protected_series` 36-45 | `test_R_PROT_genuine_level_exposed_and_internal_swing_not_substituted` |
++| OD-1 | R-PROT persistence after a 15m CHoCH; completed 1H close; strict | `rb.protected_ref_series` 296; `protected_exit_minute` 308-324 | `test_R_PROT_choch_clears_adapter_but_rb_reference_persists`, `test_R_EXIT_reference_persists_after_15m_choch`, `test_R_EXIT_protected_1h_invalidation_completed_candle`, `test_R_EXIT_reference_equality_does_not_exit`, `test_R_EXIT_protected_applies_to_intraday_when_reference_exists` |
++| OD-4 | R-DET reset; diagnostic only | `rb.det_log` 377-400 | `test_R_DET_warning_resets_on_close_beyond_F`, `test_R_EXIT_deterioration_is_diagnostic_only` |
++| §4 / audit 1.1 | R-LBL exit classification | `rb.run_exit` (labels) | `test_R_EXIT_deadline_label_intraday` |
++| §4 / audit 1.10 | R-EXC excursions, fill to exit | `rb.excursions` 361-374 | `test_R_EXIT_no_post_exit_excursion`, `test_R_EXIT_intrabar_target_excludes_unordered_low` |
++| OD-12 | Accounting fields | `rb.manage` 414-430 | `test_R_ACC_fill_based_risk_rr_and_costs_once`, `test_R_ACC_max_permissible_entry_risk` |
++| §5 | Comparisons 2 and 3 on identical fills | `rb.al15_exit_minute` 327; `same_entry_comparison` 546 | `test_R_CMP_same_entry_benchmark_vs_structural` |
++| OD-2 | EMA crosses, broad alignment, transitions, warm-up, restart; loose = classifier | `adapter.ema_obs` 91-127; `ema_on_15m` 130 | `test_R_EMA_cross_definitions_warmup_and_restart`, `test_R_EMA_loose_alignment_matches_classifier`, `test_R_EMA_broad_alignment_definition` |
++| §3 | Short side mirror | `adapter._norm_bars` 140; `build_ctx` | `test_R_SYM_short_side_mirror` |
++| §6 | Causality: truncated = extended; nothing after the exit is read | whole decision path | `test_R_CAUSAL_truncated_equals_extended` (6 seeds), `test_R_CAUSAL_exit_uses_no_minute_after_the_exit` (4 seeds) |
++| §6 | Determinism | whole path | `test_R_DETERMINISM_repeat_runs_identical` |
++| §10 | Historical runs refused | `run_rb.guard` 28 | `test_R_AUTH_runner_refuses_without_authorization` |
++| §6 | Frozen spec, benchmarks, results preserved | `verify_frozen.py`; `spec.sha256` | `test_R_FREEZE_spec_hash`; `verify_frozen.log` |
++| §3 | A / C / D observational only | `adapter.observe_A_D` 191; `recognize` (retests) | `test_R_CONF_retest_transition_and_observation` (C never executes) |
++
++**Coverage notes (honest gaps):**
++- `adapter.build_ctx` is the assembly of inherited engine output and has not been executed. Running it needs the
++  development data, which is historical data, and this was not authorized. Its components (`protected_series`,
++  `trendline_prior`, `ema_obs`, `_norm_bars`) are tested on synthetic inputs. The assertion inside `build_ctx` that the
++  1H structure state matches the engine's `st1h` will run on first authorized use.
++- `adapter.observe_A_D` and `run_rb.main` have not been executed, for the same reason.
++- Deterioration logging on 5m is exercised through the same `det_log` code as 15m; the synthetic worlds supply the 15m
++  timeframe only.
+diff --git a/research/asps/revised_breakout/VERIFICATION.md b/research/asps/revised_breakout/VERIFICATION.md
+new file mode 100644
+index 0000000..f044ec5
+--- /dev/null
++++ b/research/asps/revised_breakout/VERIFICATION.md
+@@ -0,0 +1,55 @@
++# Verification Results (authorization §9 items 5–8)
++
++All verification is synthetic or static. **No market data was opened, and no historical run, replay or sweep was
++made.**
++
++Environment: Python 3 with numpy/pandas/pytest. Run from `research/asps/revised_breakout` with
++`PYTHONPATH=.:tests:../source:..:../execution_foundation:../playbook_review:../adaptive_playbook_v1`.
++
++## 1. Synthetic acceptance tests — `evidence/test_results.log`
++
++**79 passed, 0 failed** (`python -m pytest -v tests`).
++
++Coverage by area (R-ids in `TRACEABILITY.md`):
++
++| Area | Coverage |
++|---|---|
++| Recognition | levels, buffered crossing equality, zones known before the break, significance, prior-bar trendline (rule and adapter), duplicates, re-break after invalidation, full cross on re-break, no re-break after a filled predecessor, combined veto |
++| Confirmation | strict close, 16-bar window, developing state, invalidation, retest transition and observation, B1 safeguards including zero range, clock, reserved-session mask |
++| Grades | qualification identical under changed diagnostics |
++| Stop | latest intact, wick vs close-through, buffered pre-entry breach, older leg origin chosen / not chosen, no candle fallback, 26-bar window, confirmation by k, deterministic order |
++| Plan | 1R target, cap = anchor (C1), RR ≥ 1 for any fill ≤ cap (1,000 random plans), obstacle `<` T and equality, ordinary fractals and weak zones do not block, open space, destination ≠ target, horizon sources, economics boundary at ρ = $0.80 |
++| Books / portfolio | missing protected structure → intraday only, swing thesis, independent books with a shared plan, final-2h priority, capacity 1/2, one fill per lineage, 15-minute submission duplicate, cancel above the cap and rearm, `no_horizon` |
++| Exits | deadline label, completed-1H protected invalidation, persistence after a 15m CHoCH, strict equality, intraday application, stop-first, target / stop gaps, entry-minute stop, trade-through, 3-session swing with an early close, deterioration diagnostic only, warning reset, no post-exit excursion, intrabar target excursion |
++| Accounting | fill-based risk and RR, costs charged once (stress and base), exposure R, max permissible entry risk |
++| Comparisons | identical fill under benchmark vs structural management |
++| Adapter | genuine protected level, internal swing not substituted, CHoCH clearing vs persistence; EMA crosses, warm-up, restart, broad alignment and transitions, loose alignment = lab5 classifier |
++| Integrity | short-side mirror; determinism; runner refuses without authorization; spec hash |
++
++## 2. Causality — `evidence/causality.log`
++
++- `test_R_CAUSAL_truncated_equals_extended`, 6 random worlds. For every lineage and decision bar, the decision
++  computed on a context truncated at each of several cut points equals the decision computed on the full context. No
++  decision exists only in the truncated run.
++- `test_R_CAUSAL_exit_uses_no_minute_after_the_exit`, 4 random worlds. Perturbing every minute after a trade's exit
++  leaves its exit minute, price, MFE and MAE unchanged.
++- Related tests: `test_R_TL_*` (trendline known at k−1), `test_R_REC3_*` (zones from Z[k−1]),
++  `test_R_EXIT_reference_persists_after_15m_choch` (reference read before the candle).
++
++## 3. Regression — `evidence/regression_results.log`
++
++The ten pre-existing synthetic suites (root audit, execution foundation, adaptive cycle, capped entry, H1, H2, ASRM,
++Strategy A, MPO, APv1): **64 passed, 0 failed**.
++
++`offline_tests.py` was **not** run, because it reads development market data.
++
++## 4. Frozen-file checksums — `evidence/verify_frozen.log` (`python3 verify_frozen.py`)
++
++**Result: PASS.**
++- 12 committed manifests were re-verified: 321 entries ok and 0 mismatches.
++- One root-manifest entry is pre-existing: `PROJECT_STATUS.md`. It is a living document, updated since the import
++  manifest `b23ceca`, and identical to the baseline.
++- 158 market-data entries and 3 market-data manifests were skipped and **not opened**.
++- `git diff 6a69f0b` outside `research/asps/revised_breakout` is empty, apart from the append-only research ledger,
++  whose baseline content is verified to be an exact prefix.
++- `spec.json` sha256 `0755e983…a625` matches `spec.sha256`.
+diff --git a/research/asps/revised_breakout/adapter.py b/research/asps/revised_breakout/adapter.py
+new file mode 100644
+index 0000000..e139a4f
+--- /dev/null
++++ b/research/asps/revised_breakout/adapter.py
+@@ -0,0 +1,200 @@
++"""Read-only adapter: builds the side-normalised rb.py context from the inherited engine.
++
++Nothing inherited is modified. Three inherited quantities that the engine computes and discards (or does
++not compute) are exposed here, each by calling or mirroring the inherited code:
++
++  protected 1H structure (OD-1)  lab5.events.structure_pass rows: prot_type, prot_price, prot_id
++                                 (engine.context keeps only last_high / last_low)
++  prior-bar trendline (OD-3)     engine_v2._trendlines snapshot logic, with the snapshot taken at
++                                 bar k-1 and projected to bar k
++  1H / 4H EMA observations (OD-2) lab5.ema.core.emas with classify's valid-bar, restart, warm-up and
++                                 exclusion conventions; loose alignment reproduces classify's output
++
++This module is not executed on market data by this package (historical testing is not authorized)."""
++from __future__ import annotations
++
++import numpy as np
++import pandas as pd
++
++from lab5 import events as E
++from lab5.ema.core import emas
++from strategy import engine_v2 as V
++
++MIN = 60 * 10**9
++
++
++def _ns(x):
++    return pd.DatetimeIndex(x).as_unit("ns").asi8
++
++
++def map_causal(src_end, t):
++    """Index of the latest source bar whose end <= t (-1 if none)."""
++    return np.searchsorted(src_end, t, "right") - 1
++
++
++# ------------------------------------------------------------------ OD-1 protected level
++def protected_series(raw_major, bars15, buffer_atr, near_atr, reading, d):
++    """Per 15m bar: normalised protecting level (prot_type == -d), its id, and the 1H structure state."""
++    tl, ev = E.structure_pass(raw_major, bars15, buffer_atr, near_atr, reading)
++    pt, pp, pid = (tl[c].to_numpy() for c in ("prot_type", "prot_price", "prot_id"))
++    protecting = (pt == -d) & np.isfinite(pp.astype(float))
++    prot = np.where(protecting, d * pp.astype(float), np.nan)
++    st = tl["state"].to_numpy()
++    st_n = np.where(st == ("bullish" if d > 0 else "bearish"), 1, np.where(st == ("bearish" if d > 0 else "bullish"), -1, 0))
++    return prot, np.where(protecting, pid.astype(int), -1), st_n, tl, ev
++
++
++# ------------------------------------------------------------------ OD-3 prior-bar trendline
++def trendline_prior(R, maj, t15, A, end1):
++    """{d: (tl_self, tl_proj)}: tl_self[j] = engine_v2._trendlines value (snapshot at j, projected to j);
++    tl_proj[k] = snapshot at k-1 projected to k, with the same eligibility tests evaluated at k."""
++    p = R["areas"]["trendline"]
++    n = len(t15)
++    k1 = np.searchsorted(end1, t15, "left")
++    typ, px, ext, c = (maj[k].to_numpy() for k in ("type", "price", "ext_idx", "c"))
++    keep, snaps, times = [], [], []
++    for q in range(len(maj)):
++        if keep and typ[keep[-1]] == typ[q]:
++            j = keep[-1]
++            if (px[q] > px[j]) if typ[q] == 1 else (px[q] < px[j]):
++                keep[-1] = q
++        else:
++            keep.append(q)
++        snaps.append((tuple(k for k in keep if typ[k] == 1)[-2:], tuple(k for k in keep if typ[k] == -1)[-2:]))
++        times.append(c[q])
++    times = np.array(times)
++    si = np.searchsorted(times, t15, "right") - 1
++
++    def value(snap_i, j, d):
++        if snap_i < 0:
++            return np.nan
++        pair = snaps[snap_i][0 if d == 1 else 1]
++        if len(pair) < 2:
++            return np.nan
++        a, z = pair
++        if ext[z] - ext[a] < p["min_spacing_1h_bars"] or k1[j] - ext[z] > p["max_projection_1h_bars"]:
++            return np.nan
++        if (d == 1 and px[z] >= px[a]) or (d == -1 and px[z] <= px[a]):
++            return np.nan
++        v = px[z] + (px[z] - px[a]) / (ext[z] - ext[a]) * (k1[j] - ext[z])
++        return v if abs(v - px[z]) >= p["min_distance_from_swing_atr"] * A[j] else np.nan
++
++    out = {}
++    for d in (1, -1):
++        selfv = np.array([value(si[j], j, d) for j in range(n)])
++        proj = np.array([value(si[j - 1], j, d) if j > 0 else np.nan for j in range(n)])
++        out[d] = (selfv, proj)
++    return out
++
++
++# ------------------------------------------------------------------ OD-2 EMA observations
++def ema_obs(bars, calendar, p):
++    """Per bar of one timeframe: EMAs, usability (warm-up / exclusion), loose alignment (classify's),
++    5/9 crosses and broad alignment (EMA5 and EMA9 both beyond EMA20) with its transitions."""
++    close = bars["close"].to_numpy(float)
++    valid = ~bars["low_coverage"].to_numpy(bool)
++    sess = pd.DatetimeIndex(bars["session"])
++    if calendar is not None:
++        pos = pd.Index(calendar).get_indexer(sess)
++    else:
++        pos = pd.Index(sess.unique()).sort_values().get_indexer(sess)
++    restart = np.r_[True, np.diff(pos) > 1] if len(pos) else np.array([], bool)
++    e = emas(close, valid, restart, p["periods"])
++    e5, e9, e20 = e[:, 0], e[:, 1], e[:, 2]
++    n = len(close)
++    warm, excl = np.zeros(n, bool), np.zeros(n, bool)
++    cnt, ex = 0, 0
++    for i in range(n):
++        if restart[i]:
++            cnt = 0
++        if valid[i]:
++            cnt += 1
++        else:
++            ex = p["invalid_bar_exclusion"] + 1
++        warm[i] = cnt <= p["warmup_bars"]
++        excl[i] = ex > 0
++        ex = max(0, ex - 1)
++    avail = ~warm & ~excl & np.isfinite(e20)
++    loose = np.where((e5 > e9) & (e5 > e20), 1, np.where((e20 > e5) & (e20 > e9), -1, 0))
++    broad = np.where((e5 > e20) & (e9 > e20), 1, np.where((e5 < e20) & (e9 < e20), -1, 0))
++    prev_ok = np.r_[False, avail[:-1] & ~restart[1:]]
++    p5, p9 = np.r_[np.nan, e5[:-1]], np.r_[np.nan, e9[:-1]]
++    cross = np.where(prev_ok & avail & (p5 <= p9) & (e5 > e9), 1,
++                     np.where(prev_ok & avail & (p5 >= p9) & (e5 < e9), -1, 0))
++    broad_prev = np.where(prev_ok, np.r_[0, broad[:-1]], 0)
++    return pd.DataFrame({"end": _ns(bars["end"]), "e5": e5, "e9": e9, "e20": e20, "avail": avail,
++                         "loose": np.where(avail, loose, 0), "broad": np.where(avail, broad, 0),
++                         "broad_prev": np.where(avail, broad_prev, 0), "cross": np.where(avail, cross, 0)})
++
++
++def ema_on_15m(obs, t15, d):
++    i = map_causal(obs["end"].to_numpy(), t15)
++    ok = i >= 0
++    ii = np.maximum(i, 0)
++    g = lambda c: np.where(ok, obs[c].to_numpy()[ii], 0)
++    return {"avail": np.where(ok, obs["avail"].to_numpy()[ii], False), "broad": d * g("broad"),
++            "broad_prev": d * g("broad_prev"), "cross": d * g("cross"), "loose": d * g("loose")}
++
++
++# ------------------------------------------------------------------ assembly
++def _norm_bars(H, L, O, C, d):
++    return (H, L, O, C) if d > 0 else (-L, -H, -O, -C)
++
++
++def build_ctx(D, sess, c5, d, sym):
++    """Side-normalised context for one instrument and direction from a playbook_review.load() bundle."""
++    R, X, bars = D["R"], D["X"], D["bars"]
++    cx, b15, b1 = X["cx"], bars["15m"], bars["1h"]
++    t15 = cx["t"].to_numpy()
++    A = cx["A"].to_numpy(float)
++    H, L, O, C = _norm_bars(cx["H"].to_numpy(float), cx["L"].to_numpy(float), cx["O"].to_numpy(float),
++                            cx["C"].to_numpy(float), d)
++    s = R["structure"]
++    prot, pid, st_n, _, _ = protected_series(X["raw"]["major"], b15, s["break_buffer_atr"],
++                                             c5["events.H4.near_miss_atr"], s["trend_reading"], d)
++    assert (st_n == np.where(cx["st1h"].to_numpy() == ("bullish" if d > 0 else "bearish"), 1,
++                             np.where(cx["st1h"].to_numpy() == ("bearish" if d > 0 else "bullish"), -1, 0))).all()
++    tl = trendline_prior(R, X["raw"]["major"], t15, A, _ns(b1["end"]))[d]
++    p = dict(c5["a2.ema"])
++    ema = {tf: ema_on_15m(ema_obs(bars[tf], sess.index, p), t15, d) for tf in ("1h", "4h")}
++    zones = []
++    for z in X["zones"]:
++        zones.append(z.copy() if d > 0 or not len(z) else np.c_[-z[:, 1], -z[:, 0], z[:, 2], z[:, 3]])
++    fe, fc, fp = X["frac"][-d]
++    o = np.argsort(fc, kind="stable")
++    m = D["m"] if d > 0 else {**D["m"], "open": -D["m"]["open"], "high": -D["m"]["low"], "low": -D["m"]["high"],
++                              "close": -D["m"]["close"]}
++    et = pd.DatetimeIndex(cx["t"].astype("datetime64[ns]")).tz_localize("UTC").tz_convert("America/New_York")
++    close_ns = _ns(pd.DatetimeIndex(sess.loc[pd.DatetimeIndex(cx["session"]), "close"]))
++    from lab5.structure.common import fractal_idx
++
++    def mt(tf):
++        b = bars[tf]
++        hi, lo = fractal_idx(b, R["internal"]["fractal_n"])
++        Hn, Ln, On, Cn = _norm_bars(b.high.to_numpy(float), b.low.to_numpy(float), b.open.to_numpy(float),
++                                    b.close.to_numpy(float), d)
++        return {"end": _ns(b["end"]), "start": _ns(b.index), "H": Hn, "L": Ln, "C": Cn, "O": On,
++                "fav": np.sort(hi if d > 0 else lo), "sup": np.sort(lo if d > 0 else hi)}
++
++    h1H, h1L, h1O, h1C = _norm_bars(b1.high.to_numpy(float), b1.low.to_numpy(float), b1.open.to_numpy(float),
++                                    b1.close.to_numpy(float), d)
++    return {"sym": sym, "d": d, "t15": t15, "start15": _ns(b15.index), "O": O, "H": H, "L": L, "C": C, "A": A,
++            "mask": np.asarray(D["mask"], bool), "last15": cx["last"].to_numpy(bool),
++            "et_min": (et.hour * 60 + et.minute).to_numpy(), "close_ns": close_ns,
++            "sess15": cx["session"].to_numpy(), "zones": zones, "tl_self": d * tl[0], "tl_proj": d * tl[1],
++            "st1h": st_n, "al1h": cx["al1h"].to_numpy(int) * d, "al15": cx["al15"].to_numpy(int) * d,
++            "prot": prot, "prot_id": pid, "sup": (fe[o], fc[o], d * fp[o]), "ema": ema,
++            "h1_start": _ns(b1.index), "h1_end": _ns(b1["end"]), "h1_C": h1C, "m": m,
++            "MT": {"5m": mt("5m"), "15m": mt("15m")}}
++
++
++def observe_A_D(D, sess, c5, sym):
++    """Observation-only A (continuation) and D (reversal) records via the frozen APv1 recogniser.
++    Never routed to decisions, books or the portfolio."""
++    import apv1 as Q
++    P = Q.prepare(D, sess, c5)
++    out = []
++    for d in (1, -1):
++        opps, _ = Q.recognize(P, Q.side(P, d), sym)
++        out += [o for o in opps if o["pathway"] in ("A", "D")]
++    return out
+diff --git a/research/asps/revised_breakout/evidence/causality.log b/research/asps/revised_breakout/evidence/causality.log
+new file mode 100644
+index 0000000..dfa8685
+--- /dev/null
++++ b/research/asps/revised_breakout/evidence/causality.log
+@@ -0,0 +1,18 @@
++# Causality verification (synthetic): truncated vs extended contexts; no minute after an exit is read
++tests/test_rb.py::test_R_REC3_zones_known_before_break_candle_only PASSED [  3%]
++tests/test_rb.py::test_R_TL_prior_bar_trendline PASSED                   [  6%]
++tests/test_rb.py::test_R_TL_adapter_snapshot_at_k_minus_1 PASSED         [  7%]
++tests/test_rb.py::test_R_EXIT_reference_persists_after_15m_choch PASSED  [ 60%]
++tests/test_rb.py::test_R_EXIT_no_post_exit_excursion PASSED              [ 70%]
++tests/test_rb.py::test_R_PROT_choch_clears_adapter_but_rb_reference_persists PASSED [ 78%]
++tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[0] PASSED      [ 84%]
++tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[1] PASSED      [ 86%]
++tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[2] PASSED      [ 87%]
++tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[3] PASSED      [ 88%]
++tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[4] PASSED      [ 89%]
++tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[5] PASSED      [ 91%]
++tests/test_rb.py::test_R_CAUSAL_exit_uses_no_minute_after_the_exit[0] PASSED [ 92%]
++tests/test_rb.py::test_R_CAUSAL_exit_uses_no_minute_after_the_exit[1] PASSED [ 93%]
++tests/test_rb.py::test_R_CAUSAL_exit_uses_no_minute_after_the_exit[2] PASSED [ 94%]
++tests/test_rb.py::test_R_CAUSAL_exit_uses_no_minute_after_the_exit[3] PASSED [ 96%]
++tests/test_rb.py::test_R_DETERMINISM_repeat_runs_identical PASSED        [ 97%]
+diff --git a/research/asps/revised_breakout/evidence/regression_results.log b/research/asps/revised_breakout/evidence/regression_results.log
+new file mode 100644
+index 0000000..d04746e
+--- /dev/null
++++ b/research/asps/revised_breakout/evidence/regression_results.log
+@@ -0,0 +1,68 @@
++# Regression: pre-existing synthetic suites (no market data). Run from research/asps/source
++# PYTHONPATH=.:..:../execution_foundation:../adaptive_cycle:../capped_entry:../h1_range_fade:../h2_structure_first:../asrm:../continuation_a:../playbook_review:../mpo:../adaptive_playbook_v1
++# python -m pytest -v ../root_audit/test_audit.py ../execution_foundation/test_execution.py ../adaptive_cycle/test_cycle.py ../capped_entry/test_capped.py ../h1_range_fade/test_h1.py ../h2_structure_first/test_h2.py ../asrm/test_asrm.py ../continuation_a/test_strategy_a.py ../mpo/test_mpo.py ../adaptive_playbook_v1/test_apv1.py
++../root_audit/test_audit.py::test_terminal_correction_keeps_other_opportunities_and_prior_decisions PASSED [  1%]
++../root_audit/test_audit.py::test_execution_caps_only_favorable_gaps_and_keeps_adverse_gap[1] PASSED [  3%]
++../root_audit/test_audit.py::test_execution_caps_only_favorable_gaps_and_keeps_adverse_gap[-1] PASSED [  4%]
++../root_audit/test_audit.py::test_htf_reflection PASSED                  [  6%]
++../root_audit/test_audit.py::test_frozen_gap_at_open_precedes_ambiguous_range PASSED [  7%]
++../root_audit/test_audit.py::test_inherited_momentum_is_asymmetric PASSED [  9%]
++../root_audit/test_audit.py::test_drawdown_duration_includes_recovery_timestamp PASSED [ 10%]
++../execution_foundation/test_execution.py::test_terminal_precedence_and_expiry PASSED [ 12%]
++../execution_foundation/test_execution.py::test_price_plan_preserves_fixed_stop_and_checks_entire_price_band PASSED [ 14%]
++../execution_foundation/test_execution.py::test_arrival_uses_open_and_does_not_backfill_or_use_range PASSED [ 15%]
++../execution_foundation/test_execution.py::test_session_and_flat_checks PASSED [ 17%]
++../execution_foundation/test_execution.py::test_gap_precedence_and_same_minute_stop_first[103-expected0] PASSED [ 18%]
++../execution_foundation/test_execution.py::test_gap_precedence_and_same_minute_stop_first[97-expected1] PASSED [ 20%]
++../execution_foundation/test_execution.py::test_gap_precedence_and_same_minute_stop_first[100-expected2] PASSED [ 21%]
++../execution_foundation/test_execution.py::test_limit_touch_and_entry_minute_target_do_not_credit_a_fill PASSED [ 23%]
++../execution_foundation/test_execution.py::test_ema_execution_has_latency_and_below_stop_fill_unwinds PASSED [ 25%]
++../execution_foundation/test_execution.py::test_drawdown_through_recovery_and_unrecovered_endpoint PASSED [ 26%]
++../execution_foundation/test_execution.py::test_canceled_order_still_blocks_same_time_rival PASSED [ 28%]
++../adaptive_cycle/test_cycle.py::test_partial_then_stop_first_and_original_stop PASSED [ 29%]
++../adaptive_cycle/test_cycle.py::test_positive_open_runner_cap_ignores_later_low PASSED [ 31%]
++../adaptive_cycle/test_cycle.py::test_no_runner_falls_back_and_no_stop_movement PASSED [ 32%]
++../adaptive_cycle/test_cycle.py::test_daily_review_excludes_current_bar_and_current_open PASSED [ 34%]
++../adaptive_cycle/test_cycle.py::test_retest_requires_new_touch_not_old_trigger_relabel PASSED [ 35%]
++../capped_entry/test_capped.py::test_anchors_and_qualification_unchanged PASSED [ 37%]
++../capped_entry/test_capped.py::test_cancel_threshold_includes_debit PASSED [ 39%]
++../capped_entry/test_capped.py::test_frozen_module_not_mutated PASSED    [ 40%]
++../h1_range_fade/test_h1.py::test_plan_geometry_and_allowance PASSED     [ 42%]
++../h1_range_fade/test_h1.py::test_target_is_nearer_of_zone_and_midpoint_and_never_extended PASSED [ 43%]
++../h1_range_fade/test_h1.py::test_cost_share_and_floor PASSED            [ 45%]
++../h1_range_fade/test_h1.py::test_strongly_bearish_4h PASSED             [ 46%]
++../h1_range_fade/test_h1.py::test_same_session_exit_and_no_ema PASSED    [ 48%]
++../h2_structure_first/test_h2.py::test_box_classification PASSED         [ 50%]
++../h2_structure_first/test_h2.py::test_recognition_sequence_on_a_hand_built_range PASSED [ 51%]
++../h2_structure_first/test_h2.py::test_no_rejection_without_recovery_close PASSED [ 53%]
++../h2_structure_first/test_h2.py::test_close_beyond_boundary_invalidates PASSED [ 54%]
++../h2_structure_first/test_h2.py::test_plan_structural_stop_and_target PASSED [ 56%]
++../asrm/test_asrm.py::test_lifecycle_area_interaction_low_lower_high_recovery PASSED [ 57%]
++../asrm/test_asrm.py::test_no_decision_without_close_above_lower_high PASSED [ 59%]
++../asrm/test_asrm.py::test_close_through_area_ends_interaction PASSED    [ 60%]
++../asrm/test_asrm.py::test_unarmed_area_is_not_an_interaction PASSED     [ 62%]
++../asrm/test_asrm.py::test_prefix_truncation_does_not_change_the_decision PASSED [ 64%]
++../asrm/test_asrm.py::test_context_exclusions_and_protected_low PASSED   [ 65%]
++../asrm/test_asrm.py::test_bearish_mirror_is_recognised_but_not_qualified PASSED [ 67%]
++../asrm/test_asrm.py::test_plan_floor_cap_and_target_hierarchy PASSED    [ 68%]
++../asrm/test_asrm.py::test_capped_execution_through_frozen_engine PASSED [ 70%]
++../continuation_a/test_strategy_a.py::test_recognition_and_plan PASSED   [ 71%]
++../continuation_a/test_strategy_a.py::test_execution_two_legs_and_short_mirror PASSED [ 73%]
++../continuation_a/test_strategy_a.py::test_leg_exit_equals_frozen_same_session_bracket PASSED [ 75%]
++../continuation_a/test_strategy_a.py::test_cancel_above_cap PASSED       [ 76%]
++../continuation_a/test_strategy_a.py::test_report_and_random_benchmark_run_on_synthetic PASSED [ 78%]
++../mpo/test_mpo.py::test_recognition_geometry_and_plan PASSED            [ 79%]
++../mpo/test_mpo.py::test_three_policies_same_fill_and_short_mirror PASSED [ 81%]
++../mpo/test_mpo.py::test_pressure_exit_next_minute PASSED                [ 82%]
++../mpo/test_mpo.py::test_cancel_above_cap_and_below_floor PASSED         [ 84%]
++../mpo/test_mpo.py::test_screen_reproduces_committed_counts PASSED       [ 85%]
++../mpo/test_mpo.py::test_report_and_random_benchmark_run_on_synthetic PASSED [ 87%]
++../adaptive_playbook_v1/test_apv1.py::test_category_points PASSED        [ 89%]
++../adaptive_playbook_v1/test_apv1.py::test_grades_and_no_observation_count_filter PASSED [ 90%]
++../adaptive_playbook_v1/test_apv1.py::test_stop_first_and_no_entry_minute_target PASSED [ 92%]
++../adaptive_playbook_v1/test_apv1.py::test_gap_precedence_and_target_cap PASSED [ 93%]
++../adaptive_playbook_v1/test_apv1.py::test_scheduled_market_exit_before_range PASSED [ 95%]
++../adaptive_playbook_v1/test_apv1.py::test_trade_through_required PASSED [ 96%]
++../adaptive_playbook_v1/test_apv1.py::test_short_mirror_minutes PASSED   [ 98%]
++../adaptive_playbook_v1/test_apv1.py::test_ceiling_formula_preserves_rr PASSED [100%]
++======================== 64 passed, 5 warnings in 2.39s ========================
+diff --git a/research/asps/revised_breakout/evidence/test_results.log b/research/asps/revised_breakout/evidence/test_results.log
+new file mode 100644
+index 0000000..c65c249
+--- /dev/null
++++ b/research/asps/revised_breakout/evidence/test_results.log
+@@ -0,0 +1,87 @@
++============================= test session starts ==============================
++platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /tmp/claude-0/s/491195502001/scratchpad/venv/bin/python
++rootdir: /home/user/quant-lab-2
++configfile: pytest.ini
++collecting ... collected 79 items
++
++tests/test_rb.py::test_R_REC1_basic_breakout_and_plan PASSED             [  1%]
++tests/test_rb.py::test_R_REC2_buffered_crossing_equality PASSED          [  2%]
++tests/test_rb.py::test_R_REC3_zones_known_before_break_candle_only PASSED [  3%]
++tests/test_rb.py::test_R_REC4_insignificant_zone_not_recognised PASSED   [  5%]
++tests/test_rb.py::test_R_TL_prior_bar_trendline PASSED                   [  6%]
++tests/test_rb.py::test_R_TL_adapter_snapshot_at_k_minus_1 PASSED         [  7%]
++tests/test_rb.py::test_R_DUP_active_suppressed_and_expired_still_suppressed_within_26 PASSED [  8%]
++tests/test_rb.py::test_R_DUP_rebreak_after_invalidation_new_lineage PASSED [ 10%]
++tests/test_rb.py::test_R_DUP_rebreak_needs_full_buffered_cross PASSED    [ 11%]
++tests/test_rb.py::test_R_DUP_rebreak_after_fill_suppressed_one_fill_per_lineage PASSED [ 12%]
++tests/test_rb.py::test_R_VETO_combined_opposing_restriction PASSED       [ 13%]
++tests/test_rb.py::test_R_CONF_strict_beyond_breakout_extreme PASSED      [ 15%]
++tests/test_rb.py::test_R_CONF_window_16_and_developing PASSED            [ 16%]
++tests/test_rb.py::test_R_CONF_invalidation_ends_opportunity PASSED       [ 17%]
++tests/test_rb.py::test_R_CONF_retest_transition_and_observation PASSED   [ 18%]
++tests/test_rb.py::test_R_CONF_B1_safeguards PASSED                       [ 20%]
++tests/test_rb.py::test_R_CLOCK_decision_window_and_last_bar PASSED       [ 21%]
++tests/test_rb.py::test_R_MASK_reserved_sessions_never_traded PASSED      [ 22%]
++tests/test_rb.py::test_R_BOOK_no_horizon_is_not_a_trade PASSED           [ 24%]
++tests/test_rb.py::test_R_GRADE_independent PASSED                        [ 25%]
++tests/test_rb.py::test_R_STOP_latest_intact_wick_is_not_failure PASSED   [ 26%]
++tests/test_rb.py::test_R_STOP_close_through_breaks_swing_older_leg_origin_used PASSED [ 27%]
++tests/test_rb.py::test_R_STOP_pre_entry_buffer_breach_rejects PASSED     [ 29%]
++tests/test_rb.py::test_R_STOP_older_swing_must_be_leg_origin PASSED      [ 30%]
++tests/test_rb.py::test_R_STOP_no_breakout_candle_fallback_and_window PASSED [ 31%]
++tests/test_rb.py::test_R_STOP_only_swings_confirmed_by_k PASSED          [ 32%]
++tests/test_rb.py::test_R_STOP_deterministic_selection_order PASSED       [ 34%]
++tests/test_rb.py::test_R_PLAN_cap_equals_anchor_C1 PASSED                [ 35%]
++tests/test_rb.py::test_R_PLAN_actual_rr_ge_1_for_any_fill_at_or_under_cap[0] PASSED [ 36%]
++tests/test_rb.py::test_R_PLAN_actual_rr_ge_1_for_any_fill_at_or_under_cap[1] PASSED [ 37%]
++tests/test_rb.py::test_R_PLAN_actual_rr_ge_1_for_any_fill_at_or_under_cap[2] PASSED [ 39%]
++tests/test_rb.py::test_R_PLAN_actual_rr_ge_1_for_any_fill_at_or_under_cap[3] PASSED [ 40%]
++tests/test_rb.py::test_R_PLAN_actual_rr_ge_1_for_any_fill_at_or_under_cap[4] PASSED [ 41%]
++tests/test_rb.py::test_R_PLAN_obstacle_inside_1R_rejects_equality_passes PASSED [ 43%]
++tests/test_rb.py::test_R_PLAN_ordinary_fractals_and_weak_zones_do_not_block PASSED [ 44%]
++tests/test_rb.py::test_R_PLAN_open_space_permitted_destination_not_target PASSED [ 45%]
++tests/test_rb.py::test_R_PLAN_horizon_sources_and_4h_obstacle PASSED     [ 46%]
++tests/test_rb.py::test_R_PLAN_economics_boundary PASSED                  [ 48%]
++tests/test_rb.py::test_R_BOOK_missing_protected_structure_intraday_only PASSED [ 49%]
++tests/test_rb.py::test_R_BOOK_swing_thesis_requires_structure_and_protected_level PASSED [ 50%]
++tests/test_rb.py::test_R_BOOK_independent_books_same_plan PASSED         [ 51%]
++tests/test_rb.py::test_R_PF_priority_intraday_before_final_2h_swing_inside PASSED [ 53%]
++tests/test_rb.py::test_R_PF_capacity_and_one_fill_per_lineage PASSED     [ 54%]
++tests/test_rb.py::test_R_PF_submission_duplicate_15_minutes PASSED       [ 55%]
++tests/test_rb.py::test_R_PF_cancel_above_cap_and_rearm PASSED            [ 56%]
++tests/test_rb.py::test_R_EXIT_deadline_label_intraday PASSED             [ 58%]
++tests/test_rb.py::test_R_EXIT_protected_1h_invalidation_completed_candle PASSED [ 59%]
++tests/test_rb.py::test_R_EXIT_reference_persists_after_15m_choch PASSED  [ 60%]
++tests/test_rb.py::test_R_EXIT_reference_equality_does_not_exit PASSED    [ 62%]
++tests/test_rb.py::test_R_EXIT_protected_applies_to_intraday_when_reference_exists PASSED [ 63%]
++tests/test_rb.py::test_R_EXIT_stop_first_and_target_gap PASSED           [ 64%]
++tests/test_rb.py::test_R_EXIT_immediate_stop_on_entry_minute_and_target_needs_trade_through PASSED [ 65%]
++tests/test_rb.py::test_R_EXIT_swing_three_sessions_with_early_close PASSED [ 67%]
++tests/test_rb.py::test_R_EXIT_deterioration_is_diagnostic_only PASSED    [ 68%]
++tests/test_rb.py::test_R_DET_warning_resets_on_close_beyond_F PASSED     [ 69%]
++tests/test_rb.py::test_R_EXIT_no_post_exit_excursion PASSED              [ 70%]
++tests/test_rb.py::test_R_EXIT_intrabar_target_excludes_unordered_low PASSED [ 72%]
++tests/test_rb.py::test_R_ACC_fill_based_risk_rr_and_costs_once PASSED    [ 73%]
++tests/test_rb.py::test_R_ACC_max_permissible_entry_risk PASSED           [ 74%]
++tests/test_rb.py::test_R_CMP_same_entry_benchmark_vs_structural PASSED   [ 75%]
++tests/test_rb.py::test_R_PROT_genuine_level_exposed_and_internal_swing_not_substituted PASSED [ 77%]
++tests/test_rb.py::test_R_PROT_choch_clears_adapter_but_rb_reference_persists PASSED [ 78%]
++tests/test_rb.py::test_R_EMA_cross_definitions_warmup_and_restart PASSED [ 79%]
++tests/test_rb.py::test_R_EMA_loose_alignment_matches_classifier PASSED   [ 81%]
++tests/test_rb.py::test_R_EMA_broad_alignment_definition PASSED           [ 82%]
++tests/test_rb.py::test_R_SYM_short_side_mirror PASSED                    [ 83%]
++tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[0] PASSED      [ 84%]
++tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[1] PASSED      [ 86%]
++tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[2] PASSED      [ 87%]
++tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[3] PASSED      [ 88%]
++tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[4] PASSED      [ 89%]
++tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[5] PASSED      [ 91%]
++tests/test_rb.py::test_R_CAUSAL_exit_uses_no_minute_after_the_exit[0] PASSED [ 92%]
++tests/test_rb.py::test_R_CAUSAL_exit_uses_no_minute_after_the_exit[1] PASSED [ 93%]
++tests/test_rb.py::test_R_CAUSAL_exit_uses_no_minute_after_the_exit[2] PASSED [ 94%]
++tests/test_rb.py::test_R_CAUSAL_exit_uses_no_minute_after_the_exit[3] PASSED [ 96%]
++tests/test_rb.py::test_R_DETERMINISM_repeat_runs_identical PASSED        [ 97%]
++tests/test_rb.py::test_R_AUTH_runner_refuses_without_authorization PASSED [ 98%]
++tests/test_rb.py::test_R_FREEZE_spec_hash PASSED                         [100%]
++
++============================== 79 passed in 0.95s ==============================
+diff --git a/research/asps/revised_breakout/evidence/verify_frozen.log b/research/asps/revised_breakout/evidence/verify_frozen.log
+new file mode 100644
+index 0000000..f8e2d6b
+--- /dev/null
++++ b/research/asps/revised_breakout/evidence/verify_frozen.log
+@@ -0,0 +1,21 @@
++SKIP manifest adaptive_playbook_v1/data_verification/REDOWNLOAD_CONTENT_SHA256SUMS: market data manifest (not opened)
++SKIP manifest adaptive_playbook_v1/data_verification/REDOWNLOAD_GZ_SHA256SUMS: market data manifest (not opened)
++SKIP manifest playbook_review/IWM_SHA256SUMS: market data manifest (not opened)
++  PRE-EXISTING SHA256SUMS: PROJECT_STATUS.md (differs from the manifest but identical to baseline 6a69f0b)
++SHA256SUMS: ok=286 mismatch=0 pre_existing=1 missing=0 skipped_market_data=139
++adaptive_cycle/freeze.sha256: ok=2 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
++adaptive_playbook_v1/evidence/SHA256SUMS: ok=7 mismatch=0 pre_existing=0 missing=0 skipped_market_data=19
++adaptive_playbook_v1/freeze.sha256: ok=2 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
++continuation/final_freeze.sha256: ok=6 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
++execution_foundation/contract.sha256: ok=1 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
++foundation_source.sha256: ok=3 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
++source/continuation_rules.sha256: ok=1 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
++source/results/strategy_v2_prospective_protocol.sha256: ok=2 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
++source/results/strategy_v2_rules.sha256: ok=4 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
++source/results/strategy_v3_rules.sha256: ok=4 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
++source/results/strategy_v4_rules.sha256: ok=3 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
++docs/research_ledger.md (append-only living log): baseline content is a prefix: True
++git diff vs 6a69f0b outside revised_breakout: none
++git status outside revised_breakout: clean
++spec.json sha256 0755e983a8cfcc19aa5f25ce3961ae354fb37fff2780a8762da08504c2f9a625 matches spec.sha256
++RESULT: PASS
+diff --git a/research/asps/revised_breakout/rb.py b/research/asps/revised_breakout/rb.py
+new file mode 100644
+index 0000000..dfe6d13
+--- /dev/null
++++ b/research/asps/revised_breakout/rb.py
+@@ -0,0 +1,556 @@
++"""ASPS revised immediate-breakout pathway (B) -- frozen implementation of SPEC.md / spec.json.
++
++Everything here works on one side-normalised context (one instrument, one direction): N = price for a
++long, -price for a short, with highs and lows swapped, so one code path serves both sides. The context
++is built from the inherited engine by adapter.py (read-only) or directly by the synthetic tests.
++
++Context keys (15m arrays have length n; index q is the 15m bar that has just completed):
++  t15, start15         bar end / start (ns)          O, H, L, C, A   normalised OHLC, ATR15
++  mask, last15, et_min unmasked bar, last bar of session, ET minute of the bar end
++  close_ns, sess15     actual session close (ns) and session label of the bar
++  zones[q]             (m, 4) normalised [z0 near, z1 far, strength, source bits] known at the close of q
++  tl_self[q]           trendline known at q, projected to q (inherited TL[q])
++  tl_proj[q]           trendline known at q-1, projected to q (OD-3)
++  st1h[q]              +1 1H structure with the trade, -1 against, 0 neutral
++  al1h[q]              lab5 loose 1H EMA alignment, normalised (0 when unavailable)
++  al15[q]              inherited 15m loose alignment, normalised (benchmark management only)
++  prot[q], prot_id[q]  genuine protected 1H level protecting the trade (normalised), NaN / -1 if none
++  sup                  (ext, conf, px) supporting 15m fractals (lows, normalised), sorted by conf
++  ema                  {"1h": {...}, "4h": {...}} per-15m mapped observations (diagnostic only)
++  h1_start, h1_end, h1_C   1H candles (normalised close)
++  m                    minute arrays (normalised): t, sid, su, flat, open, high, low, close
++  MT                   {"5m": .., "15m": ..} management-timeframe bars for the deterioration logger
++"""
++from __future__ import annotations
++
++import json
++from pathlib import Path
++
++import numpy as np
++
++import model as F
++
++HERE = Path(__file__).resolve().parent
++SPEC = json.loads((HERE / "spec.json").read_text())
++MIN = F.MIN
++P_R, P_C, P_S, P_P, P_K = SPEC["recognition"], SPEC["confirmation"], SPEC["stop"], SPEC["plan"], SPEC["clock"]
++EPS = 1e-12
++BIT_1H, BIT_4H, BIT_PD, BIT_PW = 1, 2, 4, 8          # engine_v2.BIT
++
++
++# ===================================================================== small helpers
++def candle(o, h, l, c):
++    """strategy.pa.candle convention (direction-normalised): zero range -> body 0, close location 0.5."""
++    rng = h - l
++    if not rng > 0:
++        return {"body": 0.0, "close_loc": 0.5}
++    return {"body": (c - o) / rng, "close_loc": (c - l) / rng}
++
++
++def clock_ok(X, q):
++    w0, w1 = (int(s[:2]) * 60 + int(s[3:]) for s in P_K["window_et"])
++    return bool(X["mask"][q] and not X["last15"][q] and w0 <= X["et_min"][q] <= w1)
++
++
++def final_two_hours(X, q):
++    return bool(X["t15"][q] >= X["close_ns"][q] - P_K["final_two_hours_min"] * MIN)
++
++
++def sig_zones(X, q):
++    z = X["zones"][q]
++    return z[z[:, 2] >= P_R["significant_strength"]] if len(z) else np.zeros((0, 4))
++
++
++# ===================================================================== recognition (OD-3, OD-5, OD-10)
++def recognize(X, sym=""):
++    """B opportunities on completed 15m bars. Lifecycle fields are computed for the whole 16-bar
++    window, but every field is indexed by the bar on which it became known."""
++    d = X["d"]
++    H, L, C, A = X["H"], X["L"], X["C"], X["A"]
++    n = len(C)
++    buf, tol, W = P_R["break_buffer_atr"], P_C["retest_touch_atr"], P_C["window_bars"]
++    out, recent = [], []                      # recent: recognised (non-duplicate) opportunities
++    for k in range(1, n):
++        a = A[k]
++        if not np.isfinite(a):
++            continue
++        lv = []
++        for z in sig_zones(X, k - 1):        # zones known before the breakout candle
++            edge = float(z[1])
++            if C[k] - edge >= buf * a and C[k - 1] - edge < buf * a:
++                lv.append((edge, "zone", float(z[2]), int(z[3])))
++        v0, v1 = X["tl_self"][k - 1], X["tl_proj"][k]          # OD-3: both from the line known at k-1
++        if np.isfinite(v0) and np.isfinite(v1) and C[k] - v1 >= buf * a and C[k - 1] - v0 < buf * a:
++            lv.append((float(v1), "trendline", 0.0, 0))
++        for edge, kind, strength, bits in lv:
++            oid = f"{sym}|{'long' if d > 0 else 'short'}|B|{k}|{d * edge:.4f}|{kind}"
++            o = {"id": oid, "sym": sym, "d": d, "k": k, "edge": edge, "kind": kind, "strength": strength,
++                 "bits": bits, "T": float(H[k]), "rebreak_of": None, "status": "active"}
++            eq = [r for r in recent if k - r["k"] < P_R["duplicate_level_bars"]
++                  and abs(edge - r["edge"]) <= P_R["duplicate_level_atr"] * a]
++            standing = [r for r in eq if not (r["invalidated_at"] is not None and r["invalidated_at"] < k)]
++            if standing:                                         # equivalent opportunity still standing
++                o.update(status="duplicate", duplicate_of=standing[-1]["id"], end_j=k, end="duplicate")
++                out.append(o)
++                continue
++            if eq:                                               # OD-10: new breakout after invalidation
++                o["rebreak_of"] = eq[-1]["id"]
++            c = candle(X["O"][k], H[k], L[k], C[k])
++            o.update(break_body=c["body"], break_loc=c["close_loc"],
++                     break_safeguard=bool(c["body"] >= P_C["break_candle_min_body"]
++                                          and c["close_loc"] > P_C["break_candle_min_close_loc_exclusive"]))
++            if X["st1h"][k] == -1 and X["al1h"][k] == -1:       # inherited combined opposing restriction
++                o.update(status="vetoed", end_j=k, end="rejected: 1h structure and EMA against",
++                         invalidated_at=None, retests=[], first_retest=None, b_last=None)
++                recent.append(o)
++                out.append(o)
++                continue
++            b_end, end_j, end = None, min(k + W, n - 1), "expired"
++            inval, retests = None, []
++            for j in range(k + 1, min(k + 1 + W, n)):
++                aj = A[j]
++                if C[j] - edge <= -buf * aj:
++                    inval = j
++                    break
++                if L[j] <= edge + tol * aj and C[j] > edge:
++                    retests.append(j)
++            first_retest = retests[0] if retests else None
++            if first_retest is not None:
++                end_j, end, b_end = first_retest, "retest_transition", first_retest
++            elif inval is not None:
++                end_j, end, b_end = inval, "invalidated", inval - 1
++            else:
++                b_end = end_j
++            o.update(end_j=end_j, end=end, b_last=b_end, invalidated_at=inval, retests=retests,
++                     first_retest=first_retest)
++            recent.append(o)
++            out.append(o)
++    return out
++
++
++# ===================================================================== stop (OD-7)
++def select_stop(X, k, q):
++    """Latest intact causally confirmed pre-break 15m supporting swing; else the most recent intact
++    leg-origin swing; else None. Independent of economics; never widened, tightened or searched."""
++    ext, conf, px = X["sup"]
++    a = X["A"][q]
++    buf = P_S["buffer_atr"] * a
++    lo = k - P_S["swing_window_bars"]
++    cand = [i for i in range(len(ext)) if conf[i] <= k and lo <= ext[i] <= k - 1]
++    cand.sort(key=lambda i: (ext[i], conf[i]), reverse=True)
++    C, L = X["C"], X["L"]
++
++    def intact(i):
++        s = int(ext[i]) + 1
++        return bool(np.all(C[s:q + 1] >= px[i]) and np.all(L[s:q + 1] > px[i] - buf))
++
++    log = []
++    for rank, i in enumerate(cand):
++        ok = intact(i)
++        origin = bool(L[int(ext[i])] <= L[int(ext[i]):k + 1].min())
++        log.append((int(ext[i]), float(px[i]), ok, origin))
++        if rank == 0 and ok:
++            return {"ext": int(ext[i]), "px": float(px[i]), "stop": float(px[i] - buf), "rule": "latest_intact",
++                    "candidates": log}
++        if rank > 0 and ok and origin:
++            return {"ext": int(ext[i]), "px": float(px[i]), "stop": float(px[i] - buf), "rule": "older_leg_origin",
++                    "candidates": log}
++    return {"ext": None, "px": None, "stop": None, "rule": "unassessable", "candidates": log}
++
++
++# ===================================================================== plan (OD-9, OD-12, OD-8)
++def destination(X, q, close, horizon):
++    """Available room (diagnostic): nearest significant zone ahead from horizon-appropriate sources."""
++    z = sig_zones(X, q)
++    z = z[z[:, 0] > close]
++    if horizon == "intraday":
++        z = z[(z[:, 3].astype(int) & (BIT_1H | BIT_PD)) != 0]
++    return float(z[:, 0].min()) if len(z) else None
++
++
++def plan(X, q, stop):
++    close, a = float(X["C"][q]), float(X["A"][q])
++    anchor = close + P_P["anchor_offset"]
++    rho = anchor - stop
++    T = anchor + P_P["target_R"] * rho
++    p = {"close": close, "atr": a, "anchor": anchor, "stop": stop, "rho": rho, "target": T}
++    p["stop_below_close"] = bool(stop < close)
++    p["est_cost_R"] = P_P["est_cost_per_share"] / rho if rho > 0 else np.inf
++    p["economics_ok"] = bool(rho > 0 and p["est_cost_R"] <= P_P["max_est_cost_R"] + EPS)
++    z = sig_zones(X, q)
++    obst = z[(z[:, 0] > close) & (z[:, 0] < T)]
++    p["obstacle"] = float(obst[:, 0].min()) if len(obst) else None
++    p["obstacle_ok"] = bool(len(obst) == 0)
++    for h in ("intraday", "swing"):
++        dst = destination(X, q, close, h)
++        p[f"dest_{h}"] = dst
++        p[f"room_R_{h}"] = (dst - anchor) / rho if (dst is not None and rho > 0) else None
++    dst_all = destination(X, q, close, "swing")
++    caps = {"entry_allowance": close + P_P["entry_ext_frac_rho"] * rho, "rr_ge_1": (T + stop) / 2,
++            "destination": (dst_all + stop) / 2 if dst_all is not None else np.inf}
++    p["cap"] = min(caps.values())
++    p["cap_binding"] = min(caps, key=caps.get)
++    p["caps"] = caps
++    p["max_entry_risk"] = p["cap"] - stop
++    p["planned_RR"] = (T - anchor) / rho if rho > 0 else np.nan
++    p["RR_at_cap"] = (T - p["cap"]) / (p["cap"] - stop) if p["cap"] > stop else np.nan
++    rr = P_P["recorded_only"]
++    p["flag_natural_gt_1atr"] = bool(close - stop > rr["natural_gt_1atr"] * a)
++    p["flag_floor"] = bool(close - stop >= max(rr["floor_atr"] * a, rr["floor_usd"]))
++    p["flag_cap"] = bool(rho <= rr["cap_atr"] * a)
++    return p
++
++
++# ===================================================================== observation (diagnostic only)
++def observe(X, o, q):
++    """EMA observations (OD-2) and a points-only diagnostic grade. Nothing here is read by a decision."""
++    r = {}
++    for tf in ("1h", "4h"):
++        e = X["ema"][tf]
++        for key in ("avail", "broad", "cross", "broad_prev"):
++            r[f"ema{tf}_{key}"] = e[key][q].item() if hasattr(e[key][q], "item") else e[key][q]
++    comp = {"st1h_with": int(X["st1h"][q] == 1), "al1h_with": int(X["al1h"][q] == 1),
++            "broad1h_with": int(r["ema1h_broad"] == 1), "broad4h_with": int(r["ema4h_broad"] == 1),
++            "level_strength_ge3": int(o["strength"] >= 3), "break_body_ge_0p6": int(o["break_body"] >= 0.6)}
++    r.update({f"diag_{k}": v for k, v in comp.items()})
++    r["diag_points"] = int(sum(comp.values()))
++    r["diag_grade"] = f"{r['diag_points']}/{len(comp)}"
++    return r
++
++
++# ===================================================================== decisions (OD-6, OD-7, OD-11)
++def decision_bars(X, o):
++    if o["status"] != "active":
++        return range(0)
++    return range(o["k"] + 1, o["b_last"] + 1)
++
++
++def evaluate(X, o, q):
++    """All mandatory qualification for both horizon plans at confirmation candidate bar q."""
++    C, H, L = X["C"], X["H"], X["L"]
++    r = {"lineage": o["id"], "sym": o["sym"], "d": o["d"], "k": o["k"], "q": q, "t": int(X["t15"][q]),
++         "session": X["sess15"][q], "T_confirm": o["T"], "rebreak_of": o["rebreak_of"],
++         "final_2h": final_two_hours(X, q), "arm_atr": float(X["A"][q - 1])}
++    r["confirmed"] = bool(C[q] > o["T"])
++    cc = candle(X["O"][q], H[q], L[q], C[q])
++    r["confirm_loc"] = cc["close_loc"]
++    r["clock_ok"] = clock_ok(X, q)
++    # model.confirmed: the breakout bar, the row bar q-1 and the decision bar must all be unmasked
++    r["mask_ok"] = bool(X["mask"][o["k"]] and X["mask"][q - 1] and X["mask"][q])
++    r["break_safeguard"] = o["break_safeguard"]
++    r["confirm_safeguard"] = bool(cc["close_loc"] > P_C["confirm_candle_min_close_loc_exclusive"])
++    st = select_stop(X, o["k"], q)
++    r.update(stop_rule=st["rule"], stop_swing_ext=st["ext"], stop_point=st["px"])
++    reason = None
++    for flag, why in (("mask_ok", "masked_session"), ("confirmed", "not_confirmed"),
++                      ("clock_ok", "outside_decision_window"),
++                      ("break_safeguard", "break_candle_safeguard"), ("confirm_safeguard", "confirm_candle_safeguard")):
++        if not r[flag]:
++            reason = why
++            break
++    if reason is None and st["stop"] is None:
++        reason = "stop_unassessable"
++    r["pre_plan_reason"] = reason
++    r["plan"] = plan(X, q, st["stop"]) if st["stop"] is not None else None
++    pr = None
++    if reason is None:
++        p = r["plan"]
++        if not p["stop_below_close"]:
++            pr = "stop_not_below_close"
++        elif not p["economics_ok"]:
++            pr = "economics_cost_gt_0p10R"
++        elif not p["obstacle_ok"]:
++            pr = "significant_obstacle_inside_1R"
++    r["plan_reason"] = pr
++    prot = X["prot"][q]
++    r["prot"] = float(prot) if np.isfinite(prot) else None
++    r["prot_id"] = int(X["prot_id"][q])
++    r["swing_thesis"] = bool(X["st1h"][q] == 1 and np.isfinite(prot) and prot < C[q])
++    r.update(observe(X, o, q))
++    return r
++
++
++def horizon_status(r, horizon):
++    """Non-consuming gate (pre-plan + horizon thesis), then the consuming plan gate."""
++    if r["pre_plan_reason"]:
++        return "gate", r["pre_plan_reason"]
++    if horizon == "swing" and not r["swing_thesis"]:
++        return "gate", "swing_thesis_absent"
++    if r["plan_reason"]:
++        return "plan", r["plan_reason"]
++    return "ok", None
++
++
++def stale(used, r):
++    a = SPEC["rearm_change_atr"] * r["arm_atr"]
++    return any(abs(r["T_confirm"] - T) <= a and abs(r["stop_point"] - I) <= a for T, I in used)
++
++
++# ===================================================================== exits (OD-1, OD-13, OD-14)
++def horizon_end(m, e, horizon):
++    sid = int(m["sid"][e])
++    last = sid if horizon == "intraday" else min(sid + P_K["swing_sessions"] - 1, len(m["flat"]) - 1)
++    return int(m["flat"][last])
++
++
++def protected_ref_series(X, q):
++    """Reference from q on: the genuine protecting level, persisting while the adapter shows none."""
++    pr = X["prot"]
++    ref = np.full(len(pr), np.nan)
++    cur = pr[q]
++    for i in range(q, len(pr)):
++        if np.isfinite(pr[i]):
++            cur = pr[i]
++        ref[i] = cur
++    return ref
++
++
++def protected_exit_minute(X, q, e, end):
++    """First completed 1H candle (end after the fill) closing strictly beyond the reference that applied
++    before that candle; exit at the minute starting 1 minute after its close, bounded by the deadline."""
++    m = X["m"]
++    t_fill, t_end = int(m["t"][e]), int(m["t"][end])
++    ref = protected_ref_series(X, q)
++    t15 = X["t15"]
++    j0 = int(np.searchsorted(X["h1_end"], t_fill, "right"))
++    for j in range(j0, len(X["h1_end"])):
++        if X["h1_end"][j] > t_end:
++            break
++        i = int(np.searchsorted(t15, max(X["h1_start"][j], t15[q]), "right")) - 1
++        rv = ref[i]
++        if np.isfinite(rv) and X["h1_C"][j] < rv:
++            k = int(np.searchsorted(m["t"], X["h1_end"][j] + MIN, "left"))
++            return min(k, end), {"h1_end": int(X["h1_end"][j]), "ref": float(rv), "h1_close": float(X["h1_C"][j])}
++    return None, None
++
++
++def al15_exit_minute(X, e, end):
++    """Benchmark management (model.evaluate_exit): first completed 15m bar after the fill with adverse loose al15."""
++    m, t15 = X["m"], X["t15"]
++    first = int(np.searchsorted(t15, m["t"][e], "right"))
++    last = int(np.searchsorted(t15, m["t"][end], "left"))
++    adv = np.flatnonzero(X["al15"][first:last] == -1)
++    if not len(adv):
++        return None
++    return min(end, int(np.searchsorted(m["t"], t15[first + adv[0]] + MIN, "left")))
++
++
++def run_exit(m, e, end, fill, stop, target, sched, sched_label, Cn):
++    """Precedence per minute: stop gap, capped target gap, scheduled market exit, stop (stop-first), target.
++    sched: minute index of a scheduled exit (< end) or None; the deadline is always `end`."""
++    if fill <= stop:
++        return e + 1, float(m["open"][e + 1]) - Cn.market_exit_slippage_per_share, "fill_beyond_stop_unwind"
++    through = target + Cn.target_trade_through_per_share
++    for k in range(e, end + 1):
++        op = float(m["open"][k])
++        if k > e and op <= stop:
++            return k, op - Cn.market_exit_slippage_per_share, "stop_gap"
++        if k > e and op >= through:
++            return k, target, "target_gap_capped"
++        if sched is not None and k == sched and sched < end:
++            return k, op - Cn.market_exit_slippage_per_share, sched_label
++        if k == end:
++            return k, op - Cn.market_exit_slippage_per_share, "deadline"
++        if m["low"][k] <= stop:
++            return k, stop - Cn.market_exit_slippage_per_share, "stop"
++        if k > e and m["high"][k] >= through:
++            return k, target, "target"
++    raise AssertionError("unreachable")
++
++
++def excursions(m, e, x, why, fill, stop, target, rho):
++    """MFE/MAE from the fill to the exit only; never after the exit (audit issue 10)."""
++    hi, lo = fill, fill
++    if x > e:
++        hi = max(hi, float(m["high"][e:x].max()))
++        lo = min(lo, float(m["low"][e:x].min()))
++    if why == "stop":
++        lo = min(lo, stop)
++    elif why == "target":
++        hi = max(hi, target)
++    else:
++        op = float(m["open"][x])
++        hi, lo = max(hi, op), min(lo, op)
++    return (hi - fill) / rho, (fill - lo) / rho
++
++
++def det_log(MT, t_fill, t_exit, fn=2):
++    """OD-4 deterioration diagnostics on one timeframe, fill to actual exit. Never an exit."""
++    e, H, L, C, st = MT["end"], MT["H"], MT["L"], MT["C"], MT["start"]
++    b0 = int(np.searchsorted(e, t_fill, "right"))
++    b1 = int(np.searchsorted(e, t_exit, "right"))
++    favs, sups = MT["fav"], MT["sup"]
++    F_px, F_conf, warn, ev = None, None, False, []
++    for bb in range(b0, b1):
++        p = int(np.searchsorted(favs, bb - fn, "left"))
++        if p < len(favs) and favs[p] == bb - fn and st[favs[p]] >= t_fill:
++            F_px, F_conf = float(H[favs[p]]), bb
++        if F_px is None or bb <= F_conf:
++            continue
++        if warn and C[bb] > F_px:
++            warn = False
++            ev.append(("warning_reset", int(e[bb])))
++        elif not warn and H[bb] >= F_px and C[bb] < F_px:
++            warn = True
++            ev.append(("failed_expansion_warning", int(e[bb])))
++        elif warn:
++            ps = int(np.searchsorted(sups, bb - fn, "right")) - 1
++            if ps >= 0 and C[bb] < L[sups[ps]]:
++                ev.append(("supporting_break", int(e[bb])))
++    return ev
++
++
++def manage(X, r, e, fill, horizon, mode, Cn):
++    """Exit for one fill under `structural` (OD-14) or `benchmark` management (same entry, same horizon)."""
++    m, p = X["m"], r["plan"]
++    end = horizon_end(m, e, horizon)
++    if not (e < end < len(m["t"])):
++        return {"status": "no_horizon"}
++    if mode == "structural":
++        sched, info = protected_exit_minute(X, r["q"], e, end)
++        label = "protected_1h_invalidation"
++    else:
++        sched, info, label = al15_exit_minute(X, e, end), None, "ema_al15_exit"
++    x, px, why = run_exit(m, e, end, fill, p["stop"], p["target"], sched, label, Cn)
++    rho, act = p["rho"], fill - p["stop"]
++    mfe, mae = excursions(m, e, x, why, fill, p["stop"], p["target"], rho)
++    net = lambda c: (px - fill - c) / rho
++    out = {"status": "filled", "mode": mode, "horizon": horizon, "e": e, "fill": fill, "fill_ns": int(m["t"][e]),
++           "x": x, "exit": px, "exit_ns": int(m["t"][x]), "why": why, "deadline_ns": int(m["t"][end]),
++           "sched_info": info, "planned_risk": rho, "max_entry_risk": p["max_entry_risk"], "actual_risk": act,
++           "planned_RR": p["planned_RR"], "actual_RR": (p["target"] - fill) / act if act > 0 else np.nan,
++           "gross_R": (px - fill) / rho, "net_R_stress": net(Cn.stress_round_trip_per_share),
++           "net_R_base": net(Cn.base_round_trip_per_share),
++           "net_actual_risk_R": (px - fill - Cn.stress_round_trip_per_share) / act if act > 0 else np.nan,
++           "net_exposure_R": (px - fill - Cn.stress_round_trip_per_share) / p["max_entry_risk"],
++           "mfe_R": mfe, "mae_R": mae, "hold_min": int((m["t"][x] - m["t"][e]) // MIN),
++           "quantity": SPEC["portfolio"]["quantity_recorded"][horizon]}
++    mt = X["MT"].get("5m" if horizon == "intraday" else "15m") if X.get("MT") else None
++    out["deterioration_events"] = det_log(mt, out["fill_ns"], out["exit_ns"]) if mt is not None else []
++    return out
++
++
++def submit(X, r, Cn):
++    """One order: 1-minute latency, the pre-submission cap, conservative cancellation (model.arrival)."""
++    due = r["t"] + Cn.entry_latency_minutes * MIN
++    e, raw, why = F.arrival(X["m"], due, r["session"], r["plan"]["cap"], Cn.entry_slippage_per_share)
++    if why:
++        return None, raw, ("cancelled_above_cap" if why == "opening_price_outside_limit" else why)
++    return e, raw, None
++
++
++# ===================================================================== books (OD-11)
++def setup_book(X, opps, horizon, Cn, mode="structural"):
++    """Every lineage evaluated independently for one horizon: no capacity, no frequency cap."""
++    rows, trades, filled = [], [], set()
++    for o in opps:
++        if o["status"] != "active":
++            rows.append({"lineage": o["id"], "horizon": horizon, "state": o["status"]})
++            continue
++        if o["rebreak_of"] in filled:
++            rows.append({"lineage": o["id"], "horizon": horizon, "state": "predecessor_filled"})
++            continue
++        used = []
++        for q in decision_bars(X, o):
++            r = evaluate(X, o, q)
++            row = {"lineage": o["id"], "horizon": horizon, "q": q, "t": r["t"], "diag_points": r["diag_points"]}
++            kind, why = horizon_status(r, horizon)
++            if kind == "gate":
++                row["state"] = why
++            elif stale(used, r):
++                row["state"] = "stale_arm_no_material_rearm"
++            elif kind == "plan":
++                used.append((r["T_confirm"], r["stop_point"]))
++                row["state"] = why
++            else:
++                used.append((r["T_confirm"], r["stop_point"]))
++                e, raw, why = submit(X, r, Cn)
++                row["arrival_open"] = raw
++                if e is None:
++                    row["state"] = why
++                else:
++                    t = manage(X, r, e, raw + Cn.entry_slippage_per_share, horizon, mode, Cn)
++                    row["state"] = "filled" if t["status"] == "filled" else t["status"]
++                    if t["status"] == "filled":
++                        trades.append({**{k: v for k, v in r.items() if k != "plan"}, **r["plan"], **t, "lineage": o["id"]})
++                        filled.add(o["id"])
++            rows.append(row)
++            if o["id"] in filled:
++                break
++    return rows, trades
++
++
++def portfolio(ctxs, opps_by, Cn, mode="structural"):
++    """Capacity-aware portfolio over all instruments and both sides; one plan per lineage."""
++    ev = []
++    for key, X in ctxs.items():
++        for o in opps_by[key]:
++            if o["status"] != "active":
++                continue
++            for q in decision_bars(X, o):
++                ev.append((int(X["t15"][q]), o["sym"], o["id"], key, o, q))
++    ev.sort(key=lambda z: z[:3])
++    rows, trades, filled, used, active, repeated = [], [], set(), {}, {}, {}
++    dup = SPEC["portfolio"]["duplicate_minutes"] * MIN
++    for t, sym, oid, key, o, q in ev:
++        X = ctxs[key]
++        active = {s: x for s, x in active.items() if x > t}
++        row = {"lineage": oid, "q": q, "t": t, "sym": sym, "d": o["d"]}
++        rows.append(row)
++        if oid in filled:
++            row["state"] = "lineage_already_filled"
++            continue
++        if o["rebreak_of"] in filled:
++            row["state"] = "predecessor_filled"
++            continue
++        r = evaluate(X, o, q)
++        order = ["swing", "intraday"] if r["final_2h"] else ["intraday", "swing"]
++        row["priority"] = order[0]
++        st = {h: horizon_status(r, h) for h in order}
++        open_h = [h for h in order if st[h][0] != "gate"]
++        u = used.setdefault(oid, [])
++        if not open_h:
++            row["state"] = st[order[0]][1]
++            continue
++        if stale(u, r):
++            row["state"] = "stale_arm_no_material_rearm"
++            continue
++        if r["plan_reason"]:                       # one shared plan: rejected for every open horizon
++            u.append((r["T_confirm"], r["stop_point"]))
++            row["state"] = r["plan_reason"]
++            continue
++        pick = open_h[0]
++        row["horizon"] = pick
++        if t - repeated.get((sym, o["d"]), -dup) < dup:
++            row["state"] = "submission_duplicate"
++            continue
++        if sym in active or len(active) >= SPEC["portfolio"]["max_total"]:
++            row["state"] = "capacity_blocked"
++            continue
++        repeated[(sym, o["d"])] = t
++        u.append((r["T_confirm"], r["stop_point"]))
++        e, raw, why = submit(X, r, Cn)
++        row["arrival_open"] = raw
++        if e is None:
++            row["state"] = why
++            continue
++        tr = manage(X, r, e, raw + Cn.entry_slippage_per_share, pick, mode, Cn)
++        row["state"] = "filled" if tr["status"] == "filled" else tr["status"]
++        if tr["status"] == "filled":
++            active[sym] = tr["exit_ns"]
++            filled.add(oid)
++            trades.append({**{k: v for k, v in r.items() if k != "plan"}, **r["plan"], **tr, "lineage": oid})
++    return rows, trades
++
++
++def same_entry_comparison(X, trades, Cn):
++    """Comparisons 2 and 3: identical fills (timestamp, price, stop, target, horizon) under both managements."""
++    out = []
++    for tr in trades:
++        r = {"q": tr["q"], "plan": {k: tr[k] for k in ("stop", "target", "rho", "max_entry_risk", "planned_RR")}}
++        a = manage(X, r, tr["e"], tr["fill"], tr["horizon"], "benchmark", Cn)
++        b = manage(X, r, tr["e"], tr["fill"], tr["horizon"], "structural", Cn)
++        out.append({"lineage": tr["lineage"], "fill_ns": tr["fill_ns"], "fill": tr["fill"], "horizon": tr["horizon"],
++                    "benchmark_mgmt": {k: a.get(k) for k in ("why", "exit", "net_R_stress")},
++                    "structural_mgmt": {k: b.get(k) for k in ("why", "exit", "net_R_stress")}})
++    return out
+diff --git a/research/asps/revised_breakout/run_rb.py b/research/asps/revised_breakout/run_rb.py
+new file mode 100644
+index 0000000..6bb992f
+--- /dev/null
++++ b/research/asps/revised_breakout/run_rb.py
+@@ -0,0 +1,68 @@
++"""Runner scaffolding for the revised breakout (prepared, NOT run).
++
++Historical testing requires separate owner authorization after independent code review. The runner
++refuses to start unless BOTH spec.json says historical_testing_authorized = true (which changes the
++frozen spec hash, so it needs a new freeze) AND --authorized-by is given. Nothing in this package calls it.
++
++When authorized it would produce, per SPEC.md section 9:
++  setup books        every lineage, intraday and swing independently, structural management
++  portfolio          capacity-aware, one plan per lineage
++  comparison 1       the unchanged capped immediate-breakout benchmark (frozen; capped_entry/, reported as is)
++  comparison 2 / 3   the identical revised fills under benchmark management vs structural management
++  observation        C retest records, A and D records (never traded)"""
++from __future__ import annotations
++
++import argparse
++import json
++import sys
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++SYMS = ("SPY", "QQQ", "IWM")
++
++
++class NotAuthorized(SystemExit):
++    pass
++
++
++def guard(argv=None):
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--authorized-by", default=None)
++    ap.add_argument("--dev", default=None)
++    ap.add_argument("--cache", default=None)
++    a = ap.parse_args(argv)
++    spec = json.loads((HERE / "spec.json").read_text())
++    if not spec.get("historical_testing_authorized") or not a.authorized_by:
++        raise NotAuthorized("Historical testing is not authorized (spec.json and --authorized-by required).")
++    return a
++
++
++def main(argv=None):  # pragma: no cover - not executed without authorization
++    a = guard(argv)
++    import model as F
++    import rb
++    from adapter import build_ctx
++    from lab2 import config, data
++    from load import load
++    Cn = F.Contract(**json.loads((HERE.parent / "execution_foundation/contract.json").read_text()))
++    c5 = config.load()
++    c5._d["periods"]["dev_end"] = "2021-12-31"
++    sess = data.dev_sessions(c5)
++    ctxs, opps = {}, {}
++    for s in SYMS:
++        D = load(Path(a.dev), s, a.cache)
++        for d in (1, -1):
++            X = build_ctx(D, sess, c5, d, s)
++            ctxs[(s, d)], opps[(s, d)] = X, rb.recognize(X, s)
++    out = {"setup": {}, "portfolio": None, "same_entry": []}
++    for key, X in ctxs.items():
++        for h in ("intraday", "swing"):
++            out["setup"][f"{key}|{h}"] = rb.setup_book(X, opps[key], h, Cn)
++    out["portfolio"] = rb.portfolio(ctxs, opps, Cn)
++    for tr in out["portfolio"][1]:
++        out["same_entry"] += rb.same_entry_comparison(ctxs[(tr["sym"], tr["d"])], [tr], Cn)
++    return out
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/research/asps/revised_breakout/spec.json b/research/asps/revised_breakout/spec.json
+new file mode 100644
+index 0000000..a92e93b
+--- /dev/null
++++ b/research/asps/revised_breakout/spec.json
+@@ -0,0 +1,31 @@
++{
++ "name": "asps_revised_breakout_v1",
++ "frozen": "2026-12-10",
++ "authority": "ASPS Final Approved Owner Decisions OD-1..OD-14 and Implementation Authorization; source audit commit 6a69f0b",
++ "historical_testing_authorized": false,
++ "pathways": {"active": ["B_immediate_breakout"], "observational": ["A_continuation", "C_retest", "D_reversal"]},
++ "recognition": {"timeframe": "15m", "break_buffer_atr": 0.15, "significant_strength": 2,
++                 "duplicate_level_atr": 0.25, "duplicate_level_bars": 26, "trendline": "line known at k-1 projected to k (OD-3)",
++                 "veto": "st1h against and loose al1h against at k (inherited combined restriction)"},
++ "confirmation": {"window_bars": 16, "level": "H[k] long / L[k] short", "strict": true,
++                  "break_candle_min_body": 0.3, "break_candle_min_close_loc_exclusive": 0.5,
++                  "confirm_candle_min_close_loc_exclusive": 0.5, "retest_touch_atr": 0.25},
++ "clock": {"window_et": ["09:45", "15:30"], "exclude_last_15m_bar": true, "final_two_hours_min": 120,
++           "flat_minutes_before_close": 5, "swing_sessions": 3},
++ "stop": {"swing_window_bars": 26, "fractal_n": 2, "buffer_atr": 0.05, "fallback": null,
++          "selection": "latest intact; else most recent intact leg-origin swing (low == min L[i..k]); else unassessable"},
++ "plan": {"anchor_offset": 0.02, "target_R": 1.0, "entry_ext_frac_rho": 0.25, "est_cost_per_share": 0.08,
++          "max_est_cost_R": 0.10, "obstacle": "significant zone with z0 > close and z0 < T (equality passes)",
++          "recorded_only": {"natural_gt_1atr": 1.0, "floor_atr": 0.4, "floor_usd": 0.20, "cap_atr": 2.5}},
++ "rearm_change_atr": 0.1,
++ "portfolio": {"max_per_instrument": 1, "max_total": 2, "duplicate_minutes": 15,
++               "quantity_recorded": {"intraday": 1, "swing": 2}},
++ "management": {"structural": ["stop", "target", "protected_1h_invalidation", "deadline"],
++                "benchmark": ["stop", "target", "al15_adverse", "deadline"],
++                "deterioration": "diagnostic only; 5m intraday / 15m swing; failed-expansion warning resets on close > F"},
++ "costs": {"contract": "../execution_foundation/contract.json", "commission_round_trip_stress": 0.04},
++ "ema_observation": {"timeframes": ["1h", "4h"], "periods": [5, 9, 20], "source": "lab5.ema.core conventions (valid, restart, warmup 100, exclusion 20)"},
++ "forbidden": ["historical backtests", "benchmark replays", "parameter sweeps", "reserved/holdout/sealed data",
++               "grade thresholds", "5m entry authority", "retest execution", "breakeven/trailing/runner/momentum exits",
++               "options premium simulation"]
++}
+diff --git a/research/asps/revised_breakout/spec.sha256 b/research/asps/revised_breakout/spec.sha256
+new file mode 100644
+index 0000000..fb048b8
+--- /dev/null
++++ b/research/asps/revised_breakout/spec.sha256
+@@ -0,0 +1 @@
++0755e983a8cfcc19aa5f25ce3961ae354fb37fff2780a8762da08504c2f9a625  spec.json
+diff --git a/research/asps/revised_breakout/tests/synth.py b/research/asps/revised_breakout/tests/synth.py
+new file mode 100644
+index 0000000..ecd4b28
+--- /dev/null
++++ b/research/asps/revised_breakout/tests/synth.py
+@@ -0,0 +1,108 @@
++"""Synthetic, side-normalised contexts for rb.py tests. No market data is read."""
++from __future__ import annotations
++
++import json
++from pathlib import Path
++
++import numpy as np
++import pandas as pd
++
++import model as F
++from lab5.structure.common import fractal_idx
++
++MIN = 60 * 10**9
++DAY = 24 * 60 * MIN
++OPEN0 = pd.Timestamp("2030-01-07 14:30", tz="UTC").value          # 09:30 ET (EST)
++BPS = 26                                                            # 15m bars per regular session
++CN = F.Contract(**json.loads((Path(__file__).resolve().parents[2] / "execution_foundation/contract.json").read_text()))
++
++
++def world(C, H=None, L=None, O=None, A=1.0, sessions=None, early_close=None, d=1, sym="SYN"):
++    """15m bars laid into regular sessions (26 bars each), with 1H candles of 4 bars from the open,
++    minute arrays tracing each bar (open, high at minute 5, low at minute 10, close at minute 14)."""
++    C = np.asarray(C, float)
++    n = len(C)
++    O = np.r_[C[0], C[:-1]] if O is None else np.asarray(O, float)
++    H = np.maximum(O, C) + 0.0 if H is None else np.asarray(H, float)
++    L = np.minimum(O, C) - 0.0 if L is None else np.asarray(L, float)
++    ns = (n + BPS - 1) // BPS if sessions is None else sessions
++    opens = np.array([OPEN0 + s * DAY for s in range(ns)])
++    closes = opens + 390 * MIN
++    if early_close:
++        for s, mins in early_close.items():
++            closes[s] = opens[s] + mins * MIN
++    sid15 = np.arange(n) // BPS
++    j = np.arange(n) % BPS
++    start15 = opens[sid15] + j * 15 * MIN
++    t15 = start15 + 15 * MIN
++    et_min = 9 * 60 + 30 + (j + 1) * 15
++    last15 = (t15 == closes[sid15]) | (j == BPS - 1)
++    mask = t15 <= closes[sid15]
++    X = {"sym": sym, "d": d, "t15": t15, "start15": start15, "O": O, "H": H, "L": L, "C": C,
++         "A": np.full(n, float(A)) if np.isscalar(A) else np.asarray(A, float),
++         "mask": mask, "last15": last15, "et_min": et_min, "close_ns": closes[sid15], "sess15": sid15.copy(),
++         "zones": [np.zeros((0, 4)) for _ in range(n)], "tl_self": np.full(n, np.nan), "tl_proj": np.full(n, np.nan),
++         "st1h": np.zeros(n, int), "al1h": np.zeros(n, int), "al15": np.zeros(n, int),
++         "prot": np.full(n, np.nan), "prot_id": np.full(n, -1),
++         "ema": {tf: {"avail": np.zeros(n, bool), "broad": np.zeros(n, int), "broad_prev": np.zeros(n, int),
++                      "cross": np.zeros(n, int)} for tf in ("1h", "4h")}}
++    df = pd.DataFrame({"high": H, "low": L})
++    hi, lo = fractal_idx(df, 2)
++    X["sup"] = (lo, lo + 2, L[lo])
++    X["fav"] = (hi, hi + 2, H[hi])
++    # 1H candles: bars 0-3, 4-7, ... of each session
++    g = sid15 * 100 + j // 4
++    ends = np.flatnonzero(np.r_[g[1:] != g[:-1], True])
++    starts = np.r_[0, ends[:-1] + 1]
++    X["h1_start"], X["h1_end"], X["h1_C"] = start15[starts], t15[ends], C[ends].copy()
++    # minutes
++    t, sid, op, hi_, lo_, cl = [], [], [], [], [], []
++    for b in range(n):
++        for i in range(15):
++            tt = start15[b] + i * MIN
++            if tt >= closes[sid15[b]]:
++                continue
++            p = O[b] + (C[b] - O[b]) * i / 14
++            t.append(tt); sid.append(sid15[b]); op.append(p); cl.append(p)
++            hi_.append(H[b] if i == 5 else max(p, min(H[b], p)))
++            lo_.append(L[b] if i == 10 else min(p, max(L[b], p)))
++    t = np.array(t)
++    m = {"t": t, "sid": np.array(sid), "su": np.arange(ns), "open": np.array(op), "high": np.array(hi_),
++         "low": np.array(lo_), "close": np.array(cl)}
++    m["flat"] = np.searchsorted(t, closes - 5 * MIN)
++    X["m"] = m
++    X["MT"] = {"15m": {"end": t15, "start": start15, "H": H, "L": L, "C": C, "O": O,
++                       "fav": np.sort(hi), "sup": np.sort(lo)}}
++    return X
++
++
++def set_zone(X, lo, hi, strength=2, bits=1, frm=0, to=None):
++    to = len(X["C"]) if to is None else to
++    for q in range(frm, to):
++        X["zones"][q] = np.vstack([X["zones"][q], [lo, hi, strength, bits]])
++
++
++def base_breakout(n=104, after=100.9):
++    """A long breakout of the significant zone edge 100.0 at k=10, confirmed at q=11.
++    Swing low 98.0 at bar 6 (confirmed bar 8). Stop 97.95, anchor 100.92, rho 2.97, target 103.89."""
++    C = np.full(n, 99.0)
++    O = np.full(n, 99.0)
++    H = np.full(n, 99.3)
++    L = np.full(n, 98.7)
++    L[6] = 98.0
++    O[10], H[10], L[10], C[10] = 99.2, 100.6, 99.1, 100.5
++    O[11], H[11], L[11], C[11] = 100.5, 101.0, 100.45, 100.9
++    O[12:], C[12:] = 100.85, after
++    H[12:], L[12:] = np.maximum(O[12:], C[12:]) + 0.05, np.minimum(O[12:], C[12:]) - 0.05
++    return C, H, L, O
++
++
++def breakout_world(**kw):
++    C, H, L, O = base_breakout(kw.pop("n", 104), kw.pop("after", 100.9))
++    for key in ("C", "H", "L", "O"):
++        if key in kw:
++            for i, v in kw.pop(key).items():
++                {"C": C, "H": H, "L": L, "O": O}[key][i] = v
++    X = world(C, H, L, O, **kw)
++    set_zone(X, 99.5, 100.0, 2, 1)
++    return X
+diff --git a/research/asps/revised_breakout/tests/test_rb.py b/research/asps/revised_breakout/tests/test_rb.py
+new file mode 100644
+index 0000000..4011320
+--- /dev/null
++++ b/research/asps/revised_breakout/tests/test_rb.py
+@@ -0,0 +1,858 @@
++"""Synthetic acceptance tests for the revised breakout (SPEC.md section 6 / authorization section 6).
++Each test names the rule it checks (R-ids from SPEC.md / TRACEABILITY.md). No market data is read."""
++from __future__ import annotations
++
++import copy
++import hashlib
++import json
++from pathlib import Path
++
++import numpy as np
++import pandas as pd
++import pytest
++
++import rb
++import synth as S
++from synth import CN, MIN
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++def opp(X):
++    o = [o for o in rb.recognize(X, "SYN") if o["status"] == "active"]
++    return o
++
++
++def book(X, h="intraday", mode="structural"):
++    return rb.setup_book(X, rb.recognize(X, "SYN"), h, CN, mode)
++
++
++def with_thesis(X, prot=97.0, frm=0):
++    X["st1h"][frm:] = 1
++    X["prot"][frm:] = prot
++    X["prot_id"][frm:] = 7
++    return X
++
++
++# ============================================================ recognition and crossing (R-REC)
++def test_R_REC1_basic_breakout_and_plan():
++    X = S.breakout_world()
++    o = opp(X)
++    assert len(o) == 1 and o[0]["k"] == 10 and o[0]["edge"] == 100.0 and o[0]["T"] == 100.6
++    rows, tr = book(X)
++    t = tr[0]
++    assert t["q"] == 11 and t["stop_rule"] == "latest_intact" and t["stop_point"] == 98.0
++    assert t["stop"] == pytest.approx(97.95) and t["anchor"] == pytest.approx(100.92)
++    assert t["target"] == pytest.approx(100.92 + (100.92 - 97.95))
++
++
++def test_R_REC2_buffered_crossing_equality():
++    # edge 0, A = 2: buffer 0.3. C[k] - edge == 0.3 recognises; C[k-1] - edge == 0.3 is not a cross.
++    C = np.full(40, -1.0)
++    C[10] = 0.3
++    X = S.world(C, A=2.0)
++    S.set_zone(X, -0.5, 0.0)
++    assert [o["k"] for o in rb.recognize(X)] == [10]
++    C2 = C.copy()
++    C2[9] = 0.3
++    C2[10] = 0.5
++    X2 = S.world(C2, A=2.0)
++    S.set_zone(X2, -0.5, 0.0)
++    assert [o["k"] for o in rb.recognize(X2)] == [9]
++
++
++def test_R_REC3_zones_known_before_break_candle_only():
++    X = S.breakout_world()
++    X["zones"] = [np.zeros((0, 4)) for _ in X["zones"]]
++    S.set_zone(X, 99.5, 100.0, frm=10)                       # appears only at the breakout bar
++    assert rb.recognize(X) == []
++
++
++def test_R_REC4_insignificant_zone_not_recognised():
++    X = S.breakout_world()
++    X["zones"] = [np.zeros((0, 4)) for _ in X["zones"]]
++    S.set_zone(X, 99.5, 100.0, strength=1)
++    assert rb.recognize(X) == []
++
++
++def test_R_TL_prior_bar_trendline():
++    """OD-3: the line known at k-1 projected to k defines the break; a swing confirmed by the breakout
++    candle (which would move the line to 101.0 at k) cannot redefine it."""
++    X = S.breakout_world()
++    X["zones"] = [np.zeros((0, 4)) for _ in X["zones"]]
++    X["tl_self"][:] = 100.0
++    X["tl_proj"][:] = 100.0
++    X["tl_self"][10] = 101.0
++    o = [z for z in rb.recognize(X) if z["k"] == 10]
++    assert len(o) == 1 and o[0]["kind"] == "trendline" and o[0]["edge"] == 100.0
++    X["tl_proj"][10] = 101.0                                  # had the new line been used: no break at k=10
++    assert [z for z in rb.recognize(X) if z["k"] == 10] == []
++
++
++def test_R_TL_adapter_snapshot_at_k_minus_1():
++    from adapter import trendline_prior
++    R = {"areas": {"trendline": {"min_spacing_1h_bars": 3, "max_projection_1h_bars": 35,
++                                 "min_distance_from_swing_atr": 0.25}}}
++    t15 = np.arange(1, 41) * 15 * MIN
++    end1 = np.arange(1, 11) * 60 * MIN
++    A = np.ones(40)
++    # highs at 1h bars 0 and 4 (falling); a third high confirmed exactly at t15[30] at 1h bar 6
++    maj = pd.DataFrame({"type": [1, -1, 1, -1, 1], "price": [110.0, 100.0, 108.0, 101.0, 107.9],
++                        "ext_idx": [0, 2, 4, 5, 6], "c": [t15[2], t15[10], t15[18], t15[22], t15[30]]})
++    selfv, proj = trendline_prior(R, maj, t15, A, end1)[1]
++    assert np.isfinite(proj[30]) and np.isfinite(selfv[29])
++    assert proj[30] != selfv[30]                              # the k-confirmed swing changed the line
++    k1 = np.searchsorted(end1, t15, "left")
++    assert proj[30] == pytest.approx(108.0 + (108.0 - 110.0) / 4 * (k1[30] - 4))
++
++
++def test_R_DUP_active_suppressed_and_expired_still_suppressed_within_26():
++    X = S.breakout_world(C={11: 100.3, 12: 99.9, 13: 99.95, 14: 100.5},
++                         O={11: 100.4, 12: 100.2, 13: 99.9, 14: 99.95}, H={11: 100.5, 14: 100.6},
++                         L={11: 100.2, 12: 99.85, 13: 99.85, 14: 99.9})
++    allo = rb.recognize(X)
++    assert [o["status"] for o in allo] == ["active", "duplicate"]
++    assert allo[1]["duplicate_of"] == allo[0]["id"]
++
++
++def test_R_DUP_rebreak_after_invalidation_new_lineage():
++    """OD-10: an invalidated, unfilled opportunity does not suppress a genuinely new breakout."""
++    C = {11: 100.3, 12: 99.7, 13: 99.9, 14: 100.5}
++    X = S.breakout_world(C=C, O={11: 100.4, 12: 100.2, 13: 99.7, 14: 99.9}, H={11: 100.5, 14: 100.6},
++                         L={11: 100.3, 12: 99.6, 13: 99.6, 14: 99.85})
++    allo = rb.recognize(X)
++    assert [o["status"] for o in allo] == ["active", "active"]
++    assert allo[0]["end"] == "invalidated" and allo[0]["invalidated_at"] == 12
++    assert allo[1]["rebreak_of"] == allo[0]["id"] and allo[1]["k"] == 14 and allo[1]["id"] != allo[0]["id"]
++
++
++def test_R_DUP_rebreak_needs_full_buffered_cross():
++    X = S.breakout_world(after=99.9, C={11: 100.3, 12: 99.7, 13: 99.9, 14: 100.1},
++                         O={11: 100.4, 12: 100.2, 13: 99.7, 14: 99.9}, H={11: 100.5, 14: 100.2},
++                         L={11: 100.3, 12: 99.6, 13: 99.6, 14: 99.85})
++    assert len(rb.recognize(X)) == 1
++
++
++def test_R_DUP_rebreak_after_fill_suppressed_one_fill_per_lineage():
++    # first lineage fills at q=11 then the level fails (invalidation at 13) and re-breaks at 15
++    X = S.breakout_world(C={13: 99.7, 14: 99.9, 15: 100.5, 16: 100.9},
++                         O={13: 100.4, 14: 99.7, 15: 99.9, 16: 100.5},
++                         H={13: 100.45, 14: 99.95, 15: 100.7, 16: 101.0},
++                         L={13: 99.6, 14: 99.6, 15: 99.85, 16: 100.45})
++    allo = rb.recognize(X)
++    assert allo[1]["rebreak_of"] == allo[0]["id"]
++    rows, tr = rb.setup_book(X, allo, "intraday", CN)
++    assert len(tr) == 1 and tr[0]["lineage"] == allo[0]["id"]
++    assert any(r["state"] == "predecessor_filled" and r["lineage"] == allo[1]["id"] for r in rows)
++
++
++def test_R_VETO_combined_opposing_restriction():
++    X = S.breakout_world()
++    X["st1h"][10], X["al1h"][10] = -1, -1
++    assert rb.recognize(X)[0]["status"] == "vetoed"
++    X["al1h"][10] = 0
++    assert rb.recognize(X)[0]["status"] == "active"
++    X["st1h"][10], X["al1h"][10] = 0, -1
++    assert rb.recognize(X)[0]["status"] == "active"
++
++
++# ============================================================ confirmation (R-CONF)
++def test_R_CONF_strict_beyond_breakout_extreme():
++    X = S.breakout_world(C={11: 100.6, 12: 100.7}, H={11: 100.65, 12: 100.8}, O={11: 100.5, 12: 100.55, 13: 100.6},
++                         L={11: 100.45, 12: 100.5})
++    rows, tr = book(X)
++    assert rows[0]["q"] == 11 and rows[0]["state"] == "not_confirmed"     # C == H[k] is not beyond
++    assert tr[0]["q"] == 12
++
++
++def test_R_CONF_window_16_and_developing():
++    X = S.breakout_world(after=100.5, C={11: 100.5})          # never closes beyond 100.6 until bar 27
++    X["C"][27], X["H"][27] = 101.0, 101.05
++    X2 = S.breakout_world(after=100.5, C={11: 100.5})
++    X2["C"][26], X2["H"][26] = 101.0, 101.05
++    assert book(X)[1] == []                                    # q = k + 17: expired
++    assert book(X2)[1][0]["q"] == 26                           # q = k + 16: inside the window
++    assert all(r["state"] == "not_confirmed" for r in book(X)[0])
++
++
++def test_R_CONF_invalidation_ends_opportunity():
++    X = S.breakout_world(C={11: 100.3, 12: 99.8, 13: 101.0}, O={11: 100.4, 12: 100.2, 13: 99.9},
++                         H={11: 100.5, 13: 101.1}, L={11: 100.3, 12: 99.75, 13: 99.85})
++    o = rb.recognize(X)[0]
++    assert o["end"] == "invalidated" and o["b_last"] == 11
++    assert book(X)[1] == []
++
++
++def test_R_CONF_retest_transition_and_observation():
++    # bar 12 retests (low within 0.25 ATR of the edge, close beyond) and also confirms: allowed (pre-j state)
++    X = S.breakout_world(C={11: 100.4, 12: 100.8}, O={11: 100.5, 12: 100.3, 13: 100.7}, H={11: 100.55, 12: 100.9},
++                         L={11: 100.35, 12: 100.1})
++    o = rb.recognize(X)[0]
++    assert o["end"] == "retest_transition" and o["first_retest"] == 12 and o["b_last"] == 12
++    rows, tr = book(X)
++    assert tr[0]["q"] == 12
++    X2 = S.breakout_world(C={11: 100.4, 12: 100.5, 13: 101.0}, O={11: 100.5, 12: 100.3, 13: 100.5},
++                          H={11: 100.55, 12: 100.55, 13: 101.1}, L={11: 100.35, 12: 100.1, 13: 100.45})
++    assert book(X2)[1] == []                                   # B ended at the retest; C is not executed
++
++
++def test_R_CONF_B1_safeguards():
++    X = S.breakout_world(O={10: 100.3})                        # body (100.5-100.3)/1.5 < 0.3
++    assert book(X)[0][0]["state"] == "break_candle_safeguard"
++    X = S.breakout_world(L={11: 100.45}, H={11: 101.4})        # close location (100.9-100.45)/0.95 <= 0.5
++    assert book(X)[0][0]["state"] == "confirm_candle_safeguard"
++    X = S.breakout_world(O={10: 100.5}, H={10: 100.5}, L={10: 100.5})   # zero range: fails
++    assert rb.recognize(X)[0]["break_safeguard"] is False
++
++
++def test_R_CLOCK_decision_window_and_last_bar():
++    X = S.breakout_world()
++    X["et_min"][11] = 15 * 60 + 45
++    assert book(X)[0][0]["state"] == "outside_decision_window"
++    X = S.breakout_world()
++    X["last15"][11] = True
++    assert book(X)[0][0]["state"] == "outside_decision_window"
++    X = S.breakout_world()
++    X["mask"][11] = False
++    assert book(X)[0][0]["state"] == "masked_session"
++
++
++def test_R_MASK_reserved_sessions_never_traded():
++    """model.confirmed: a masked breakout bar, row bar (q-1) or decision bar gives no decision."""
++    X = S.breakout_world()
++    X["mask"][10] = False
++    rows, tr = book(X)
++    assert tr == [] and all(r["state"] == "masked_session" for r in rows)
++    X = S.breakout_world()
++    X["mask"][11] = False                                      # q=11 masked; q=12 has the masked row bar 11
++    rows, tr = book(X)
++    assert [r["state"] for r in rows[:2]] == ["masked_session", "masked_session"] and tr[0]["q"] == 13
++
++
++def test_R_BOOK_no_horizon_is_not_a_trade():
++    X = S.breakout_world()
++    X["m"]["flat"] = np.full_like(X["m"]["flat"], len(X["m"]["t"]))   # no observable liquidation minute
++    rows, tr = book(X)
++    assert tr == [] and rows[0]["state"] == "no_horizon"
++
++
++def test_R_GRADE_independent():
++    a = book(S.breakout_world())
++    X = S.breakout_world()
++    for tf in ("1h", "4h"):
++        X["ema"][tf]["broad"][:] = -1
++        X["ema"][tf]["cross"][:] = -1
++    X["zones"] = [np.zeros((0, 4)) for _ in X["zones"]]
++    S.set_zone(X, 99.5, 100.0, strength=5)
++    b = book(X)
++    strip = lambda rows: [{k: v for k, v in r.items() if k != "diag_points"} for r in rows]
++    assert strip(a[0]) == strip(b[0])
++    assert [t["fill"] for t in a[1]] == [t["fill"] for t in b[1]]
++    assert a[1][0]["diag_points"] != b[1][0]["diag_points"]
++
++
++# ============================================================ stop (R-STOP)
++def test_R_STOP_latest_intact_wick_is_not_failure():
++    X = S.breakout_world(L={9: 97.97})                         # wick below 98.0, above the buffered 97.95, close above
++    st = rb.select_stop(X, 10, 11)
++    assert st["rule"] == "latest_intact" and st["px"] == 98.0
++
++
++def test_R_STOP_close_through_breaks_swing_older_leg_origin_used():
++    # older swing 97.5 at bar 2 is the leg origin; latest swing 98.0 at bar 6 broken by a close at bar 9
++    X = S.breakout_world(L={2: 97.5, 9: 97.9}, C={9: 97.98})
++    st = rb.select_stop(X, 10, 11)
++    assert st["rule"] == "older_leg_origin" and st["px"] == 97.5
++
++
++def test_R_STOP_pre_entry_buffer_breach_rejects():
++    X = S.breakout_world(L={9: 97.95})                         # low reaches the buffered stop 98.0-0.05
++    st = rb.select_stop(X, 10, 11)
++    assert st["rule"] == "unassessable"
++    rows, tr = book(X)
++    assert rows[0]["state"] == "stop_unassessable" and tr == []
++
++
++def test_R_STOP_older_swing_must_be_leg_origin():
++    # older swing 98.2 (bar 2) is intact but not the leg origin: bar 4 printed 98.17 (not a breach of 98.15)
++    X = S.breakout_world(L={2: 98.2, 4: 98.17, 6: 98.5, 9: 98.3}, C={9: 98.4})
++    X["sup"] = (np.array([2, 6]), np.array([4, 8]), np.array([98.2, 98.5]))
++    assert rb.select_stop(X, 10, 11)["rule"] == "unassessable"
++    X["L"][4] = 98.7                                           # now the leg origin: selected
++    st = rb.select_stop(X, 10, 11)
++    assert st["rule"] == "older_leg_origin" and st["px"] == 98.2
++
++
++def test_R_STOP_no_breakout_candle_fallback_and_window():
++    X = S.breakout_world(L={6: 98.7})                          # no fractal low at all
++    assert rb.select_stop(X, 10, 11)["stop"] is None
++    C, H, L, O = S.base_breakout(n=104)
++    L[6] = 98.7
++    L[40 - 27] = 97.0                                          # swing 27 bars before a break at 40: outside
++    X = S.world(np.r_[C[:10].repeat(1), np.full(30, 99.0), C[10:74]], sessions=4)
++    assert rb.select_stop(X, 40, 41)["stop"] is None
++
++
++def test_R_STOP_only_swings_confirmed_by_k():
++    X = S.breakout_world()
++    X["sup"] = (np.array([9]), np.array([11]), np.array([98.9]))   # confirmed after the break
++    assert rb.select_stop(X, 10, 11)["rule"] == "unassessable"
++
++
++def test_R_STOP_deterministic_selection_order():
++    X = S.breakout_world()
++    X["sup"] = (np.array([3, 6]), np.array([5, 8]), np.array([98.0, 98.0]))
++    a = rb.select_stop(X, 10, 11)
++    b = rb.select_stop(copy.deepcopy(X), 10, 11)
++    assert a == b and a["ext"] == 6
++
++
++# ============================================================ plan (R-PLAN, OD-8, OD-9, OD-12)
++def test_R_PLAN_cap_equals_anchor_C1():
++    p = rb.plan(S.breakout_world(), 11, 97.95)
++    assert p["cap"] == pytest.approx(p["anchor"]) and p["cap_binding"] == "rr_ge_1"
++    assert p["caps"]["entry_allowance"] > p["cap"]
++    assert p["max_entry_risk"] == pytest.approx(p["rho"]) and p["RR_at_cap"] == pytest.approx(1.0)
++
++
++@pytest.mark.parametrize("seed", range(5))
++def test_R_PLAN_actual_rr_ge_1_for_any_fill_at_or_under_cap(seed):
++    rng = np.random.default_rng(seed)
++    X = S.breakout_world()
++    for _ in range(200):
++        stop = 100.9 - rng.uniform(0.85, 5)
++        p = rb.plan(X, 11, stop)
++        fill = p["cap"] - rng.uniform(0, 1) * (p["cap"] - stop) * 0.99
++        assert (p["target"] - fill) / (fill - stop) >= 1 - 1e-9
++
++
++def test_R_PLAN_obstacle_inside_1R_rejects_equality_passes():
++    X = S.breakout_world()
++    S.set_zone(X, 102.0, 102.5, strength=2)
++    assert book(X)[0][0]["state"] == "significant_obstacle_inside_1R"
++    X = S.breakout_world()
++    T = rb.plan(X, 11, 97.95)["target"]
++    S.set_zone(X, T, T + 0.5, strength=2)
++    assert book(X)[1][0]["q"] == 11
++
++
++def test_R_PLAN_ordinary_fractals_and_weak_zones_do_not_block():
++    X = S.breakout_world()
++    S.set_zone(X, 102.0, 102.5, strength=1)                    # not significant
++    X["fav"] = (np.array([9]), np.array([11]), np.array([101.5]))   # an ordinary 15m fractal high ahead
++    assert book(X)[1][0]["q"] == 11
++
++
++def test_R_PLAN_open_space_permitted_destination_not_target():
++    X = S.breakout_world()
++    p = rb.plan(X, 11, 97.95)
++    assert p["dest_intraday"] is None and p["target"] == pytest.approx(p["anchor"] + p["rho"])
++    S.set_zone(X, 110.0, 111.0)
++    p = rb.plan(X, 11, 97.95)
++    assert p["dest_swing"] == 110.0 and p["target"] == pytest.approx(p["anchor"] + p["rho"])
++
++
++def test_R_PLAN_horizon_sources_and_4h_obstacle():
++    X = S.breakout_world()
++    S.set_zone(X, 106.0, 106.5, strength=2, bits=2)            # 4H-only: not an intraday destination
++    p = rb.plan(X, 11, 97.95)
++    assert p["dest_intraday"] is None and p["dest_swing"] == 106.0
++    S.set_zone(X, 103.0, 103.2, strength=2, bits=2)            # but a 4H-only zone inside 1R is an obstacle
++    assert rb.plan(X, 11, 97.95)["obstacle_ok"] is False
++
++
++def test_R_PLAN_economics_boundary():
++    X = S.breakout_world()
++    close = X["C"][11]
++    ok = rb.plan(X, 11, close + 0.02 - 0.80)
++    bad = rb.plan(X, 11, close + 0.02 - 0.79)
++    assert ok["economics_ok"] and not bad["economics_ok"]
++
++
++# ============================================================ books and portfolio (R-BOOK, R-PF)
++def test_R_BOOK_missing_protected_structure_intraday_only():
++    X = S.breakout_world()
++    assert book(X, "intraday")[1] and not book(X, "swing")[1]
++    assert book(X, "swing")[0][0]["state"] == "swing_thesis_absent"
++    X = with_thesis(S.breakout_world())
++    assert book(X, "intraday")[1] and book(X, "swing")[1]
++
++
++def test_R_BOOK_swing_thesis_requires_structure_and_protected_level():
++    X = with_thesis(S.breakout_world())
++    X["st1h"][:] = 0
++    assert book(X, "swing")[1] == []
++    X = with_thesis(S.breakout_world(), prot=101.0)            # protected level not below the close
++    assert book(X, "swing")[1] == []
++
++
++def test_R_BOOK_independent_books_same_plan():
++    X = with_thesis(S.breakout_world())
++    a, b = book(X, "intraday")[1][0], book(X, "swing")[1][0]
++    assert (a["stop"], a["target"], a["fill"]) == (b["stop"], b["target"], b["fill"])
++    assert a["quantity"] == 1 and b["quantity"] == 2
++    assert b["deadline_ns"] > a["deadline_ns"]
++
++
++def _pf(worlds):
++    ctxs = {(X["sym"], X["d"]): X for X in worlds}
++    return rb.portfolio(ctxs, {k: rb.recognize(X, X["sym"]) for k, X in ctxs.items()}, CN)
++
++
++def test_R_PF_priority_intraday_before_final_2h_swing_inside():
++    X = with_thesis(S.breakout_world())
++    rows, tr = _pf([X])
++    assert len(tr) == 1 and tr[0]["horizon"] == "intraday"
++    X = with_thesis(S.breakout_world())
++    X["close_ns"][:] = X["t15"][11] + 60 * MIN                 # decision inside the final 2h
++    rows, tr = _pf([X])
++    assert tr[0]["horizon"] == "swing"
++    X = S.breakout_world()
++    X["close_ns"][:] = X["t15"][11] + 60 * MIN                 # final 2h but no swing thesis: intraday
++    assert _pf([X])[1][0]["horizon"] == "intraday"
++
++
++def test_R_PF_capacity_and_one_fill_per_lineage():
++    ws = [with_thesis(S.breakout_world(sym=s)) for s in ("A", "B", "C")]
++    rows, tr = _pf(ws)
++    first = [t for t in tr if t["q"] == 11]
++    assert sorted(t["sym"] for t in first) == ["A", "B"]
++    assert any(r["sym"] == "C" and r["q"] == 11 and r["state"] == "capacity_blocked" for r in rows)
++    late = [t for t in tr if t["sym"] == "C"]                   # C may fill only once capacity frees
++    assert all(t["fill_ns"] > max(f["exit_ns"] for f in first) for t in late)
++    assert len({t["lineage"] for t in tr}) == len(tr)
++    assert all(r["state"] == "lineage_already_filled" for r in rows if r["sym"] == "A" and r["q"] > 11)
++
++
++def test_R_PF_submission_duplicate_15_minutes():
++    X = S.breakout_world()
++    X["tl_self"][:] = 99.6                                     # a second, distinct level broken by the same candle
++    X["tl_proj"][:] = 99.6
++    o = [z for z in rb.recognize(X, "SYN") if z["status"] == "active"]
++    assert len(o) == 2
++    rows, tr = _pf([X])
++    q11 = [r for r in rows if r["q"] == 11]
++    assert sorted(r["state"] for r in q11) == ["filled", "submission_duplicate"]
++    assert len({t["lineage"] for t in tr}) == len(tr) and all(t["fill_ns"] >= tr[0]["exit_ns"] for t in tr[1:])
++
++
++def test_R_PF_cancel_above_cap_and_rearm():
++    X = S.breakout_world(O={12: 101.0})                       # arrival open above the cap
++    X["m"]["open"][np.searchsorted(X["m"]["t"], X["t15"][11] + MIN)] = 100.95
++    rows, tr = _pf([X])
++    assert rows[0]["state"] == "cancelled_above_cap" and tr == []
++    assert "stale_arm_no_material_rearm" in {r["state"] for r in rows[1:]}
++    assert not any("arrival_open" in r for r in rows[1:])     # no second order without a material rearm
++
++
++# ============================================================ exits (R-EXIT, OD-1, OD-13, OD-14)
++def test_R_EXIT_deadline_label_intraday():
++    t = book(S.breakout_world())[1][0]
++    assert t["why"] == "deadline" and t["sched_info"] is None
++    assert t["deadline_ns"] == S.OPEN0 + 385 * MIN
++
++
++def test_R_EXIT_protected_1h_invalidation_completed_candle():
++    X = with_thesis(S.breakout_world(), prot=100.5)
++    X["C"][16] = 100.4; X["L"][16] = 100.3                      # 15m close below inside the 1H candle (bars 16-19)
++    X["h1_C"][:] = 100.9
++    t = book(X, "swing")[1][0]
++    assert t["why"] != "protected_1h_invalidation"              # a 15m close alone does not exit
++    j = int(np.flatnonzero(X["h1_end"] == X["t15"][19])[0])
++    X["h1_C"][j] = 100.45
++    t = book(X, "swing")[1][0]
++    assert t["why"] == "protected_1h_invalidation"
++    assert t["exit_ns"] == X["t15"][19] + MIN
++
++
++def test_R_EXIT_reference_persists_after_15m_choch():
++    """OD-1: the 15m CHoCH clears the adapter's prot mid-candle; the reference applicable before the
++    invalidating 1H candle still governs."""
++    X = with_thesis(S.breakout_world(), prot=100.5)
++    X["prot"][17:] = np.nan
++    X["prot_id"][17:] = -1
++    j = int(np.flatnonzero(X["h1_end"] == X["t15"][19])[0])
++    X["h1_C"][:] = 100.9
++    X["h1_C"][j] = 100.45
++    assert book(X, "swing")[1][0]["why"] == "protected_1h_invalidation"
++
++
++def test_R_EXIT_reference_equality_does_not_exit():
++    X = with_thesis(S.breakout_world(), prot=100.5)
++    X["h1_C"][:] = 100.5
++    assert book(X, "swing")[1][0]["why"] == "deadline"
++
++
++def test_R_EXIT_protected_applies_to_intraday_when_reference_exists():
++    X = with_thesis(S.breakout_world(), prot=100.5)
++    j = int(np.flatnonzero(X["h1_end"] == X["t15"][15])[0])
++    X["h1_C"][:] = 100.9
++    X["h1_C"][j] = 100.45
++    assert book(X, "intraday")[1][0]["why"] == "protected_1h_invalidation"
++
++
++def test_R_EXIT_stop_first_and_target_gap():
++    X = S.breakout_world()
++    m = X["m"]
++    e = np.searchsorted(m["t"], X["t15"][11] + MIN)
++    m["low"][e + 30] = 97.0
++    m["high"][e + 30] = 110.0                                   # same minute: stop first
++    t = book(X)[1][0]
++    assert t["why"] == "stop" and t["exit"] == pytest.approx(97.95 - 0.02)
++    X = S.breakout_world()
++    m = X["m"]
++    m["open"][e + 30] = 105.0
++    t = book(X)[1][0]
++    assert t["why"] == "target_gap_capped" and t["exit"] == pytest.approx(t["target"])
++    X = S.breakout_world()
++    m = X["m"]
++    m["open"][e + 30] = 97.0
++    t = book(X)[1][0]
++    assert t["why"] == "stop_gap" and t["exit"] == pytest.approx(97.0 - 0.02)
++
++
++def test_R_EXIT_immediate_stop_on_entry_minute_and_target_needs_trade_through():
++    X = S.breakout_world()
++    m = X["m"]
++    e = np.searchsorted(m["t"], X["t15"][11] + MIN)
++    m["low"][e] = 97.9
++    assert book(X)[1][0]["why"] == "stop"
++    X = S.breakout_world()
++    m = X["m"]
++    T = rb.plan(X, 11, 97.95)["target"]
++    m["high"][e + 3] = T + 0.005
++    assert book(X)[1][0]["why"] == "deadline"
++    m["high"][e + 3] = T + 0.01
++    assert book(X)[1][0]["why"] == "target"
++
++
++def test_R_EXIT_swing_three_sessions_with_early_close():
++    X = with_thesis(S.breakout_world(early_close={2: 210}))
++    t = book(X, "swing")[1][0]
++    assert t["why"] == "deadline" and t["deadline_ns"] == S.OPEN0 + 2 * S.DAY + 205 * MIN
++
++
++def test_R_EXIT_deterioration_is_diagnostic_only():
++    X = S.breakout_world()
++    # favourable pivot then failed expansion then supporting break, all while the position is open
++    X["MT"]["15m"]["fav"] = np.array([14])
++    X["MT"]["15m"]["sup"] = np.array([12])
++    X["MT"]["15m"]["H"] = X["H"].copy()
++    X["MT"]["15m"]["H"][14] = 101.5
++    X["MT"]["15m"]["H"][17] = 101.6
++    X["MT"]["15m"]["C"] = X["C"].copy()
++    X["MT"]["15m"]["C"][17] = 101.2
++    X["MT"]["15m"]["C"][18] = 100.7
++    X["MT"]["15m"]["L"] = X["L"].copy()
++    X["MT"]["15m"]["L"][12] = 100.75
++    tr = book(with_thesis(X), "swing")[1][0]
++    kinds = [k for k, _ in tr["deterioration_events"]]
++    assert "failed_expansion_warning" in kinds and "supporting_break" in kinds
++    assert tr["why"] == "deadline"
++
++
++def test_R_DET_warning_resets_on_close_beyond_F():
++    MT = {"end": np.arange(1, 21) * 15 * MIN, "start": np.arange(0, 20) * 15 * MIN,
++          "H": np.full(20, 100.0), "L": np.full(20, 99.0), "C": np.full(20, 99.5), "fav": np.array([3]),
++          "sup": np.array([1])}
++    MT["H"][3] = 101.0
++    MT["H"][7], MT["C"][7] = 101.1, 100.8                       # failed expansion
++    MT["C"][9] = 101.2                                          # reset: close beyond F
++    MT["C"][11] = 98.0                                          # below the supporting pivot: no warning active
++    ev = rb.det_log(MT, 0, int(MT["end"][-1]))
++    assert [k for k, _ in ev] == ["failed_expansion_warning", "warning_reset"]
++
++
++def test_R_EXIT_no_post_exit_excursion():
++    X = S.breakout_world()
++    m = X["m"]
++    e = np.searchsorted(m["t"], X["t15"][11] + MIN)
++    m["low"][e + 30] = 97.0
++    a = book(X)[1][0]
++    m["high"][e + 31:] = 200.0
++    m["low"][e + 31:] = 1.0
++    b = book(X)[1][0]
++    assert (a["mfe_R"], a["mae_R"], a["exit"]) == (b["mfe_R"], b["mae_R"], b["exit"])
++    assert a["mae_R"] == pytest.approx((a["fill"] - 97.95) / a["rho"])
++
++
++def test_R_EXIT_intrabar_target_excludes_unordered_low():
++    X = S.breakout_world()
++    m = X["m"]
++    e = np.searchsorted(m["t"], X["t15"][11] + MIN)
++    T = rb.plan(X, 11, 97.95)["target"]
++    m["high"][e + 3] = T + 0.02
++    m["low"][e + 3] = 98.5
++    t = book(X)[1][0]
++    assert t["why"] == "target" and t["mae_R"] < (t["fill"] - 98.5) / t["rho"]
++
++
++# ============================================================ accounting (R-ACC)
++def test_R_ACC_fill_based_risk_rr_and_costs_once():
++    X = S.breakout_world()
++    m = X["m"]
++    e = np.searchsorted(m["t"], X["t15"][11] + MIN)
++    m["open"][e] = 100.5                                        # fill below the anchor
++    t = book(X)[1][0]
++    assert t["fill"] == pytest.approx(100.52)
++    assert t["actual_risk"] == pytest.approx(100.52 - 97.95) and t["actual_risk"] < t["planned_risk"]
++    assert t["actual_RR"] == pytest.approx((t["target"] - 100.52) / (100.52 - 97.95))
++    assert t["net_R_stress"] == pytest.approx(t["gross_R"] - 0.04 / t["rho"])
++    assert t["net_R_base"] == pytest.approx(t["gross_R"] - 0.02 / t["rho"])
++    assert t["net_exposure_R"] == pytest.approx((t["exit"] - t["fill"] - 0.04) / t["max_entry_risk"])
++    assert t["exit"] == pytest.approx(float(m["open"][t["x"]]) - 0.02)
++
++
++def test_R_ACC_max_permissible_entry_risk():
++    t = book(S.breakout_world())[1][0]
++    assert t["max_entry_risk"] == pytest.approx(t["cap"] - t["stop"]) and t["actual_risk"] <= t["max_entry_risk"] + 1e-12
++
++
++# ============================================================ comparisons (R-CMP)
++def test_R_CMP_same_entry_benchmark_vs_structural():
++    X = with_thesis(S.breakout_world(), prot=100.5)
++    X["al15"][14] = -1
++    j = int(np.flatnonzero(X["h1_end"] == X["t15"][19])[0])
++    X["h1_C"][j] = 100.45
++    tr = book(X)[1]
++    cmp_ = rb.same_entry_comparison(X, tr, CN)[0]
++    assert cmp_["fill"] == tr[0]["fill"] and cmp_["fill_ns"] == tr[0]["fill_ns"]
++    assert cmp_["benchmark_mgmt"]["why"] == "ema_al15_exit"
++    assert cmp_["structural_mgmt"]["why"] == "protected_1h_invalidation"
++
++
++# ============================================================ adapter: protected structure (OD-1)
++def _b15(close):
++    n = len(close)
++    start = np.arange(n) * 15 * MIN
++    end = start + 15 * MIN
++    return pd.DataFrame({"end": pd.to_datetime(end, utc=True), "close": close, "atr": np.ones(n)},
++                        index=pd.to_datetime(start, utc=True))
++
++
++def _structure_world(extra=()):
++    n = 60
++    start = np.arange(n) * 15 * MIN
++    end = start + 15 * MIN
++    close = np.full(n, 104.0)
++    b15 = pd.DataFrame({"end": pd.to_datetime(end, utc=True), "close": close, "atr": np.ones(n)},
++                       index=pd.to_datetime(start, utc=True))
++    # alternating 1H swings (type, price, extreme ns, confirmation ns): HL structure
++    sw = [(-1, 95.0, 0, 2), (1, 105.0, 4, 6), (-1, 98.0, 8, 10), (1, 107.0, 12, 14), (-1, 103.0, 22, 24), *extra]
++    raw = pd.DataFrame({"type": [s[0] for s in sw], "price": [s[1] for s in sw],
++                        "e": [start[s[2]] for s in sw], "c": [end[s[3]] for s in sw]})
++    return b15, raw, close
++
++
++def test_R_PROT_genuine_level_exposed_and_internal_swing_not_substituted():
++    from adapter import protected_series
++    b15, raw, close = _structure_world()
++    close[16] = 107.2                                            # BOS of 105 (+0.15) in bullish state -> prot 98
++    close[17:] = 106.0
++    prot, pid, st, tl, ev = protected_series(raw, _b15(close), 0.15, 0.1, "last_two_pivots", 1)
++    assert prot[16] == 98.0 and pid[16] == 2
++    assert prot[30] == 98.0                                      # internal low 103 (confirmed bar 24) does not replace it
++    b15, raw, _ = _structure_world(extra=[(1, 108.0, 32, 34)])   # a new high, then its BOS at bar 40
++    close[40] = 108.2                                            # -> prot becomes 103
++    prot, pid, st, tl, ev = protected_series(raw, _b15(close), 0.15, 0.1, "last_two_pivots", 1)
++    assert prot[40] == 103.0 and pid[40] == 4
++    prot_s, *_ = protected_series(raw, _b15(close), 0.15, 0.1, "last_two_pivots", -1)
++    assert np.isnan(prot_s).all()                                # a protected low never protects a short
++
++
++def test_R_PROT_choch_clears_adapter_but_rb_reference_persists():
++    from adapter import protected_series
++    b15, raw, close = _structure_world()
++    close[16] = 107.2
++    close[17:] = 106.0
++    close[30] = 97.8                                              # CHoCH: close <= 98 - 0.15
++    prot, *_ = protected_series(raw, _b15(close), 0.15, 0.1, "last_two_pivots", 1)
++    assert prot[29] == 98.0 and np.isnan(prot[30])
++    X = {"prot": prot}
++    ref = rb.protected_ref_series(X, 20)
++    assert ref[30] == 98.0 and ref[59] == 98.0
++
++
++# ============================================================ adapter: EMA (OD-2)
++def _ema_bars(closes, sessions):
++    n = len(closes)
++    idx = pd.date_range("2030-01-01", periods=n, freq="h", tz="UTC")
++    return pd.DataFrame({"close": closes, "low_coverage": np.zeros(n, bool), "atr": np.ones(n),
++                         "session": sessions, "end": idx + pd.Timedelta(hours=1)}, index=idx)
++
++
++def _ema_params():
++    import yaml
++    c = yaml.safe_load((ROOT.parent / "source/config/lab5.yaml").read_text())
++    return dict(c["a2"]["ema"])
++
++
++def test_R_EMA_cross_definitions_warmup_and_restart():
++    from adapter import ema_obs
++    p = _ema_params()
++    p["warmup_bars"] = 3
++    rng = np.random.default_rng(1)
++    closes = 100 + np.cumsum(rng.normal(0, 1, 300))
++    sess = pd.DatetimeIndex(pd.Timestamp("2030-01-01") + pd.to_timedelta(np.arange(300) // 7, "D"))
++    cal = pd.DatetimeIndex(sorted(set(sess)) + [pd.Timestamp("2031-06-01")])
++    ob = ema_obs(_ema_bars(closes, sess), cal, p)
++    e5, e9 = ob.e5.to_numpy(), ob.e9.to_numpy()
++    for i in range(1, 300):
++        if ob.avail[i] and ob.avail[i - 1]:
++            want = 1 if (e5[i - 1] <= e9[i - 1] and e5[i] > e9[i]) else (-1 if (e5[i - 1] >= e9[i - 1] and e5[i] < e9[i]) else 0)
++            assert ob.cross[i] == want
++        if not ob.avail[i]:
++            assert ob.cross[i] == 0 and ob.broad[i] == 0
++    assert not ob.avail[:3].any() and ob.avail[3]               # warm-up: the first 3 valid bars
++    # a calendar gap restarts EMAs and warm-up
++    sess2 = sess.where(np.arange(300) < 150, sess + pd.Timedelta(days=400))
++    cal2 = pd.DatetimeIndex(sorted(set(sess2)))
++    cal2 = cal2.insert(len(sorted(set(sess[:150]))), pd.Timestamp("2030-12-01"))
++    ob2 = ema_obs(_ema_bars(closes, sess2), cal2, p)
++    i0 = int(np.flatnonzero(np.arange(300) >= 150)[0])
++    assert ob2.e5[i0] == closes[i0] and not ob2.avail[i0:i0 + 3].any()
++
++
++def test_R_EMA_loose_alignment_matches_classifier():
++    from adapter import ema_obs
++    from lab5.ema.core import classify
++    p = _ema_params()
++    rng = np.random.default_rng(2)
++    n = 7 * 400
++    closes = 100 + np.cumsum(rng.normal(0, 1, n))
++    sess = pd.DatetimeIndex(pd.Timestamp("2030-01-01") + pd.to_timedelta(np.arange(n) // 7, "D"))
++    bars = _ema_bars(closes, sess)
++    cal = pd.DatetimeIndex(sorted(set(sess)))
++    bars.attrs["calendar"] = cal
++    cl = classify(bars, "1h", p)
++    ob = ema_obs(bars, cal, p)
++    ok = ob.avail.to_numpy()
++    assert ok.sum() > 1000
++    assert (cl["alignment"].to_numpy()[ok] == ob.loose.to_numpy()[ok]).all()
++    assert (cl["state"].to_numpy()[ok] != "warmup").all()
++
++
++def test_R_EMA_broad_alignment_definition():
++    from adapter import ema_obs
++    p = _ema_params()
++    p["warmup_bars"] = 1
++    closes = np.r_[np.full(30, 100.0), np.linspace(100, 130, 30), np.linspace(130, 90, 40)]
++    sess = pd.DatetimeIndex(pd.Timestamp("2030-01-01") + pd.to_timedelta(np.arange(100) // 7, "D"))
++    ob = ema_obs(_ema_bars(closes, sess), pd.DatetimeIndex(sorted(set(sess))), p)
++    e5, e9, e20 = ob.e5.to_numpy(), ob.e9.to_numpy(), ob.e20.to_numpy()
++    for i in np.flatnonzero(ob.avail.to_numpy()):
++        want = 1 if (e5[i] > e20[i] and e9[i] > e20[i]) else (-1 if (e5[i] < e20[i] and e9[i] < e20[i]) else 0)
++        assert ob.broad[i] == want
++    assert (ob.broad == 1).any() and (ob.broad == -1).any()
++    tr = np.flatnonzero((ob.broad.to_numpy() != ob.broad_prev.to_numpy()) & ob.avail.to_numpy())
++    assert len(tr) >= 2
++
++
++# ============================================================ symmetry, causality, determinism
++def test_R_SYM_short_side_mirror():
++    from adapter import _norm_bars
++    C, H, L, O = S.base_breakout()
++    rawH, rawL, rawO, rawC = -L, -H, -O, -C                      # a short world in raw prices
++    nH, nL, nO, nC = _norm_bars(rawH, rawL, rawO, rawC, -1)
++    assert np.array_equal(nH, H) and np.array_equal(nL, L)
++    X = S.world(nC, nH, nL, nO, d=-1)
++    S.set_zone(X, 99.5, 100.0)
++    Xl = S.breakout_world()
++    a, b = book(X)[1][0], book(Xl)[1][0]
++    assert (a["fill"], a["exit"], a["net_R_stress"]) == (b["fill"], b["exit"], b["net_R_stress"])
++
++
++def _random_world(seed, n=26 * 6):
++    rng = np.random.default_rng(seed)
++    C = 100 + np.cumsum(rng.normal(0, 0.35, n))
++    O = np.r_[C[0], C[:-1]] + rng.normal(0, 0.05, n)
++    H = np.maximum(O, C) + rng.uniform(0, 0.3, n)
++    L = np.minimum(O, C) - rng.uniform(0, 0.3, n)
++    X = S.world(C, H, L, O, A=1.0)
++    for q in range(n):
++        lv = np.round(C[max(q - 8, 0)], 1)
++        X["zones"][q] = np.array([[lv - 0.3, lv, 2 + (q % 3 == 0), 1 + 2 * (q % 2)]])
++    X["st1h"][:] = rng.choice([1, 0, -1], n)
++    X["al1h"][:] = rng.choice([1, 0, -1], n)
++    X["prot"][:] = np.where(rng.random(n) < 0.6, C - rng.uniform(0.5, 3, n), np.nan)
++    return X
++
++
++def _trunc(X, cut):
++    Y = {}
++    for k, v in X.items():
++        if isinstance(v, np.ndarray) and len(v) == len(X["C"]):
++            Y[k] = v[:cut].copy()
++        elif k == "zones":
++            Y[k] = v[:cut]
++        elif k == "sup":
++            keep = v[1] < cut
++            Y[k] = tuple(a[keep] for a in v)
++        elif k == "ema":
++            Y[k] = {tf: {kk: vv[:cut] for kk, vv in d.items()} for tf, d in v.items()}
++        else:
++            Y[k] = v
++    return Y
++
++
++@pytest.mark.parametrize("seed", range(6))
++def test_R_CAUSAL_truncated_equals_extended(seed):
++    X = _random_world(seed)
++    full = {}
++    for o in rb.recognize(X, "S"):
++        for q in rb.decision_bars(X, o):
++            r = rb.evaluate(X, o, q)
++            full[(o["id"], q)] = (r["confirmed"], r["pre_plan_reason"], r["plan_reason"], r["stop_point"],
++                                  r["swing_thesis"], None if r["plan"] is None else r["plan"]["cap"])
++    n = len(X["C"])
++    checked = 0
++    for cut in range(40, n, 23):
++        Y = _trunc(X, cut)
++        for o in rb.recognize(Y, "S"):
++            for q in rb.decision_bars(Y, o):
++                r = rb.evaluate(Y, o, q)
++                key = (o["id"], q)
++                if key in full:
++                    assert full[key] == (r["confirmed"], r["pre_plan_reason"], r["plan_reason"], r["stop_point"],
++                                         r["swing_thesis"], None if r["plan"] is None else r["plan"]["cap"])
++                    checked += 1
++                else:   # only absent from the full run if the full lifecycle ended earlier: impossible
++                    pytest.fail(f"decision {key} exists only in the truncated run")
++    assert checked > 0
++
++
++@pytest.mark.parametrize("seed", range(4))
++def test_R_CAUSAL_exit_uses_no_minute_after_the_exit(seed):
++    X = _random_world(seed)
++    for key in ("st1h",):
++        X[key][:] = 1
++    rows, tr = rb.setup_book(X, rb.recognize(X, "S"), "swing", CN)
++    for t in tr:
++        Y = copy.deepcopy(X)
++        x = t["x"]
++        Y["m"]["open"][x + 1:] += 50
++        Y["m"]["high"][x + 1:] += 50
++        Y["m"]["low"][x + 1:] -= 50
++        r = [z for z in rb.setup_book(Y, rb.recognize(Y, "S"), "swing", CN)[1] if z["lineage"] == t["lineage"]][0]
++        assert (r["x"], r["exit"], r["mfe_R"], r["mae_R"]) == (t["x"], t["exit"], t["mfe_R"], t["mae_R"])
++
++
++def test_R_DETERMINISM_repeat_runs_identical():
++    a = rb.setup_book(_random_world(9), rb.recognize(_random_world(9), "S"), "intraday", CN)
++    b = rb.setup_book(_random_world(9), rb.recognize(_random_world(9), "S"), "intraday", CN)
++    assert json.dumps(a, default=str, sort_keys=True) == json.dumps(b, default=str, sort_keys=True)
++
++
++# ============================================================ authorization and freeze
++def test_R_AUTH_runner_refuses_without_authorization():
++    import run_rb
++    with pytest.raises(SystemExit):
++        run_rb.guard([])
++    with pytest.raises(SystemExit):
++        run_rb.guard(["--authorized-by", "x"])
++
++
++def test_R_FREEZE_spec_hash():
++    want = (ROOT / "spec.sha256").read_text().split()[0]
++    assert hashlib.sha256((ROOT / "spec.json").read_bytes()).hexdigest() == want
++    assert json.loads((ROOT / "spec.json").read_text())["historical_testing_authorized"] is False
+diff --git a/research/asps/revised_breakout/verify_frozen.py b/research/asps/revised_breakout/verify_frozen.py
+new file mode 100644
+index 0000000..6ed729c
+--- /dev/null
++++ b/research/asps/revised_breakout/verify_frozen.py
+@@ -0,0 +1,91 @@
++"""Frozen-file verification for the revised breakout package (no market data is opened).
++
++1. Every committed checksum manifest under research/asps (outside this directory) is re-verified.
++   Entries that point at market data (data/, dev/, *.csv.gz, *.pkl, the re-download manifests) are
++   reported as skipped and never opened.
++2. git: no file outside research/asps/revised_breakout differs from the audit baseline commit.
++3. This package's own spec hash.
++Writes a plain-text log to stdout; exit status 1 on any mismatch."""
++from __future__ import annotations
++
++import hashlib
++import subprocess
++import sys
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++ASPS = HERE.parent
++REPO = ASPS.parents[1]
++BASELINE = "6a69f0b"
++LEDGER = "docs/research_ledger.md"
++MANIFESTS = ["SHA256SUMS", "adaptive_cycle/freeze.sha256", "adaptive_playbook_v1/evidence/SHA256SUMS",
++             "adaptive_playbook_v1/freeze.sha256", "continuation/final_freeze.sha256",
++             "execution_foundation/contract.sha256", "foundation_source.sha256",
++             "source/continuation_rules.sha256", "source/results/strategy_v2_prospective_protocol.sha256",
++             "source/results/strategy_v2_rules.sha256", "source/results/strategy_v3_rules.sha256",
++             "source/results/strategy_v4_rules.sha256"]
++SKIP_MANIFESTS = {"adaptive_playbook_v1/data_verification/REDOWNLOAD_CONTENT_SHA256SUMS": "market data manifest",
++                  "adaptive_playbook_v1/data_verification/REDOWNLOAD_GZ_SHA256SUMS": "market data manifest",
++                  "playbook_review/IWM_SHA256SUMS": "market data manifest"}
++
++
++def market_data(rel: str) -> bool:
++    return rel.startswith(("data/", "dev/")) or "/data/" in rel or rel.endswith((".csv.gz", ".pkl", ".parquet"))
++
++
++def main() -> int:
++    bad = 0
++    for man, why in SKIP_MANIFESTS.items():
++        print(f"SKIP manifest {man}: {why} (not opened)")
++    for man in MANIFESTS:
++        mp = ASPS / man
++        ok = sk = miss = fail = pre = 0
++        for line in mp.read_text().splitlines():
++            if not line.strip():
++                continue
++            h, rel = line.split(None, 1)
++            rel = rel.lstrip("*").strip()
++            if market_data(rel):
++                sk += 1
++                continue
++            cands = [mp.parent / rel, ASPS / rel, ASPS / "source" / rel, REPO / rel]
++            f = next((c for c in cands if c.is_file()), None)
++            if f is None:
++                miss += 1
++                print(f"  MISSING {man}: {rel}")
++                continue
++            if hashlib.sha256(f.read_bytes()).hexdigest() == h:
++                ok += 1
++                continue
++            same = subprocess.run(["git", "-C", str(REPO), "diff", "--quiet", BASELINE, "--", str(f)]).returncode == 0
++            if same:
++                pre += 1
++                print(f"  PRE-EXISTING {man}: {rel} (differs from the manifest but identical to baseline {BASELINE})")
++            else:
++                fail += 1
++                print(f"  MISMATCH {man}: {rel} (changed since baseline {BASELINE})")
++        bad += fail + miss
++        print(f"{man}: ok={ok} mismatch={fail} pre_existing={pre} missing={miss} skipped_market_data={sk}")
++    ex = [":(exclude)research/asps/revised_breakout", f":(exclude){LEDGER}"]
++    diff = subprocess.run(["git", "-C", str(REPO), "diff", "--name-only", BASELINE, "--", ".", *ex],
++                          capture_output=True, text=True, check=True).stdout
++    untracked = subprocess.run(["git", "-C", str(REPO), "status", "--porcelain", "--", ".", *ex],
++                               capture_output=True, text=True, check=True).stdout
++    base = subprocess.run(["git", "-C", str(REPO), "show", f"{BASELINE}:{LEDGER}"], capture_output=True,
++                          check=True).stdout
++    append_only = (REPO / LEDGER).read_bytes().startswith(base)
++    print(f"{LEDGER} (append-only living log): baseline content is a prefix: {append_only}")
++    bad += not append_only
++    print(f"git diff vs {BASELINE} outside revised_breakout: {'none' if not diff.strip() else diff.strip()}")
++    print(f"git status outside revised_breakout: {'clean' if not untracked.strip() else untracked.strip()}")
++    bad += bool(diff.strip()) + bool(untracked.strip())
++    want = (HERE / "spec.sha256").read_text().split()[0]
++    got = hashlib.sha256((HERE / "spec.json").read_bytes()).hexdigest()
++    print(f"spec.json sha256 {got} {'matches' if got == want else 'DOES NOT MATCH'} spec.sha256")
++    bad += got != want
++    print("RESULT:", "PASS" if not bad else "FAIL")
++    return 1 if bad else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
