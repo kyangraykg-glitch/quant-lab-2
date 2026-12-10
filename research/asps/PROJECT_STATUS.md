@@ -69,3 +69,11 @@ Frozen source snapshot: local commit 1f5dbee18d5bed11f981f021649779d4130400a9. T
 - Standalone portfolio: 251 trades, +0.057R stressed, PF 1.14, win rate 53.8%, beats matched random (p = 0.006).
 - **Fails the lower-CI gate** (−0.080). The setup book is −0.020R (PF 0.96). The TP1 partial is negative; all-runner would have been +0.10R portfolio, but that is a control only and is not promoted.
 - Status: **failed standalone; may not initiate trades.** Stopped for review: no variants, no second strategy, no decision engine. See `continuation_a/REPORT.md`.
+
+## 2026-12-10: MPO frozen initial strategy test (mpo/)
+- Pre-registration 654fa52; feasibility a07ff87 (geometry screen reproduced exactly, 1,244; 1,130 qualified).
+- One run: 736 fills; 215 cancelled at the cap and 179 at the cost floor.
+- Stressed expectancy per trade: A −0.198R, B −0.165R, C −0.168R. Gross is negative too. PF about 0.70. Adjusted CIs are entirely negative. No positive year.
+- Entry location is no better than matched random nearby bars (A p = 0.34, B p = 0.26). C beats random only between two negative values.
+- Management differences (B−A +0.033, C−A +0.030) are not significant.
+- Status: **not promoted; do not trade.** Stopped after delivery. See `mpo/REPORT.md`.
