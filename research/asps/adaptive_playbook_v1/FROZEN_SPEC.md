@@ -80,7 +80,7 @@ Every opportunity has a stable ID and lineage. A single fill per ID is allowed.
 - **Significant location:** X is within 0.25 ATR (at X's bar) of a significant zone of Z at that bar (inside or within 0.25 ATR of its edges), or of `lo1h`, `lo4h`, PDL or PWL.
 - **Shift:** 15m bar s closes above PLH, with the previous close ≤ PLH.
   - **ID** = `sym|side|D|s|PLH`.
-  - Window: bars s+1 … s+12 (inherited Family C window), plus decisions inside bar s's own 5m closes.
+  - Window: decisions at 5m closes τ with t(s) ≤ τ ≤ t(s+12) (inherited Family C window of 12 bars; erratum E1).
   - Invalidated by a 15m close below X.
 - **5m trigger:** a completed 5m close beyond the high of the latest confirmed 5m fractal pivot high whose extreme bar starts at or after the start of bar s (post-shift internal pivot).
 - **15m alternative:** a completed 15m close beyond PLH at a bar after s (acceptance).
@@ -110,7 +110,7 @@ All stops use the 0.05 ATR buffer, are fixed before submission, and record their
   - near edges of significant zones containing a 1H-swing or prior-day source;
   - `hi1h`, PDH;
   - confirmed 15m fractal highs whose extremes lie in the last 26 15m bars;
-  - the pathway extreme: A = P0; B/C = the highest high since bar k.
+  - the pathway extreme: A = P0 (previous impulse extreme); C = the previous breakout extreme, i.e. the highest high from bar k to the bar before the first retest bar (erratum E2); B has none.
 - **Swing candidates:** all intraday candidates, plus every significant zone near edge, `hi4h` and PWH.
 - 5m pivots are trigger structure, not destinations.
 - No candidate means the opportunity is unassessable. This is reported separately as an all-time-high/low exclusion when price is beyond every recorded high/low.
@@ -334,3 +334,9 @@ An insufficient sample is inconclusive. The original targets (win rate 65–75%+
 - Benchmark reproduction: corrected 201 / −21.2866R and capped entry, exact.
 - The data checksum check.
 - No reserved or sealed file read.
+
+## Errata (before any result was observed)
+
+- **E1 (2026-12-10, pre-run):** §2 D originally allowed "decisions inside bar s's own 5m closes". The shift is recognised only when 15m bar s completes, so such decisions would precede recognition. The window starts at bar s's close. No result had been produced when this was corrected.
+- **E2 (2026-12-10, pre-run):** §3 listed "B/C = the highest high since bar k" as a destination. For B, that is the trigger bar's own running high, a degenerate target at or just above the decision close. The owner specification gives B no breakout-extreme destination ("nearest meaningful opposing structural area"); C uses the "previous breakout extreme". It was corrected to match the owner text. It was found from outcome-blind plan-geometry counts (RR medians), before any order was simulated or any outcome observed.
+- **Freeze record:** the original freeze is commit fc1e8a2 (`FROZEN_SPEC.md` sha256 da1c5a42…, `freeze.json` be31a2bf…). Errata E1–E2 re-hash `FROZEN_SPEC.md` only. `freeze.json` is unchanged. The binding hashes are in `freeze.sha256` at the commit preceding the single run.
