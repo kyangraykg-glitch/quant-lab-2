@@ -1,0 +1,73 @@
+{
+ "hypothesis": "ASRM: area-first, context-gated local structural rejection (one unified bullish recognition pathway; bearish mirror recognition-only)",
+ "registered": "2026-12-10, before any ASRM recognition count, feasibility tabulation or outcome",
+ "configurations": 1,
+ "scope": "SPY/QQQ 2016-2021 development data (non-reserved sessions). Profitability only if feasibility and causal verification pass. 2022-2024 reference run only if every gate passes, once, unchanged.",
+ "units": "ATR = 15m ATR (column A) at the bar in question; t = 15m bar end (ns); a bar's values are used only at or after its close; a 15m 2-bar fractal at extreme i is known at the close of bar i + 2 (lab5 fractal_idx S0 rule); 1H/4H swings are known at their confirmation time c (born at the first 15m bar with end >= c).",
+ "order": ["HTF context", "significant area", "interaction", "local rejection", "structural recovery", "entry readiness", "risk/target qualification", "execution"],
+ "area": {
+  "inventory": "existing zones X.zones[k-1] (strength = sum of source weights: 1H swing 1, 4H swing 2, PDH/PDL 1, PWH/PWL 2; merge 0.25 ATR; 6 per side), i.e. known at the close before the interaction bar k",
+  "significant": "strength >= 2",
+  "support_reference": "the zone [lo, hi] contains (inclusive) at least one confirmed support reference alive at k-1: a 1H swing low (alive 30 sessions), a 4H swing low (alive 60 sessions), PDL or PWL",
+  "side": "zone hi < close[k-1] (area below price)",
+  "transition_extra": "transition context requires frozen area strength >= 3",
+  "frozen": "lo, hi, strength, kinds and references are frozen at the interaction start; later zone updates do not change the opportunity"
+ },
+ "interaction": {
+  "arming": "some close C[r] >= area hi + 1.0 * ATR[r] for r in [max(k-26, e+1), k-1], where e is the end bar of the latest earlier interaction whose frozen area overlaps this area within 0.25 ATR[k-1] (none: e = -inf)",
+  "start": "bar k with low L[k] <= area hi; among several candidate areas the one with the highest hi that is armed and contains a support reference",
+  "one_at_a_time": "one active interaction per instrument and side; no new interaction starts on the bar on which one ends",
+  "end": ["recovery (decision)", "area broken: close < area lo - 0.25 ATR (checked first each bar, including the start bar)", "expired: 26 bars after the start bar without recovery", "session end: the session's last 15m bar without recovery"],
+  "identity": "opportunity id = instrument|B|t[k] (start bar end time); at most one decision per interaction"
+ },
+ "local_rejection": "local low = the interaction's extreme min(L[k..q]) (earliest bar on ties), extreme index i >= k. It is a rejection low at bar q only if i is a confirmed 15m 2-bar fractal low with i + 2 <= q. A lower low resets the local low; the previous fractal is then no longer the interaction's low.",
+ "structural_recovery": {
+  "lower_high": "the most recent confirmed 15m 2-bar fractal high h with i - 26 <= h <= i - 1 (the last pivot high of the decline into the local low; confirmed at h + 2 <= i + 1 <= q)",
+  "decision": "the first bar q with the local low confirmed (i + 2 <= q), a lower high available, and close C[q] > H[h]. No lower high -> no decision.",
+  "measured": "bars and minutes from local low to decision, from start to decision, displacement (close - local low)/ATR, close beyond lower high/ATR, lower-high height/ATR, close vs area hi/ATR"
+ },
+ "context_at_decision_bar_q": {
+  "router": "strategy.engine.condition: trend if st1h bullish/bearish with matching al1h; range if ema1h consolidation or (st1h neutral and al1h 0); else transition",
+  "exclusions_all_contexts": ["router trend with st1h bearish (opposing 1H trend)", "st1h bearish and st4h bearish", "4H strongly bearish (h1.strongly_bearish_4h: st4h bearish and close below the midpoint of the latest confirmed 4H swing range; bearish structure alone if that range is unavailable)"],
+  "trend": "router trend with st1h bullish (al1h +1); protected structure intact: local low >= lo1h - 0.25 ATR (lo1h = latest confirmed 1H swing low); lo1h must exist",
+  "range": "router range; confirmed 1H swing range lo1h < hi1h; area lo <= lo1h + (hi1h - lo1h)/3 and area hi >= lo1h - 0.25 ATR (area at the defended lower boundary)",
+  "transition": "router transition; frozen area strength >= 3; the structural recovery is the required local bullish evidence; transition is not treated as reversal (no reversal target, local target hierarchy only)"
+ },
+ "readiness": "eligible (non-reserved development) session; not the session's last 15m bar; decision bar end in 09:45-15:30 ET; decision t + 1 min <= flat - 60 min (flat = 5 minutes before that session's calendar-aware close); bullish side only",
+ "plan": {
+  "anchor": "close + 0.02",
+  "stop": "local low - 0.05 ATR (existing buffer). Natural stop; never widened.",
+  "rho": "anchor - stop",
+  "minimum_risk_protection": "reject (do not widen) when close - stop < max(0.4 ATR, $0.20). Measured from the decision close, not the anchor; this is the existing stop_floor_atr / stop_floor_usd check of model.price_plan WITHOUT its additional 'close - stop <= 1 ATR' minimum, which is not inherited.",
+  "maximum_risk": "reject when rho > 2.5 ATR (existing swing cap)",
+  "cost": "reject when 0.04 / rho >= 0.10 (stressed round trip per share)",
+  "target_hierarchy": "target = the nearest (lowest) of: (1) lower edge of the nearest significant zone (strength >= 2) with hi > close and lo > frozen area hi; (2) confirmed structural references above the close: hi1h, hi4h, PDH, PWH; (3) range context only: the 1H swing-range midpoint (lo1h + hi1h)/2 if above the close. Fixed; never extended.",
+  "target_checks": "no candidate -> reject; target - anchor <= 0 -> reject; target - anchor < 0.5 rho -> reject",
+  "cap": "cap = close + 0.25 rho; order limit = cap; cancel if arrival open + 0.02 > cap, else fill at open + 0.02"
+ },
+ "execution": {
+  "engine": "h1_range_fade/h1.replay_generic (frozen model.replay logic with injected intents/plan/exit; equivalence to the corrected control proven in test_h1) with h1.exit_same_session",
+  "contract": "execution_foundation/contract.json (corrected): 1-minute latency, entry slippage 0.02, market exit slippage 0.02, target trade-through 0.01, stressed round trip 0.04",
+  "exits": "fixed stop and target; stop-first within a minute; conservative target fills (high >= target + 0.01, filled at target); adverse stop gaps at the open; target gaps capped at target; same-session liquidation at the calendar-aware flat bar open - 0.02",
+  "ema_exit": "NOT applied (frozen). The bracket is fixed stop/target/session exit only, as in H1/H2; no partials, breakeven, trailing or overnight holds.",
+  "sizing": "planned R on rho; R = (exit - fill) / rho; stressed net R = R - 0.04 / rho",
+  "portfolio": "chronological replay: max 1 position per ETF, 2 total; duplicate window 15 minutes; setup book: no capacity, duplicate window 0"
+ },
+ "diagnostics_only": "15m EMA5/9/20 order at start and decision, 5m EMA5/9/20 order at the last completed 5m bar, al15 at start/decision and number of al15 changes, decision-bar candle (body, close location, range/ATR, adverse wick), local-low bar rejection wick and close location. No EMA filter.",
+ "feasibility": {
+  "min_distinct_qualified": 100,
+  "min_per_etf": 25,
+  "rule": "if fewer than 100 distinct qualified opportunities or fewer than 25 per ETF (setup level, 2016-2021), stop without computing profitability",
+  "causal_verification": "every qualified decision: area in Z[k-1] below close[k-1] containing its references, arming close before k; k <= i <= q-2; L[i] = min L[k..q]; i a fractal low; h in [i-26, i-1] a fractal high and the most recent one; no close above H[h] between max(i+2, h+2) and q; stop = L[i] - 0.05 ATR[q]; prefix invariance on SPY 2016-2017"
+ },
+ "gates": {"min_trades": 100, "min_per_etf": 25, "min_win_rate": 0.65, "min_pf": 1.2, "min_positive_years": 4,
+           "max_realized_drawdown": 37.82, "max_marked_drawdown": 39.48},
+ "gate_definitions": "portfolio book, stressed net R: trades >= 100 and >= 25 per ETF; win rate (net R > 0) >= 65%; stressed expectancy > 0 on SPY, QQQ and pooled; lower bound of the 95% week-block bootstrap CI of expectancy > 0 (run.summarize); stressed PF >= 1.20; >= 4 of 6 years with positive net R; realized DD <= 37.82R and marked (RTH close) DD <= 39.48R; beats the random-entry benchmark",
+ "random_benchmark": {
+  "construction": "for every portfolio trade, candidate random decision bars on the same ETF within +/- 10 sessions (by session index) of the trade's session, other than the trade's own decision bar, that pass readiness (eligible session, window, not last bar, not final 60 minutes) and have the same context label computed without an area: router trend with st1h bullish -> trend; router range with finite lo1h < hi1h and close <= lo1h + (hi1h - lo1h)/3 -> range; router transition -> transition; excluding bars that meet any exclusion. Each candidate uses the trade's own rho and target distance: stop = anchor - rho, target = anchor + D, cap = close + 0.25 rho, same arrival/fill/exit engine (exit_same_session) and costs; no capacity.",
+  "matching_variables": ["instrument", "session window +/- 10", "context label", "rho", "target distance"],
+  "seed": 20261211, "replications": 2000, "window_sessions": 10,
+  "criterion": "pass if the ASRM portfolio stressed expectancy (over trades that have a non-empty pool) exceeds the 95th percentile of the 2000 resampled random mean expectancies (one random filled candidate drawn per trade per replication)"
+ },
+ "forbidden": ["sweeps or variants of any definition", "post-hoc subset removal", "2022-2024 unless every gate passes (then once, unchanged, labelled previously examined reference data)", "2025-2026 holdout", "sealed materials", "prospective evidence"]
+}
