@@ -1,0 +1,37 @@
+exec_foundation arrival_open @arrival_ns                QQQ n=  186 match=  186 missing_bar=0
+exec_foundation arrival_open @arrival_ns                SPY n=  219 match=  219 missing_bar=0
+exec_foundation trigger_close @close of minute t-1m     QQQ n= 1183 match= 1183 missing_bar=0
+exec_foundation trigger_close @close of minute t-1m     SPY n= 1327 match= 1327 missing_bar=0
+continuation_a/portfolio_orders.csv.gz open@t+0s        IWM n=  118 match=    6 missing_bar=0
+continuation_a/portfolio_orders.csv.gz open@t+0s        QQQ n=  105 match=    3 missing_bar=0
+continuation_a/portfolio_orders.csv.gz open@t+0s        SPY n=   91 match=    2 missing_bar=0
+continuation_a/portfolio_orders.csv.gz open@t+60s       IWM n=  118 match=  118 missing_bar=0
+continuation_a/portfolio_orders.csv.gz open@t+60s       QQQ n=  105 match=  105 missing_bar=0
+continuation_a/portfolio_orders.csv.gz open@t+60s       SPY n=   91 match=   91 missing_bar=0
+continuation_a/setup_orders.csv.gz open@t+0s            IWM n=  131 match=    6 missing_bar=0
+continuation_a/setup_orders.csv.gz open@t+0s            QQQ n=  130 match=    3 missing_bar=0
+continuation_a/setup_orders.csv.gz open@t+0s            SPY n=  113 match=    2 missing_bar=0
+continuation_a/setup_orders.csv.gz open@t+60s           IWM n=  131 match=  131 missing_bar=0
+continuation_a/setup_orders.csv.gz open@t+60s           QQQ n=  130 match=  130 missing_bar=0
+continuation_a/setup_orders.csv.gz open@t+60s           SPY n=  113 match=  113 missing_bar=0
+mpo/A_setup_orders.csv.gz open@t+0s                     IWM n=  320 match=    6 missing_bar=0
+mpo/A_setup_orders.csv.gz open@t+0s                     QQQ n=  386 match=    5 missing_bar=0
+mpo/A_setup_orders.csv.gz open@t+0s                     SPY n=  424 match=    9 missing_bar=0
+mpo/A_setup_orders.csv.gz open@t+60s                    IWM n=  320 match=  320 missing_bar=0
+mpo/A_setup_orders.csv.gz open@t+60s                    QQQ n=  386 match=  386 missing_bar=0
+mpo/A_setup_orders.csv.gz open@t+60s                    SPY n=  424 match=  424 missing_bar=0
+mpo/B_setup_orders.csv.gz open@t+0s                     IWM n=  320 match=    6 missing_bar=0
+mpo/B_setup_orders.csv.gz open@t+0s                     QQQ n=  386 match=    5 missing_bar=0
+mpo/B_setup_orders.csv.gz open@t+0s                     SPY n=  424 match=    9 missing_bar=0
+mpo/B_setup_orders.csv.gz open@t+60s                    IWM n=  320 match=  320 missing_bar=0
+mpo/B_setup_orders.csv.gz open@t+60s                    QQQ n=  386 match=  386 missing_bar=0
+mpo/B_setup_orders.csv.gz open@t+60s                    SPY n=  424 match=  424 missing_bar=0
+mpo/C_setup_orders.csv.gz open@t+0s                     IWM n=  320 match=    6 missing_bar=0
+mpo/C_setup_orders.csv.gz open@t+0s                     QQQ n=  386 match=    5 missing_bar=0
+mpo/C_setup_orders.csv.gz open@t+0s                     SPY n=  424 match=    9 missing_bar=0
+mpo/C_setup_orders.csv.gz open@t+60s                    IWM n=  320 match=  320 missing_bar=0
+mpo/C_setup_orders.csv.gz open@t+60s                    QQQ n=  386 match=  386 missing_bar=0
+mpo/C_setup_orders.csv.gz open@t+60s                    SPY n=  424 match=  424 missing_bar=0
+continuation_a setup_trades trigger_close @t-1m         IWM n=  104 match=  104 missing_bar=0
+continuation_a setup_trades trigger_close @t-1m         QQQ n=  105 match=  105 missing_bar=0
+continuation_a setup_trades trigger_close @t-1m         SPY n=   94 match=   94 missing_bar=0
