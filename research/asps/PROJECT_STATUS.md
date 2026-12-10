@@ -38,3 +38,12 @@ Frozen source snapshot: local commit 1f5dbee18d5bed11f981f021649779d4130400a9. T
 - Recognizes boundaries, not interior zones.
 - Binding: short-lived ranges, the 2.5 ATR cap on the structural stop, and target < 0.5R.
 - No profitability test was run. Awaiting review.
+
+## 2026-12-10: H2 accepted as a feasibility experiment; recognition assessment
+- Contract clarified: cap = close + 0.25ρ. The H1/H2 discrepancy is documented and had no evidence impact.
+- Assessment (`h2_structure_first/assessment/ASSESSMENT.md`):
+  - ranges are recognized late (75% of observed life has passed) and require symmetric four-swing boxes (15% of swing sets);
+  - "transition" is a residual category;
+  - stops are wide from boundary construction;
+  - target room is lost to band geometry.
+- Proposed direction (not implemented): area-first, context-gated 15m local structure shift.

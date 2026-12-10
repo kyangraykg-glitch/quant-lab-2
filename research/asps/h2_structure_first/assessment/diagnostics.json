@@ -1,0 +1,226 @@
+{
+ "swing_confirmation_lag_15m_bars": {
+  "n": 2416,
+  "p10": 5.0,
+  "median": 11.0,
+  "p90": 25.0
+ },
+ "confirmed_1h_swings_per_session": [
+  1.309,
+  1.307
+ ],
+ "four_swing_span_15m_bars": {
+  "n": 2410,
+  "p10": 46.0,
+  "median": 87.0,
+  "p90": 161.0
+ },
+ "four_swing_span_sessions_approx": 3.35,
+ "shape_of_non_range_labels": {
+  "one_side_equal_rising": 752,
+  "one_side_equal_falling": 586,
+  "trend_up": 414,
+  "equal_both": 352,
+  "trend_down": 233,
+  "expanding": 45,
+  "contracting": 28
+ },
+ "transition_near_misses": {
+  "min(|dH|,|dL|) <= 0.25 and max <= 0.40": 505,
+  "share_of_non_equal": 0.245
+ },
+ "range_bars_before_establishment": {
+  "n": 163,
+  "p10": 54.0,
+  "median": 80.0,
+  "p90": 134.8
+ },
+ "range_bars_after_establishment": {
+  "n": 163,
+  "p10": 4.0,
+  "median": 24.0,
+  "p90": 74.2
+ },
+ "share_of_observed_range_life_before_establishment": {
+  "n": 163,
+  "p10": 0.567,
+  "median": 0.75,
+  "p90": 0.949
+ },
+ "ranges_ending_within_26_bars_of_establishment": 0.521,
+ "lower_band_height_atr": {
+  "n": 163,
+  "p10": 0.821,
+  "median": 1.664,
+  "p90": 2.747
+ },
+ "lower_band_height_share_of_width": {
+  "n": 163,
+  "p10": 0.121,
+  "median": 0.21,
+  "p90": 0.3
+ },
+ "ready_decisions": 60,
+ "ready_rho_atr": {
+  "n": 60,
+  "p10": 1.661,
+  "median": 2.458,
+  "p90": 3.55
+ },
+ "cap_failures_rho_atr": {
+  "n": 30,
+  "p10": 2.569,
+  "median": 3.164,
+  "p90": 4.203
+ },
+ "ready_close_above_band_top_atr": {
+  "n": 60,
+  "p10": 0.122,
+  "median": 0.595,
+  "p90": 1.281
+ },
+ "cap_failures_close_above_band_top_atr": {
+  "n": 30,
+  "p10": 0.261,
+  "median": 0.73,
+  "p90": 1.85
+ },
+ "ready_band_top_to_boundary_atr": {
+  "n": 60,
+  "p10": 0.705,
+  "median": 1.743,
+  "p90": 2.61
+ },
+ "cap_failures_band_top_to_boundary_atr": {
+  "n": 30,
+  "p10": 1.436,
+  "median": 2.15,
+  "p90": 3.037
+ },
+ "ready_undercut_atr": {
+  "n": 60,
+  "p10": 0.0,
+  "median": 0.0,
+  "p90": 0.003
+ },
+ "cap_failures_undercut_atr": {
+  "n": 30,
+  "p10": 0.0,
+  "median": 0.0,
+  "p90": 0.003
+ },
+ "ready_probe_to_close_atr": {
+  "n": 60,
+  "p10": 0.458,
+  "median": 1.135,
+  "p90": 1.974
+ },
+ "cap_failures_probe_to_close_atr": {
+  "n": 30,
+  "p10": 0.746,
+  "median": 1.499,
+  "p90": 2.556
+ },
+ "ready_bars_to_rejection": {
+  "n": 60,
+  "p10": 0.0,
+  "median": 1.0,
+  "p90": 3.0
+ },
+ "cap_failures_bars_to_rejection": {
+  "n": 30,
+  "p10": 0.0,
+  "median": 1.0,
+  "p90": 2.0
+ },
+ "ready_room_to_mid_atr": {
+  "n": 60,
+  "p10": 0.633,
+  "median": 1.718,
+  "p90": 2.897
+ },
+ "cap_failures_room_to_mid_atr": {
+  "n": 30,
+  "p10": -0.084,
+  "median": 1.853,
+  "p90": 3.525
+ },
+ "ready_room_to_mid_R": {
+  "n": 60,
+  "p10": 0.213,
+  "median": 0.691,
+  "p90": 1.417
+ },
+ "cap_failures_room_to_mid_R": {
+  "n": 30,
+  "p10": -0.03,
+  "median": 0.56,
+  "p90": 1.227
+ },
+ "ready_bars_to_rejection_counts": {
+  "0.0": 15,
+  "1.0": 24,
+  "2.0": 13,
+  "3.0": 5,
+  "5.0": 3
+ },
+ "cap_fail_width_atr": {
+  "n": 30,
+  "p10": 6.254,
+  "median": 9.6,
+  "p90": 13.36
+ },
+ "cap_pass_width_atr": {
+  "n": 30,
+  "p10": 5.49,
+  "median": 7.165,
+  "p90": 8.62
+ },
+ "ready_15m_state": {
+  "aligned": 17,
+  "unavailable": 16,
+  "consolidation": 7,
+  "unclassified": 7,
+  "transition": 6,
+  "established": 5,
+  "weakening": 2
+ },
+ "ready_15m_alignment": {
+  "-1": 51,
+  "1": 5,
+  "0": 4
+ },
+ "ready_1h_4h_structure": {
+  "bearish|bearish": 5,
+  "bearish|bullish": 9,
+  "bearish|neutral": 7,
+  "bullish|bearish": 3,
+  "bullish|bullish": 3,
+  "bullish|neutral": 11,
+  "neutral|bullish": 11,
+  "neutral|neutral": 11
+ },
+ "ready_latest_15m_fractal_low_age_bars": {
+  "n": 60,
+  "p10": 2.0,
+  "median": 6.0,
+  "p90": 12.2
+ },
+ "ready_latest_15m_fractal_low_minus_probe_atr": {
+  "n": 60,
+  "p10": -1.088,
+  "median": 0.139,
+  "p90": 3.138
+ },
+ "internal_swing_frames": {
+  "major": {
+   "1h": 1207
+  },
+  "internal": {
+   "15m": 4080
+  },
+  "context": {
+   "4h": 368
+  }
+ }
+}
