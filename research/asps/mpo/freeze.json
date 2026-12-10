@@ -1,0 +1,59 @@
+{
+ "framework": "MPO",
+ "test": "MPO frozen initial strategy test: early entry on the completed 15m interaction candle, three frozen exit policies on identical entries",
+ "registered": "2026-12-10, before any MPO fill, exit, R or P&L was computed",
+ "configurations": "one entry hypothesis; three exit policies fixed in advance (no others)",
+ "data": "development only: SPY, QQQ, IWM 2016-2021, reserved replay sessions excluded (playbook_review/load.py mask). Sealed validation (GLD/TLT/XLE 2016-2024, IWM 2022-2024), SPY/QQQ 2022-2024 and the 2025-2026 holdout untouched. No new data.",
+ "geometry_screen_reproduction": "from playbook_review/output/interactions.csv: T0_dist_above_near_edge_atr > 0; planned risk = (T0_dist_from_extreme_atr + 0.05) x atr > $0.40; T0_dist_next_opposing_area_atr x atr >= planned risk -> must give 1,244 (SPY 476, QQQ 422, IWM 346; long 685, short 559); the implementation's geometry pass must equal this id set exactly",
+ "entry": {
+  "interaction": "existing causal significant-area interaction detector (identical to playbook_review/detect.py and continuation_a): bar k reaches the near edge of the nearest armed significant zone (strength >= 2) of Z[k-1] lying beyond close[k-1]; both sides",
+  "decision": "at the close of interaction bar k, no structure-shift wait",
+  "close_beyond_near_edge": "side-normalised close[k] - near edge > 0",
+  "stop": "bar k's adverse extreme (long: low[k]) - 0.05 ATR[k]; never substituted by a nearer swing; never moved",
+  "planned_risk": "close - stop > $0.40 (equivalently stressed 0.04/share round trip < 10% of planned risk)",
+  "T": "near edge of the nearest significant zone (strength >= 2) of Z[k] beyond the close (the next opposing area)",
+  "room": "T - close >= planned risk (>= 1R)",
+  "readiness": "established session rules: eligible session (allowed mask), decision bar close 09:45-15:30 ET (rules_v2 decision_window), not the session's last 15m bar",
+  "pressure_recorded_not_filtered": ["close_loc: side-normalised close location of bar k in its range", "approach_speed_atr_per_bar: (closeN[k-4] - closeN[k]) / (4 ATR), the CSV definition"],
+  "context_recorded_not_filtered": ["router", "1H and 4H structure (with/against side)", "15m and 5m EMA5/9/20 alignment (joined from interactions.csv by interaction id)"],
+  "identity": "one opportunity per interaction id (instrument|side|t[k]); one fill per opportunity; opposite-side same-bar and same-side within-15-minute signals flagged"
+ },
+ "plan": {
+  "anchor": "close + 0.02", "rho": "anchor - stop: the planned R unit, fixed at decision",
+  "plus_1R": "anchor + rho", "runner": "near edge of the nearest significant zone of Z[k] strictly beyond +1R, else anchor + 2 rho",
+  "cap": "min(close + 0.25 rho, close + 0.25 (T - anchor), (T + stop)/2): any fill at or below the cap keeps realised reward to T >= realised risk",
+  "floor": "cancel if fill - stop <= $0.40: keeps the stressed cost below 10% of realised risk",
+  "no_retroactive_qualification": "qualification uses decision-time data only; cap and floor are fixed at decision; the single arrival minute's open decides fill or cancel"
+ },
+ "execution": {
+  "contract": "execution_foundation/contract.json: 1-minute latency, entry debit 0.02, market exit slippage 0.02, target trade-through 0.01, base round trip 0.02, stressed 0.04 per share",
+  "entry": "exactly one arrival minute (decision bar close + 1 min); cancel if open + 0.02 > cap, or if open + 0.02 - stop <= 0.40; else fill at open + 0.02",
+  "bracket_and_precedence": "per leg, minute by minute from the fill minute: (1) after the fill minute, open at or beyond the stop -> exit at open - 0.02 (adverse gap); (2) after the fill minute, open at or beyond target + 0.01 -> filled at the target (gap capped at the target); (3) at the liquidation or pressure-exit minute -> market exit at open - 0.02 (after checks 1-2); (4) minute low at or beyond the stop -> stop - 0.02; (5) after the fill minute, minute high at or beyond target + 0.01 -> target. Same-minute stop and target: stop first. Targets cannot fill in the fill minute.",
+  "partial_quantity": "R-based accounting with exact halves (no share rounding): B leg 1 = 50% at +1R, leg 2 = 50% at the runner; both legs keep the original stop; a stop exits both at the same minute and price",
+  "liquidation": "same-session only: flat at the calendar-aware flat bar (5 minutes before the close) of the entry session",
+  "R": "R = 0.5 R1 + 0.5 R2 on rho (A and C: identical halves); stressed net = R - 0.04/rho; base net = R - 0.02/rho",
+  "shorts": "identical code on negated prices; treated as executable for these liquid ETFs with intraday holding (no overnight borrow fee). Not modelled: locate failure, short-sale-restriction days. Long-only and short-only results reported separately.",
+  "books": "setup book: every qualified setup, no capacity, no duplicate window (identical fills across policies -> matched-entry comparisons). Portfolio per policy (capacity-aware, holding differs by policy): chronological, 15-minute duplicate window per symbol, one position per symbol, two in total (existing rules)."
+ },
+ "policies": {
+  "A": "full position: original stop / T; same-session liquidation",
+  "B": "50% at +1R; 50% at the runner (nearest confirmed significant area strictly beyond +1R, else +2R); original stop unchanged; no breakeven, no trailing; same-session liquidation",
+  "C": "as A, plus a pressure exit: the first completed 15m bar j > k of the entry session that closes beyond the previous bar's adverse extreme (long: close[j] < low[j-1]) and in the adverse half of its own range (long: close[j] < (high[j] + low[j])/2); market exit at the open of minute t[j] + 1 min (latency) unless the stop or target filled first; gap rules apply at that minute"
+ },
+ "feasibility": {"min_qualified": 150, "min_per_symbol": 30, "also_required": "interaction ids identical to interactions.csv and geometry pass identical to the 1,244 screen"},
+ "random_benchmark": {
+  "construction": "per setup (setup book) and per policy: other readiness-passing 15m bar closes of the same symbol, side and session within +-4 bars (+-60 min) of bar k, excluding k; each with the setup's own risk distance (stop = close - (close_k - stop_k)), rho, T/+1R/runner/cap/floor offsets from the close; identical execution, policy (pressure rule from bar q+1), same-session liquidation and costs. One filled candidate per setup per replication.",
+  "seed": 20261212, "replications": 2000, "pool_bars": 4,
+  "limitations": "random entries match direction, day and time window, risk, targets, execution and management, but are not at an area interaction (that is what is tested); time to the close differs by up to +-60 min; setups whose pool has no fill are excluded from the comparison"
+ },
+ "gates": {
+  "family_alpha": 0.05,
+  "multiplicity": "three policies: each policy's confidence intervals and random threshold use alpha = 0.05/3 (98.33% two-sided CI lower bound; 98.33rd percentile of random means)",
+  "min_trades": 150, "min_per_symbol": 30, "max_realized_dd": 15.0, "max_marked_dd": 18.0, "min_positive_years": 4,
+  "definitions": "per policy, all required: portfolio >= 150 trades and >= 30 per symbol; portfolio stressed expectancy > 0 pooled and on >= 2 of 3 symbols; setup-book stressed expectancy > 0; adjusted week-block lower bound > 0 for the portfolio and for the setup book; setup book beats matched random above the adjusted percentile; portfolio realized DD <= 15R and RTH-close-marked DD <= 18R; >= 4 of 6 years positive (portfolio)",
+  "selection": "simplest passing policy in the order A, B, C; a later passing policy replaces the current choice only if its paired setup-book difference against it has an adjusted week-block lower bound > 0. No policy is selected for having the highest observed expectancy. If none passes, MPO is not promoted."
+ },
+ "strategy_A_evidence": "continuation_a (c5c7446): portfolio +0.057R vs matched random mean -0.070R, a +0.127R timing advantage, p = 0.006, while failing the CI gate and with a -0.020R setup book. Preserved as evidence that timing may carry information; not assumed to transfer to this early entry.",
+ "aspirational_not_gates": {"win_rate": "65-75%+", "expectancy": "+0.30R", "profit_factor": "1.75-2.00+"},
+ "forbidden": ["threshold sweeps", "additional entry variants", "additional exit policies", "automatic revisions", "post-hoc subset selection", "validation or holdout data"]
+}
