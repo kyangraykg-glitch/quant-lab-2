@@ -123,6 +123,19 @@ def main() -> int:
     bad += (rec2 != rec2_committed) + (g2 != rec2)
     import json
     sp = json.loads((HERE / "spec.json").read_text())
+    for prev in sp["revision"].get("previous", []):
+        if prev["n"] < 3:
+            continue                                             # revisions 1 and 2 are checked above
+        rn, cm = prev["record"], prev["commit"]
+        recn = (HERE / rn).read_text().split()[0]
+        recn_c = subprocess.run(["git", "-C", str(REPO), "show", f"{cm}:{rel}/{rn}"], capture_output=True,
+                                text=True, check=True).stdout.split()[0]
+        specn = subprocess.run(["git", "-C", str(REPO), "show", f"{cm}:{rel}/spec.json"], capture_output=True,
+                               check=True).stdout
+        gn = hashlib.sha256(specn).hexdigest()
+        print(f"{rn} (revision {prev['n']}) unchanged since {cm}: {recn == recn_c}; spec.json at {cm} sha256 {gn} "
+              f"{'matches' if gn == recn else 'DOES NOT MATCH'}")
+        bad += (recn != recn_c) + (gn != recn)
     rec_name = sp["revision"]["record"]
     want = (HERE / rec_name).read_text().split()[0]
     got = hashlib.sha256((HERE / "spec.json").read_bytes()).hexdigest()

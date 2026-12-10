@@ -135,12 +135,17 @@
     "n": 2,
     "commit": "1ff017e",
     "record": "spec_rev2.sha256"
+   },
+   {
+    "n": 3,
+    "commit": "d355167",
+    "record": "spec_rev3.sha256"
    }
   ],
   "authority": "ASPS Final Independent Audit Corrections and Assembly Authorization (sections 3-17)",
-  "record": "spec_rev3.sha256"
+  "record": "spec_rev3a.sha256"
  },
- "assembly_check_authorized": false,
+ "assembly_check_authorized": true,
  "rearm": {
   "policy": "no consumption by temporary rejection or cancellation; re-qualify every completed 15m bar while the lifecycle is active; a fill consumes the lineage",
   "inherited_benchmark": "unchanged (model.replay rearm_change_atr 0.1)"
@@ -197,5 +202,11 @@
    "classification"
   ],
   "policy": "missing key or checksum mismatch aborts the run; reported verbatim, never recomputed"
+ },
+ "assembly_authorization": {
+  "authority": "ASPS Final Independent Audit Corrections and Assembly Authorization, section 15 (conditional on corrections and synthetic verification passing: commit d355167)",
+  "scope": "SPY, QQQ, IWM development data 2016-2021, both directions, existing masks, read-only engine and adapter",
+  "output": "invariants, counts, availability shares and assertion results only",
+  "not_authorized": "opportunities, decisions, orders, fills, trades, profitability, historical backtests, replays, sweeps, reserved validation, 2022-2024 reference, holdout, sealed chart review"
  }
 }
