@@ -77,6 +77,11 @@ def world(C, H=None, L=None, O=None, A=1.0, sessions=None, early_close=None, d=1
          "low": np.array(lo_), "close": np.array(cl)}
     m["flat"] = np.searchsorted(t, closes - 5 * MIN)
     X["m"] = m
+    X["verify"] = {"fractal_n": 2, "flat_minutes": 5, "session_close": closes,
+                   "major": {"type": np.zeros(0, int), "price": np.zeros(0), "c": np.zeros(0, np.int64),
+                             "e": np.zeros(0, np.int64)},
+                   "bos_bars": np.zeros(0, int), "tl_snapshot_time": np.full(n, -1, np.int64),
+                   "tf_end": {"15m": t15, "1h": X["h1_end"]}, "tf_start": {"15m": start15, "1h": X["h1_start"]}}
     X["MT"] = {"15m": {"end": t15, "start": start15, "H": H, "L": L, "C": C, "O": O,
                        "fav": np.sort(hi), "sup": np.sort(lo)}}
     return X

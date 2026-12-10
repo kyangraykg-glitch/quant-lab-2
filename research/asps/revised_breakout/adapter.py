@@ -173,7 +173,7 @@ def build_ctx(D, sess, c5, d, sym):
     H, L, O, C = _norm_bars(cx["H"].to_numpy(float), cx["L"].to_numpy(float), cx["O"].to_numpy(float),
                             cx["C"].to_numpy(float), d)
     s = R["structure"]
-    prot, pid, st_n, _, _ = protected_series(X["raw"]["major"], b15, s["break_buffer_atr"],
+    prot, pid, st_n, _, sev = protected_series(X["raw"]["major"], b15, s["break_buffer_atr"],
                                              c5["events.H4.near_miss_atr"], s["trend_reading"], d)
     assert (st_n == np.where(cx["st1h"].to_numpy() == ("bullish" if d > 0 else "bearish"), 1,
                              np.where(cx["st1h"].to_numpy() == ("bearish" if d > 0 else "bullish"), -1, 0))).all()
@@ -192,6 +192,8 @@ def build_ctx(D, sess, c5, d, sym):
         zones.append(z.copy() if d > 0 or not len(z) else np.c_[-z[:, 1], -z[:, 0], z[:, 2], z[:, 3]])
     fe, fc, fp = X["frac"][-d]
     o = np.argsort(fc, kind="stable")
+    ge, gc, gp = X["frac"][d]
+    og = np.argsort(gc, kind="stable")
     m = D["m"] if d > 0 else {**D["m"], "open": -D["m"]["open"], "high": -D["m"]["low"], "low": -D["m"]["high"],
                               "close": -D["m"]["close"]}
     et = pd.DatetimeIndex(cx["t"].astype("datetime64[ns]")).tz_localize("UTC").tz_convert("America/New_York")
@@ -221,7 +223,26 @@ def build_ctx(D, sess, c5, d, sym):
             "st1h": st_n, "al1h": cx["al1h"].to_numpy(int) * d, "al15": cx["al15"].to_numpy(int) * d,
             "prot": prot, "prot_id": pid, "sup": (fe[o], fc[o], d * fp[o]), "ema": ema,
             "h1_start": _ns(b1.index), "h1_end": _ns(b1["end"]), "h1_C": h1C, "m": m,
-            "MT": {"5m": mt("5m"), "15m": mt("15m")}}
+            "MT": {"5m": mt("5m"), "15m": mt("15m")}, "fav": (ge[og], gc[og], d * gp[og]),
+            "verify": verification(D, sess, R, sev, d, t15)}
+
+
+def verification(D, sess, R, sev, d, t15):
+    """Inherited quantities exposed for the assembly check only (assembly_check.ctx_checks); never read by rb.py."""
+    maj = D["X"]["raw"]["major"]
+    su = pd.Index(D["m"]["su"])
+    c = maj["c"].to_numpy("int64")                                   # ns (lab5.structure.common.COLS)
+    si = np.searchsorted(c, t15, "right") - 1                       # engine_v2._trendlines snapshot index per bar
+    snap = np.r_[-1, np.where(si[:-1] >= 0, c[np.maximum(si[:-1], 0)], -1)] if len(t15) else np.zeros(0, np.int64)
+    bos = sev[(sev["kind"] == "BOS") & (sev["dir"] == d)]["j"].to_numpy(int) if len(sev) else np.zeros(0, int)
+    return {"fractal_n": int(R["internal"]["fractal_n"]),
+            "flat_minutes": int(R["session"]["flat_minutes_before_close"]),
+            "session_close": _ns(pd.DatetimeIndex(sess["close"].reindex(su))),
+            "major": {"type": maj["type"].to_numpy(int), "price": maj["price"].to_numpy(float), "c": c,
+                      "e": maj["e"].to_numpy("int64")},
+            "bos_bars": bos, "tl_snapshot_time": snap,
+            "tf_end": {tf: _ns(D["bars"][tf]["end"]) for tf in ("5m", "15m", "1h", "4h")},
+            "tf_start": {tf: _ns(D["bars"][tf].index) for tf in ("5m", "15m", "1h", "4h")}}
 
 
 def observe_A_D(D, sess, c5, sym):

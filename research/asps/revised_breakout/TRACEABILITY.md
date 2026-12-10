@@ -1,5 +1,38 @@
 # Traceability Matrix — owner decisions → rules → code → tests
 
+## Revision 3 (audit § → rule → code → tests)
+
+Line numbers refer to the revision-3 files in this commit. All tests are in `tests/test_rb.py` (116 test functions,
+126 cases). Rows here supersede earlier rows for the same rule. A passing test shows that the code implements the
+rule on the constructed case. It says nothing about profitability or about fidelity on real data.
+
+| § | Rule (SPEC.md) | Code | Tests |
+|---|---|---|---|
+| 3 | R3-STOP activation at the fractal confirmation close; buffer fixed at activation (ref_id, ts, ATR, price) | `rb.swing_reference` 157 | `test_R3_STOP_validity_under_atr_contraction`, `test_R3_STOP_atr_expansion_cannot_revive_breached_reference` |
+| 3 | Breach permanent; structural failure separate from protective breach | `rb.swing_reference` 157 | `test_R3_STOP_atr_expansion_cannot_revive_breached_reference`, `test_R3_STOP_structural_invalidation_stays_binding`, `test_R_STOP_pre_entry_buffer_breach_rejects` |
+| 3 | Older leg-origin fallback only if itself valid; superseded refs and A-R3-1 flag recorded | `rb.select_stop` 187 | `test_R3_STOP_valid_older_leg_origin_fallback_records_superseded`, `test_R_STOP_older_swing_must_be_leg_origin`, `test_R_STOP_close_through_breaks_swing_older_leg_origin_used` |
+| 4 | R3-PROT activation at first exposure; checks only after activation; completed bars | `rb.protected_stop` 216 | `test_R3_STOP_protected_activation_without_preactivation_contamination`, `test_R_STOP_1h_alternative_rejected_when_broken_or_breached` |
+| 4 | Swing-only alternative; never after economic rejection | `rb.horizon_stop` 242 | `test_R3_STOP_no_substitution_after_economic_rejection`, `test_R_STOP_no_substitution_after_economic_rejection_then_rearm`, `test_R_STOP_swing_1h_alternative_when_no_15m_stop` |
+| 5 | R3-LINEAGE duplicate recognition unchanged | `rb.recognize` 80, `rb._active_at` 68 | `test_R_DUP_duplicate_of_already_filled_lineage`, `test_R_DUP_multiple_nearby_levels` |
+| 5 | Re-break blocked per bar only while an equivalent position is open at t | `rb.equivalent_open_position` 696, `rb.setup_book` 707, `rb.portfolio` 753 | `test_R_DUP_rebreak_after_fill_suppressed_one_fill_per_lineage`, `test_R_DUP_rebreak_while_position_open_then_fills_after_closure` |
+| 5 | New breakout after termination and closure evaluated on its merits; no chained block | same | `test_R_DUP_new_breakout_after_termination_and_closure`, `test_R_DUP_chained_rebreaks_one_fill` |
+| 5 | Causal status at the decision time (truncation identical) | same | `test_R_DUP_rebreak_while_position_open_then_fills_after_closure` (truncated comparison), `test_R_CAUSAL_*` |
+| 5 | One fill per lineage; portfolio capacity | `rb.portfolio` 753 | `test_R_PF_capacity_and_one_fill_per_lineage` |
+| 6 | R3-RETEST retest ends B before the same-candle decision; C observation kept | `rb.recognize` 80 (`b_last`), `rb._retest_obs` 74 | `test_R_CONF_retest_transition_and_observation`, `test_R_DUP_expired_vetoed_and_retest_transitioned_do_not_suppress` |
+| 7 | R3-OBST obstacle / destination / minor-level fields | `rb.plan` 259, `rb.destination` 250 | `test_R3_DIAG_unsuccessful_rows_complete`, `test_R_PLAN_horizon_sources_and_4h_obstacle` |
+| 8 | R3-ACCT chronological minute-marked equity, conservative bound | `run_rb.portfolio_equity` 135 | `test_R3_ACCT_simultaneous_unrealized_losses_two_instruments`, `test_R3_ACCT_chronological_order_not_exit_order` |
+| 8 | Max-entry-risk weighting; exposure | `rb.manage` 579, `run_rb.exposure` 193 | `test_R3_ACCT_max_entry_risk_weighting` |
+| 8 | Approximation labelled | `run_rb._marked_dd` 51, `run_rb.stats` 88 | `test_R_RUNNER_stats_definitions`, `test_R_RUNNER_synthetic_end_to_end` |
+| 9 | R3-EXC excursion bounds | `rb.excursions` 524 | `test_R3_EXC_target_trade_through_bounds`, `test_R_CAUSAL_exit_uses_no_minute_after_the_exit` |
+| 10 | R3-DIAG complete unsuccessful rows | `rb.decision_record` 666, `run_rb.run_pipeline` 270 | `test_R3_DIAG_unsuccessful_rows_complete` |
+| 11 | R3-BENCH checksum + keys; per-book paired comparison with week-block CI | `run_rb.load_benchmark` 250, `run_rb.paired_comparison` 216, `run_rb.week_block_ci` 72 | `test_R3_BENCH_missing_keys_and_wrong_checksum_rejected`, `test_R3_BENCH_spec_pins_frozen_capped_results`, `test_R3_BENCH_paired_management_reporting` |
+| 12 | R3-ASM liquidation per own session, shortened sessions | `assembly_check.ctx_checks` 61 | `test_R3_ASM_incorrect_liquidation_deadline`, `test_R3_ASM_shortened_session_deadline` |
+| 12 | Session membership, ordering, OHLC, ATR, masks, date bounds | same | `test_R3_ASM_incorrect_session_membership`, `test_R3_ASM_unauthorized_timeframe_date_bounds_and_masks` |
+| 12 | Fractal delay; protected origin/activation/id; trendline; EMA | same; `adapter.verification` 230 | `test_R3_ASM_incorrect_fractal_timing`, `test_R3_ASM_protected_origin_activation_and_id`, `test_R3_ASM_trendline_and_ema_causality` |
+| 12 | Preflight scope and fresh cache; valid context passes | `assembly_check.preflight` 217 | `test_R3_ASM_preflight_scope_and_fresh_cache`, `test_R3_ASM_valid_synthetic_context_passes`, `test_R_ASSEMBLY_guard_and_invariants_on_synthetic` |
+| 13 | Truncated-vs-extended causality | — | `test_R_CAUSAL_truncated_equals_extended` (6), `test_R_CAUSAL_coverage_across_seeds` (12 seeds) |
+| 13 | Spec records | `verify_frozen.py` | `test_R_FREEZE_spec_hash` |
+
 ## Revision 2 (amendment → rule → code → tests)
 
 Line numbers refer to the revision-2 `rb.py`, `adapter.py`, `run_rb.py` and `assembly_check.py` in this commit. All

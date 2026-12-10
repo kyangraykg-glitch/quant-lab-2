@@ -1,5 +1,18 @@
 # Implementation Readiness Verdict
 
+## Revision 3
+
+**Status at the corrections commit:** all §3–§14 corrections are implemented and verified synthetically:
+- 126 synthetic tests pass;
+- 64 regression tests pass;
+- `verify_frozen` PASS;
+- the synthetic runner exits with status 0.
+
+The limited assembly check (§15) follows under its own commit. Its result and the final verdict are recorded below
+once it has run.
+
+---
+
 ## Revision 2
 
 **Verdict: READY FOR THE LIMITED DEVELOPMENT-DATA ASSEMBLY CHECK, once the owner authorizes it. NOT READY FOR

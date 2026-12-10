@@ -1,5 +1,38 @@
 # Identified Defects and Corrections
 
+## Revision 3 (final independent audit corrections)
+
+### Audit findings corrected
+
+| # | Finding (audit §) | Correction | Test |
+|---|---|---|---|
+| F-3 | A 15m reference's buffer and validity were judged with the ATR at the decision bar (revision 2 `select_stop`: `buf = 0.05·A[q]`). An ATR expansion could revive a breached reference, and a contraction could reject a valid one | R3-STOP: activation at the confirmation close; buffer fixed then; breach and failure permanent and recorded separately | `test_R3_STOP_*` |
+| F-4 | Protected 1H validity was checked from the activation bar itself (inclusive) with the decision-bar ATR, and no activation was recorded; history, activation and later breach were not separated | R3-PROT: activation bar, ts, ATR and buffered price recorded; checks only on later completed bars | `test_R3_STOP_protected_activation_without_preactivation_contamination` |
+| F-5 | A filled lineage blocked all its chained successors unconditionally, including genuinely new breakouts after the position closed | R3-LINEAGE: per-bar block only while an equivalent position is open at t | `test_R_DUP_*` (revision 3) |
+| F-6 | A retest candle that also confirmed could be decided as B on that candle | R3-RETEST: b_last = retest bar − 1 | `test_R_CONF_retest_transition_and_observation` |
+| F-7 | Obstacle, destination and minor levels were not distinguished in the records | R3-OBST fields (no new filter) | `test_R3_DIAG_unsuccessful_rows_complete` |
+| F-8 | Drawdown combined trades in exit order with per-trade MAE (understates simultaneous losses); no max-entry-risk units | R3-ACCT `portfolio_equity`, units, exposure; the old measure renamed as an approximation | `test_R3_ACCT_*` |
+| F-9 | Target-exit MFE did not reflect the trade-through that the fill requires | R3-EXC | `test_R3_EXC_target_trade_through_bounds` |
+| F-10 | Rejected, blocked and cancelled rows lacked the decision-time evidence | R3-DIAG `decision_record` | `test_R3_DIAG_unsuccessful_rows_complete` |
+| F-11 | The benchmark loader silently omitted missing keys and did not verify the checksum; paired comparisons were pooled across books | R3-BENCH | `test_R3_BENCH_*` |
+| F-12 | `flat_before_close_ok` compared against the dataset-wide maximum close (vacuous); several §12 invariants were absent | R3-ASM rewrite and malformed-context tests | `test_R3_ASM_*` |
+
+### Defects found and fixed during this cycle
+
+| # | Defect | Severity | Found by | Correction | Test |
+|---|---|---|---|---|---|
+| D-R3-1 | A minute assigned to the next session passed every session check, because membership was tested only against the own close | Moderate (assembly-check blind spot) | Writing the malformed-membership test | `minutes_after_previous_session_close`, `bars_after_previous_session_close` | `test_R3_ASM_incorrect_session_membership` |
+| D-R3-2 | `playbook_review.load` unpickles any existing cache without checksum verification, so the assembly check could run on unverified data | Moderate (provenance) | Loader inspection (§15 pre-checks) | `preflight` requires an empty or absent cache. The inherited loader is not modified | `test_R3_ASM_preflight_scope_and_fresh_cache` |
+| D-R3-3 | The preflight would hash the market files before rejecting a stale cache | Minor | Review | Cache check moved first | same |
+| D-R3-4 | The session-mapping check compared raw session labels, so it was sensitive to timestamp dtype or timezone and could raise a false failure on real data | Minor | Review | Uses the same `get_indexer` lookup as `build_ctx` | `test_R3_ASM_incorrect_session_membership` |
+| D-R3-5 | Trade records lacked the breakout level needed to verify equivalent-position blocking | Minor (reporting) | Test design | `level` added to trades | `_check_blocks` in the `test_R_DUP_*` tests |
+
+### Open ambiguity (reported, no rule added)
+
+**A-R3-1.** If the latest 15m reference fails *after* the break while an older leg-origin reference is valid, may the
+older reference be used, or does the failure invalidate the setup? Revision 3 keeps the approved selection, flags
+`stop_latest_failed_after_break` and leaves the choice to the owner.
+
 ## Revision 2 (independent review corrections)
 
 ### Defects found and fixed in this cycle

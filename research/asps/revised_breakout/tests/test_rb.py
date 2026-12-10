@@ -135,7 +135,8 @@ def test_R_DUP_rebreak_needs_full_buffered_cross():
 
 
 def test_R_DUP_rebreak_after_fill_suppressed_one_fill_per_lineage():
-    # first lineage fills at q=11 then the level fails (invalidation at 13) and re-breaks at 15
+    """Superseded by rev. 3 section 5: the re-break is not blocked by lineage history; it waits only while the
+    filled lineage's position is open (equivalent_position_open), decided per bar."""
     X = S.breakout_world(C={13: 99.7, 14: 99.9, 15: 100.5, 16: 100.9},
                          O={13: 100.4, 14: 99.7, 15: 99.9, 16: 100.5},
                          H={13: 100.45, 14: 99.95, 15: 100.7, 16: 101.0},
@@ -143,8 +144,11 @@ def test_R_DUP_rebreak_after_fill_suppressed_one_fill_per_lineage():
     allo = rb.recognize(X)
     assert allo[1]["predecessor"] == allo[0]["id"]
     rows, tr = rb.setup_book(X, allo, "intraday", CN)
-    assert len(tr) == 1 and tr[0]["lineage"] == allo[0]["id"]
-    assert any(r["state"] == "predecessor_filled" and r["lineage"] == allo[1]["id"] for r in rows)
+    assert tr[0]["lineage"] == allo[0]["id"]
+    blk = [r for r in rows if r["lineage"] == allo[1]["id"] and r["category"] == "position_block"]
+    assert blk and all(r["state"] == "equivalent_position_open" and r["blocking_lineage"] == allo[0]["id"] for r in blk)
+    assert not any(r["state"] == "predecessor_filled" for r in rows)
+    _check_blocks(rows, tr)
 
 
 def test_R_VETO_combined_opposing_restriction():
@@ -187,13 +191,17 @@ def test_R_CONF_invalidation_ends_opportunity():
 
 
 def test_R_CONF_retest_transition_and_observation():
-    # bar 12 retests (low within 0.25 ATR of the edge, close beyond) and also confirms: allowed (pre-j state)
+    """Rev. 3 section 6: bar 12 retests (low within 0.25 ATR of the edge) and closes beyond the breakout extreme:
+    the completed retest ends B before any decision on bar 12 (b_last = 11); bar 12 is a C observation only."""
     X = S.breakout_world(C={11: 100.4, 12: 100.8}, O={11: 100.5, 12: 100.3, 13: 100.7}, H={11: 100.55, 12: 100.9},
                          L={11: 100.35, 12: 100.1})
     o = rb.recognize(X)[0]
-    assert o["end"] == "retest_transition" and o["first_retest"] == 12 and o["b_last"] == 12
+    assert o["end"] == "retest_transition" and o["first_retest"] == 12 and o["b_last"] == 11
+    assert list(rb.decision_bars(X, o)) == [11]
+    ob = o["retest_obs"][0]
+    assert ob["bar"] == 12 and ob["closes_beyond_T"] is True and ob["close"] == 100.8
     rows, tr = book(X)
-    assert tr[0]["q"] == 12
+    assert tr == [] and not any(r.get("q") == 12 and r["category"] not in ("lifecycle_end",) for r in rows)
     X2 = S.breakout_world(C={11: 100.4, 12: 100.5, 13: 101.0}, O={11: 100.5, 12: 100.3, 13: 100.5},
                           H={11: 100.55, 12: 100.55, 13: 101.1}, L={11: 100.35, 12: 100.1, 13: 100.45})
     assert book(X2)[1] == []                                   # B ended at the retest; C is not executed
@@ -255,7 +263,9 @@ def test_R_GRADE_independent():
     X["zones"] = [np.zeros((0, 4)) for _ in X["zones"]]
     S.set_zone(X, 99.5, 100.0, strength=5)
     b = book(X)
-    strip = lambda rows: [{k: v for k, v in r.items() if k not in ("diag6_points", "apv1_grade")} for r in rows]
+    diag = lambda k: k in ("diag6_points", "apv1_grade", "level_strength") or k.startswith(("ema", "plan_apv1",
+                                                                                            "plan_obstacle_"))
+    strip = lambda rows: [{k: v for k, v in r.items() if not diag(k)} for r in rows]
     assert strip(a[0]) == strip(b[0])
     keys = ("fill", "fill_ns", "stop", "target", "plan_cap", "exit", "why")
     assert [[t[k] for k in keys] for t in a[1]] == [[t[k] for k in keys] for t in b[1]]
@@ -411,11 +421,12 @@ def test_R_PF_capacity_and_one_fill_per_lineage():
     rows, tr = _pf(ws)
     first = [t for t in tr if t["q"] == 11]
     assert sorted(t["sym"] for t in first) == ["A", "B"]
-    assert any(r["sym"] == "C" and r["q"] == 11 and r["state"] == "capacity_blocked" for r in rows)
+    c = [r for r in rows if r["sym"] == "C" and r["q"] == 11][0]
+    assert c["state"] == "capacity_blocked" and c["open_positions"] == ["A", "B"] and c["instrument_open"] is False
     late = [t for t in tr if t["sym"] == "C"]                   # C may fill only once capacity frees
     assert late and all(t["fill_ns"] > max(f["exit_ns"] for f in first) for t in late)
     assert len({t["lineage"] for t in tr}) == len(tr)
-    assert all(r["state"] == "lineage_already_filled_or_blocked" for r in rows if r["sym"] == "A" and r["q"] > 11)
+    assert all(r["state"] == "lineage_already_filled" for r in rows if r["sym"] == "A" and r["q"] > 11)
 
 
 def test_R_PF_submission_duplicate_15_minutes():
@@ -861,7 +872,7 @@ def _causal_check(seed):
 @pytest.mark.parametrize("seed", range(6))
 def test_R_CAUSAL_truncated_equals_extended(seed):
     c = _causal_check(seed)
-    assert c["dec"] > 0 and c["opp"] > 0
+    assert c["opp"] > 0                    # decisions may be absent for a seed: rev. 3 retest precedence (REVIEW)
 
 
 @pytest.mark.parametrize("seed", range(4))
@@ -911,46 +922,37 @@ def _arrival(X, q):
 
 
 def test_R_DUP_expired_vetoed_and_retest_transitioned_do_not_suppress():
-    # expired: never confirms (closes 100.5 < T 100.6) through k+16=26, dips at 27-29, re-breaks at 30
     spec = {11: (100.9, 100.5), **{i: (100.5, 100.5) for i in range(12, 27)}, 27: (100.5, 99.95),
             28: (99.95, 99.95), 29: (99.95, 99.95), 30: (99.95, 100.5)}
     X = _bars_world(spec)
     allo = rb.recognize(X)
     assert allo[0]["end"] == "expired" and allo[0]["b_last"] == 26
     assert allo[1]["k"] == 30 and allo[1]["status"] == "active" and allo[1]["predecessor_end"] == "expired"
-    # vetoed
     X = S.breakout_world(C={11: 99.95, 12: 100.5}, O={11: 100.5, 12: 100.3}, H={11: 100.55, 12: 100.6},
                          L={11: 99.9, 12: 100.28})
     X["st1h"][10], X["al1h"][10] = -1, -1
     allo = rb.recognize(X)
     assert [o["status"] for o in allo] == ["vetoed", "active"] and allo[1]["predecessor_end"] == "vetoed"
-    # retest transition at 11, re-break at 13
+    # retest transition at 11 (rev. 3: B ends before bar 11 is decided), re-break at 13
     X = S.breakout_world(C={11: 100.3, 12: 99.95, 13: 100.5}, O={11: 100.5, 12: 100.3, 13: 100.0},
                          H={11: 100.55, 12: 100.35, 13: 100.6}, L={11: 100.2, 12: 99.9, 13: 99.98})
     allo = rb.recognize(X)
-    assert allo[0]["end"] == "retest_transition" and allo[0]["b_last"] == 11
+    assert allo[0]["end"] == "retest_transition" and allo[0]["b_last"] == 10
     assert allo[1]["status"] == "active" and allo[1]["predecessor_end"] == "retest_transition"
 
 
 def test_R_DUP_chained_rebreaks_one_fill():
-    spec = {12: (100.9, 99.8), 13: (99.8, 99.9), 14: (99.9, 100.5), 15: (100.5, 100.9), 16: (100.9, 99.8),
-            17: (99.8, 99.9), 18: (99.9, 100.5)}
-    X = _bars_world(spec)
-    allo = rb.recognize(X)
-    assert [o["k"] for o in allo] == [10, 14, 18] and all(o["status"] == "active" for o in allo)
-    assert allo[1]["predecessor"] == allo[0]["id"] and allo[2]["predecessor"] == allo[1]["id"]
-    assert [o["end"] for o in allo[:2]] == ["invalidated", "invalidated"]
-    rows, tr = rb.setup_book(X, allo, "intraday", CN)
-    assert len(tr) == 1 and tr[0]["lineage"] == allo[0]["id"]
-    blocked = {r["lineage"] for r in rows if r["state"] == "predecessor_filled"}
-    assert blocked == {allo[1]["id"], allo[2]["id"]}                  # chained filled-lineage protection
-    # when the first lineage never confirms, the re-break may fill; its successor is then protected
-    spec[11] = (100.5, 100.5)
+    """Rev. 3: chained recognition is kept as provenance; execution blocking is per bar and only while an
+    equivalent position is open. When lineage 1 never confirms, lineage 2 fills and lineage 3 waits for it."""
+    spec = {11: (100.5, 100.5), 12: (100.9, 99.8), 13: (99.8, 99.9), 14: (99.9, 100.5), 15: (100.5, 100.9),
+            16: (100.9, 99.8), 17: (99.8, 99.9), 18: (99.9, 100.5)}
     X = _bars_world(spec)
     allo = rb.recognize(X)
     rows, tr = rb.setup_book(X, allo, "intraday", CN)
-    assert [t["lineage"] for t in tr] == [allo[1]["id"]]
-    assert any(r["lineage"] == allo[2]["id"] and r["state"] == "predecessor_filled" for r in rows)
+    _check_blocks(rows, tr)
+    assert tr[0]["lineage"] == allo[1]["id"]
+    assert any(r["lineage"] == allo[2]["id"] and r["blocking_lineage"] == allo[1]["id"] for r in rows
+               if r["category"] == "position_block")
 
 
 def test_R_DUP_multiple_nearby_levels():
@@ -1289,10 +1291,13 @@ def _strip_plans(r):
 
 def test_R_CAUSAL_coverage_across_seeds():
     tot = {"opp": 0, "dec": 0, "sub": 0, "trade": 0}
-    for seed in range(6):
+    for seed in range(12):
         for k, v in _causal_check(seed).items():
             tot[k] += v
     assert all(v > 0 for v in tot.values()), tot
+
+
+# ---- section 3: 15m reference lifecycle
 
 
 def test_R_RUNNER_synthetic_end_to_end(tmp_path):
@@ -1302,19 +1307,27 @@ def test_R_RUNNER_synthetic_end_to_end(tmp_path):
     s = json.loads((out / "summary.json").read_text())
     assert set(s["books"]) == {"setup_intraday", "setup_swing", "portfolio"}
     for name in s["books"]:
-        for f in ("decisions", "rejections", "orders", "cancellations", "trades"):
+        for f in ("decisions", "rejections", "orders", "cancellations", "unsuccessful", "trades"):
             assert (out / f"{f}_{name}.csv.gz").exists()
-    for f in ("opportunities", "c_retest_observations", "ad_observations", "same_entry_comparison"):
+        eq = s["books"][name]["equity"]
+        for u in ("planned_R", "max_entry_R"):
+            assert eq[u]["chrono_minute_close_drawdown"] >= eq[u]["realized_drawdown"] - 1e-12 or \
+                eq[u]["chrono_minute_close_drawdown"] >= 0
+            assert eq[u]["conservative_minute_low_bound_drawdown"] >= eq[u]["chrono_minute_close_drawdown"] - 1e-12
+    for f in ("opportunities", "c_retest_observations", "ad_observations", "same_entry_comparison_setup_intraday",
+              "same_entry_comparison_setup_swing"):
         assert (out / f"{f}.csv.gz").exists()
     st = s["books"]["setup_intraday"]["stats"]
     for k in ("n", "win_rate", "gross_expectancy_R", "net_expectancy_R", "profit_factor", "avg_win_R", "avg_loss_R",
-              "total_R", "realized_drawdown_R", "marked_drawdown_R", "max_losing_streak", "hold_min_mean",
-              "cost_commission_R_mean", "exit_reasons", "actual_RR_quantiles", "excursion_R_medians",
-              "attempt_distribution", "net_exposure_R_mean", "by_instrument", "by_direction", "by_year", "by_horizon",
-              "week_block_ci95"):
+              "total_R", "realized_drawdown_R", "approx_exit_order_mae_drawdown_R", "max_losing_streak",
+              "hold_min_mean", "cost_commission_R_mean", "exit_reasons", "actual_RR_quantiles", "excursion_R_medians",
+              "attempt_distribution", "max_entry_risk_normalized", "adverse_gaps", "giveback_before_target",
+              "by_instrument", "by_direction", "by_year", "by_horizon", "week_block_ci95"):
         assert k in st, k
+    assert "marked_drawdown_R" not in st
     assert st["n"] > 0 and s["books"]["portfolio"]["exposure"]["max_concurrent_positions"] <= 2
-    assert s["benchmark"]["sha256"] and s["same_entry_comparison"]["n"] > 0
+    assert s["benchmark"]["sha256_verified"] is True and len(s["benchmark"]["results"]) == 16
+    assert s["same_entry_comparison"]["setup_intraday"]["overall"]["n"] > 0
     assert "Frozen capped benchmark" in (out / "REPORT.md").read_text()
     tr = pd.read_csv(out / "trades_portfolio.csv.gz")
     assert tr["lineage"].is_unique
@@ -1341,24 +1354,464 @@ def test_R_AUTH_runner_refuses_without_authorization(tmp_path):
 
 
 def test_R_FREEZE_spec_hash():
-    want = (ROOT / "spec_rev2.sha256").read_text().split()[0]
-    assert hashlib.sha256((ROOT / "spec.json").read_bytes()).hexdigest() == want
-    assert (ROOT / "spec.sha256").read_text().split()[0].startswith("0755e983")   # revision-1 record kept
     sp = json.loads((ROOT / "spec.json").read_text())
-    assert sp["historical_testing_authorized"] is False and sp["assembly_check_authorized"] is False
+    rec = ROOT / sp["revision"]["record"]
+    assert hashlib.sha256((ROOT / "spec.json").read_bytes()).hexdigest() == rec.read_text().split()[0]
+    assert (ROOT / "spec.sha256").read_text().split()[0].startswith("0755e983")       # revision-1 record kept
+    assert (ROOT / "spec_rev2.sha256").read_text().split()[0].startswith("0b45427e")  # revision-2 record kept
+    assert sp["revision"]["n"] == 3 and sp["historical_testing_authorized"] is False
 
 
 def test_R_ASSEMBLY_guard_and_invariants_on_synthetic(tmp_path):
     import assembly_check as AC
-    for who in (None, "someone"):
-        with pytest.raises(AC.NotAuthorized):
-            AC.guard(who)
-    with pytest.raises(SystemExit):
+    sp = json.loads((ROOT / "spec.json").read_text())
+    if not sp["assembly_check_authorized"]:
+        for who in (None, "someone"):
+            with pytest.raises(AC.NotAuthorized):
+                AC.guard(who)
+    with pytest.raises(AC.NotAuthorized):
+        AC.guard(None)                                                  # --authorized-by is always required
+    with pytest.raises(SystemExit):                                     # refused (guard or preflight): no data read
         AC.main([str(tmp_path / "dev"), str(tmp_path / "cache"), str(tmp_path / "o.json"), "--authorized-by", "x"])
     assert not (tmp_path / "o.json").exists()
-    c = AC.ctx_checks(with_thesis(S.breakout_world()))                 # the check itself, on synthetic data only
-    bools = {k: v for k, v in c.items() if isinstance(v, bool) and k != "no_post_2021_bar"}
-    assert all(bools.values()), bools
+    c = AC.ctx_checks(with_thesis(S.breakout_world()), S.OPEN0 - 10**15, S.OPEN0 + 10**16)
+    assert c["failures"] == ["protected_origin_activation_consistent"]  # with_thesis has no inherited origin
     X = S.breakout_world()
     X["sess_ok"][1] = False                                             # inconsistent with the mask: detected
     assert AC.ctx_checks(X)["sess_ok_matches_mask"] is False
+
+
+# ============================================================ revision 3 (final independent audit corrections)
+def _check_blocks(rows, trades):
+    """Rev. 3 section 5 invariants: one fill per lineage; a position_block row only while the blocking lineage's
+    position is open at the decision time; no fill while an equivalent earlier position is open."""
+    assert len({t["lineage"] for t in trades}) == len(trades)
+    pos = {t["lineage"]: t for t in trades}
+    for r in rows:
+        if r["category"] == "position_block":
+            b = pos[r["blocking_lineage"]]
+            assert b["fill_ns"] <= r["t"] < b["exit_ns"]
+    for t in trades:
+        for u in trades:
+            if u["lineage"] != t["lineage"] and abs(u["level"] - t["level"]) <= 0.25 and u["fill_ns"] < t["fill_ns"]:
+                assert t["t"] >= u["exit_ns"]
+
+
+def test_R_DUP_rebreak_while_position_open_then_fills_after_closure():
+    """Chained predecessor causality: lineage 3 re-breaks the level while lineage 1's intraday position is open
+    (blocked at those bars); once that position has been liquidated at the session deadline, a later decision of
+    lineage 3 is evaluated on its own merits and fills. Lineage 2 is invalidated before closure: never fills."""
+    spec = {12: (100.9, 99.8), 13: (99.8, 99.9), 14: (99.9, 100.5), 15: (100.5, 100.9), 16: (100.9, 99.8),
+            17: (99.8, 99.9), 18: (99.9, 100.5)}
+    X = _bars_world(spec)
+    allo = rb.recognize(X)
+    assert [o["k"] for o in allo] == [10, 14, 18] and all(o["status"] == "active" for o in allo)
+    assert allo[1]["predecessor"] == allo[0]["id"] and allo[2]["predecessor"] == allo[1]["id"]
+    rows, tr = rb.setup_book(X, allo, "intraday", CN)
+    _check_blocks(rows, tr)
+    by = {t["lineage"]: t for t in tr}
+    assert allo[0]["id"] in by and allo[1]["id"] not in by
+    first_exit = by[allo[0]["id"]]["exit_ns"]
+    b3 = [r for r in rows if r["lineage"] == allo[2]["id"] and r["category"] == "position_block"]
+    assert b3 and all(r["t"] < first_exit for r in b3)
+    if allo[2]["id"] in by:                                   # filled only after the closure, never before
+        assert by[allo[2]["id"]]["t"] >= first_exit
+    # truncated before lineage 1's exit: identical block decisions (no future position information used)
+    cut = int(np.searchsorted(X["t15"], first_exit))
+    Y = _trunc(X, cut - (cut % 26)) if cut % 26 else _trunc(X, cut)
+    ry, ty = rb.setup_book(Y, rb.recognize(Y), "intraday", CN)
+    sel = lambda rs: [(r["lineage"], r["q"], r["category"]) for r in rs if r["category"] == "position_block"]
+    assert sel(ry) == [z for z in sel(rows) if z[1] < len(Y["C"]) - 1]
+
+
+def test_R_DUP_new_breakout_after_termination_and_closure():
+    """Lineage 1 fills at 11 and its intraday position is liquidated at the session-0 deadline; its lifecycle
+    expires at 26. A new breakout of the same level in session 1 (k=29) is a new lineage and fills (intraday);
+    in the swing book lineage 1's position is still open at k=29..: the re-break is blocked, not consumed."""
+    spec = {27: (100.9, 99.8), 28: (99.8, 99.9), 29: (99.9, 100.5), 30: (100.5, 100.9)}
+    X = with_thesis(_bars_world(spec))
+    allo = rb.recognize(X)
+    act = [o for o in allo if o["status"] == "active"]
+    assert [o["k"] for o in act][:2] == [10, 29] and act[0]["end"] == "expired"
+    rows, tr = rb.setup_book(X, allo, "intraday", CN)
+    _check_blocks(rows, tr)
+    assert [t["lineage"] for t in tr][:2] == [act[0]["id"], act[1]["id"]]
+    assert tr[1]["fill_ns"] > tr[0]["exit_ns"]
+    rows, tr = rb.setup_book(X, allo, "swing", CN)
+    _check_blocks(rows, tr)
+    assert any(r["lineage"] == act[1]["id"] and r["state"] == "equivalent_position_open" for r in rows)
+
+
+def test_R_DUP_duplicate_of_already_filled_lineage():
+    X = with_thesis(S.breakout_world())
+    S.set_zone(X, 99.8, 100.1, strength=2)                     # equivalent level broken by the same candle
+    allo = rb.recognize(X, "SYN")
+    assert [o["status"] for o in allo] == ["active", "duplicate"] and allo[1]["duplicate_of"] == allo[0]["id"]
+    for h in rb.HORIZONS:
+        rows, tr = rb.setup_book(X, allo, h, CN)
+        assert [t["lineage"] for t in tr] == [allo[0]["id"]]
+        rec = [r for r in rows if r["lineage"] == allo[1]["id"]]
+        assert len(rec) == 1 and rec[0]["category"] == "recognition" and rec[0]["duplicate_of"] == allo[0]["id"]
+
+
+def test_R3_STOP_atr_expansion_cannot_revive_breached_reference():
+    X = S.breakout_world(L={9: 97.94})                         # breach of 98.0 - 0.05 x ATR(1.0 at activation bar 8)
+    ref = rb.swing_reference(X, 0, 11)
+    assert ref["status"] == "protective_breach" and ref["protective_breach_bar"] == 9 and ref["stop"] == 97.95
+    X["A"][9:] = 5.0                                           # a later ATR expansion (buffer 0.25 if recomputed)
+    ref2 = rb.swing_reference(X, 0, 11)
+    assert ref2["valid"] is False and ref2["stop"] == 97.95 and ref2["activation_atr"] == 1.0
+    assert rb.select_stop(X, 10, 11) is None
+
+
+def test_R3_STOP_validity_under_atr_contraction():
+    X = S.breakout_world(L={9: 97.97})                         # above the fixed 97.95
+    X["A"][9:] = 0.2                                           # recomputed buffer would give 97.99 (a breach)
+    st = rb.select_stop(X, 10, 11)
+    assert st["rule"] == "latest_intact" and st["stop"] == pytest.approx(97.95) and st["activation_atr"] == 1.0
+    assert st["ref_id"] == "15m|6|8" and st["activation_ts"] == int(X["t15"][8])
+    X["A"][8] = 0.2                                            # the activation ATR itself is small: 97.99 breached
+    assert rb.swing_reference(X, 0, 11)["status"] == "protective_breach"
+
+
+def test_R3_STOP_structural_invalidation_stays_binding():
+    X = S.breakout_world(C={9: 97.98}, L={9: 97.97}, O={9: 98.9})
+    ref = rb.swing_reference(X, 0, 11)
+    assert ref["status"] == "structural_failure" and ref["structural_failure_bar"] == 9
+    for a in (1.0, 5.0, 0.1):                                  # no ATR change can revive it
+        X["A"][9:] = a
+        assert rb.swing_reference(X, 0, 11)["valid"] is False
+        assert rb.select_stop(X, 10, 11) is None
+    p = rb.evaluate(X, opp(X)[0], 11)["plans"]
+    assert p["intraday"]["reason"] == "stop_unassessable" and p["intraday"]["stop_ref_id"] is None
+
+
+def test_R3_STOP_valid_older_leg_origin_fallback_records_superseded():
+    X = S.breakout_world(L={2: 97.5, 9: 97.9}, C={9: 97.98})
+    st = rb.select_stop(X, 10, 11)
+    assert st["rule"] == "older_leg_origin" and st["px"] == 97.5 and st["valid"]
+    assert st["superseded"][0]["rank"] == 0 and st["superseded"][0]["status"] in ("structural_failure",
+                                                                                  "protective_breach")
+    assert st["latest_failed_after_break"] is False             # failed before the break: no ambiguity
+    p = rb.evaluate(X, opp(X)[0], 11)["plans"]["intraday"]
+    assert p["stop_rule"] == "older_leg_origin" and p["stop_ref_id"] == st["ref_id"]
+
+
+def test_R3_STOP_protected_activation_without_preactivation_contamination():
+    # close below the level (98.4 < 98.5) and a low through its buffer at bar 8, before activation at bar 9
+    X = _no_15m_stop(with_thesis(S.breakout_world(C={8: 98.4}, L={8: 98.3}), prot=98.5, frm=9))
+    st = rb.protected_stop(X, 11)
+    assert st is not None and st["activation_bar"] == 9 and st["activation_ts"] == int(X["t15"][9])
+    assert st["ref_id"] == "1h_protected|7" and st["stop"] == pytest.approx(98.45) and st["activation_atr"] == 1.0
+    X["A"][10:] = 0.1                                          # buffer fixed at activation, not recomputed
+    assert rb.protected_stop(X, 11)["stop"] == pytest.approx(98.45)
+    X = _no_15m_stop(with_thesis(S.breakout_world(L={10: 98.45}), prot=98.5, frm=9))   # breach after activation
+    assert rb.protected_stop(X, 11) is None
+
+
+def test_R3_STOP_no_substitution_after_economic_rejection():
+    X = _econ_world()
+    p = rb.evaluate(X, opp(X)[0], 11)["plans"]["swing"]
+    assert p["reason"] == "economics_cost_gt_0p10R" and p["stop_ref_id"].startswith("15m|")
+    assert rb.protected_stop(X, 11) is not None
+
+
+# ---- section 8: accounting
+
+
+def _acct_ctx(closes, lows=None):
+    closes = np.asarray(closes, float)
+    n = len(closes)
+    lows = closes if lows is None else np.asarray(lows, float)
+    t = np.arange(n) * MIN + 10**15
+    return {"m": {"t": t, "open": closes.copy(), "high": closes.copy(), "low": lows, "close": closes}}
+
+
+def test_R3_ACCT_simultaneous_unrealized_losses_two_instruments():
+    import run_rb
+    path = [100, 99, 98, 99, 100, 101, 101]
+    ctxs = {("A", 1): _acct_ctx(path, np.array(path) - 0.5), ("B", 1): _acct_ctx(path, np.array(path) - 0.5)}
+    tr = [{"sym": s, "d": 1, "e": 0, "x": 6, "fill": 100.0, "exit": 101.0, "why": "time", "planned_risk": 1.0,
+           "max_entry_risk": 2.0} for s in ("A", "B")]
+    eq = run_rb.portfolio_equity(tr, ctxs, CN)["planned_R"]
+    assert eq["realized_drawdown"] == 0.0
+    assert eq["chrono_minute_close_drawdown"] == pytest.approx(2 * 2.04)           # both marked at 98 together
+    assert eq["conservative_minute_low_bound_drawdown"] == pytest.approx(2 * 2.54)
+    approx = run_rb._marked_dd(np.array([0.96, 0.96]), np.array([2.04, 2.04]))
+    assert approx < eq["chrono_minute_close_drawdown"]                             # the approximation understates
+    assert run_rb.portfolio_equity(tr, ctxs, CN)["max_entry_R"]["chrono_minute_close_drawdown"] == pytest.approx(2.04)
+
+
+def test_R3_ACCT_chronological_order_not_exit_order():
+    import run_rb
+    ctxs = {("A", 1): _acct_ctx([100, 100, 100, 100, 100, 100, 102, 102]),
+            ("B", 1): _acct_ctx([100, 100, 99, 98, 98, 98, 98, 98])}
+    tA = {"sym": "A", "d": 1, "e": 0, "x": 7, "fill": 100.0, "exit": 102.0, "why": "time", "planned_risk": 1.0,
+          "max_entry_risk": 1.0}
+    tB = {"sym": "B", "d": 1, "e": 1, "x": 4, "fill": 100.0, "exit": 98.0, "why": "time", "planned_risk": 1.0,
+          "max_entry_risk": 1.0}
+    a = run_rb.portfolio_equity([tA, tB], ctxs, CN)["planned_R"]
+    b = run_rb.portfolio_equity([tB, tA], ctxs, CN)["planned_R"]
+    assert a == b                                              # list order is irrelevant: actual times decide
+    assert a["final"] == pytest.approx(2 - 0.04 - 2 - 0.04)
+    assert a["chrono_minute_close_drawdown"] == pytest.approx(2.08)
+
+
+def test_R3_ACCT_max_entry_risk_weighting():
+    X = with_thesis(S.breakout_world())
+    t = book(X)[1][0]
+    assert t["entry_risk_weight"] == pytest.approx((t["fill"] - t["stop"]) / (t["plan_cap"] - t["stop"]))
+    assert t["max_entry_risk"] == pytest.approx(t["plan_cap"] - t["stop"])
+    assert t["net_exposure_R"] == pytest.approx((t["exit"] - t["fill"] - 0.04) / t["max_entry_risk"])
+    import run_rb
+    df = pd.DataFrame([t, {**t, "fill_ns": t["fill_ns"] + 1, "exit_ns": t["exit_ns"] + 1}])
+    ex = run_rb.exposure(df)
+    assert ex["max_concurrent_positions"] == 2
+    assert ex["max_concurrent_entry_risk_weight"] == pytest.approx(2 * t["entry_risk_weight"])
+    assert ex["max_concurrent_actual_risk_planned_R"] == pytest.approx(2 * t["actual_risk"] / t["planned_risk"])
+
+
+# ---- section 9: excursions
+
+
+def test_R3_EXC_target_trade_through_bounds():
+    m = {"high": np.array([100.2, 100.5, 108.0]), "low": np.array([99.9, 100.0, 99.0]),
+         "open": np.array([100.0, 100.3, 100.6])}
+    ex = rb.excursions(m, 0, 2, "target", 100.0, 99.0, 101.0, 1.0, through=101.01)
+    assert ex["mfe_R_lo"] == pytest.approx(1.01) and ex["mfe_R_hi"] == pytest.approx(1.01)   # 108 is after the exit
+    assert ex["mae_R_lo"] == pytest.approx(0.1) and ex["mae_R_hi"] == pytest.approx(1.0)     # exit-minute low: bound
+    ex = rb.excursions(m, 0, 2, "time", 100.0, 99.0, 101.0, 1.0)                              # opening exit: exact
+    assert ex["excursion_exact"] and ex["mfe_R_hi"] == pytest.approx(0.6) and ex["mae_R_hi"] == pytest.approx(0.1)
+    ex = rb.excursions(m, 0, 2, "stop", 100.0, 99.0, 101.0, 1.0)
+    assert ex["mae_R_lo"] == ex["mae_R_hi"] == pytest.approx(1.0) and ex["mfe_R_hi"] == pytest.approx(8.0)
+    assert ex["mfe_R_lo"] == pytest.approx(0.5) and not ex["excursion_exact"]
+
+
+# ---- section 10: unsuccessful diagnostics
+
+
+def test_R3_DIAG_unsuccessful_rows_complete():
+    X = S.breakout_world()
+    S.set_zone(X, 102.0, 102.5, strength=2)                    # obstacle inside 1R: temporary rejection
+    rows, _ = book(X)
+    r = [r for r in rows if r["category"] == "temporary_rejection"][0]
+    need = ["lineage", "k", "q", "t", "t_recognized", "level", "plan_stop_source", "plan_stop_ref_id",
+            "plan_stop_activation_ts", "plan_stop_activation_atr", "plan_stop", "plan_anchor", "plan_target", "plan_cap",
+            "plan_cap_binding", "plan_obstacle", "plan_obstacle_room_R", "plan_max_entry_risk", "plan_planned_RR",
+            "plan_RR_at_cap", "plan_est_cost_R", "plan_economics_ok", "plan_horizon_issue", "close", "confirm_loc",
+            "break_body", "attempts_before", "previous_rejection", "previous_cancellation", "state"]
+    for k in need:
+        assert k in r, k
+    assert r["plan_obstacle"] == 102.0 and r["plan_stop_ref_id"] == "15m|6|8" and r["t_recognized"] == int(X["t15"][10])
+    assert any(k.startswith("ema") for k in r)
+    X = _no_15m_stop(S.breakout_world())
+    r = book(X)[0][0]
+    assert r["state"] == "stop_unassessable"
+    assert all(r[f"plan_{k}"] is None for k in ("stop_source", "stop_ref_id", "stop", "target", "cap", "obstacle"))
+    X = S.breakout_world(O={12: 102.5})                        # arrival above the cap: cancellation with arrival
+    rows, tr = book(X)
+    c = [r for r in rows if r["category"] == "cancellation"]
+    assert c and c[0]["arrival_open"] is not None and c[0]["plan_cap"] is not None
+
+
+# ---- section 11: benchmark
+
+
+def test_R3_BENCH_missing_keys_and_wrong_checksum_rejected(tmp_path):
+    import run_rb
+    keys = json.loads((ROOT / "spec.json").read_text())["benchmark"]["required_keys"]
+    p = tmp_path / "r.json"
+    p.write_text(json.dumps({k: 1 for k in keys[:-1]}))
+    sha = hashlib.sha256(p.read_bytes()).hexdigest()
+    with pytest.raises(run_rb.BenchmarkError, match="missing"):
+        run_rb.load_benchmark(p, sha, keys)
+    p.write_text(json.dumps({k: 1 for k in keys}))
+    with pytest.raises(run_rb.BenchmarkError, match="checksum"):
+        run_rb.load_benchmark(p, sha, keys)
+    ok = run_rb.load_benchmark(p, hashlib.sha256(p.read_bytes()).hexdigest(), keys)
+    assert ok["sha256_verified"] and set(ok["results"]) == set(keys)
+    with pytest.raises(run_rb.BenchmarkError):                 # the pipeline aborts before writing any summary
+        run_rb.run_pipeline({}, CN, tmp_path / "o", (p, "0" * 64, keys))
+    assert not (tmp_path / "o" / "summary.json").exists()
+
+
+def test_R3_BENCH_spec_pins_frozen_capped_results():
+    sp = json.loads((ROOT / "spec.json").read_text())["benchmark"]
+    assert sp["sha256"] == "ee0b24bf446372ec4d5388c8dbfbd2ca0f5b47a5130f427ecd7d6d951ba883e3"
+    assert len(sp["required_keys"]) == 16 and (ROOT / sp["results_path"]).is_file()
+
+
+def test_R3_BENCH_paired_management_reporting():
+    import run_rb
+    rng = np.random.default_rng(1)
+    n = 60
+    fx = pd.DataFrame({"sym": rng.choice(["A", "B"], n), "d": rng.choice([1, -1], n),
+                       "horizon": rng.choice(["intraday", "swing"], n),
+                       "fill_ns": (pd.Timestamp("2030-01-07", tz="UTC").value + np.arange(n) * 86400 * 10**9),
+                       "benchmark_net_R": rng.normal(0, 1, n)})
+    fx["structural_net_R"] = fx["benchmark_net_R"] + 0.5
+    c = run_rb.paired_comparison(fx)
+    assert c["overall"]["n"] == n and c["overall"]["diff_mean"] == pytest.approx(0.5)
+    lo, hi = c["overall"]["diff_ci95_week_block"]
+    assert lo == pytest.approx(0.5) and hi == pytest.approx(0.5)
+    assert set(c["by_instrument"]) == {"A", "B"} and set(c["by_direction"]) == {"1", "-1"}
+    assert set(c["by_horizon"]) == {"intraday", "swing"}
+    assert sum(v["n"] for v in c["by_instrument"].values()) == n and "no individual-rule causality" in c["note"]
+
+
+# ---- section 12: assembly checks on malformed synthetic contexts
+B = (S.OPEN0 - 10**15, S.OPEN0 + 10**16)
+
+
+def _ac(X):
+    import assembly_check as AC
+    return AC.ctx_checks(X, *B)
+
+
+def test_R3_ASM_valid_synthetic_context_passes():
+    X = S.breakout_world()
+    assert _ac(X)["failures"] == []
+
+
+def test_R3_ASM_incorrect_liquidation_deadline():
+    X = S.breakout_world()
+    X["m"]["flat"][1] += 1
+    assert "flat_index_within_own_session" in _ac(X)["failures"]
+    X = S.breakout_world()
+    X["m"]["flat"][1] = X["m"]["flat"][0]                      # another session's deadline
+    assert "flat_index_within_own_session" in _ac(X)["failures"]
+    X = S.breakout_world()
+    X["verify"]["flat_minutes"] = 10                           # not the approved offset
+    assert "flat_offset_is_approved" in _ac(X)["failures"]
+
+
+def test_R3_ASM_incorrect_session_membership():
+    X = S.breakout_world()
+    i = int(np.searchsorted(X["m"]["sid"], 1)) - 1             # last minute of session 0 assigned to session 1
+    X["m"]["sid"][i] = 1
+    assert "minutes_after_previous_session_close" in _ac(X)["failures"]
+    X = S.breakout_world()
+    X["sid15"][30] = 0
+    f = _ac(X)["failures"]
+    assert "sid15_monotone" in f and "sess15_maps_to_minute_session" in f
+
+
+def test_R3_ASM_shortened_session_deadline():
+    X = S.world(np.full(104, 100.0), early_close={1: 210})
+    c = _ac(X)
+    assert c["shortened_sessions"] == 1 and c["shortened_sessions_flat_ok"] is True
+    assert c["flat_index_within_own_session"] is True
+    m = X["m"]
+    first1 = int(np.searchsorted(m["sid"], 1))
+    m["flat"][1] = first1 + 385 - 1                            # a regular-session deadline for the shortened day
+    c = _ac(X)
+    assert c["shortened_sessions_flat_ok"] is False and "flat_index_within_own_session" in c["failures"]
+
+
+def test_R3_ASM_incorrect_fractal_timing():
+    X = S.breakout_world()
+    e, cf, px = X["sup"]
+    X["sup"] = (e, cf + 1, px)
+    assert "fractal_sup_delay_exact" in _ac(X)["failures"]
+    X = S.breakout_world()
+    e, cf, px = X["fav"]
+    X["fav"] = (e, cf, px + 0.1)
+    assert "fractal_fav_price_is_extreme" in _ac(X)["failures"]
+
+
+def _with_protected(X, frm=5, price=97.0):
+    X["prot"][frm:] = price
+    X["prot_id"][frm:] = 0
+    X["verify"]["major"] = {"type": np.array([-1]), "price": np.array([price]), "c": np.array([X["t15"][frm - 1]]),
+                            "e": np.array([X["start15"][frm - 2]])}
+    X["verify"]["bos_bars"] = np.array([frm])
+    return X
+
+
+def test_R3_ASM_protected_origin_activation_and_id():
+    X = _with_protected(S.breakout_world())
+    c = _ac(X)
+    assert c["failures"] == [] and c["protected_runs"] == 1
+    X = _with_protected(S.breakout_world())
+    X["verify"]["bos_bars"] = np.array([7])                    # activation without a BOS at that bar
+    assert "protected_origin_activation_consistent" in _ac(X)["failures"]
+    X = _with_protected(S.breakout_world())
+    X["verify"]["major"]["c"] = np.array([X["t15"][20]])        # origin confirmed after it is exposed
+    assert "protected_origin_activation_consistent" in _ac(X)["failures"]
+    X = _with_protected(S.breakout_world())
+    X["prot_id"][30] = -1                                      # id inconsistent with the level
+    assert "protected_ids_consistent" in _ac(X)["failures"]
+
+
+def test_R3_ASM_trendline_and_ema_causality():
+    X = S.breakout_world()
+    X["tl_proj"][20] = 100.0
+    X["verify"]["tl_snapshot_time"][20] = X["t15"][20]          # snapshot at k, not k-1
+    assert "trendline_prior_bar_causal" in _ac(X)["failures"]
+    X["verify"]["tl_snapshot_time"][20] = X["t15"][19]
+    assert "trendline_prior_bar_causal" not in _ac(X)["failures"]
+    X = S.breakout_world()
+    e = X["ema"]["1h"]
+    e["avail"][9:] = True
+    ends = X["h1_end"]
+    e["src_end"][9:] = ends[np.searchsorted(ends, X["t15"][9:], "right") - 1]
+    assert _ac(X)["failures"] == []
+    e["src_end"][13] = ends[np.searchsorted(ends, X["t15"][13], "right")]   # a not-yet-completed candle
+    assert "ema1h_completed_canonical_source" in _ac(X)["failures"]
+    X = S.breakout_world()
+    e = X["ema"]["1h"]
+    e["avail"][9:] = True
+    e["src_end"][9:] = ends[np.searchsorted(ends, X["t15"][9:], "right") - 1]
+    e["cross"][12], e["new_event"][12], e["cross_ts"][12] = 1, True, e["src_end"][12]
+    e["cross"][13], e["new_event"][13], e["cross_ts"][13] = 1, True, e["src_end"][12]
+    f = _ac(X)["failures"]
+    assert "ema1h_crossovers_unique" in f and "ema1h_events_consistent" in f
+    X = S.breakout_world()
+    X["al1h"][5] = 1                                           # engine alignment differs from the canonical EMA
+    assert "al1h_equals_canonical_1h_ema" in _ac(X)["failures"]
+
+
+def test_R3_ASM_unauthorized_timeframe_date_bounds_and_masks():
+    import assembly_check as AC
+    X = S.breakout_world()
+    assert "within_authorized_dates" in AC.ctx_checks(X)["failures"]           # 2030 data vs dev 2016-2021 bounds
+    X = S.breakout_world()
+    X["verify"]["tf_end"]["4h"] = np.array([B[1] + 1])
+    X["verify"]["tf_start"]["4h"] = np.array([B[1]])
+    c = _ac(X)
+    assert "within_authorized_dates" in c["failures"] and "tf_4h_end" in c["outside_authorized_dates"]
+    X = S.breakout_world()
+    X["mask"][30] = False                                      # part of a session masked
+    f = _ac(X)["failures"]
+    assert "mask_constant_within_session" in f and "sess_ok_matches_mask" in f
+    X = S.breakout_world()
+    X["H"][40] = X["C"][40] - 1                                # malformed OHLC
+    assert "ohlc_15m_consistent" in _ac(X)["failures"]
+    X = S.breakout_world()
+    X["t15"][50] = X["t15"][49]                                # timestamps not strictly ordered
+    assert "t15_strictly_increasing" in _ac(X)["failures"]
+    X = S.breakout_world()
+    X["A"][20] = -1.0
+    assert "atr_positive_where_finite" in _ac(X)["failures"]
+
+
+def test_R3_ASM_preflight_scope_and_fresh_cache(tmp_path):
+    import assembly_check as AC
+    dev = tmp_path / "dev"
+    (dev / "data/cache/lab5").mkdir(parents=True)
+    with pytest.raises(AC.PreflightError, match="instrument"):
+        AC.preflight(dev, tmp_path / "c", ("SPY", "QQQ", "IWM", "DIA"))
+    for s in ("SPY", "QQQ", "IWM"):
+        for y in range(2016, 2022):
+            (dev / f"data/cache/lab5/{s}_sip_split_1m_{y}.csv.gz").write_bytes(b"")
+    (dev / "data/cache/lab5/SPY_sip_split_1m_2022.csv.gz").write_bytes(b"")
+    with pytest.raises(AC.PreflightError, match="unexpected"):
+        AC.preflight(dev, tmp_path / "c", AC.SYMS)
+    (dev / "data/cache/lab5/SPY_sip_split_1m_2022.csv.gz").unlink()
+    (tmp_path / "c").mkdir()
+    (tmp_path / "c/SPY.pkl").write_bytes(b"x")
+    with pytest.raises(AC.PreflightError, match="fresh"):
+        AC.preflight(dev, tmp_path / "c", AC.SYMS)
+
+
+# @@APPEND

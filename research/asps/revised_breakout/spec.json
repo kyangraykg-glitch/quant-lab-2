@@ -1,5 +1,5 @@
 {
- "name": "asps_revised_breakout_v1_rev2",
+ "name": "asps_revised_breakout_v1_rev3",
  "frozen": "2026-12-10",
  "authority": "ASPS Final Approved Owner Decisions OD-1..OD-14 and Implementation Authorization; source audit commit 6a69f0b",
  "historical_testing_authorized": false,
@@ -21,8 +21,9 @@
   "duplicate_level_bars": 26,
   "trendline": "line known at k-1 projected to k (OD-3)",
   "veto": "st1h against and loose al1h against at k (inherited combined restriction)",
-  "duplicate_policy": "suppress only while an equivalent immediate-breakout lifecycle is active at the recognition bar (k_prev <= k <= b_last_prev, from events at bars <= k; equivalent levels broken by the same candle are one breakout); vetoed, invalidated, expired, retest-transitioned or masked-ended lineages do not suppress; new lineages record predecessor and its end; a filled lineage blocks its successors (chained)",
-  "mask_policy": "recognition only when bars k and k-1 are unmasked; the lifecycle ends at the first masked bar (masked_boundary) without reading its prices; masked bars never decide, submit or supply execution or management observations"
+  "duplicate_policy": "suppress recognition only while an equivalent immediate-breakout lifecycle is active at the recognition bar (k_prev <= k <= b_last_prev); vetoed, invalidated, expired, retest-transitioned or masked-ended lineages do not suppress; new lineages record predecessor and its end. Execution: one fill per lineage; a decision is blocked (equivalent_position_open) while a position of an equivalent level (|edge diff| <= 0.25 ATR15) is open at the decision time; a new breakout after termination and closure is eligible; no permanent chained blocking",
+  "mask_policy": "recognition only when bars k and k-1 are unmasked; the lifecycle ends at the first masked bar (masked_boundary) without reading its prices; masked bars never decide, submit or supply execution or management observations",
+  "retest_precedence": "a completed retest transition ends B eligibility before any decision on that candle (b_last = retest bar - 1); the retest candle remains a C observation, also when it closes beyond the breakout extreme"
  },
  "confirmation": {
   "window_bars": 16,
@@ -48,8 +49,9 @@
   "fractal_n": 2,
   "buffer_atr": 0.05,
   "fallback": null,
-  "selection": "latest intact; else most recent intact leg-origin swing (low == min L[i..k]); else unassessable",
-  "swing_alternative": "genuine protected 1H level - 0.05 ATR15, only when no valid 15m stop exists; established, protecting, intact since activation, buffered price unbreached, below close"
+  "selection": "latest activated reference if valid; else the most recent older leg-origin reference (low == min L[i..k]) that is itself valid by the same rules; else unassessable. A latest reference that failed after the break is recorded (latest_failed_after_break) but no additional rule is applied (ambiguity A-R3-1, reported)",
+  "swing_alternative": "genuine protected 1H level - 0.05 x ATR15 of its activation bar (first bar exposing the protected id, BOS close); validity checked only on completed bars after activation (closes beyond the level, extremes through the buffered price); used only when no valid 15m reference exists, never after an economic rejection of a valid 15m stop",
+  "activation": "15m swing reference: activated at the completed close of its fractal confirmation bar (ext + fractal_n); buffer = 0.05 x ATR15 of that bar, fixed for the life of the reference and recorded with ref_id, activation_ts, activation_atr and buffered price; structural failure = first completed close beyond the swing price after the extreme; protective breach = first completed-bar extreme through the buffered price after activation; either makes the reference permanently invalid (no ATR change can revive it, no retrospective buffer, no widening or tightening)"
  },
  "plan": {
   "anchor_offset": 0.02,
@@ -121,9 +123,22 @@
   "options premium simulation"
  ],
  "revision": {
-  "n": 2,
-  "base_commit": "aa47ea8",
-  "authority": "ASPS Independent Review Corrections and Final Pre-Test Verification (C1 amendment, sections 2-11)"
+  "n": 3,
+  "base_commit": "1ff017e",
+  "previous": [
+   {
+    "n": 1,
+    "commit": "aa47ea8",
+    "record": "spec.sha256"
+   },
+   {
+    "n": 2,
+    "commit": "1ff017e",
+    "record": "spec_rev2.sha256"
+   }
+  ],
+  "authority": "ASPS Final Independent Audit Corrections and Assembly Authorization (sections 3-17)",
+  "record": "spec_rev3.sha256"
  },
  "assembly_check_authorized": false,
  "rearm": {
@@ -136,10 +151,51 @@
   "bootstrap_reps": 2000,
   "seed": 20261210,
   "excursions": "conservative bounds (lo/hi)",
-  "risk_weight": "1R planned per trade regardless of recorded quantity"
+  "risk_weight": "1R planned per trade regardless of recorded quantity",
+  "drawdown": {
+   "realized": "closed-trade equity in exit order",
+   "chronological": "all open positions marked at minute closes (contemporaneous), realised plus unrealised, stress costs; not an exact intraminute maximum",
+   "conservative_bound": "each open position's own minute low applied at once at each minute end (bound, not synchronised)",
+   "approx_exit_order_mae": "labelled approximation, does not combine simultaneous positions"
+  },
+  "units": {
+   "planned_R": "P&L / planned risk",
+   "max_entry_risk": "P&L / (cap - stop); entry_risk_weight = (fill - stop) / (cap - stop)"
+  },
+  "paired": "identical-fill comparison per setup book; overall and by instrument, direction, horizon; week-block bootstrap (fill ISO week, whole weeks resampled with replacement, percentile 95%)"
  },
  "diagnostics": {
   "apv1_grade": "apv1.score pathway B mapped to the revised setup (SPEC section 9); never read by any rule",
-  "diag6": "six revised-breakout diagnostics, separate names diag6_*; never read by any rule"
+  "diag6": "six revised-breakout diagnostics, separate names diag6_*; never read by any rule",
+  "unsuccessful": "every rejected, blocked or cancelled decision exports ids, timestamps, stop reference fields, anchor/target/cap/binding, obstacle/room, risks, RRs, cost qualification, candles, EMA, horizon eligibility, attempt state, reason and arrival price; unavailable fields are null"
+ },
+ "plan_reporting": {
+  "obstacle": "nearest significant obstacle (strength >= 2) in the trade direction: price, strength, source bits, room in R",
+  "destination": "horizon destination used for the cap (intraday: 1H-eligible sources; swing: 4H-eligible); a 4H destination never justifies an intraday trade",
+  "minor_levels": "nearest ordinary confirmed 15m fractal between close and destination: diagnostic only",
+  "mixed_zones": "a zone's bits are the OR of contributing sources; eligibility is decided per source bit by horizon"
+ },
+ "benchmark": {
+  "results_path": "../capped_entry/evidence/run/results.json",
+  "sha256": "ee0b24bf446372ec4d5388c8dbfbd2ca0f5b47a5130f427ecd7d6d951ba883e3",
+  "required_keys": [
+   "freeze_sha256",
+   "contract_sha256",
+   "benchmark_reconciled",
+   "control_setup",
+   "control_portfolio",
+   "capped_entry_025R_setup",
+   "capped_entry_025R_portfolio",
+   "matched_setup",
+   "attribution_setup",
+   "diagnostics_setup_common",
+   "diagnostics_setup_new",
+   "matched_portfolio",
+   "attribution_portfolio",
+   "diagnostics_portfolio_common",
+   "diagnostics_portfolio_new",
+   "classification"
+  ],
+  "policy": "missing key or checksum mismatch aborts the run; reported verbatim, never recomputed"
  }
 }

@@ -5,8 +5,11 @@
    reported as skipped and never opened.
 2. git: no file outside research/asps/revised_breakout differs from the audit baseline commit.
 3. The same check against the revision-1 package commit (REV1 = aa47ea8).
-4. This package's spec records: spec.sha256 (revision 1, never overwritten) must equal the revision-1 spec as
-   committed at REV1; spec_rev2.sha256 must equal the current spec.json.
+4. The same check against the revision-2 package commit (REV2 = 1ff017e).
+5. This package's spec records (never overwritten): spec.sha256 must equal the revision-1 spec as committed at REV1;
+   spec_rev2.sha256 must equal the revision-2 spec as committed at REV2; the record named by spec.json
+   revision.record must equal the current spec.json.
+6. The frozen capped benchmark results file must match the sha256 pinned in spec.json (benchmark.sha256).
 Writes a plain-text log to stdout; exit status 1 on any mismatch."""
 from __future__ import annotations
 
@@ -20,6 +23,7 @@ ASPS = HERE.parent
 REPO = ASPS.parents[1]
 BASELINE = "6a69f0b"
 REV1 = "aa47ea8"
+REV2 = "1ff017e"
 LEDGER = "docs/research_ledger.md"
 MANIFESTS = ["SHA256SUMS", "adaptive_cycle/freeze.sha256", "adaptive_playbook_v1/evidence/SHA256SUMS",
              "adaptive_playbook_v1/freeze.sha256", "continuation/final_freeze.sha256",
@@ -100,10 +104,36 @@ def main() -> int:
     print(f"spec.sha256 (revision 1) unchanged since {REV1}: {rec1 == rec1_committed}; "
           f"revision-1 spec.json at {REV1} sha256 {g1} {'matches' if g1 == rec1 else 'DOES NOT MATCH'}")
     bad += (rec1 != rec1_committed) + (g1 != rec1)
-    want = (HERE / "spec_rev2.sha256").read_text().split()[0]
+    diff2 = subprocess.run(["git", "-C", str(REPO), "diff", "--name-only", REV2, "--", ".", *ex],
+                           capture_output=True, text=True, check=True).stdout
+    print(f"git diff vs {REV2} outside revised_breakout: {'none' if not diff2.strip() else diff2.strip()}")
+    bad += bool(diff2.strip())
+    base2 = subprocess.run(["git", "-C", str(REPO), "show", f"{REV2}:{LEDGER}"], capture_output=True, check=True).stdout
+    ok2 = (REPO / LEDGER).read_bytes().startswith(base2)
+    print(f"{LEDGER}: revision-2 content is a prefix: {ok2}")
+    bad += not ok2
+    rec2 = (HERE / "spec_rev2.sha256").read_text().split()[0]
+    rec2_committed = subprocess.run(["git", "-C", str(REPO), "show", f"{REV2}:{rel}/spec_rev2.sha256"],
+                                    capture_output=True, text=True, check=True).stdout.split()[0]
+    spec2 = subprocess.run(["git", "-C", str(REPO), "show", f"{REV2}:{rel}/spec.json"], capture_output=True,
+                           check=True).stdout
+    g2 = hashlib.sha256(spec2).hexdigest()
+    print(f"spec_rev2.sha256 (revision 2) unchanged since {REV2}: {rec2 == rec2_committed}; "
+          f"revision-2 spec.json at {REV2} sha256 {g2} {'matches' if g2 == rec2 else 'DOES NOT MATCH'}")
+    bad += (rec2 != rec2_committed) + (g2 != rec2)
+    import json
+    sp = json.loads((HERE / "spec.json").read_text())
+    rec_name = sp["revision"]["record"]
+    want = (HERE / rec_name).read_text().split()[0]
     got = hashlib.sha256((HERE / "spec.json").read_bytes()).hexdigest()
-    print(f"spec.json (revision 2) sha256 {got} {'matches' if got == want else 'DOES NOT MATCH'} spec_rev2.sha256")
+    print(f"spec.json (revision {sp['revision']['n']}) sha256 {got} {'matches' if got == want else 'DOES NOT MATCH'} "
+          f"{rec_name}")
     bad += got != want
+    bp = (HERE / sp["benchmark"]["results_path"]).resolve()
+    bg = hashlib.sha256(bp.read_bytes()).hexdigest()
+    print(f"frozen capped benchmark {bp.relative_to(REPO)} sha256 {bg} "
+          f"{'matches' if bg == sp['benchmark']['sha256'] else 'DOES NOT MATCH'} spec.json benchmark.sha256")
+    bad += bg != sp["benchmark"]["sha256"]
     print("RESULT:", "PASS" if not bad else "FAIL")
     return 1 if bad else 0
 

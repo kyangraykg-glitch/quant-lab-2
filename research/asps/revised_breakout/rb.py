@@ -71,6 +71,12 @@ def _active_at(r, k):
     return r["status"] == "active" and r["k"] <= k <= r["b_last"]
 
 
+def _retest_obs(X, o, j):
+    """C retest observation (never executed): the completed retest candle and whether it also closed beyond H[k]."""
+    return {"bar": int(j), "t": int(X["t15"][j]), "low": float(X["L"][j]), "close": float(X["C"][j]),
+            "closes_beyond_T": bool(X["C"][j] > o["T"])}
+
+
 def recognize(X, sym=""):
     """B opportunities on completed, unmasked 15m bars. Every lifecycle field is indexed by the bar on
     which it became known; suppression at k reads only events at bars <= k."""
@@ -95,7 +101,8 @@ def recognize(X, sym=""):
             oid = f"{sym}|{'long' if d > 0 else 'short'}|B|{k}|{d * edge:.4f}|{kind}"
             o = {"id": oid, "sym": sym, "d": d, "k": k, "edge": edge, "kind": kind, "strength": strength,
                  "bits": bits, "T": float(H[k]), "predecessor": None, "predecessor_end": None, "status": "active",
-                 "retests": [], "first_retest": None, "invalidated_at": None}
+                 "retests": [], "retest_obs": [], "first_retest": None, "invalidated_at": None,
+                 "t_recognized": int(X["t15"][k])}
             eq = [r for r in recent if k - r["k"] < P_R["duplicate_level_bars"]
                   and abs(edge - r["edge"]) <= P_R["duplicate_level_atr"] * a]
             live = [r for r in eq if _active_at(r, k)]
@@ -125,12 +132,14 @@ def recognize(X, sym=""):
                     end_j, end = j, "invalidated"
                     break
                 if L[j] <= edge + tol * aj and C[j] > edge:
-                    o["retests"].append(j)                       # C observation (never executed)
-                    if o["first_retest"] is None:
-                        o["first_retest"] = j
-                        end_j, end = j, "retest_transition"
-                        break
-            b_last = end_j if end in ("retest_transition", "expired") else end_j - 1
+                    # rev. 3 precedence: the completed retest candle ends B eligibility before any B decision on
+                    # that same candle, even when it also closes beyond H[k]; it is a C observation only
+                    o["retests"].append(j)
+                    o["retest_obs"].append(_retest_obs(X, o, j))
+                    o["first_retest"] = j
+                    end_j, end = j, "retest_transition"
+                    break
+            b_last = end_j if end == "expired" else end_j - 1
             o.update(end_j=end_j, end=end, b_last=b_last)
             if o["first_retest"] is not None:                    # continue observing C retests (record only)
                 for j in range(o["first_retest"] + 1, min(k + 1 + W, n)):
@@ -138,51 +147,96 @@ def recognize(X, sym=""):
                         break
                     if L[j] <= edge + tol * A[j] and C[j] > edge:
                         o["retests"].append(j)
+                        o["retest_obs"].append(_retest_obs(X, o, j))
             recent.append(o)
             out.append(o)
     return out
 
 
 # ===================================================================== stops (OD-7; amendment §3)
-def select_stop(X, k, q):
-    """15m stop: latest intact causally confirmed pre-break supporting swing; else the most recent intact
-    leg-origin swing; else None. Independent of economics; never widened, tightened or searched."""
+def swing_reference(X, i, q):
+    """Lifecycle of one 15m supporting swing reference (rev. 3, amendment section 3).
+    Activation: the close of its fractal confirmation bar c = conf[i] (the first moment the swing is known).
+    The protective buffer is fixed at activation: stop = px - 0.05 * ATR15[c], never recomputed later.
+    Structural failure: a completed close strictly below px on any bar after the extreme (ext+1 .. q).
+    Protective breach: a low at or below the fixed buffered price on any bar after activation (c+1 .. q).
+    Both are permanent: a failed or breached reference never becomes valid again."""
     ext, conf, px = X["sup"]
-    a = X["A"][q]
-    buf = P_S["buffer_atr"] * a
+    e, c, p = int(ext[i]), int(conf[i]), float(px[i])
+    a = float(X["A"][c]) if 0 <= c < len(X["A"]) else np.nan
+    ref = {"ref_id": f"15m|{e}|{c}", "ext": e, "px": p, "activation_bar": c,
+           "activation_ts": int(X["t15"][c]) if 0 <= c < len(X["t15"]) else None,
+           "activation_atr": a if np.isfinite(a) else None, "stop": None,
+           "structural_failure_bar": None, "protective_breach_bar": None, "valid": False, "status": None}
+    if not np.isfinite(a):
+        ref["status"] = "activation_atr_unavailable"
+        return ref
+    ref["stop"] = float(p - P_S["buffer_atr"] * a)
+    fail = np.flatnonzero(X["C"][e + 1:q + 1] < p)
+    brk = np.flatnonzero(X["L"][c + 1:q + 1] <= ref["stop"])
+    if len(fail):
+        ref["structural_failure_bar"] = int(e + 1 + fail[0])
+    if len(brk):
+        ref["protective_breach_bar"] = int(c + 1 + brk[0])
+    ref["valid"] = not len(fail) and not len(brk)
+    ref["status"] = ("valid" if ref["valid"] else "structural_failure" if len(fail) and (not len(brk) or
+                     ref["structural_failure_bar"] <= ref["protective_breach_bar"]) else "protective_breach")
+    return ref
+
+
+def select_stop(X, k, q):
+    """15m stop (OD-7, rev. 3 lifecycle): the latest causally confirmed pre-break supporting swing if its reference
+    is valid; else the most recent valid older swing that is the leg origin (its low is the minimum of L[ext..k]);
+    else None. References are judged with buffers fixed at their own activation (swing_reference). Independent of
+    economics; never widened, tightened or searched."""
+    ext, conf, px = X["sup"]
     lo = k - P_S["swing_window_bars"]
     cand = [i for i in range(len(ext)) if conf[i] <= k and lo <= ext[i] <= k - 1]
     cand.sort(key=lambda i: (ext[i], conf[i]), reverse=True)
-    C, L = X["C"], X["L"]
-
-    def intact(i):
-        s = int(ext[i]) + 1
-        return bool(np.all(C[s:q + 1] >= px[i]) and np.all(L[s:q + 1] > px[i] - buf))
-
+    L = X["L"]
+    rejected = []
     for rank, i in enumerate(cand):
-        ok = intact(i)
+        ref = swing_reference(X, i, q)
         origin = bool(L[int(ext[i])] <= L[int(ext[i]):k + 1].min())
-        if (rank == 0 and ok) or (rank > 0 and ok and origin):
-            return {"source": "15m_swing", "rule": "latest_intact" if rank == 0 else "older_leg_origin",
-                    "ext": int(ext[i]), "px": float(px[i]), "stop": float(px[i] - buf)}
+        if ref["valid"] and (rank == 0 or origin):
+            ref.update(source="15m_swing", rule="latest_intact" if rank == 0 else "older_leg_origin",
+                       superseded=rejected)
+            if rank > 0:                       # reported ambiguity (DEFECTS.md A-R3-1): latest failed after the break?
+                fb = [r for r in rejected if r["rank"] == 0]
+                bar = (fb[0]["failure_bar"] if fb else None)
+                ref["latest_failed_after_break"] = bool(bar is not None and bar > k)
+            return ref
+        bars = [b for b in (ref["structural_failure_bar"], ref["protective_breach_bar"]) if b is not None]
+        rejected.append({"rank": rank, "ref_id": ref["ref_id"],
+                         "status": "not_leg_origin" if ref["valid"] else ref["status"],
+                         "failure_bar": min(bars) if bars else None})
     return None
 
 
 def protected_stop(X, q):
-    """Swing-only alternative (amendment §3): the genuine protected 1H level, when causally established,
-    protecting the trade, intact (no completed close strictly through it) and with its buffered price not
-    breached since activation, and below the close."""
+    """Swing-only alternative (amendment section 3, rev. 3 section 4): the genuine protected 1H level.
+    Activation: the close of the 15m bar a0 on which the adapter first exposes this level id (BOS close); price
+    movement on or before that bar is historical and is never treated as a post-activation breach.
+    Buffer fixed at activation: stop = level - 0.05 * ATR15[a0]. Valid at q only if the level is still exposed
+    with the same id, the 1H structure supports the trade, no completed close after activation is strictly below
+    the level (structural failure), no low after activation reaches the fixed buffered price (protective breach),
+    and the stop is below the decision close. Completed bars only; no intrabar ordering is assumed."""
     p, pid = X["prot"][q], X["prot_id"][q]
     if not np.isfinite(p) or pid < 0 or X["st1h"][q] != 1:
         return None
     a0 = q
     while a0 > 0 and X["prot_id"][a0 - 1] == pid and np.isfinite(X["prot"][a0 - 1]):
         a0 -= 1
-    stop = float(p - P_S["buffer_atr"] * X["A"][q])
-    if not (np.all(X["C"][a0:q + 1] >= p) and np.all(X["L"][a0:q + 1] > stop) and stop < X["C"][q]):
+    a = float(X["A"][a0])
+    if not np.isfinite(a):
         return None
-    return {"source": "protected_1h", "rule": "protected_1h_alternative", "ext": int(a0), "px": float(p),
-            "stop": stop, "prot_id": int(pid)}
+    stop = float(p - P_S["buffer_atr"] * a)
+    if not (np.all(X["C"][a0 + 1:q + 1] >= p) and np.all(X["L"][a0 + 1:q + 1] > stop) and stop < X["C"][q]):
+        return None
+    return {"source": "protected_1h", "rule": "protected_1h_alternative", "ref_id": f"1h_protected|{int(pid)}",
+            "ext": int(a0), "px": float(p), "stop": stop, "prot_id": int(pid), "activation_bar": int(a0),
+            "activation_ts": int(X["t15"][a0]), "activation_atr": a, "valid": True, "status": "valid",
+            "structural_failure_bar": None, "protective_breach_bar": None}
 
 
 def horizon_stop(X, k, q, horizon):
@@ -213,10 +267,23 @@ def plan(X, q, stop, horizon):
     p["economics_ok"] = bool(rho > 0 and p["est_cost_R"] <= P_P["max_est_cost_R"] + EPS)
     z = sig_zones(X, q)
     obst = z[(z[:, 0] > close) & (z[:, 0] < T)]                  # all significant sources, both horizons
-    p["obstacle"] = float(obst[:, 0].min()) if len(obst) else None
+    if len(obst):
+        ob = obst[np.argmin(obst[:, 0])]
+        p.update(obstacle=float(ob[0]), obstacle_strength=float(ob[2]), obstacle_bits=int(ob[3]),
+                 obstacle_room_R=float((ob[0] - anchor) / rho) if rho > 0 else None)
+    else:
+        p.update(obstacle=None, obstacle_strength=None, obstacle_bits=None, obstacle_room_R=None)
     p["obstacle_ok"] = bool(len(obst) == 0)
     dst = destination(X, q, close, horizon)
     p["destination"] = dst
+    if dst is not None:
+        zd = z[z[:, 0] == dst]
+        p["destination_bits"] = int(np.bitwise_or.reduce(zd[:, 3].astype(int)))
+    else:
+        p["destination_bits"] = None
+    fe, fc, fp = X.get("fav", (np.zeros(0, int), np.zeros(0, int), np.zeros(0)))
+    mn = [float(v) for v, cc in zip(fp, fc) if cc <= q and close < v < T]   # ordinary fractal highs: diagnostic
+    p["minor_level_diag"] = min(mn) if mn else None
     p["room_R"] = (dst - anchor) / rho if (dst is not None and rho > 0) else None
     caps = {"entry_allowance": close + P_P["entry_ext_frac_rho"] * rho}
     if dst is not None:
@@ -356,9 +423,11 @@ def evaluate(X, o, q):
     for h in HORIZONS:
         st = horizon_stop(X, o["k"], q, h)
         p = plan(X, q, st["stop"], h) if st is not None else {"horizon": h}
-        p["stop_source"] = None if st is None else st["source"]
-        p["stop_rule"] = None if st is None else st["rule"]
+        for key in ("source", "rule", "ref_id", "activation_ts", "activation_atr"):
+            p[f"stop_{key}"] = None if st is None else st.get(key)
         p["stop_point"] = None if st is None else st["px"]
+        p["stop_latest_failed_after_break"] = None if st is None else st.get("latest_failed_after_break")
+        p["stop_superseded"] = None if st is None else st.get("superseded")
         hz = horizon_sessions(X, q, h)
         p["horizon_first_sid"], p["horizon_last_sid"], p["horizon_issue"] = hz
         reason = gate
@@ -452,7 +521,7 @@ def run_exit(m, e, end, fill, stop, target, sched, sched_label, Cn):
     raise AssertionError("unreachable")
 
 
-def excursions(m, e, x, why, fill, stop, target, rho):
+def excursions(m, e, x, why, fill, stop, target, rho, through=None):
     """Conservative excursion bounds from the fill to the exit (never after it). Open-priced exits are exact
     (ranges of minutes e..x-1 plus the exit minute's open). Intrabar stop/target exits: the exit minute's
     other extreme has unknown order, so it bounds the excursion from above only."""
@@ -464,7 +533,7 @@ def excursions(m, e, x, why, fill, stop, target, rho):
         lo = min(lo, stop)
         b = {"mfe_lo": hi, "mfe_hi": max(hi, float(m["high"][x])), "mae_lo": lo, "mae_hi": lo, "exact": False}
     elif why == "target":
-        hi = max(hi, target)
+        hi = max(hi, target if through is None else through)  # the fill required a trade at T + trade-through
         b = {"mfe_lo": hi, "mfe_hi": hi, "mae_lo": lo, "mae_hi": min(lo, float(m["low"][x])), "exact": False}
     else:
         op = float(m["open"][x])
@@ -541,7 +610,9 @@ def manage(X, r, horizon, e, fill, mode, Cn):
            "net_exposure_R": (px - fill - Cn.stress_round_trip_per_share) / p["max_entry_risk"],
            "hold_min": int((m["t"][x] - m["t"][e]) // MIN),
            "quantity_recorded": SPEC["portfolio"]["quantity_recorded"][horizon], "risk_weight_R": 1.0}
-    out.update(excursions(m, e, x, why, fill, p["stop"], p["target"], rho))
+    out.update(excursions(m, e, x, why, fill, p["stop"], p["target"], rho,
+                          p["target"] + Cn.target_trade_through_per_share))
+    out["entry_risk_weight"] = act / p["max_entry_risk"] if p["max_entry_risk"] > 0 else np.nan
     mt = X["MT"].get("5m" if horizon == "intraday" else "15m") if X.get("MT") else None
     out["deterioration_events"] = det_log(mt, out["fill_ns"], out["exit_ns"]) if mt is not None else []
     return out
@@ -566,6 +637,10 @@ class Attempts:
     def reject(self, why):
         self.last_reject = why
 
+    def state(self):
+        return {"attempts_before": self.n, "previous_rejection": self.last_reject,
+                "previous_cancellation": self.last_cancel}
+
     def record(self, r, p, row):
         self.n += 1
         row.update(attempt=self.n, previous_rejection=self.last_reject, previous_cancellation=self.last_cancel)
@@ -578,46 +653,83 @@ class Attempts:
         self.last_cancel = why
 
 
+DIAG_PLAN = ("stop_source", "stop_rule", "stop_ref_id", "stop_point", "stop_activation_ts", "stop_activation_atr",
+             "stop_latest_failed_after_break", "stop", "anchor", "target", "rho", "cap", "cap_binding",
+             "former_c1_cap", "max_entry_risk", "planned_RR", "RR_at_cap", "est_cost_R", "economics_ok",
+             "stop_below_close", "obstacle", "obstacle_strength", "obstacle_bits", "obstacle_room_R", "obstacle_ok",
+             "destination", "destination_bits", "room_R", "minor_level_diag", "horizon_first_sid",
+             "horizon_last_sid", "horizon_issue", "status", "reason", "apv1_score", "apv1_grade")
+DIAG_DECISION = ("final_2h", "close", "mask_ok", "confirmed", "confirm_loc", "clock_ok", "break_safeguard",
+                 "confirm_safeguard", "swing_thesis", "prot", "prot_id", "diag6_points")
+
+
+def decision_record(X, o, r, horizon, att):
+    """Decision-time evidence for every decision row (amendment rev. 3 section 10). Fields that do not exist for
+    this decision (e.g. no stop, so no plan) are None: never fabricated."""
+    p = r["plans"][horizon] if horizon else {}
+    rec = {"lineage": o["id"], "sym": o["sym"], "d": o["d"], "k": o["k"], "q": r["q"], "t": r["t"],
+           "t_recognized": o["t_recognized"], "level": o["edge"], "level_kind": o["kind"],
+           "level_strength": o["strength"], "T_confirm": o["T"], "predecessor": o["predecessor"],
+           "break_body": o["break_body"], "break_loc": o["break_loc"], "horizon": horizon}
+    rec.update({k: r.get(k) for k in DIAG_DECISION})
+    rec.update({f"plan_{k}": p.get(k) for k in DIAG_PLAN})
+    rec.update({k: v for k, v in r.items() if k.startswith("ema")})
+    rec.update(att.state())
+    return rec
+
+
 def _lifecycle_row(o, book):
     end = {"invalidated": "structural_invalidation", "expired": "expiration", "retest_transition": "retest_transition",
            "masked_boundary": "masked_boundary"}.get(o["end"], o["end"])
     return {"lineage": o["id"], "sym": o["sym"], "d": o["d"], "book": book, "q": o["end_j"], "category": "lifecycle_end",
-            "state": end}
+            "state": end, "t_recognized": o.get("t_recognized")}
 
 
 def _trade(r, p, t, lineage):
     base = {k: v for k, v in r.items() if k != "plans"}
-    plan_fields = {f"plan_{k}": v for k, v in p.items() if k not in ("apv1_obs", "apv1_missing", "caps", "apv1_cats")}
+    plan_fields = {f"plan_{k}": v for k, v in p.items()
+                   if k not in ("apv1_obs", "apv1_missing", "caps", "apv1_cats", "stop_superseded")}
     return {**base, **plan_fields, "plan_caps": p["caps"], "apv1_cats": p.get("apv1_cats"),
             "apv1_obs": p.get("apv1_obs"), **t, "lineage": lineage}
 
 
-# ===================================================================== books (OD-11)
+def equivalent_open_position(o, positions, t, a):
+    """Rev. 3 section 5: a re-break of an equivalent level (|edge difference| <= 0.25 ATR at k) while a position
+    taken on an earlier lineage of that level is still open at decision time t (fill <= t < exit). Uses only
+    positions whose fill and exit are known at t. Returns that lineage id or None."""
+    for lid, (edge, f_ns, x_ns) in positions.items():
+        if lid != o["id"] and abs(o["edge"] - edge) <= P_R["duplicate_level_atr"] * a and f_ns <= t < x_ns:
+            return lid
+    return None
+
+
+# ===================================================================== books (OD-11; rev. 3 sections 5, 10)
 def setup_book(X, opps, horizon, Cn, mode="structural"):
-    """Every lineage evaluated independently for one horizon: no capacity, no frequency cap."""
-    rows, trades, blocked = [], [], set()
+    """Every lineage evaluated independently for one horizon: no capacity, no frequency cap. One fill per lineage;
+    a re-break waits (per bar) while an equivalent earlier position of this book is open; a genuinely new breakout
+    after that position closed is evaluated on its own merits."""
+    rows, trades, positions = [], [], {}
     for o in opps:
         if o["status"] != "active":
             rows.append({"lineage": o["id"], "sym": o["sym"], "d": o["d"], "book": horizon, "q": o["k"],
-                         "category": "recognition", "state": o["status"]})
-            continue
-        if o["predecessor"] in blocked:                      # filled-lineage protection (chained)
-            blocked.add(o["id"])
-            rows.append({"lineage": o["id"], "sym": o["sym"], "d": o["d"], "book": horizon, "q": o["k"],
-                         "category": "recognition", "state": "predecessor_filled"})
+                         "t_recognized": o.get("t_recognized"), "category": "recognition", "state": o["status"],
+                         "duplicate_of": o.get("duplicate_of")})
             continue
         att, filled = Attempts(), False
         for q in decision_bars(X, o):
             r = evaluate(X, o, q)
             p = r["plans"][horizon]
-            row = {"lineage": o["id"], "sym": o["sym"], "d": o["d"], "book": horizon, "q": q, "t": r["t"],
-                   "category": p["status"], "state": p["reason"] or "submitted",
-                   "apv1_grade": p.get("apv1_grade"), "diag6_points": r["diag6_points"]}
+            row = {**decision_record(X, o, r, horizon, att), "book": horizon, "category": p["status"],
+                   "state": p["reason"] or "submitted"}
             rows.append(row)
             if p["status"] == "gate":
                 continue
             if p["status"] == "temporary_rejection":
                 att.reject(p["reason"])
+                continue
+            blk = equivalent_open_position(o, positions, r["t"], X["A"][o["k"]])
+            if blk is not None:
+                row.update(category="position_block", state="equivalent_position_open", blocking_lineage=blk)
                 continue
             att.record(r, p, row)
             e, raw, why = submit(X, r, horizon, Cn)
@@ -629,8 +741,8 @@ def setup_book(X, opps, horizon, Cn, mode="structural"):
             t = manage(X, r, horizon, e, raw + Cn.entry_slippage_per_share, mode, Cn)
             row.update(category="filled" if t["status"] == "filled" else "no_horizon", state=t["status"])
             if t["status"] == "filled":
-                trades.append({**_trade(r, p, t, o["id"]), "attempt": row["attempt"]})
-                blocked.add(o["id"])
+                trades.append({**_trade(r, p, t, o["id"]), "attempt": row["attempt"], "level": o["edge"]})
+                positions[o["id"]] = (o["edge"], t["fill_ns"], t["exit_ns"])
                 filled = True
                 break
         if not filled:
@@ -648,39 +760,42 @@ def portfolio(ctxs, opps_by, Cn, mode="structural"):
             for q in decision_bars(X, o):
                 ev.append((int(X["t15"][q]), o["sym"], o["id"], key, o, q))
     ev.sort(key=lambda z: z[:3])
-    rows, trades, blocked, active, repeated, att = [], [], set(), {}, {}, {}
+    rows, trades, filled, active, repeated, att = [], [], set(), {}, {}, {}
+    positions = {}
     dup = SPEC["portfolio"]["duplicate_minutes"] * MIN
     for t, sym, oid, key, o, q in ev:
         X = ctxs[key]
         active = {s: x for s, x in active.items() if x > t}
-        row = {"lineage": oid, "q": q, "t": t, "sym": sym, "d": o["d"], "book": "portfolio"}
-        rows.append(row)
-        if oid in blocked:
-            row.update(category="lineage_closed", state="lineage_already_filled_or_blocked")
-            continue
-        if o["predecessor"] in blocked:
-            blocked.add(oid)
-            row.update(category="recognition", state="predecessor_filled")
+        a = att.setdefault(oid, Attempts())
+        if oid in filled:
+            rows.append({"lineage": oid, "q": q, "t": t, "sym": sym, "d": o["d"], "book": "portfolio",
+                         "category": "lineage_closed", "state": "lineage_already_filled"})
             continue
         r = evaluate(X, o, q)
         order = ["swing", "intraday"] if r["final_2h"] else ["intraday", "swing"]
-        row["priority"] = order[0]
         pick = next((h for h in order if r["plans"][h]["status"] == "ok"), None)
-        a = att.setdefault(oid, Attempts())
         if pick is None:
             tmp = [h for h in order if r["plans"][h]["status"] == "temporary_rejection"]
             h0 = tmp[0] if tmp else order[0]
-            row.update(category=r["plans"][h0]["status"], state=r["plans"][h0]["reason"], horizon=h0)
+            row = {**decision_record(X, o, r, h0, a), "book": "portfolio", "priority": order[0],
+                   "category": r["plans"][h0]["status"], "state": r["plans"][h0]["reason"]}
+            rows.append(row)
             if tmp:
                 a.reject(r["plans"][h0]["reason"])
             continue
         p = r["plans"][pick]
-        row.update(horizon=pick, apv1_grade=p.get("apv1_grade"))
+        row = {**decision_record(X, o, r, pick, a), "book": "portfolio", "priority": order[0]}
+        rows.append(row)
+        blk = equivalent_open_position(o, positions, t, X["A"][o["k"]])
+        if blk is not None:
+            row.update(category="position_block", state="equivalent_position_open", blocking_lineage=blk)
+            continue
         if t - repeated.get((sym, o["d"]), -dup) < dup:
             row.update(category="submission_spacing", state="submission_duplicate")
             continue
         if sym in active or len(active) >= SPEC["portfolio"]["max_total"]:
-            row.update(category="capacity_block", state="capacity_blocked")
+            row.update(category="capacity_block", state="capacity_blocked",
+                       open_positions=sorted(active), instrument_open=sym in active)
             continue
         repeated[(sym, o["d"])] = t
         a.record(r, p, row)
@@ -694,8 +809,9 @@ def portfolio(ctxs, opps_by, Cn, mode="structural"):
         row.update(category="filled" if tr["status"] == "filled" else "no_horizon", state=tr["status"])
         if tr["status"] == "filled":
             active[sym] = tr["exit_ns"]
-            blocked.add(oid)
-            trades.append({**_trade(r, p, tr, oid), "attempt": row["attempt"]})
+            filled.add(oid)
+            positions[oid] = (o["edge"], tr["fill_ns"], tr["exit_ns"])
+            trades.append({**_trade(r, p, tr, oid), "attempt": row["attempt"], "level": o["edge"]})
     return rows, trades
 
 

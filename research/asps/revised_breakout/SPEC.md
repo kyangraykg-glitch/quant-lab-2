@@ -1,6 +1,6 @@
 # ASPS Revised Immediate Breakout (B) — Frozen Deterministic Specification
 
-Frozen 2026-12-10; amended by Revision 2 (below). Parameters are in `spec.json` (revision 2: `spec_rev2.sha256`; revision 1: `spec.sha256`). Authority: *ASPS — Final Approved Owner
+Frozen 2026-12-10; amended by Revision 2 and Revision 3 (below). Parameters are in `spec.json` (revision 3: `spec_rev3.sha256`; revision 2: `spec_rev2.sha256`; revision 1: `spec.sha256`). Authority: *ASPS — Final Approved Owner
 Decisions and Implementation Authorization* (OD-1 … OD-14). Source audit: commit `6a69f0b`
 (`research/asps/pre_implementation_contract_audit/AUDIT.md`). Code: `rb.py` (rules), `adapter.py` (read-only exposure of
 inherited quantities), `run_rb.py` (runner, guarded and not run).
@@ -13,6 +13,189 @@ with highs and lows swapped). "Bar q" is the 15m bar that has just completed; de
 Every rule below has an R-id. `TRACEABILITY.md` maps each R-id to code lines and tests.
 
 ---
+
+## Revision 3 (authoritative where it differs from Revision 2 and sections 1–12)
+
+Authority: *ASPS — Final Independent Audit Corrections and Assembly Authorization* (baseline `1ff017e`). This is an
+implementation-integrity revision. No approved rule is redesigned. No entry filter, indicator, stop-distance
+restriction or management trigger is added. B is the only active pathway; A, C and D are observational.
+
+Parameters: `spec.json` (revision 3, sha256 in `spec_rev3.sha256`). Earlier records are never overwritten:
+`spec.sha256` (revision 1, verified against `aa47ea8`) and `spec_rev2.sha256` (revision 2, verified against
+`1ff017e`). `spec.json` `revision.record` names the record that must match the current file.
+
+### R3-STOP — 15m reference lifecycle (§3)
+
+**Activation convention.**
+- A 15m supporting swing (extreme at bar `ext`) becomes a usable reference at the completed close of its fractal
+  confirmation bar `c = ext + fractal_n` (`fractal_n = 2`). This is the first moment the swing is known.
+- At activation the reference records:
+  - `ref_id = "15m|ext|c"`;
+  - `activation_ts = t15[c]`;
+  - `activation_atr = ATR15[c]`;
+  - the buffered price `stop = px − 0.05 · ATR15[c]`.
+- The buffer is fixed for the life of the reference. It is never recomputed, widened, tightened or applied
+  retrospectively.
+
+**Failure modes.** Each one is permanent: no later ATR change can revive the reference.
+- *Structural failure*: the first completed close strictly beyond the swing price on bars `ext+1 … q`.
+- *Protective breach*: the first completed-bar extreme at or through the fixed buffered price on bars `c+1 … q`.
+  Movement before activation is not a post-activation breach. Before activation the swing is not yet known, and the
+  fractal definition already bounds bars `ext+1 … c`.
+- Both events are recorded separately: `structural_failure_bar` and `protective_breach_bar`.
+
+**Selection.**
+1. Use the latest activated reference, if it is valid.
+2. Otherwise use the most recent older reference that is the leg origin (`L[ext] = min L[ext..k]`) and is itself
+   valid under the same rules.
+3. Otherwise the stop is unassessable.
+
+Every rejected reference is recorded in `stop_superseded` (rank, ref_id, status, failure bar).
+
+**Ambiguity A-R3-1 (reported, no rule added).** The instruction says the fallback must not "bypass invalidation of
+the original setup". It does not say whether a latest reference that fails *after* the break (bar > k) invalidates
+the setup or only that reference. Lineage invalidation is already defined by the breakout level (R-REC). No new rule
+is introduced: such a case is flagged `stop_latest_failed_after_break = true` on the plan and reported for an owner
+decision.
+
+### R3-PROT — protected 1H alternative (§4)
+
+**Activation.** The level is activated at the 15m bar `a0` on which the adapter first exposes its id: the close of the
+BOS bar on which `structure_pass` sets it. If an id is cleared and later re-established, the later exposure is a new
+activation.
+
+**Recorded and fixed at activation:**
+- `ref_id = "1h_protected|id"`;
+- `activation_ts`;
+- `activation_atr = ATR15[a0]`;
+- `stop = level − 0.05 · ATR15[a0]`.
+
+**Separation of concerns:**
+- historical validity is the adapter's genuineness (`prot_id ≥ 0`, `st1h` supports the trade);
+- activation is `a0`;
+- a subsequent breach is checked only on completed bars `a0+1 … q`.
+
+**Breach tests.** A completed close strictly beyond the level, or a completed extreme at or through the fixed buffered
+price. No intrabar ordering is assumed.
+
+**Use.** Swing horizon only, and only when no valid 15m reference exists. It is never substituted after an economic
+rejection of a valid 15m stop.
+
+### R3-LINEAGE — filled-lineage protection (§5; supersedes R2-DUP "a filled lineage blocks its successors (chained)")
+
+| Case | Treatment |
+|---|---|
+| Duplicate recognition: an equivalent level broken while an equivalent lifecycle is active, including the same candle | `duplicate` (unchanged R2-DUP); never decided |
+| Re-break of an equivalent level (\|edge diff\| ≤ 0.25 ATR15[k]) while a position from an earlier lineage of that level is open at the decision time (`fill ≤ t < exit`) | decision row `position_block` / `equivalent_position_open`, with the blocking lineage; per bar, nothing is consumed |
+| New breakout after the earlier lineage terminated and its position closed | evaluated on its own merits |
+
+- One fill per lineage, portfolio exposure limits and active-equivalent suppression are unchanged.
+- The unconditional chained predecessor block is removed. `predecessor` remains as provenance only.
+- Status is decided with the information available at the decision timestamp: whether a position is open at `t` is
+  known at `t`.
+- Setup books and the portfolio keep separate position records.
+
+### R3-RETEST — retest precedence (§6)
+
+- A completed retest candle ends B eligibility before any decision on that candle: `b_last = retest bar − 1`.
+- The retest candle is a C observation (`retest_obs`: bar, time, low, close, `closes_beyond_T`), including when it
+  closes beyond the breakout extreme.
+- C is never executed. Every C observation after the first retest is kept.
+
+### R3-OBST — obstacle, destination and minor-level reporting (§7; no new filter)
+
+| Field | Meaning | Used by a rule |
+|---|---|---|
+| `obstacle`, `obstacle_strength`, `obstacle_bits`, `obstacle_room_R` | the nearest significant (strength ≥ 2) zone between close and T, from all sources | yes (unchanged rejection) |
+| `destination`, `destination_bits`, `room_R` | the nearest horizon-eligible significant zone ahead (intraday: 1H/PD sources; swing: all sources) | cap only (R2-CAP) |
+| `minor_level_diag` | the nearest ordinary confirmed 15m fractal high between close and T | no (diagnostic) |
+
+- A distant 4H destination never justifies an intraday trade, because 4H-only zones are not intraday destinations.
+- A mixed zone's bits are the OR of its sources. Eligibility is decided per source bit.
+
+### R3-ACCT — portfolio accounting (§8)
+
+**Drawdown measures.**
+- *Realized drawdown*: closed-trade equity in exit order.
+- *Chronological minute-marked drawdown* (`portfolio_equity`):
+  - every position is marked at the close of each minute it is held, from its actual fill to its actual exit;
+  - equity = realised plus unrealised across all simultaneous positions, with stress round-trip costs throughout;
+  - an instrument without a print in a minute carries its previous mark;
+  - it is **not** an exact intraminute maximum.
+- *Conservative bound*: each open position's own minute low is applied at once at each minute end. This is a bound;
+  the lows are not assumed to be synchronised.
+- `approx_exit_order_mae_drawdown_R` (formerly `marked_drawdown_R`) is kept only as a labelled approximation that does
+  not combine simultaneous positions.
+
+**Units.**
+- Planned R (P&L / ρ).
+- Max-entry-risk units (P&L / (cap − stop)).
+- `entry_risk_weight = (fill − stop) / (cap − stop)`.
+
+**Exposure.** Maximum simultaneous positions, planned R, actual risk in planned R, and entry-risk weight.
+
+**Adverse gaps.** Stop-gap exits are reported separately (count, sum, worst).
+
+### R3-EXC — excursions (§9)
+
+- Target exit: the guaranteed MFE is T + trade-through (0.01), and nothing after the exit is included. The exit
+  minute's low bounds the MAE from above only.
+- Opening-price exits are exact over minutes `e … x−1` plus the exit open; later movement in the exit minute is
+  excluded.
+- Intrabar stop exits: the exit minute's high bounds the MFE from above only.
+- All bounds are labelled lo/hi.
+
+### R3-DIAG — unsuccessful-opportunity diagnostics (§10)
+
+Every gate, temporary rejection, position block, spacing or capacity block, and cancellation row carries:
+- ids, recognition and decision timestamps;
+- stop source, rule, `ref_id`, activation time and ATR, buffered price;
+- anchor, target, cap and binding component;
+- obstacle and room; risk and maximum entry risk;
+- planned RR and RR at the cap; cost qualification;
+- candle fields, EMA record and horizon eligibility;
+- attempt state, reason and arrival price for submitted orders.
+
+Unavailable fields are `None` (`rb.decision_record`, `DIAG_PLAN`, `DIAG_DECISION`). The runner writes
+`unsuccessful_<book>.csv.gz`.
+
+### R3-BENCH — frozen benchmark (§11)
+
+- `spec.json` `benchmark` pins:
+  - `../capped_entry/evidence/run/results.json`;
+  - sha256 `ee0b24bf…83e3`, unchanged since `5894182`;
+  - the 16 required keys.
+- `run_rb.load_benchmark` aborts the run on a checksum mismatch or a missing key. The results are reported verbatim,
+  with the accounting differences disclosed.
+- Identical-fill management comparisons are computed per setup book (not pooled and not portfolio):
+  - overall, and by instrument, direction and horizon;
+  - with a week-block bootstrap (fill ISO week; whole weeks resampled with replacement; 2000 reps; seed 20261210;
+    percentile 95%).
+- Setup-book entries can overlap in time, so they are not independent. No causal attribution to individual rules.
+
+### R3-ASM — assembly checks (§12, `assembly_check.ctx_checks`)
+
+**Preflight**, before any market data is opened:
+- instrument scope SPY/QQQ/IWM;
+- the development directory holds exactly the 18 files for 2016–2021;
+- the cache is fresh, because `playbook_review.load` would otherwise unpickle an unverified cache;
+- the reserved-session list is present;
+- the checksums match `REDOWNLOAD_GZ_SHA256SUMS`.
+
+**Assertions:**
+- liquidation per own session: the deadline index lies in that session, it is the first minute ≥ close − 5 min, and
+  the offset is the approved 5; shortened sessions are counted and checked;
+- session mappings and membership, including minutes and bars after the previous session's close;
+- strict timestamp ordering on every timeframe; OHLC on 15m, minutes and the management timeframes; ATR > 0;
+- exact fractal delay (`conf = ext + fractal_n`) and fractal price;
+- protected level: origin type and price, origin confirmed by bar end, origin extreme before the activation bar,
+  activation on a BOS bar, constant level within an id run;
+- prior-bar trendline snapshot ≤ t15[k−1];
+- EMA: completed canonical source candle, alignment with the engine's al1h, event consistency, unique crossovers;
+- zone form; mask constant within a session and false outside it; `sess_ok`;
+- authorized date bounds on every timeframe (2016-01-01 ≤ t < 2022-01-01 UTC).
+
+Malformed synthetic contexts must fail (`test_R3_ASM_*`). The run stops at the first failing context.
 
 ## Revision 2 (authoritative where it differs from sections 1–12)
 

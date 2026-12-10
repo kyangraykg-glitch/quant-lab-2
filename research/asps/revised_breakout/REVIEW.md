@@ -1,5 +1,101 @@
 # Independent Review
 
+## Revision 3 — final regression review (audit §14)
+
+**Ground rules:**
+- No historical data was run in this cycle, apart from the limited assembly check (structural invariants only). Every
+  statement about performance is **empirically unverified**.
+- Synthetic counts below come from seeded random worlds. They show only how the rules behave mechanically.
+
+### Per material correction
+
+**R3-STOP — reference activation and fixed buffer.**
+- *Root problem.* Revision 2 judged every reference with `0.05·ATR[q]` at the decision bar. A reference breached at
+  activation-time ATR could be revived by a later ATR expansion. A valid one could be rejected by a later
+  contraction, which amounts to a retrospective buffer.
+- *Supporting evidence.* OD-7 defines the stop as the swing price less a buffer. A protective level known at time t
+  cannot depend on volatility measured later. The revision-1 C-6 review already required "intact since
+  confirmation".
+- *Contradictory evidence.* None. The buffer magnitude (0.05 ATR) is unchanged.
+- *Prior attempts.* Revision 1 used the breakout-bar ATR; revision 2 used the decision-bar ATR.
+- *Regressions.* Existing stop tests pass unchanged. In the synthetic worlds A is constant, so behaviour there is
+  unchanged.
+- *Simpler alternative.* Activation at the extreme bar was rejected: the swing is not known until confirmation, so
+  that would be look-ahead.
+- *Open.* Ambiguity A-R3-1 (DEFECTS.md) is reported, not resolved.
+
+**R3-PROT — protected activation.**
+- *Root problem.* The activation bar was included in the breach window, and its ATR was the decision bar's.
+- *Change.* Checks now run only on bars after activation, with the buffer fixed at activation. The "breach before
+  activation" case (`frm=9`, low at bar 8) is still accepted. A new test also covers a close below the level before
+  activation.
+- *Simpler alternative.* Requiring an uninterrupted history since the origin swing was rejected. It would treat
+  pre-activation history as a breach, which the audit forbids.
+- *Unchanged.* The intraday horizon still never uses the protected level.
+
+**R3-LINEAGE — no chained predecessor blocking.**
+- *Root problem.* Revision 2 blocked every successor of a filled lineage, permanently and across sessions. A
+  genuinely new breakout days later, after the original position closed, was suppressed by history.
+- *Supporting evidence.* The owner's standing instruction to evaluate every qualifying setup, with no setup-level
+  frequency caps. The audit explicitly distinguishes the three cases.
+- *Risk.* Re-entering a level that just failed — the historical "re-break churn" problem (C-9). It is contained,
+  because a re-break cannot fill while the earlier position is still open, and it is measured: re-breaks,
+  `attempt_distribution`, `net_R_by_attempt` and the `position_block` counts are reported.
+- *Causality.* Whether a position is open at t is known at t. The truncation test shows identical block decisions.
+- *Simpler alternative.* Keeping the 26-bar window was rejected: it reintroduces a time-based cap.
+
+**R3-RETEST — retest precedence.**
+- *Root problem.* A candle that completed a retest and closed beyond H[k] was decided as a B confirmation on the same
+  candle, so one candle counted as both B and C.
+- *Impact (synthetic).*
+  - 59 of 76 lineages in the random worlds end by retest transition;
+  - intraday setup-book fills fall from 18 (revision 2 evidence) to 9;
+  - causality seeds 0 and 3 now have no decision bars.
+  - The per-seed test therefore asserts recognition only. The 12-seed coverage test asserts that decisions,
+    submissions and trades are all exercised.
+- *Caveat.* Random walks retest more often than the inherited data may. The real frequency is unknown until
+  authorized evaluation.
+- *Simpler alternative.* Letting B decide first and then transitioning was rejected: the audit fixes the order.
+
+**R3-ACCT — chronological accounting.**
+- *Root problem.* Exit-order equity with per-trade MAE understates the loss of simultaneous positions. The new test
+  shows 2.04 R approximate against 4.08 R chronological.
+- *Retained.* The approximation stays, renamed, for continuity.
+- *Limits.* Minute closes are not an intraminute maximum. The conservative bound is a bound, not a synchronised
+  observation.
+- *Synthetic runner.* The swing book shows chronological drawdown above realised drawdown (1.41 R vs 1.01 R).
+
+**R3-BENCH.**
+- *Root problem.* Keys could vanish silently, and the frozen file was not verified.
+- *Change.* The checksum and keys are pinned in the frozen spec. Pooled cross-book pairs are replaced by per-book
+  pairs with week-block intervals, because setup-book entries are not independent.
+
+**R3-ASM.**
+- *Root problem.* One vacuous check (F-12) and missing invariants.
+- *Change.* Every invariant has a malformed-context test that must fail. Two blind spots and one dtype fragility found
+  while writing them were fixed: D-R3-1 and D-R3-4.
+
+### Recurring problems — status
+
+| Problem | Status in revision 3 | Measured by |
+|---|---|---|
+| Look-ahead in levels, swings, EMA, trendline | No new source of look-ahead. The truncated-vs-extended tests pass for 12 seeds; the assembly check verifies fractal delay, trendline snapshot and EMA source on real contexts | `test_R_CAUSAL_*`, R3-ASM |
+| Duplicate / chained fills | One fill per lineage; equivalent-position block; same-candle duplicates | `test_R_DUP_*` |
+| Late entry risk | Unchanged rule (entry allowance 0.25ρ). Measured with `would_fill_under_former_c1_share` and `entry_risk_weight` (synthetic intraday 0.44 / portfolio 0.33 former-C1 share) | stats |
+| Actual RR < 1 | Permitted by C1 and flagged. Synthetic share 0.56 intraday / 0.67 portfolio; synthetic only, no inference | `actual_RR_below_1_share` |
+| Wide protected-1H stops | Swing only and only without a valid 15m stop. `stop_source` counts are reported; no protected-1H fills occurred in the synthetic run | `stop_source` |
+| Profit giveback | Reported; never used by a rule | `giveback_before_target` |
+| Incomplete horizons | Policy kept: a plan is `horizon_unavailable` when its horizon leaves the data or crosses a masked session. Exclusions are reported per book (synthetic swing: 35 masked-session, 15 beyond-data-end) | `horizon_exclusions` |
+| Drawdown understated | Chronological account added | R3-ACCT |
+
+**Review repetition.**
+- The synthetic suite was re-run after each correction. Once all corrections and the fixes for D-R3-1 … D-R3-5 were
+  in, the full synthetic suite (126 cases), the regression suite (64), `verify_frozen` and the synthetic runner were
+  run on the final code (`evidence/rev3/`).
+- No further defect was found in the final pass.
+
+---
+
 ## Revision 2 — second-pass review of the correction cycle
 
 **Ground rules:**

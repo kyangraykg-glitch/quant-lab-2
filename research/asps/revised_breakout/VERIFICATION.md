@@ -1,5 +1,65 @@
 # Verification Results
 
+## Revision 3 (final independent audit corrections) — logs in `evidence/rev3/`
+
+All verification here is synthetic or static. No historical backtest, replay, simulation or sweep was made. The
+assembly check is reported separately in `evidence/rev3/assembly/` (see `ASSEMBLY_CHECK.md`). Earlier evidence in
+`evidence/` and `evidence/rev2/` is unchanged.
+
+| Check | Command | Result |
+|---|---|---|
+| Synthetic tests | `python -m pytest -v tests` | **126 passed, 0 failed** (116 test functions) — `evidence/rev3/test_results.log` |
+| Causality subset | `pytest -k "CAUSAL or DETERMINISM or rebreak_while or chained"` | **15 passed** — `evidence/rev3/causality.log` |
+| Regression (10 pre-existing synthetic suites) | see `README.md` | **64 passed, 0 failed** — `evidence/rev3/regression_results.log` (`offline_tests.py` not run: it reads market data) |
+| Frozen files and spec records | `python3 verify_frozen.py` | **PASS** — `evidence/rev3/verify_frozen.log` |
+| Synthetic runner | `python run_rb.py --synthetic evidence/rev3/synthetic_run` | **exit status 0** — `evidence/rev3/synthetic_run/`, `evidence/rev3/synthetic_run_exit_status.txt` |
+
+**Frozen-file detail.**
+- 12 manifests: 321 entries ok, 0 mismatches. One pre-existing entry: the living `PROJECT_STATUS.md`, identical to
+  baseline. 158 market-data entries and 3 market-data manifests were skipped and not opened.
+- `git diff` against `6a69f0b`, `aa47ea8` **and** `1ff017e`, outside this package: none, except the append-only
+  ledger. The ledger content at each of the three commits is verified to be an exact prefix.
+- Spec records:
+  - `spec.sha256` (rev 1) = the spec at `aa47ea8` (`0755e983…a625`);
+  - `spec_rev2.sha256` (rev 2) = the spec at `1ff017e` (`0b45427e…dd71`);
+  - the record named in `spec.json` `revision.record` = the current spec.
+- Frozen capped benchmark `capped_entry/evidence/run/results.json` = pinned sha256 `ee0b24bf…83e3`.
+
+**Benchmark preservation.**
+- `run_rb.load_benchmark` verifies the checksum and all 16 keys before anything is written.
+- It refuses a wrong checksum and a missing key (`test_R3_BENCH_missing_keys_and_wrong_checksum_rejected`).
+- The frozen file itself is unchanged (`verify_frozen`). It was not replayed or recomputed.
+
+**Causality.**
+- Truncated-vs-extended comparison at every session boundary:
+  - recognition (all 6 seeds, opportunities in each);
+  - decisions, submissions and management (coverage summed over 12 seeds, all > 0);
+  - equivalent-position block decisions (truncated before the blocking position's exit).
+- No minute after an exit affects that exit or its excursions.
+- Retest precedence removes the decision bars of seeds 0 and 3. The coverage test still exercises every category.
+
+**Synthetic runner evidence.**
+- Ledgers per book, including `unsuccessful_<book>.csv.gz`, per-book `same_entry_comparison_<book>.csv.gz`, and
+  `summary.json` with:
+  - chronological equity in planned-R and max-entry-risk units;
+  - exposure;
+  - adverse gaps;
+  - horizon exclusions.
+- The fixture benchmark contains all 16 required keys and is checksum-verified like the frozen file.
+- **The numbers are synthetic and carry no information about the strategy.**
+
+**Reproducible environment.**
+- Python 3.12.3, numpy 2.3.5, pandas 2.2.3, pytest 9.2.0, exchange_calendars 4.13.4 (requirements in
+  `../dev/requirements.txt`).
+- Inherited dependencies are imported read-only through `PYTHONPATH`, not copied:
+  - `../source` (`lab5`, `strategy`, `scripts`, `model`);
+  - `../execution_foundation` (`model`, contract);
+  - `../playbook_review` (`load`);
+  - `../adaptive_playbook_v1` (`apv1`, `run_apv1`).
+- A standalone archive of this directory alone lacks these, `apv1` in particular. Use the repository checkout.
+
+---
+
 ## Revision 2 (independent review corrections) — logs in `evidence/rev2/`
 
 All verification is synthetic or static. **No market data was opened.** No historical backtest, replay, simulation,

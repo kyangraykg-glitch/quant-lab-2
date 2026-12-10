@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /tmp/claude-0/s/491195502001/scratchpad/venv/bin/python
+rootdir: /home/user/quant-lab-2
+configfile: pytest.ini
+collecting ... collected 126 items / 111 deselected / 15 selected
+
+tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[0] PASSED      [  6%]
+tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[1] PASSED      [ 13%]
+tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[2] PASSED      [ 20%]
+tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[3] PASSED      [ 26%]
+tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[4] PASSED      [ 33%]
+tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[5] PASSED      [ 40%]
+tests/test_rb.py::test_R_CAUSAL_exit_uses_no_minute_after_the_exit[0] PASSED [ 46%]
+tests/test_rb.py::test_R_CAUSAL_exit_uses_no_minute_after_the_exit[1] PASSED [ 53%]
+tests/test_rb.py::test_R_CAUSAL_exit_uses_no_minute_after_the_exit[2] PASSED [ 60%]
+tests/test_rb.py::test_R_CAUSAL_exit_uses_no_minute_after_the_exit[3] PASSED [ 66%]
+tests/test_rb.py::test_R_DETERMINISM_repeat_runs_identical PASSED        [ 73%]
+tests/test_rb.py::test_R_DUP_chained_rebreaks_one_fill PASSED            [ 80%]
+tests/test_rb.py::test_R_CAUSAL_coverage_across_seeds PASSED             [ 86%]
+tests/test_rb.py::test_R_DUP_rebreak_while_position_open_then_fills_after_closure PASSED [ 93%]
+tests/test_rb.py::test_R3_ASM_trendline_and_ema_causality PASSED         [100%]
+
+====================== 15 passed, 111 deselected in 0.77s ======================
