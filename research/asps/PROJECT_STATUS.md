@@ -31,3 +31,10 @@ Frozen source snapshot: local commit 1f5dbee18d5bed11f981f021649779d4130400a9. T
 - Stopped at the feasibility check: 1 qualifying opportunity (≥100 required).
 - Binding constraint: few family-C rejections occur in the router's range state, and in that state the zone is rarely at the 1H range low.
 - Not run, no confirmation runs, no downloads. No new hypothesis started.
+
+## 2026-12-10: H2 structure-first recognition
+- Pre-registered (1263a41).
+- Outcome-blind audit: 163 ranges, 113 lower interactions, 85 rejections, 16 qualified (QQQ 10 / SPY 6).
+- Recognizes boundaries, not interior zones.
+- Binding: short-lived ranges, the 2.5 ATR cap on the structural stop, and target < 0.5R.
+- No profitability test was run. Awaiting review.

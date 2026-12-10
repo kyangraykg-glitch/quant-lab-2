@@ -1,0 +1,221 @@
+SPY 1161781 12290
+QQQ 1050860 11931
+{
+ "structure_labels_at_swing_confirmations": {
+  "QQQ": {
+   "correction_in_trend": 47,
+   "range": 116,
+   "range_immature": 1,
+   "range_too_narrow": 1,
+   "transition": 710,
+   "trend_down": 118,
+   "trend_up": 213
+  },
+  "SPY": {
+   "correction_in_trend": 54,
+   "range": 129,
+   "range_immature": 4,
+   "range_too_narrow": 0,
+   "transition": 701,
+   "trend_down": 115,
+   "trend_up": 201
+  }
+ },
+ "ranges_established": {
+  "total": 163,
+  "by_instrument_year": {
+   "QQQ|2016": 19,
+   "QQQ|2017": 19,
+   "QQQ|2018": 11,
+   "QQQ|2019": 14,
+   "QQQ|2020": 5,
+   "QQQ|2021": 14,
+   "SPY|2016": 19,
+   "SPY|2017": 16,
+   "SPY|2018": 13,
+   "SPY|2019": 8,
+   "SPY|2020": 11,
+   "SPY|2021": 14
+  },
+  "lower_boundary_significant": 132,
+  "upper_boundary_significant": 146,
+  "end_reasons": {
+   "close beyond boundary": 149,
+   "new swing beyond boundary": 14
+  },
+  "duration_sessions": {
+   "n": 163,
+   "p10": 1.0,
+   "median": 2.0,
+   "p90": 4.0
+  },
+  "duration_15m_bars": {
+   "n": 163,
+   "p10": 4.0,
+   "median": 24.0,
+   "p90": 74.20000000000005
+  },
+  "width_atr": {
+   "n": 163,
+   "p10": 5.35650277202054,
+   "median": 7.750907133456572,
+   "p90": 11.929162208925135
+  },
+  "width_pct": {
+   "n": 163,
+   "p10": 0.7569541622536963,
+   "median": 1.445074907131494,
+   "p90": 3.168380649300731
+  },
+  "width_usd": {
+   "n": 163,
+   "p10": 1.2740000000000038,
+   "median": 3.180000000000007,
+   "p90": 7.548000000000013
+  }
+ },
+ "interactions_eligible": {
+  "lower": 113,
+  "upper": 129,
+  "by_instrument_year_lower": {
+   "QQQ|2016": 15,
+   "QQQ|2017": 9,
+   "QQQ|2018": 5,
+   "QQQ|2019": 6,
+   "QQQ|2020": 5,
+   "QQQ|2021": 19,
+   "SPY|2016": 17,
+   "SPY|2017": 12,
+   "SPY|2018": 2,
+   "SPY|2019": 6,
+   "SPY|2020": 8,
+   "SPY|2021": 9
+  },
+  "end_reasons_lower": {
+   "rejection": 85,
+   "range invalidated": 25,
+   "expired without rejection": 3
+  },
+  "end_reasons_upper": {
+   "rejection": 88,
+   "range invalidated": 25,
+   "expired without rejection": 16
+  }
+ },
+ "rejections_eligible": {
+  "lower": 85,
+  "upper_recognition_only": 88
+ },
+ "attrition_lower": {
+  "lower interactions (eligible sessions)": 113,
+  "rejection and recovery": 85,
+  "readiness: ready": 60,
+  "readiness: boundary not significant": 16,
+  "readiness: outside decision window or final 60 minutes": 9,
+  "plan: limit risk exceeds swing cap": 30,
+  "plan: target under 0.5R": 12,
+  "plan: stressed cost >= 10% of planned risk": 2,
+  "qualified opportunities": 16
+ },
+ "qualified": {
+  "total": 16,
+  "by_instrument": {
+   "QQQ": 10,
+   "SPY": 6
+  },
+  "by_instrument_year": {
+   "QQQ|2018": 2,
+   "QQQ|2019": 2,
+   "QQQ|2020": 1,
+   "QQQ|2021": 5,
+   "SPY|2016": 2,
+   "SPY|2019": 3,
+   "SPY|2020": 1
+  },
+  "invalidation_distance_atr": {
+   "n": 16,
+   "p10": 1.4897076765706394,
+   "median": 2.0170995385181696,
+   "p90": 2.17866624852215
+  },
+  "invalidation_distance_usd": {
+   "n": 16,
+   "p10": 0.5712375622074433,
+   "median": 0.8965943340338924,
+   "p90": 1.8827169255130514
+  },
+  "target_room_R": {
+   "n": 16,
+   "p10": 0.573403181918497,
+   "median": 0.7425891075872684,
+   "p90": 1.2348055329654457
+  },
+  "target_source": {
+   "midpoint": 12,
+   "zone": 4
+  },
+  "cost_R": {
+   "n": 16,
+   "p10": 0.02124708346679046,
+   "median": 0.04480130479730423,
+   "p90": 0.0700246278788637
+  },
+  "cost_bp_of_price": {
+   "n": 16,
+   "p10": 1.180914649052465,
+   "median": 1.3808817522059895,
+   "p90": 2.259628524412661
+  }
+ },
+ "boundary_verification": {
+  "rejections_probe_position_in_range": {
+   "n": 100,
+   "p10": 0.005440407376825996,
+   "median": 0.13513020028652234,
+   "p90": 0.23384058325585994
+  },
+  "rejections_close_position": {
+   "n": 100,
+   "p10": 0.19026718916993315,
+   "median": 0.2910762663622921,
+   "p90": 0.4097724016484987
+  },
+  "qualified_probe_position_in_range": {
+   "n": 16,
+   "p10": 0.0015916633313348347,
+   "median": 0.10053043586065,
+   "p90": 0.2150672766541647
+  },
+  "qualified_probe_within_lower_quarter_plus_tolerance": 1.0,
+  "qualified_sig_zone_in_band_at_decision": 0.9375,
+  "qualified_band_zone_position": {
+   "n": 15,
+   "p10": 0.0,
+   "median": 0.0038022813688286068,
+   "p90": 0.18085106382979033
+  },
+  "qualified_latest_1h_low_minus_boundary_atr": {
+   "n": 16,
+   "p10": 0.0,
+   "median": 1.0511998984967827,
+   "p90": 1.869248196147229
+  },
+  "h1_reference_zone_position_median": 0.5
+ },
+ "feasibility_vs_h1_threshold": {
+  "qualified": 16,
+  "per_etf": {
+   "QQQ": 10,
+   "SPY": 6
+  },
+  "meets_100_and_25": false
+ },
+ "source_sha256": "9302ceb8adf378bfb8aa9647a0ebb93c17b5d86a987705c7d5a6e4a6fb9191d7",
+ "freeze_sha256": "c4b42f6e56638053ac797d5ce38f69bb9286d7fe0b3dbc2adf6fa81e011fe524",
+ "chart_examples": [
+  "SPY 2016-04-07 13:00",
+  "SPY 2020-02-18 12:15",
+  "QQQ 2018-05-23 09:45",
+  "QQQ 2020-11-23 12:00"
+ ]
+}

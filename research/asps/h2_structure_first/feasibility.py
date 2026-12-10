@@ -28,6 +28,7 @@ def chart(X, r, e, path):
     cx = X["cx"]
     t = cx.t.to_numpy()
     first = int(np.searchsorted(t, r["swings"][0][2], "left"))
+    e = {**e, "reject_q": int(e["reject_q"]), "start_q": int(e["start_q"])}
     a, b = max(0, first - 4), e["reject_q"]          # nothing after the decision bar is drawn
     w = cx.iloc[a:b + 1]
     fig, ax = plt.subplots(figsize=(12, 5.5))
@@ -98,7 +99,7 @@ def main(dev, out):
     I["year"] = pd.to_datetime(I.start_t, utc=True).dt.tz_convert("America/New_York").dt.year
     rej = I[I.end == "rejection"].copy()
     lower = I[I.d == 1]
-    lrej = rej[rej.d == 1]
+    lrej = rej[rej.d == 1].copy()
     qual = lrej[lrej.qualified == True].copy()
     qual["rho_atr"] = qual.plan_risk / qual.atr
     qual["cost_R"] = C.stress_round_trip_per_share / qual.plan_risk
@@ -110,10 +111,11 @@ def main(dev, out):
     interior = []
     for e in qual.itertuples():
         X = P[e.instrument][0]
-        z = X["zones"][e.reject_q]
+        rq = int(e.reject_q)
+        z = X["zones"][rq]
         sig = z[z[:, 2] >= R["areas"]["significant_strength"]]
         band = sig[(sig[:, 0] <= e.band_hi) & (sig[:, 1] >= e.band_lo)]
-        interior.append({"lo1h_minus_boundary_atr": (X["cx"].lo1h.iat[e.reject_q] - e.range_lo) / e.atr,
+        interior.append({"lo1h_minus_boundary_atr": (X["cx"].lo1h.iat[rq] - e.range_lo) / e.atr,
                          "sig_zone_in_band_at_decision": bool(len(band)),
                          "band_zone_pos": float(((band[:, 0] + band[:, 1]) / 2 - e.range_lo).min() / e.width) if len(band) else np.nan})
     qual = pd.concat([qual.reset_index(drop=True), pd.DataFrame(interior)], axis=1)
