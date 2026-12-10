@@ -12,8 +12,8 @@ import pandas as pd
 import pytest
 
 import rb
-import synth as S
-from synth import CN, MIN
+import synthetic as S
+from synthetic import CN, MIN
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -41,8 +41,8 @@ def test_R_REC1_basic_breakout_and_plan():
     assert len(o) == 1 and o[0]["k"] == 10 and o[0]["edge"] == 100.0 and o[0]["T"] == 100.6
     rows, tr = book(X)
     t = tr[0]
-    assert t["q"] == 11 and t["stop_rule"] == "latest_intact" and t["stop_point"] == 98.0
-    assert t["stop"] == pytest.approx(97.95) and t["anchor"] == pytest.approx(100.92)
+    assert t["q"] == 11 and t["plan_stop_rule"] == "latest_intact" and t["plan_stop_point"] == 98.0
+    assert t["stop"] == pytest.approx(97.95) and t["plan_anchor"] == pytest.approx(100.92)
     assert t["target"] == pytest.approx(100.92 + (100.92 - 97.95))
 
 
@@ -107,12 +107,12 @@ def test_R_TL_adapter_snapshot_at_k_minus_1():
 
 
 def test_R_DUP_active_suppressed_and_expired_still_suppressed_within_26():
-    X = S.breakout_world(C={11: 100.3, 12: 99.9, 13: 99.95, 14: 100.5},
-                         O={11: 100.4, 12: 100.2, 13: 99.9, 14: 99.95}, H={11: 100.5, 14: 100.6},
-                         L={11: 100.2, 12: 99.85, 13: 99.85, 14: 99.9})
+    """Rev. 2: a lineage suppresses only while genuinely active at the recognition bar."""
+    X = S.breakout_world(C={11: 99.95, 12: 100.5}, O={11: 100.5, 12: 100.3}, H={11: 100.55, 12: 100.6},
+                         L={11: 99.9, 12: 100.28})
     allo = rb.recognize(X)
     assert [o["status"] for o in allo] == ["active", "duplicate"]
-    assert allo[1]["duplicate_of"] == allo[0]["id"]
+    assert allo[1]["duplicate_of"] == allo[0]["id"] and allo[1]["k"] == 12
 
 
 def test_R_DUP_rebreak_after_invalidation_new_lineage():
@@ -123,7 +123,8 @@ def test_R_DUP_rebreak_after_invalidation_new_lineage():
     allo = rb.recognize(X)
     assert [o["status"] for o in allo] == ["active", "active"]
     assert allo[0]["end"] == "invalidated" and allo[0]["invalidated_at"] == 12
-    assert allo[1]["rebreak_of"] == allo[0]["id"] and allo[1]["k"] == 14 and allo[1]["id"] != allo[0]["id"]
+    assert allo[1]["predecessor"] == allo[0]["id"] and allo[1]["predecessor_end"] == "invalidated"
+    assert allo[1]["k"] == 14 and allo[1]["id"] != allo[0]["id"]
 
 
 def test_R_DUP_rebreak_needs_full_buffered_cross():
@@ -140,7 +141,7 @@ def test_R_DUP_rebreak_after_fill_suppressed_one_fill_per_lineage():
                          H={13: 100.45, 14: 99.95, 15: 100.7, 16: 101.0},
                          L={13: 99.6, 14: 99.6, 15: 99.85, 16: 100.45})
     allo = rb.recognize(X)
-    assert allo[1]["rebreak_of"] == allo[0]["id"]
+    assert allo[1]["predecessor"] == allo[0]["id"]
     rows, tr = rb.setup_book(X, allo, "intraday", CN)
     assert len(tr) == 1 and tr[0]["lineage"] == allo[0]["id"]
     assert any(r["state"] == "predecessor_filled" and r["lineage"] == allo[1]["id"] for r in rows)
@@ -172,7 +173,9 @@ def test_R_CONF_window_16_and_developing():
     X2["C"][26], X2["H"][26] = 101.0, 101.05
     assert book(X)[1] == []                                    # q = k + 17: expired
     assert book(X2)[1][0]["q"] == 26                           # q = k + 16: inside the window
-    assert all(r["state"] == "not_confirmed" for r in book(X)[0])
+    rows = book(X)[0]
+    assert all(r["state"] == "not_confirmed" for r in rows if r["category"] != "lifecycle_end")
+    assert rows[-1]["state"] == "expiration"
 
 
 def test_R_CONF_invalidation_ends_opportunity():
@@ -212,21 +215,27 @@ def test_R_CLOCK_decision_window_and_last_bar():
     X = S.breakout_world()
     X["last15"][11] = True
     assert book(X)[0][0]["state"] == "outside_decision_window"
-    X = S.breakout_world()
-    X["mask"][11] = False
-    assert book(X)[0][0]["state"] == "masked_session"
 
 
 def test_R_MASK_reserved_sessions_never_traded():
-    """model.confirmed: a masked breakout bar, row bar (q-1) or decision bar gives no decision."""
+    """Masked bars: never recognition, never a decision, and the lifecycle ends at the first masked bar
+    without reading its prices (masked_boundary)."""
     X = S.breakout_world()
-    X["mask"][10] = False
-    rows, tr = book(X)
-    assert tr == [] and all(r["state"] == "masked_session" for r in rows)
+    X["mask"][10] = False                                      # masked breakout candle: nothing recognised
+    assert rb.recognize(X) == [] and book(X) == ([], [])
     X = S.breakout_world()
-    X["mask"][11] = False                                      # q=11 masked; q=12 has the masked row bar 11
+    X["mask"][9] = False                                       # masked prior bar: no crossing can be read
+    assert rb.recognize(X) == []
+    X = S.breakout_world()
+    X["mask"][11] = False
+    o = rb.recognize(X)[0]
+    assert o["end"] == "masked_boundary" and o["end_j"] == 11 and o["b_last"] == 10
     rows, tr = book(X)
-    assert [r["state"] for r in rows[:2]] == ["masked_session", "masked_session"] and tr[0]["q"] == 13
+    assert tr == [] and [r["state"] for r in rows] == ["masked_boundary"]
+    Y = S.breakout_world()
+    Y["mask"][11] = False
+    Y["C"][11], Y["L"][11] = 50.0, 49.0                        # masked prices cannot alter the lifecycle
+    assert rb.recognize(Y)[0]["end"] == "masked_boundary" and book(Y) == book(X)
 
 
 def test_R_BOOK_no_horizon_is_not_a_trade():
@@ -242,13 +251,16 @@ def test_R_GRADE_independent():
     for tf in ("1h", "4h"):
         X["ema"][tf]["broad"][:] = -1
         X["ema"][tf]["cross"][:] = -1
+    X["st4h"][:] = 1
     X["zones"] = [np.zeros((0, 4)) for _ in X["zones"]]
     S.set_zone(X, 99.5, 100.0, strength=5)
     b = book(X)
-    strip = lambda rows: [{k: v for k, v in r.items() if k != "diag_points"} for r in rows]
+    strip = lambda rows: [{k: v for k, v in r.items() if k not in ("diag6_points", "apv1_grade")} for r in rows]
     assert strip(a[0]) == strip(b[0])
-    assert [t["fill"] for t in a[1]] == [t["fill"] for t in b[1]]
-    assert a[1][0]["diag_points"] != b[1][0]["diag_points"]
+    keys = ("fill", "fill_ns", "stop", "target", "plan_cap", "exit", "why")
+    assert [[t[k] for k in keys] for t in a[1]] == [[t[k] for k in keys] for t in b[1]]
+    assert a[1][0]["diag6_points"] != b[1][0]["diag6_points"]
+    assert a[1][0]["plan_apv1_score"] != b[1][0]["plan_apv1_score"]
 
 
 # ============================================================ stop (R-STOP)
@@ -267,8 +279,7 @@ def test_R_STOP_close_through_breaks_swing_older_leg_origin_used():
 
 def test_R_STOP_pre_entry_buffer_breach_rejects():
     X = S.breakout_world(L={9: 97.95})                         # low reaches the buffered stop 98.0-0.05
-    st = rb.select_stop(X, 10, 11)
-    assert st["rule"] == "unassessable"
+    assert rb.select_stop(X, 10, 11) is None
     rows, tr = book(X)
     assert rows[0]["state"] == "stop_unassessable" and tr == []
 
@@ -277,7 +288,7 @@ def test_R_STOP_older_swing_must_be_leg_origin():
     # older swing 98.2 (bar 2) is intact but not the leg origin: bar 4 printed 98.17 (not a breach of 98.15)
     X = S.breakout_world(L={2: 98.2, 4: 98.17, 6: 98.5, 9: 98.3}, C={9: 98.4})
     X["sup"] = (np.array([2, 6]), np.array([4, 8]), np.array([98.2, 98.5]))
-    assert rb.select_stop(X, 10, 11)["rule"] == "unassessable"
+    assert rb.select_stop(X, 10, 11) is None
     X["L"][4] = 98.7                                           # now the leg origin: selected
     st = rb.select_stop(X, 10, 11)
     assert st["rule"] == "older_leg_origin" and st["px"] == 98.2
@@ -285,18 +296,17 @@ def test_R_STOP_older_swing_must_be_leg_origin():
 
 def test_R_STOP_no_breakout_candle_fallback_and_window():
     X = S.breakout_world(L={6: 98.7})                          # no fractal low at all
-    assert rb.select_stop(X, 10, 11)["stop"] is None
-    C, H, L, O = S.base_breakout(n=104)
-    L[6] = 98.7
-    L[40 - 27] = 97.0                                          # swing 27 bars before a break at 40: outside
-    X = S.world(np.r_[C[:10].repeat(1), np.full(30, 99.0), C[10:74]], sessions=4)
-    assert rb.select_stop(X, 40, 41)["stop"] is None
+    X["sup"] = (np.array([], int), np.array([], int), np.array([]))
+    assert rb.select_stop(X, 10, 11) is None
+    X = S.breakout_world()
+    X["sup"] = (np.array([-17]), np.array([2]), np.array([98.0]))   # extreme 27 bars before the break
+    assert rb.select_stop(X, 10, 11) is None
 
 
 def test_R_STOP_only_swings_confirmed_by_k():
     X = S.breakout_world()
     X["sup"] = (np.array([9]), np.array([11]), np.array([98.9]))   # confirmed after the break
-    assert rb.select_stop(X, 10, 11)["rule"] == "unassessable"
+    assert rb.select_stop(X, 10, 11) is None
 
 
 def test_R_STOP_deterministic_selection_order():
@@ -308,30 +318,12 @@ def test_R_STOP_deterministic_selection_order():
 
 
 # ============================================================ plan (R-PLAN, OD-8, OD-9, OD-12)
-def test_R_PLAN_cap_equals_anchor_C1():
-    p = rb.plan(S.breakout_world(), 11, 97.95)
-    assert p["cap"] == pytest.approx(p["anchor"]) and p["cap_binding"] == "rr_ge_1"
-    assert p["caps"]["entry_allowance"] > p["cap"]
-    assert p["max_entry_risk"] == pytest.approx(p["rho"]) and p["RR_at_cap"] == pytest.approx(1.0)
-
-
-@pytest.mark.parametrize("seed", range(5))
-def test_R_PLAN_actual_rr_ge_1_for_any_fill_at_or_under_cap(seed):
-    rng = np.random.default_rng(seed)
-    X = S.breakout_world()
-    for _ in range(200):
-        stop = 100.9 - rng.uniform(0.85, 5)
-        p = rb.plan(X, 11, stop)
-        fill = p["cap"] - rng.uniform(0, 1) * (p["cap"] - stop) * 0.99
-        assert (p["target"] - fill) / (fill - stop) >= 1 - 1e-9
-
-
 def test_R_PLAN_obstacle_inside_1R_rejects_equality_passes():
     X = S.breakout_world()
     S.set_zone(X, 102.0, 102.5, strength=2)
     assert book(X)[0][0]["state"] == "significant_obstacle_inside_1R"
     X = S.breakout_world()
-    T = rb.plan(X, 11, 97.95)["target"]
+    T = rb.plan(X, 11, 97.95, "intraday")["target"]
     S.set_zone(X, T, T + 0.5, strength=2)
     assert book(X)[1][0]["q"] == 11
 
@@ -345,27 +337,28 @@ def test_R_PLAN_ordinary_fractals_and_weak_zones_do_not_block():
 
 def test_R_PLAN_open_space_permitted_destination_not_target():
     X = S.breakout_world()
-    p = rb.plan(X, 11, 97.95)
-    assert p["dest_intraday"] is None and p["target"] == pytest.approx(p["anchor"] + p["rho"])
+    p = rb.plan(X, 11, 97.95, "intraday")
+    assert p["destination"] is None and p["target"] == pytest.approx(p["anchor"] + p["rho"])
     S.set_zone(X, 110.0, 111.0)
-    p = rb.plan(X, 11, 97.95)
-    assert p["dest_swing"] == 110.0 and p["target"] == pytest.approx(p["anchor"] + p["rho"])
+    p = rb.plan(X, 11, 97.95, "swing")
+    assert p["destination"] == 110.0 and p["target"] == pytest.approx(p["anchor"] + p["rho"])
 
 
 def test_R_PLAN_horizon_sources_and_4h_obstacle():
     X = S.breakout_world()
-    S.set_zone(X, 106.0, 106.5, strength=2, bits=2)            # 4H-only: not an intraday destination
-    p = rb.plan(X, 11, 97.95)
-    assert p["dest_intraday"] is None and p["dest_swing"] == 106.0
+    S.set_zone(X, 104.5, 106.5, strength=2, bits=2)            # 4H-only: not an intraday destination
+    a, b = rb.plan(X, 11, 97.95, "intraday"), rb.plan(X, 11, 97.95, "swing")
+    assert a["destination"] is None and b["destination"] == 104.5
+    assert a["cap_binding"] == "entry_allowance" and b["cap_binding"] == "destination" and a["cap"] > b["cap"]
     S.set_zone(X, 103.0, 103.2, strength=2, bits=2)            # but a 4H-only zone inside 1R is an obstacle
-    assert rb.plan(X, 11, 97.95)["obstacle_ok"] is False
+    assert rb.plan(X, 11, 97.95, "intraday")["obstacle_ok"] is False
 
 
 def test_R_PLAN_economics_boundary():
     X = S.breakout_world()
     close = X["C"][11]
-    ok = rb.plan(X, 11, close + 0.02 - 0.80)
-    bad = rb.plan(X, 11, close + 0.02 - 0.79)
+    ok = rb.plan(X, 11, close + 0.02 - 0.80, "intraday")
+    bad = rb.plan(X, 11, close + 0.02 - 0.79, "intraday")
     assert ok["economics_ok"] and not bad["economics_ok"]
 
 
@@ -390,7 +383,8 @@ def test_R_BOOK_independent_books_same_plan():
     X = with_thesis(S.breakout_world())
     a, b = book(X, "intraday")[1][0], book(X, "swing")[1][0]
     assert (a["stop"], a["target"], a["fill"]) == (b["stop"], b["target"], b["fill"])
-    assert a["quantity"] == 1 and b["quantity"] == 2
+    assert a["quantity_recorded"] == 1 and b["quantity_recorded"] == 2
+    assert a["risk_weight_R"] == b["risk_weight_R"] == 1.0          # 2 swing contracts are not 2R
     assert b["deadline_ns"] > a["deadline_ns"]
 
 
@@ -419,9 +413,9 @@ def test_R_PF_capacity_and_one_fill_per_lineage():
     assert sorted(t["sym"] for t in first) == ["A", "B"]
     assert any(r["sym"] == "C" and r["q"] == 11 and r["state"] == "capacity_blocked" for r in rows)
     late = [t for t in tr if t["sym"] == "C"]                   # C may fill only once capacity frees
-    assert all(t["fill_ns"] > max(f["exit_ns"] for f in first) for t in late)
+    assert late and all(t["fill_ns"] > max(f["exit_ns"] for f in first) for t in late)
     assert len({t["lineage"] for t in tr}) == len(tr)
-    assert all(r["state"] == "lineage_already_filled" for r in rows if r["sym"] == "A" and r["q"] > 11)
+    assert all(r["state"] == "lineage_already_filled_or_blocked" for r in rows if r["sym"] == "A" and r["q"] > 11)
 
 
 def test_R_PF_submission_duplicate_15_minutes():
@@ -437,18 +431,21 @@ def test_R_PF_submission_duplicate_15_minutes():
 
 
 def test_R_PF_cancel_above_cap_and_rearm():
-    X = S.breakout_world(O={12: 101.0})                       # arrival open above the cap
-    X["m"]["open"][np.searchsorted(X["m"]["t"], X["t15"][11] + MIN)] = 100.95
-    rows, tr = _pf([X])
-    assert rows[0]["state"] == "cancelled_above_cap" and tr == []
-    assert "stale_arm_no_material_rearm" in {r["state"] for r in rows[1:]}
-    assert not any("arrival_open" in r for r in rows[1:])     # no second order without a material rearm
+    """Rev. 2: a cancellation does not consume the lineage; the next completed bar re-qualifies."""
+    X = S.breakout_world()
+    X["m"]["open"][_arrival(X, 11)] = 101.7                    # 101.72 > cap 101.6425
+    for rows, tr in (_pf([X]), book(X)):
+        assert rows[0]["state"] == "cancelled_above_cap" and rows[0]["attempt"] == 1
+        assert tr[0]["q"] == 12 and tr[0]["attempt"] == 2
+        r2 = [r for r in rows if r["q"] == 12][0]
+        assert r2["previous_cancellation"] == "cancelled_above_cap" and r2["change_close"] == 0.0
+        assert r2["change_stop"] == 0.0 and r2["change_target"] == 0.0
 
 
 # ============================================================ exits (R-EXIT, OD-1, OD-13, OD-14)
 def test_R_EXIT_deadline_label_intraday():
     t = book(S.breakout_world())[1][0]
-    assert t["why"] == "deadline" and t["sched_info"] is None
+    assert t["why"] == "deadline" and t["exit_cause"] == "deadline" and t["scheduled_signal"] is None
     assert t["deadline_ns"] == S.OPEN0 + 385 * MIN
 
 
@@ -514,12 +511,12 @@ def test_R_EXIT_stop_first_and_target_gap():
 def test_R_EXIT_immediate_stop_on_entry_minute_and_target_needs_trade_through():
     X = S.breakout_world()
     m = X["m"]
-    e = np.searchsorted(m["t"], X["t15"][11] + MIN)
+    e = _arrival(X, 11)
     m["low"][e] = 97.9
     assert book(X)[1][0]["why"] == "stop"
     X = S.breakout_world()
     m = X["m"]
-    T = rb.plan(X, 11, 97.95)["target"]
+    T = rb.plan(X, 11, 97.95, "intraday")["target"]
     m["high"][e + 3] = T + 0.005
     assert book(X)[1][0]["why"] == "deadline"
     m["high"][e + 3] = T + 0.01
@@ -534,57 +531,41 @@ def test_R_EXIT_swing_three_sessions_with_early_close():
 
 def test_R_EXIT_deterioration_is_diagnostic_only():
     X = S.breakout_world()
-    # favourable pivot then failed expansion then supporting break, all while the position is open
-    X["MT"]["15m"]["fav"] = np.array([14])
-    X["MT"]["15m"]["sup"] = np.array([12])
-    X["MT"]["15m"]["H"] = X["H"].copy()
-    X["MT"]["15m"]["H"][14] = 101.5
-    X["MT"]["15m"]["H"][17] = 101.6
-    X["MT"]["15m"]["C"] = X["C"].copy()
-    X["MT"]["15m"]["C"][17] = 101.2
-    X["MT"]["15m"]["C"][18] = 100.7
-    X["MT"]["15m"]["L"] = X["L"].copy()
-    X["MT"]["15m"]["L"][12] = 100.75
+    MT = X["MT"]["15m"]
+    MT["fav"], MT["sup"] = np.array([14]), np.array([12])
+    MT["H"], MT["C"], MT["L"] = X["H"].copy(), X["C"].copy(), X["L"].copy()
+    MT["H"][14], MT["H"][17], MT["C"][17], MT["C"][18], MT["L"][12] = 101.5, 101.6, 101.2, 100.7, 100.75
     tr = book(with_thesis(X), "swing")[1][0]
-    kinds = [k for k, _ in tr["deterioration_events"]]
+    kinds = [ev["kind"] for ev in tr["deterioration_events"]]
     assert "failed_expansion_warning" in kinds and "supporting_break" in kinds
     assert tr["why"] == "deadline"
-
-
-def test_R_DET_warning_resets_on_close_beyond_F():
-    MT = {"end": np.arange(1, 21) * 15 * MIN, "start": np.arange(0, 20) * 15 * MIN,
-          "H": np.full(20, 100.0), "L": np.full(20, 99.0), "C": np.full(20, 99.5), "fav": np.array([3]),
-          "sup": np.array([1])}
-    MT["H"][3] = 101.0
-    MT["H"][7], MT["C"][7] = 101.1, 100.8                       # failed expansion
-    MT["C"][9] = 101.2                                          # reset: close beyond F
-    MT["C"][11] = 98.0                                          # below the supporting pivot: no warning active
-    ev = rb.det_log(MT, 0, int(MT["end"][-1]))
-    assert [k for k, _ in ev] == ["failed_expansion_warning", "warning_reset"]
+    assert all(ev["ts"] <= tr["exit_ns"] for ev in tr["deterioration_events"])
 
 
 def test_R_EXIT_no_post_exit_excursion():
     X = S.breakout_world()
     m = X["m"]
-    e = np.searchsorted(m["t"], X["t15"][11] + MIN)
+    e = _arrival(X, 11)
     m["low"][e + 30] = 97.0
     a = book(X)[1][0]
     m["high"][e + 31:] = 200.0
     m["low"][e + 31:] = 1.0
     b = book(X)[1][0]
-    assert (a["mfe_R"], a["mae_R"], a["exit"]) == (b["mfe_R"], b["mae_R"], b["exit"])
-    assert a["mae_R"] == pytest.approx((a["fill"] - 97.95) / a["rho"])
+    keys = ("mfe_R_lo", "mfe_R_hi", "mae_R_lo", "mae_R_hi", "exit", "deterioration_events")
+    assert [a[k] for k in keys] == [b[k] for k in keys]
+    assert a["mae_R_hi"] == pytest.approx((a["fill"] - 97.95) / a["planned_risk"])
 
 
 def test_R_EXIT_intrabar_target_excludes_unordered_low():
     X = S.breakout_world()
     m = X["m"]
-    e = np.searchsorted(m["t"], X["t15"][11] + MIN)
-    T = rb.plan(X, 11, 97.95)["target"]
+    e = _arrival(X, 11)
+    T = rb.plan(X, 11, 97.95, "intraday")["target"]
     m["high"][e + 3] = T + 0.02
     m["low"][e + 3] = 98.5
     t = book(X)[1][0]
-    assert t["why"] == "target" and t["mae_R"] < (t["fill"] - 98.5) / t["rho"]
+    assert t["why"] == "target" and t["mae_R_lo"] < (t["fill"] - 98.5) / t["planned_risk"]
+    assert t["mae_R_hi"] == pytest.approx((t["fill"] - 98.5) / t["planned_risk"])
 
 
 # ============================================================ accounting (R-ACC)
@@ -597,15 +578,17 @@ def test_R_ACC_fill_based_risk_rr_and_costs_once():
     assert t["fill"] == pytest.approx(100.52)
     assert t["actual_risk"] == pytest.approx(100.52 - 97.95) and t["actual_risk"] < t["planned_risk"]
     assert t["actual_RR"] == pytest.approx((t["target"] - 100.52) / (100.52 - 97.95))
-    assert t["net_R_stress"] == pytest.approx(t["gross_R"] - 0.04 / t["rho"])
-    assert t["net_R_base"] == pytest.approx(t["gross_R"] - 0.02 / t["rho"])
+    assert t["net_R_stress"] == pytest.approx(t["gross_R"] - 0.04 / t["planned_risk"])
+    assert t["net_R_base"] == pytest.approx(t["gross_R"] - 0.02 / t["planned_risk"])
     assert t["net_exposure_R"] == pytest.approx((t["exit"] - t["fill"] - 0.04) / t["max_entry_risk"])
     assert t["exit"] == pytest.approx(float(m["open"][t["x"]]) - 0.02)
 
 
 def test_R_ACC_max_permissible_entry_risk():
     t = book(S.breakout_world())[1][0]
-    assert t["max_entry_risk"] == pytest.approx(t["cap"] - t["stop"]) and t["actual_risk"] <= t["max_entry_risk"] + 1e-12
+    assert t["max_entry_risk"] == pytest.approx(t["plan_cap"] - t["stop"])
+    assert t["actual_risk"] <= t["max_entry_risk"] + 1e-12
+    assert t["net_exposure_R"] == pytest.approx((t["exit"] - t["fill"] - 0.04) / t["max_entry_risk"])
 
 
 # ============================================================ comparisons (R-CMP)
@@ -613,12 +596,17 @@ def test_R_CMP_same_entry_benchmark_vs_structural():
     X = with_thesis(S.breakout_world(), prot=100.5)
     X["al15"][14] = -1
     j = int(np.flatnonzero(X["h1_end"] == X["t15"][19])[0])
+    X["h1_C"][:] = 100.9
     X["h1_C"][j] = 100.45
     tr = book(X)[1]
     cmp_ = rb.same_entry_comparison(X, tr, CN)[0]
     assert cmp_["fill"] == tr[0]["fill"] and cmp_["fill_ns"] == tr[0]["fill_ns"]
-    assert cmp_["benchmark_mgmt"]["why"] == "ema_al15_exit"
-    assert cmp_["structural_mgmt"]["why"] == "protected_1h_invalidation"
+    assert (cmp_["stop"], cmp_["target"], cmp_["horizon"]) == (tr[0]["stop"], tr[0]["target"], tr[0]["horizon"])
+    assert cmp_["benchmark_why"] == "ema_al15_exit"
+    assert cmp_["structural_why"] == "protected_1h_invalidation"
+#DEL test_R_PLAN_cap_equals_anchor_C1
+#DEL test_R_PLAN_actual_rr_ge_1_for_any_fill_at_or_under_cap
+#DEL test_R_DET_warning_resets_on_close_beyond_F
 
 
 # ============================================================ adapter: protected structure (OD-1)
@@ -772,60 +760,114 @@ def _random_world(seed, n=26 * 6):
     for q in range(n):
         lv = np.round(C[max(q - 8, 0)], 1)
         X["zones"][q] = np.array([[lv - 0.3, lv, 2 + (q % 3 == 0), 1 + 2 * (q % 2)]])
-    X["st1h"][:] = rng.choice([1, 0, -1], n)
+    X["st1h"][:] = rng.choice([1, 1, 0, -1], n)
+    X["st4h"][:] = rng.choice([1, 0, -1], n)
     X["al1h"][:] = rng.choice([1, 0, -1], n)
-    X["prot"][:] = np.where(rng.random(n) < 0.6, C - rng.uniform(0.5, 3, n), np.nan)
+    X["al15"][:] = rng.choice([1, 0, -1], n, p=[0.45, 0.45, 0.1])
+    X["prot"][:] = np.where(rng.random(n) < 0.7, np.minimum.accumulate(C) - 0.5, np.nan)
+    X["prot_id"][:] = np.where(np.isfinite(X["prot"]), np.arange(n) // 20, -1)
+    X["mask"][3 * 26:4 * 26] = False                            # a reserved session
+    X["sess_ok"][3] = False
+    for tf in ("1h", "4h"):
+        X["ema"][tf]["avail"][:] = True
+        X["ema"][tf]["mom"][:] = rng.choice([1, -1], n)
     return X
 
 
 def _trunc(X, cut):
+    """X as known at the close of 15m bar cut-1: every array, minute, 1H candle and fractal cut there."""
+    n = len(X["C"])
+    t_end = int(X["t15"][cut - 1])
     Y = {}
     for k, v in X.items():
-        if isinstance(v, np.ndarray) and len(v) == len(X["C"]):
+        if isinstance(v, np.ndarray) and len(v) == n:
             Y[k] = v[:cut].copy()
         elif k == "zones":
             Y[k] = v[:cut]
-        elif k == "sup":
+        elif k in ("sup", "fav"):
             keep = v[1] < cut
             Y[k] = tuple(a[keep] for a in v)
         elif k == "ema":
             Y[k] = {tf: {kk: vv[:cut] for kk, vv in d.items()} for tf, d in v.items()}
         else:
             Y[k] = v
+    keep1 = X["h1_end"] <= t_end
+    for k in ("h1_start", "h1_end", "h1_C"):
+        Y[k] = X[k][keep1]
+    m = X["m"]
+    km = m["t"] < t_end
+    ns = int(X["sid15"][cut - 1]) + 1                           # cut on a session boundary: whole sessions kept
+    Y["m"] = {k: (v[km] if k not in ("su", "flat") else v[:ns]) for k, v in m.items()}
+    Y["sess_ok"] = X["sess_ok"][:ns]
+    mt = X["MT"]["15m"]
+    kb = mt["end"] <= t_end
+    Y["MT"] = {"15m": {**{k: mt[k][kb] for k in ("end", "start", "H", "L", "C", "O")},
+                       "fav": mt["fav"][mt["fav"] + 2 < kb.sum()], "sup": mt["sup"][mt["sup"] + 2 < kb.sum()]}}
     return Y
+
+
+def _causal_check(seed):
+    """Recognition, decisions, submissions and management at every bar known by a truncation equal those of the
+    extended data. Truncations end on session boundaries; a decision whose horizon is not inside the
+    truncated data is gated (beyond_data_end) there and is compared on everything but that gate."""
+    X = _random_world(seed)
+    n = len(X["C"])
+    full_o = {o["id"]: o for o in rb.recognize(X, "S")}
+    full_rows = {h: rb.setup_book(X, list(full_o.values()), h, CN) for h in rb.HORIZONS}
+    checked = {"opp": 0, "dec": 0, "sub": 0, "trade": 0}
+    for cut in range(26 * 2, n, 26):
+        Y = _trunc(X, cut)
+        tro = rb.recognize(Y, "S")
+        assert {o["id"] for o in tro} == {i for i, o in full_o.items() if o["k"] < cut}
+        for o in tro:
+            f = full_o[o["id"]]
+            for key in ("status", "duplicate_of", "predecessor", "predecessor_end", "break_safeguard", "T"):
+                assert o.get(key) == f.get(key), key
+            if f["status"] == "active" and f["end_j"] < cut - 1:  # lifecycle completed inside the truncation
+                assert (o["end"], o["end_j"], o["b_last"]) == (f["end"], f["end_j"], f["b_last"])
+            dq_t, dq_f = list(rb.decision_bars(Y, o)), [q for q in rb.decision_bars(X, f) if q < cut]
+            assert dq_t == dq_f
+            for q in dq_t:
+                a, b = rb.evaluate(Y, o, q), rb.evaluate(X, f, q)
+                assert json.dumps(_strip_plans(a), default=str, sort_keys=True) == \
+                       json.dumps(_strip_plans(b), default=str, sort_keys=True)
+                for h in rb.HORIZONS:
+                    if a["plans"][h]["horizon_issue"] != "beyond_data_end":
+                        g = lambda r: (r["plans"][h]["status"], r["plans"][h]["reason"], r["plans"][h].get("apv1_grade"))
+                        assert g(a) == g(b)
+                checked["dec"] += 1
+            checked["opp"] += 1
+        # submissions and management: intraday decisions in sessions fully inside the truncation
+        rows, trades = rb.setup_book(Y, tro, "intraday", CN)
+        frows, ftrades = full_rows["intraday"]
+        key = lambda r: (r["lineage"], r["q"], r["category"])
+        fr = {(r["lineage"], r["q"]): r for r in frows if r["category"] != "lifecycle_end"}
+        for r in rows:
+            if r["category"] in ("lifecycle_end", "recognition") or r["q"] >= cut - 1:
+                continue
+            g = fr[(r["lineage"], r["q"])]
+            assert key(r) == key(g) and r.get("attempt") == g.get("attempt") and r.get("arrival_open") == g.get("arrival_open")
+            checked["sub"] += r.get("attempt") is not None
+        ft = {t["lineage"]: t for t in ftrades}
+        for t in trades:
+            g = ft[t["lineage"]]
+            assert (t["fill_ns"], t["fill"], t["exit_ns"], t["exit"], t["why"], t["mae_R_hi"], t["mfe_R_hi"]) == \
+                   (g["fill_ns"], g["fill"], g["exit_ns"], g["exit"], g["why"], g["mae_R_hi"], g["mfe_R_hi"])
+            assert json.dumps(t["deterioration_events"]) == json.dumps(g["deterioration_events"])
+            checked["trade"] += 1
+    return checked
 
 
 @pytest.mark.parametrize("seed", range(6))
 def test_R_CAUSAL_truncated_equals_extended(seed):
-    X = _random_world(seed)
-    full = {}
-    for o in rb.recognize(X, "S"):
-        for q in rb.decision_bars(X, o):
-            r = rb.evaluate(X, o, q)
-            full[(o["id"], q)] = (r["confirmed"], r["pre_plan_reason"], r["plan_reason"], r["stop_point"],
-                                  r["swing_thesis"], None if r["plan"] is None else r["plan"]["cap"])
-    n = len(X["C"])
-    checked = 0
-    for cut in range(40, n, 23):
-        Y = _trunc(X, cut)
-        for o in rb.recognize(Y, "S"):
-            for q in rb.decision_bars(Y, o):
-                r = rb.evaluate(Y, o, q)
-                key = (o["id"], q)
-                if key in full:
-                    assert full[key] == (r["confirmed"], r["pre_plan_reason"], r["plan_reason"], r["stop_point"],
-                                         r["swing_thesis"], None if r["plan"] is None else r["plan"]["cap"])
-                    checked += 1
-                else:   # only absent from the full run if the full lifecycle ended earlier: impossible
-                    pytest.fail(f"decision {key} exists only in the truncated run")
-    assert checked > 0
+    c = _causal_check(seed)
+    assert c["dec"] > 0 and c["opp"] > 0
 
 
 @pytest.mark.parametrize("seed", range(4))
 def test_R_CAUSAL_exit_uses_no_minute_after_the_exit(seed):
     X = _random_world(seed)
-    for key in ("st1h",):
-        X[key][:] = 1
+    X["st1h"][:] = 1
     rows, tr = rb.setup_book(X, rb.recognize(X, "S"), "swing", CN)
     for t in tr:
         Y = copy.deepcopy(X)
@@ -834,7 +876,8 @@ def test_R_CAUSAL_exit_uses_no_minute_after_the_exit(seed):
         Y["m"]["high"][x + 1:] += 50
         Y["m"]["low"][x + 1:] -= 50
         r = [z for z in rb.setup_book(Y, rb.recognize(Y, "S"), "swing", CN)[1] if z["lineage"] == t["lineage"]][0]
-        assert (r["x"], r["exit"], r["mfe_R"], r["mae_R"]) == (t["x"], t["exit"], t["mfe_R"], t["mae_R"])
+        keys = ("x", "exit", "why", "mfe_R_lo", "mfe_R_hi", "mae_R_lo", "mae_R_hi")
+        assert [r[k] for k in keys] == [t[k] for k in keys]
 
 
 def test_R_DETERMINISM_repeat_runs_identical():
@@ -843,16 +886,479 @@ def test_R_DETERMINISM_repeat_runs_identical():
     assert json.dumps(a, default=str, sort_keys=True) == json.dumps(b, default=str, sort_keys=True)
 
 
-# ============================================================ authorization and freeze
-def test_R_AUTH_runner_refuses_without_authorization():
+def _bar(X, i, o, c, w=0.05):
+    X["O"][i], X["C"][i] = o, c
+    X["H"][i], X["L"][i] = max(o, c) + w, min(o, c) - w
+
+
+def _rebuild(C, H, L, O, **kw):
+    X = S.world(C, H, L, O, **kw)
+    S.set_zone(X, 99.5, 100.0, 2, 1)
+    return X
+
+
+def _bars_world(spec, n=104, **kw):
+    """breakout_world with whole-candle overrides {i: (open, close)} (high/low = extremes +/- 0.05)."""
+    C, H, L, O = S.base_breakout(n)
+    Y = {"O": O, "C": C, "H": H, "L": L}
+    for i, (o, c) in spec.items():
+        _bar(Y, i, o, c)
+    return _rebuild(C, H, L, O, **kw)
+
+
+def _arrival(X, q):
+    return int(np.searchsorted(X["m"]["t"], X["t15"][q] + MIN))
+
+
+def test_R_DUP_expired_vetoed_and_retest_transitioned_do_not_suppress():
+    # expired: never confirms (closes 100.5 < T 100.6) through k+16=26, dips at 27-29, re-breaks at 30
+    spec = {11: (100.9, 100.5), **{i: (100.5, 100.5) for i in range(12, 27)}, 27: (100.5, 99.95),
+            28: (99.95, 99.95), 29: (99.95, 99.95), 30: (99.95, 100.5)}
+    X = _bars_world(spec)
+    allo = rb.recognize(X)
+    assert allo[0]["end"] == "expired" and allo[0]["b_last"] == 26
+    assert allo[1]["k"] == 30 and allo[1]["status"] == "active" and allo[1]["predecessor_end"] == "expired"
+    # vetoed
+    X = S.breakout_world(C={11: 99.95, 12: 100.5}, O={11: 100.5, 12: 100.3}, H={11: 100.55, 12: 100.6},
+                         L={11: 99.9, 12: 100.28})
+    X["st1h"][10], X["al1h"][10] = -1, -1
+    allo = rb.recognize(X)
+    assert [o["status"] for o in allo] == ["vetoed", "active"] and allo[1]["predecessor_end"] == "vetoed"
+    # retest transition at 11, re-break at 13
+    X = S.breakout_world(C={11: 100.3, 12: 99.95, 13: 100.5}, O={11: 100.5, 12: 100.3, 13: 100.0},
+                         H={11: 100.55, 12: 100.35, 13: 100.6}, L={11: 100.2, 12: 99.9, 13: 99.98})
+    allo = rb.recognize(X)
+    assert allo[0]["end"] == "retest_transition" and allo[0]["b_last"] == 11
+    assert allo[1]["status"] == "active" and allo[1]["predecessor_end"] == "retest_transition"
+
+
+def test_R_DUP_chained_rebreaks_one_fill():
+    spec = {12: (100.9, 99.8), 13: (99.8, 99.9), 14: (99.9, 100.5), 15: (100.5, 100.9), 16: (100.9, 99.8),
+            17: (99.8, 99.9), 18: (99.9, 100.5)}
+    X = _bars_world(spec)
+    allo = rb.recognize(X)
+    assert [o["k"] for o in allo] == [10, 14, 18] and all(o["status"] == "active" for o in allo)
+    assert allo[1]["predecessor"] == allo[0]["id"] and allo[2]["predecessor"] == allo[1]["id"]
+    assert [o["end"] for o in allo[:2]] == ["invalidated", "invalidated"]
+    rows, tr = rb.setup_book(X, allo, "intraday", CN)
+    assert len(tr) == 1 and tr[0]["lineage"] == allo[0]["id"]
+    blocked = {r["lineage"] for r in rows if r["state"] == "predecessor_filled"}
+    assert blocked == {allo[1]["id"], allo[2]["id"]}                  # chained filled-lineage protection
+    # when the first lineage never confirms, the re-break may fill; its successor is then protected
+    spec[11] = (100.5, 100.5)
+    X = _bars_world(spec)
+    allo = rb.recognize(X)
+    rows, tr = rb.setup_book(X, allo, "intraday", CN)
+    assert [t["lineage"] for t in tr] == [allo[1]["id"]]
+    assert any(r["lineage"] == allo[2]["id"] and r["state"] == "predecessor_filled" for r in rows)
+
+
+def test_R_DUP_multiple_nearby_levels():
+    X = S.breakout_world()
+    S.set_zone(X, 99.8, 100.1, strength=2)                     # equivalent level (0.1 <= 0.25 ATR), same candle
+    X["tl_self"][:] = 99.6                                     # a distinct level (0.4 > 0.25 ATR)
+    X["tl_proj"][:] = 99.6
+    allo = rb.recognize(X, "SYN")
+    st = [(o["edge"], o["status"]) for o in allo]
+    assert st == [(100.0, "active"), (100.1, "duplicate"), (99.6, "active")]
+    assert allo[1]["duplicate_of"] == allo[0]["id"] and allo[2]["predecessor"] is None
+    rows, tr = rb.portfolio({("SYN", 1): X}, {("SYN", 1): allo}, CN)
+    assert len({t["lineage"] for t in tr}) == len(tr)
+    assert {r["lineage"] for r in rows} <= {allo[0]["id"], allo[2]["id"]}
+
+
+def test_R_GRADE_apv1_preserved_and_mapped():
+    import apv1 as Q
+    X = with_thesis(S.breakout_world())
+    X["st4h"][:] = 1
+    r = rb.evaluate(X, opp(X)[0], 11)
+    p = r["plans"]["intraday"]
+    assert set(p["apv1_cats"]) == {"context", "structure", "price_action", "entry", "economic"}
+    assert p["apv1_score"] == sum(p["apv1_cats"].values())
+    assert p["apv1_grade"] == Q.grade_of(p["apv1_score"], True)
+    # open space: no destination -> the rr observations are unmappable and recorded as missing, never invented
+    assert p["destination"] is None and {"eco_o1_rr1.25", "eco_s_rr1.5_cost0.05"} <= set(p["apv1_missing"])
+    assert p["apv1_obs"]["ctx_s_1h_4h_structure"] is True and p["apv1_obs"]["ent_o2_timely"] is True
+    # the confirmation candle is the 15m q candle: its close location decides the entry strong observation
+    assert p["apv1_obs"]["ent_s_fav_close_ext_0.25rho"] == (Q.candle(*(X[c][11] for c in "OHLC"))["loc"] >= 0.5
+                                                            and p["anchor"] - 100.6 <= 0.25 * p["rho"])
+    # a rejected plan carries grade F (mandatory failure) but the grade is never read by a gate
+    S.set_zone(X, 102.0, 102.5, strength=2)
+    p = rb.evaluate(X, opp(X)[0], 11)["plans"]["intraday"]
+    assert p["status"] == "temporary_rejection" and p["apv1_grade"] == Q.grade_of(p["apv1_score"], False)
+
+
+def _no_15m_stop(X):
+    X["sup"] = (np.array([], int), np.array([], int), np.array([]))
+    return X
+
+
+def test_R_STOP_swing_uses_15m_stop_when_valid():
+    X = with_thesis(S.breakout_world(), prot=98.5, frm=9)
+    p = rb.evaluate(X, opp(X)[0], 11)["plans"]
+    assert p["swing"]["stop_source"] == "15m_swing" and p["swing"]["stop"] == pytest.approx(97.95)
+    assert p["intraday"]["stop"] == p["swing"]["stop"]
+    assert rb.protected_stop(X, 11) is not None                # available, but the valid 15m stop is used
+
+
+def test_R_STOP_swing_1h_alternative_when_no_15m_stop():
+    X = _no_15m_stop(with_thesis(S.breakout_world(), prot=98.5, frm=9))
+    p = rb.evaluate(X, opp(X)[0], 11)["plans"]
+    assert p["intraday"]["reason"] == "stop_unassessable"      # never a 1H stop for intraday
+    assert p["swing"]["stop_source"] == "protected_1h" and p["swing"]["stop"] == pytest.approx(98.45)
+    assert p["swing"]["status"] == "ok"
+    t = book(X, "swing")[1][0]
+    assert t["stop"] == pytest.approx(98.45) and t["plan_stop_source"] == "protected_1h"
+    assert book(X, "intraday")[1] == []
+
+
+def test_R_STOP_1h_alternative_rejected_when_broken_or_breached():
+    def swing_reason(X):
+        return rb.evaluate(X, opp(X)[0], 11)["plans"]["swing"]["reason"]
+    X = _no_15m_stop(with_thesis(S.breakout_world(C={9: 98.45}), prot=98.5, frm=5))   # close through since activation
+    assert rb.protected_stop(X, 11) is None and swing_reason(X) == "stop_unassessable"
+    X = _no_15m_stop(with_thesis(S.breakout_world(L={8: 98.44}), prot=98.5, frm=5))   # buffered price breached
+    assert rb.protected_stop(X, 11) is None and swing_reason(X) == "stop_unassessable"
+    X = _no_15m_stop(with_thesis(S.breakout_world(L={8: 98.44}), prot=98.5, frm=9))   # breach before activation
+    assert rb.protected_stop(X, 11) is not None
+    X = _no_15m_stop(with_thesis(S.breakout_world(), prot=98.5, frm=9))
+    X["prot_id"][:] = -1                                       # not a causally established genuine level
+    assert rb.protected_stop(X, 11) is None
+    X = _no_15m_stop(with_thesis(S.breakout_world(), prot=98.5, frm=9))
+    X["st1h"][11] = 0                                          # no longer supporting the thesis
+    assert rb.protected_stop(X, 11) is None and swing_reason(X) == "swing_thesis_absent"
+
+
+def _econ_world():
+    """A=0.2. Valid 15m stop 99.94 (swing 99.95); q=11 close 100.2 -> rho 0.28 fails cost <= 0.10R;
+    q=12 close 100.9 -> rho 0.98 passes. A valid protected 1H alternative (99.2) also exists."""
+    spec = {7: (99.97, 99.97), 8: (99.97, 99.97), 9: (99.97, 99.97)}
+    C, H, L, O = S.base_breakout(104)
+    Y = {"O": O, "C": C, "H": H, "L": L}
+    for i, (o, c) in spec.items():
+        _bar(Y, i, o, c, 0.01)
+    L[8] = 99.95
+    O[10], H[10], L[10], C[10] = 99.97, 100.15, 99.96, 100.1
+    O[11], H[11], L[11], C[11] = 100.1, 100.25, 100.1, 100.2
+    X = _rebuild(C, H, L, O, A=0.2)
+    X["sup"] = (np.array([8]), np.array([10]), np.array([99.95]))
+    return with_thesis(X, prot=99.2, frm=9)
+
+
+def test_R_STOP_no_substitution_after_economic_rejection_then_rearm():
+    X = _econ_world()
+    o = opp(X)[0]
+    p = rb.evaluate(X, o, 11)["plans"]["swing"]
+    assert p["stop_source"] == "15m_swing" and p["status"] == "temporary_rejection"
+    assert p["reason"] == "economics_cost_gt_0p10R"
+    assert rb.protected_stop(X, 11) is not None                # would pass economics, yet is never substituted
+    for h in rb.HORIZONS:
+        rows, tr = book(X, h)
+        assert rows[0]["q"] == 11 and rows[0]["category"] == "temporary_rejection"
+        assert tr[0]["q"] == 12 and tr[0]["plan_stop_source"] == "15m_swing" and tr[0]["stop"] == pytest.approx(99.94)
+        assert tr[0]["attempt"] == 1
+        filled = [r for r in rows if r["category"] == "filled"][0]
+        assert filled["previous_rejection"] == "economics_cost_gt_0p10R"
+
+
+def test_R_PLAN_flexible_cap_entry_allowance_binding():
+    X = S.breakout_world()
+    p = rb.plan(X, 11, 97.95, "intraday")
+    assert p["destination"] is None and set(p["caps"]) == {"entry_allowance"}   # open space: no ceiling
+    assert p["cap"] == pytest.approx(100.9 + 0.25 * p["rho"]) and p["cap_binding"] == "entry_allowance"
+    assert p["target"] == pytest.approx(p["anchor"] + p["rho"]) and p["planned_RR"] == pytest.approx(1.0)
+    assert p["former_c1_cap"] == pytest.approx(p["anchor"])
+    assert p["max_entry_risk"] == pytest.approx(p["cap"] - 97.95)
+    assert p["RR_at_cap"] == pytest.approx((p["target"] - p["cap"]) / (p["cap"] - 97.95)) and p["RR_at_cap"] < 1
+
+
+def test_R_PLAN_destination_ceiling_binding():
+    X = S.breakout_world()
+    S.set_zone(X, 104.5, 105.0, strength=2, bits=1)            # beyond the target: not an obstacle
+    for h in rb.HORIZONS:
+        p = rb.plan(X, 11, 97.95, h)
+        assert p["destination"] == 104.5 and p["cap_binding"] == "destination"
+        assert p["cap"] == pytest.approx((104.5 + 97.95) / 2) and p["obstacle_ok"]
+        assert p["target"] == pytest.approx(p["anchor"] + p["rho"])
+    X = S.breakout_world()
+    S.set_zone(X, 106.0, 106.5, strength=2, bits=1)            # far destination: the entry allowance binds
+    assert rb.plan(X, 11, 97.95, "intraday")["cap_binding"] == "entry_allowance"
+
+
+def test_R_PLAN_actual_rr_below_1_recorded_not_rejected():
+    X = S.breakout_world()
+    e = _arrival(X, 11)
+    X["m"]["open"][e] = 101.48                                 # fill 101.50: under the cap 101.6425, above the anchor
+    t = book(X)[1][0]
+    assert t["fill"] == pytest.approx(101.50) and t["status"] == "filled"
+    assert t["stop"] == pytest.approx(97.95) and t["target"] == pytest.approx(103.89)   # unchanged by the fill
+    assert t["actual_RR"] == pytest.approx((103.89 - 101.5) / (101.5 - 97.95)) and t["actual_RR_below_1"]
+    assert t["would_fill_under_former_c1"] is False and t["planned_RR"] == pytest.approx(1.0)
+    assert t["actual_risk"] <= t["max_entry_risk"] + 1e-12
+    assert t["max_entry_risk"] == pytest.approx(t["plan_cap"] - t["stop"])
+    assert t["net_R_stress"] == pytest.approx((t["exit"] - 101.5 - 0.04) / t["planned_risk"])
+    X["m"]["open"][e] = 101.63                                 # 101.65 > cap: cancelled, never chased
+    rows = book(X)[0]
+    assert rows[0]["state"] == "cancelled_above_cap"
+
+
+@pytest.mark.parametrize("seed", range(3))
+def test_R_PLAN_target_and_stop_fixed_for_any_fill(seed):
+    rng = np.random.default_rng(seed)
+    X = S.breakout_world()
+    e = _arrival(X, 11)
+    p = rb.plan(X, 11, 97.95, "intraday")
+    for _ in range(5):
+        X["m"]["open"][e] = rng.uniform(100.0, p["cap"] - 0.03)
+        t = book(X)[1][0]
+        assert (t["stop"], t["target"]) == (p["stop"], p["target"])
+        assert t["would_fill_under_former_c1"] == (t["fill"] <= p["former_c1_cap"] + 1e-12)
+
+
+def test_R_HZN_independent_plans_and_caps():
+    X = with_thesis(S.breakout_world())
+    S.set_zone(X, 104.5, 106.5, strength=2, bits=2)            # a swing-only destination
+    p = rb.evaluate(X, opp(X)[0], 11)["plans"]
+    assert p["intraday"]["status"] == p["swing"]["status"] == "ok"
+    assert p["intraday"]["cap"] != p["swing"]["cap"]
+    a, b = book(X, "intraday")[1][0], book(X, "swing")[1][0]
+    assert a["plan_cap"] == p["intraday"]["cap"] and b["plan_cap"] == p["swing"]["cap"]
+
+
+def test_R_HZN_incomplete_swing_horizon_data_end_and_masked_session():
+    X = with_thesis(S.breakout_world(n=40))                    # 2 sessions of data: swing needs 3
+    p = rb.evaluate(X, opp(X)[0], 11)["plans"]
+    assert p["swing"]["reason"] == "horizon_unavailable" and p["swing"]["horizon_issue"] == "beyond_data_end"
+    assert p["intraday"]["status"] == "ok"
+    assert book(X, "swing")[1] == [] and book(X, "intraday")[1]
+    X = with_thesis(S.breakout_world())
+    X["mask"][52:78] = False                                   # session 2 reserved
+    X["sess_ok"][2] = False
+    p = rb.evaluate(X, opp(X)[0], 11)["plans"]
+    assert p["swing"]["horizon_issue"] == "masked_session_in_horizon" and p["swing"]["status"] == "gate"
+    rows, tr = _pf([X])
+    assert all(t["horizon"] == "intraday" for t in tr)
+    assert all(t["exit_ns"] < X["t15"][52] for t in tr)        # nothing executes in the reserved session
+
+
+def test_R_REARM_one_submission_per_lineage_per_bar():
+    X = with_thesis(S.breakout_world())
+    m = X["m"]
+    m["open"][_arrival(X, 11):] += 5.0                         # every arrival above the cap: every order cancels
+    for rows, tr in (_pf([X]), book(X, "intraday"), book(X, "swing")):
+        sub = [r for r in rows if r.get("attempt") is not None]
+        assert tr == [] and len(sub) >= 3
+        assert len({(r["lineage"], r["q"]) for r in sub}) == len(sub)
+        assert [r["attempt"] for r in sub] == list(range(1, len(sub) + 1))
+        assert all(r["category"] == "cancellation" for r in sub)
+
+
+def test_R_EXIT_scheduled_signal_is_not_the_exit_cause():
+    def world():
+        X = with_thesis(S.breakout_world(), prot=100.5)
+        X["h1_C"][:] = 100.9
+        j = int(np.flatnonzero(X["h1_end"] == X["t15"][19])[0])
+        X["h1_C"][j] = 100.45
+        return X
+    X = world()
+    t = book(X, "swing")[1][0]
+    sched = int(np.searchsorted(X["m"]["t"], X["t15"][19] + MIN))
+    assert t["exit_cause"] == "protected_1h_invalidation" and t["scheduled_signal"]["executed"] is True
+    X = world()                                                # a capped target gap on the scheduled minute wins
+    X["m"]["open"][sched] = 110.0
+    t = book(X, "swing")[1][0]
+    assert t["exit_cause"] == "target_gap_capped" and t["scheduled_signal"]["executed"] is False
+    assert t["scheduled_signal"]["signal"] == "protected_1h_invalidation"
+    X = world()                                                # stop before the 1H candle completes
+    X["m"]["low"][_arrival(X, 11) + 20] = 97.0
+    t = book(X, "swing")[1][0]
+    assert t["exit_cause"] == "stop" and t["scheduled_signal"] is None   # the later signal is post-exit data
+
+
+def _mt(n=20):
+    return {"end": np.arange(1, n + 1) * 15 * MIN, "start": np.arange(0, n) * 15 * MIN, "H": np.full(n, 100.0),
+            "L": np.full(n, 99.0), "C": np.full(n, 99.5), "fav": np.array([3, 8]), "sup": np.array([1])}
+
+
+def test_R_DET_warning_reference_frozen_through_new_pivot():
+    MT = _mt()
+    MT["H"][3] = 101.0                                          # F = 101.0 (confirmed at bar 5)
+    MT["H"][7], MT["C"][7] = 101.1, 100.8                       # failed expansion: warning ref 101.0
+    MT["H"][8] = 101.05                                         # a new pivot (confirmed at 10) while warning active
+    MT["C"][11] = 101.0                                         # equality: no recovery
+    MT["C"][12] = 101.02                                        # strictly beyond the frozen 101.0 (not beyond 101.05)
+    MT["H"][14], MT["C"][14] = 101.1, 100.9                     # new warning after recovery: ref is now 101.05
+    ev = rb.det_log(MT, 0, int(MT["end"][-1]))
+    kinds = [e["kind"] for e in ev]
+    assert kinds == ["favourable_swing_confirmed", "failed_expansion_warning", "favourable_swing_confirmed",
+                     "warning_recovered", "failed_expansion_warning"]
+    w, rec, w2 = ev[1], ev[3], ev[4]
+    assert w["ref"] == 101.0 and ev[2]["warning_active"] is True
+    assert rec["ref"] == 101.0 and rec["price"] == 101.02 and rec["warning_ts"] == w["ts"] and rec["ts"] == MT["end"][12]
+    assert w2["ref"] == 101.05
+
+
+def test_R_DET_uses_only_bars_completed_by_the_exit():
+    MT = _mt()
+    MT["H"][3] = 101.0
+    MT["H"][7], MT["C"][7] = 101.1, 100.8
+    ev = rb.det_log(MT, 0, int(MT["end"][6]))
+    assert [e["kind"] for e in ev] == ["favourable_swing_confirmed"]
+
+
+def test_R_EXIT_excursion_bounds():
+    X = S.breakout_world()
+    m = X["m"]
+    e = _arrival(X, 11)
+    m["low"][e + 30], m["high"][e + 30] = 97.0, 103.0           # stop minute: its high has unknown order
+    t = book(X)[1][0]
+    assert t["why"] == "stop" and t["excursion_exact"] is False
+    assert t["mfe_R_hi"] == pytest.approx((103.0 - t["fill"]) / t["planned_risk"])
+    assert t["mfe_R_lo"] < t["mfe_R_hi"]
+    X = S.breakout_world()
+    t = book(X)[1][0]
+    assert t["why"] == "deadline" and t["excursion_exact"] is True
+    assert t["mfe_R_lo"] == t["mfe_R_hi"] and t["mae_R_lo"] == t["mae_R_hi"]
+
+
+def test_R_ACC_adverse_gap_loss_beyond_1R():
+    X = S.breakout_world()
+    X["m"]["open"][_arrival(X, 11) + 30] = 96.0
+    t = book(X)[1][0]
+    assert t["why"] == "stop_gap" and t["net_R_stress"] < -1
+
+
+def test_R_EMA_unique_htf_crossover_attribution():
+    from adapter import ema_on_15m
+    rng = np.random.default_rng(4)
+    n = 60
+    end = (np.arange(n) + 1) * 60 * MIN
+    cross = rng.choice([0, 0, 0, 1, -1], n)
+    obs = pd.DataFrame({"end": end, "e5": rng.normal(0, 1, n), "e9": rng.normal(0, 1, n), "e20": np.zeros(n),
+                        "avail": np.ones(n, bool), "loose": np.zeros(n, int), "broad": np.zeros(n, int),
+                        "broad_prev": np.zeros(n, int), "cross": cross})
+    t15 = (np.arange(4 * n) + 1) * 15 * MIN
+    for d in (1, -1):
+        r = ema_on_15m(obs, t15, d)
+        assert r["new_event"].sum() == (cross != 0).sum()                 # each source crossover once
+        ev = np.flatnonzero(r["new_event"])
+        assert (t15[ev] == r["cross_ts"][ev]).all()                       # attributed at its candle's close
+        assert (r["cross"][ev] == d * cross[np.searchsorted(end, t15[ev])]).all()
+        assert (r["src_end"] <= t15).all()                                # never a future candle
+        nz = np.flatnonzero(cross)
+        assert r["last_cross_ts"][-1] == end[nz[-1]] and r["last_cross_dir"][-1] == d * cross[nz[-1]]
+
+
+def test_R_EMA_al1h_engine_mapping_agrees_with_adapter():
+    """Replicates strategy.engine's cx["al1h"] (classify alignment mapped by searchsorted(right)-1, zero in
+    warm-up or primary exclusion) and checks it equals the canonical adapter's loose 1H alignment."""
+    from adapter import al1h_mismatch, ema_obs, ema_on_15m
+    from lab5.ema.core import classify
+    p = _ema_params()
+    rng = np.random.default_rng(5)
+    n = 7 * 300
+    closes = 100 + np.cumsum(rng.normal(0, 1, n))
+    days = np.arange(n) // 7
+    days = days + 3 * (days >= 150)                                     # a missing-session gap: restart
+    sess = pd.DatetimeIndex(pd.Timestamp("2030-01-01") + pd.to_timedelta(days, "D"))
+    bars = _ema_bars(closes, sess)
+    bars.loc[bars.index[[400, 401, 1200]], "low_coverage"] = True        # invalid bars: exclusion windows
+    cal = pd.DatetimeIndex(sorted(set(sess)) + [pd.Timestamp("2030-01-01") + pd.Timedelta(days=d) for d in (150, 151, 152)])
+    cal = cal.sort_values()
+    bars.attrs["calendar"] = cal
+    s1 = classify(bars, "1h", p)
+    t15 = np.sort(np.r_[bars["end"].astype("int64").to_numpy(), bars["end"].astype("int64").to_numpy() - 30 * MIN])
+    k = np.searchsorted(s1["end"].astype("int64").to_numpy(), t15, "right") - 1
+    kk = np.maximum(k, 0)
+    ok1 = (k >= 0) & (s1["state"].to_numpy()[kk] != "warmup") & ~s1["excluded_primary"].to_numpy(bool)[kk]
+    engine_al1h = np.where(ok1, s1["alignment"].to_numpy(float)[kk], 0).astype(int)
+    canon = ema_on_15m(ema_obs(bars, cal, p), t15, 1)
+    assert len(al1h_mismatch(engine_al1h, canon)) == 0
+    assert (engine_al1h != 0).sum() > 1000
+    bad = engine_al1h.copy()
+    bad[500] = -bad[500] if bad[500] else 1
+    assert list(al1h_mismatch(bad, canon)) == [500]                     # a difference is identified
+
+
+def _strip_plans(r):
+    out = {k: v for k, v in r.items() if k != "plans"}
+    for h, p in r["plans"].items():
+        out[h] = {k: v for k, v in p.items() if k not in ("horizon_issue", "status", "reason", "apv1_grade")}
+    return out
+
+
+def test_R_CAUSAL_coverage_across_seeds():
+    tot = {"opp": 0, "dec": 0, "sub": 0, "trade": 0}
+    for seed in range(6):
+        for k, v in _causal_check(seed).items():
+            tot[k] += v
+    assert all(v > 0 for v in tot.values()), tot
+
+
+def test_R_RUNNER_synthetic_end_to_end(tmp_path):
     import run_rb
+    out = tmp_path / "syn"
+    assert run_rb.main(["--synthetic", str(out)]) == 0
+    s = json.loads((out / "summary.json").read_text())
+    assert set(s["books"]) == {"setup_intraday", "setup_swing", "portfolio"}
+    for name in s["books"]:
+        for f in ("decisions", "rejections", "orders", "cancellations", "trades"):
+            assert (out / f"{f}_{name}.csv.gz").exists()
+    for f in ("opportunities", "c_retest_observations", "ad_observations", "same_entry_comparison"):
+        assert (out / f"{f}.csv.gz").exists()
+    st = s["books"]["setup_intraday"]["stats"]
+    for k in ("n", "win_rate", "gross_expectancy_R", "net_expectancy_R", "profit_factor", "avg_win_R", "avg_loss_R",
+              "total_R", "realized_drawdown_R", "marked_drawdown_R", "max_losing_streak", "hold_min_mean",
+              "cost_commission_R_mean", "exit_reasons", "actual_RR_quantiles", "excursion_R_medians",
+              "attempt_distribution", "net_exposure_R_mean", "by_instrument", "by_direction", "by_year", "by_horizon",
+              "week_block_ci95"):
+        assert k in st, k
+    assert st["n"] > 0 and s["books"]["portfolio"]["exposure"]["max_concurrent_positions"] <= 2
+    assert s["benchmark"]["sha256"] and s["same_entry_comparison"]["n"] > 0
+    assert "Frozen capped benchmark" in (out / "REPORT.md").read_text()
+    tr = pd.read_csv(out / "trades_portfolio.csv.gz")
+    assert tr["lineage"].is_unique
+
+
+def test_R_RUNNER_stats_definitions():
+    import run_rb
+    x = np.array([1.0, -1.0, -1.0, 2.0, -1.0])
+    assert run_rb._dd(x) == 2.0 and run_rb._streak(x) == 2
+    assert run_rb._marked_dd(x, np.array([0.5, 1.0, 1.0, 0.2, 1.0])) == pytest.approx(2.2)
+    assert run_rb._marked_dd(np.array([1.0]), np.array([0.6])) == 0.6        # intratrade adverse excursion
+
+
+
+# ============================================================ authorization and freeze
+def test_R_AUTH_runner_refuses_without_authorization(tmp_path):
+    import run_rb
+    for who in (None, "someone"):
+        with pytest.raises(run_rb.NotAuthorized):
+            run_rb.guard_historical(who)                         # spec.json: historical_testing_authorized false
     with pytest.raises(SystemExit):
-        run_rb.guard([])
-    with pytest.raises(SystemExit):
-        run_rb.guard(["--authorized-by", "x"])
+        run_rb.main(["--historical", str(tmp_path / "h"), "--authorized-by", "x"])
+    assert not (tmp_path / "h").exists()
 
 
 def test_R_FREEZE_spec_hash():
-    want = (ROOT / "spec.sha256").read_text().split()[0]
+    want = (ROOT / "spec_rev2.sha256").read_text().split()[0]
     assert hashlib.sha256((ROOT / "spec.json").read_bytes()).hexdigest() == want
-    assert json.loads((ROOT / "spec.json").read_text())["historical_testing_authorized"] is False
+    assert (ROOT / "spec.sha256").read_text().split()[0].startswith("0755e983")   # revision-1 record kept
+    sp = json.loads((ROOT / "spec.json").read_text())
+    assert sp["historical_testing_authorized"] is False and sp["assembly_check_authorized"] is False
+
+
+def test_R_ASSEMBLY_guard_and_invariants_on_synthetic(tmp_path):
+    import assembly_check as AC
+    for who in (None, "someone"):
+        with pytest.raises(AC.NotAuthorized):
+            AC.guard(who)
+    with pytest.raises(SystemExit):
+        AC.main([str(tmp_path / "dev"), str(tmp_path / "cache"), str(tmp_path / "o.json"), "--authorized-by", "x"])
+    assert not (tmp_path / "o.json").exists()
+    c = AC.ctx_checks(with_thesis(S.breakout_world()))                 # the check itself, on synthetic data only
+    bools = {k: v for k, v in c.items() if isinstance(v, bool) and k != "no_post_2021_bar"}
+    assert all(bools.values()), bools
+    X = S.breakout_world()
+    X["sess_ok"][1] = False                                             # inconsistent with the mask: detected
+    assert AC.ctx_checks(X)["sess_ok_matches_mask"] is False

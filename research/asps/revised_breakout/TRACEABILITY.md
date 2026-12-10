@@ -1,5 +1,64 @@
 # Traceability Matrix — owner decisions → rules → code → tests
 
+## Revision 2 (amendment → rule → code → tests)
+
+Line numbers refer to the revision-2 `rb.py`, `adapter.py`, `run_rb.py` and `assembly_check.py` in this commit. All
+tests are in `tests/test_rb.py` (90 test functions, 100 parametrised cases). The revision-1 table below keeps its
+original line numbers, which refer to `rb.py` at `aa47ea8`. Rows it marks superseded are replaced by these rows.
+
+A passing test shows that the code does what the rule says on the constructed case. It is not evidence of
+profitability or of fidelity on real data.
+
+| Amendment § | Rule (SPEC.md) | Code | Tests |
+|---|---|---|---|
+| §2 C1 | R2-CAP flexible cap = min(close + 0.25ρ, (D + stop)/2); no destination → no ceiling | `rb.plan` 205-235, `rb.destination` 196 | `test_R_PLAN_flexible_cap_entry_allowance_binding`, `test_R_PLAN_destination_ceiling_binding`, `test_R_PLAN_open_space_permitted_destination_not_target` |
+| §2 C1 | R2-CAP actual RR < 1 permitted and recorded; target and stop fixed; former-C1 flag; max entry risk | `rb.manage` 510-547 | `test_R_PLAN_actual_rr_below_1_recorded_not_rejected`, `test_R_PLAN_target_and_stop_fixed_for_any_fill`, `test_R_ACC_max_permissible_entry_risk`, `test_R_ACC_fill_based_risk_rr_and_costs_once` |
+| §2 C1 | Cancellation above the cap (no chasing) | `rb.submit` 550 (`model.arrival`) | `test_R_PLAN_actual_rr_below_1_recorded_not_rejected`, `test_R_PF_cancel_above_cap_and_rearm` |
+| §3 | R2-HZN independent plans, caps and destinations per horizon | `rb.evaluate` 355-384, `rb.plan` | `test_R_HZN_independent_plans_and_caps`, `test_R_PLAN_horizon_sources_and_4h_obstacle`, `test_R_BOOK_independent_books_same_plan` |
+| §3 | Intraday: 15m stop only, never 1H | `rb.horizon_stop` 188 | `test_R_STOP_swing_1h_alternative_when_no_15m_stop` |
+| §3 | Swing: 15m stop when valid; 1H alternative only without a valid 15m stop; validity conditions | `rb.horizon_stop` 188, `rb.protected_stop` 171 | `test_R_STOP_swing_uses_15m_stop_when_valid`, `test_R_STOP_swing_1h_alternative_when_no_15m_stop`, `test_R_STOP_1h_alternative_rejected_when_broken_or_breached` |
+| §3 | No stop substitution after economic rejection | `rb.horizon_stop` (economics never consulted) | `test_R_STOP_no_substitution_after_economic_rejection_then_rearm` |
+| §3 | Swing thesis; no structure → intraday only | `rb.evaluate` (`swing_thesis`) | `test_R_BOOK_missing_protected_structure_intraday_only`, `test_R_BOOK_swing_thesis_requires_structure_and_protected_level` |
+| §3 | Portfolio priority, one plan / one fill per lineage, no conversion | `rb.portfolio` 641-699 | `test_R_PF_priority_intraday_before_final_2h_swing_inside`, `test_R_PF_capacity_and_one_fill_per_lineage` |
+| §4 | R2-REARM no consumption; re-evaluation each bar; attempt log | `rb.Attempts` 560-578, `rb.setup_book` 596-638, `rb.portfolio` | `test_R_STOP_no_substitution_after_economic_rejection_then_rearm` (temporary rejection → qualification), `test_R_PF_cancel_above_cap_and_rearm` (cancellation → resubmission) |
+| §4 | One order per lineage per decision bar; no attempt cap | `rb.setup_book`, `rb.portfolio` | `test_R_REARM_one_submission_per_lineage_per_bar` |
+| §4 | Categories: temporary rejection, cancellation, capacity, invalidation, expiration, retest, fill | `rb._lifecycle_row` 581, books | `test_R_CONF_window_16_and_developing`, `test_R_PF_capacity_and_one_fill_per_lineage`, `test_R_RUNNER_synthetic_end_to_end` |
+| §5 | R2-DUP suppression only while active at k (same-bar equivalents are one breakout) | `rb._active_at` 68, `rb.recognize` 74-143 | `test_R_DUP_active_suppressed_and_expired_still_suppressed_within_26`, `test_R_DUP_multiple_nearby_levels` |
+| §5 | Expired / vetoed / retest-transitioned / invalidated do not suppress; predecessor recorded | `rb.recognize` | `test_R_DUP_expired_vetoed_and_retest_transitioned_do_not_suppress`, `test_R_DUP_rebreak_after_invalidation_new_lineage` |
+| §5 | Chained re-breaks; filled-lineage protection; no duplicate fills | `rb.setup_book` / `rb.portfolio` (`blocked`) | `test_R_DUP_chained_rebreaks_one_fill`, `test_R_DUP_rebreak_after_fill_suppressed_one_fill_per_lineage` |
+| §6 | R2-GRADE APv1 grade restored (raw components, total, grade; unmappable recorded) | `rb.apv1_grade` 271-319 | `test_R_GRADE_apv1_preserved_and_mapped` |
+| §6 | Grade-independent eligibility, prices and management | `rb.evaluate` (no gate reads grades) | `test_R_GRADE_independent` |
+| §7 | R2-EMA observation record; one event per HTF crossover | `adapter.ema_on_15m` 130-153, `rb.ema_record` 251 | `test_R_EMA_unique_htf_crossover_attribution`, `test_R_EMA_cross_definitions_warmup_and_restart`, `test_R_EMA_broad_alignment_definition` |
+| §7 | cx al1h agrees with the canonical adapter (engine mapping replicated); difference identified | `adapter.al1h_mismatch` 156, `adapter.build_ctx` | `test_R_EMA_al1h_engine_mapping_agrees_with_adapter`, `test_R_EMA_loose_alignment_matches_classifier` |
+| §8 | R2-DET frozen warning reference, recovery strictly beyond it, new warning after recovery | `rb.det_log` 478-507 | `test_R_DET_warning_reference_frozen_through_new_pivot` |
+| §8 | Only data before the exit; never an exit | `rb.det_log`, `rb.manage` | `test_R_DET_uses_only_bars_completed_by_the_exit`, `test_R_EXIT_deterioration_is_diagnostic_only` |
+| §9 | Excursion bounds; nothing after the exit | `rb.excursions` 455-475 | `test_R_EXIT_excursion_bounds`, `test_R_EXIT_no_post_exit_excursion`, `test_R_EXIT_intrabar_target_excludes_unordered_low`, `test_R_CAUSAL_exit_uses_no_minute_after_the_exit` |
+| §9 | Incomplete horizons: data end, masked session (no shortening) | `rb.horizon_sessions` 239, `rb.evaluate` | `test_R_HZN_incomplete_swing_horizon_data_end_and_masked_session` |
+| §9 | Early-close deadline | `rb.manage` (flat minute of the actual close) | `test_R_EXIT_swing_three_sessions_with_early_close`, `test_R_EXIT_deadline_label_intraday` |
+| §9 | Masks: no recognition, decision, lifecycle change or execution from masked bars | `rb.recognize`, `rb.evaluate`, `rb.horizon_sessions` | `test_R_MASK_reserved_sessions_never_traded`, `test_R_HZN_incomplete_swing_horizon_data_end_and_masked_session` |
+| §9 | Scheduled signal ≠ exit cause; no post-exit signal recorded | `rb.manage` | `test_R_EXIT_scheduled_signal_is_not_the_exit_cause` |
+| §9 | Risk: planned / actual / max-entry R, 1R weight, exposure, adverse gaps | `rb.manage`, `run_rb.stats` 86, `run_rb.exposure` 125 | `test_R_BOOK_independent_books_same_plan`, `test_R_ACC_adverse_gap_loss_beyond_1R`, `test_R_RUNNER_synthetic_end_to_end` |
+| §10 | Runner: ledgers, stats, benchmark verbatim, same-fill comparison, report, exit 0 | `run_rb.run_pipeline` 162, `run_rb.main` 286 | `test_R_RUNNER_synthetic_end_to_end`, `test_R_RUNNER_stats_definitions`, `test_R_CMP_same_entry_benchmark_vs_structural` |
+| §10 / §15 | Historical authorization guard | `run_rb.guard_historical` 40 | `test_R_AUTH_runner_refuses_without_authorization` |
+| §12 | Causality, truncated vs extended: recognition, decisions, submissions, management | all of `rb.py` | `test_R_CAUSAL_truncated_equals_extended` (6 seeds), `test_R_CAUSAL_coverage_across_seeds`, `test_R_DETERMINISM_repeat_runs_identical` |
+| §14 item 12 | Assembly check prepared and guarded (not executed) | `assembly_check.guard` 33, `ctx_checks` 40 | `test_R_ASSEMBLY_guard_and_invariants_on_synthetic` |
+| Freeze | spec records (rev 1 kept, rev 2 new) | `spec.sha256`, `spec_rev2.sha256`, `verify_frozen.py` | `test_R_FREEZE_spec_hash` |
+
+Revision-1 tests that encoded superseded behaviour and were replaced: `test_R_PLAN_cap_equals_anchor_C1`,
+`test_R_PLAN_actual_rr_ge_1_for_any_fill_at_or_under_cap` (C1 amendment), `test_R_DET_warning_resets_on_close_beyond_F`
+(frozen reference). Rewritten to the revision-2 rules, with their names kept:
+- `test_R_DUP_active_suppressed_and_expired_still_suppressed_within_26`: now demonstrates genuine-active suppression; the
+  expired case moved to `..._do_not_suppress`;
+- `test_R_PF_cancel_above_cap_and_rearm`: cancellation followed by a resubmission;
+- `test_R_MASK_reserved_sessions_never_traded`: masked boundary;
+- the stop tests (`None` for an unassessable stop);
+- the causality tests.
+
+---
+
+## Revision 1 (line numbers refer to `rb.py` at `aa47ea8`)
+
+
 Line numbers refer to the committed `rb.py` and `adapter.py`. All tests are in `tests/test_rb.py`.
 
 A passing test is evidence that the code does what the rule says on the constructed case. It is **not** evidence of

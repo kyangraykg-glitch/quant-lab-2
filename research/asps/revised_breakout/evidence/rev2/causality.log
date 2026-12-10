@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /tmp/claude-0/s/491195502001/scratchpad/venv/bin/python
+rootdir: /home/user/quant-lab-2
+configfile: pytest.ini
+collecting ... collected 100 items / 88 deselected / 12 selected
+
+tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[0] PASSED      [  8%]
+tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[1] PASSED      [ 16%]
+tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[2] PASSED      [ 25%]
+tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[3] PASSED      [ 33%]
+tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[4] PASSED      [ 41%]
+tests/test_rb.py::test_R_CAUSAL_truncated_equals_extended[5] PASSED      [ 50%]
+tests/test_rb.py::test_R_CAUSAL_exit_uses_no_minute_after_the_exit[0] PASSED [ 58%]
+tests/test_rb.py::test_R_CAUSAL_exit_uses_no_minute_after_the_exit[1] PASSED [ 66%]
+tests/test_rb.py::test_R_CAUSAL_exit_uses_no_minute_after_the_exit[2] PASSED [ 75%]
+tests/test_rb.py::test_R_CAUSAL_exit_uses_no_minute_after_the_exit[3] PASSED [ 83%]
+tests/test_rb.py::test_R_DETERMINISM_repeat_runs_identical PASSED        [ 91%]
+tests/test_rb.py::test_R_CAUSAL_coverage_across_seeds PASSED             [100%]
+
+====================== 12 passed, 88 deselected in 0.61s =======================

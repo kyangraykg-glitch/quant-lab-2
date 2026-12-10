@@ -1,4 +1,61 @@
-# Verification Results (authorization §9 items 5–8)
+# Verification Results
+
+## Revision 2 (independent review corrections) — logs in `evidence/rev2/`
+
+All verification is synthetic or static. **No market data was opened.** No historical backtest, replay, simulation,
+sweep or assembly check was made. The revision-1 logs in `evidence/` are kept unchanged.
+
+| Check | Command | Result |
+|---|---|---|
+| Synthetic tests | `python -m pytest -v tests` | **100 passed, 0 failed** (90 test functions) — `evidence/rev2/test_results.log` |
+| Causality subset | `pytest -k "CAUSAL or DETERMINISM"` | **12 passed** — `evidence/rev2/causality.log` |
+| Regression (10 pre-existing synthetic suites) | see `README.md` | **64 passed, 0 failed** — `evidence/rev2/regression_results.log` (`offline_tests.py` not run: it reads market data) |
+| Frozen files | `python3 verify_frozen.py` | **PASS** — `evidence/rev2/verify_frozen.log` |
+| Synthetic runner | `python run_rb.py --synthetic evidence/rev2/synthetic_run` | **exit status 0** — `evidence/rev2/synthetic_run/`, `evidence/rev2/synthetic_run_exit_status.txt` |
+
+**Frozen-file detail.**
+- 12 manifests: 321 entries ok, 0 mismatches.
+- 1 pre-existing entry: the living `PROJECT_STATUS.md`, identical to baseline.
+- 158 market-data entries and 3 market-data manifests skipped and not opened.
+- `git diff` vs `6a69f0b` **and** vs `aa47ea8` outside `research/asps/revised_breakout`: none, apart from the
+  append-only research ledger, whose content at both commits is verified as an exact prefix. APv1 code, evidence and
+  every other frozen file are therefore unchanged.
+- Spec records:
+  - `spec.sha256` (revision 1) is unchanged since `aa47ea8` and equals the revision-1 `spec.json` committed there
+    (`0755e983…a625`);
+  - `spec_rev2.sha256` equals the current `spec.json` (`0b45427e…dd71`).
+
+**Causality.**
+- `test_R_CAUSAL_truncated_equals_extended`, 6 seeded worlds, each with a reserved session and an early close.
+  Contexts are truncated at every session boundary; every array, minute, 1H candle, fractal and management bar is cut
+  at the truncation, so nothing beyond it is visible.
+- Recognition: same lineages, same status, duplicate_of, predecessor and predecessor_end, and the same lifecycle end
+  wherever that end lies inside the truncation.
+- Decisions: identical evaluation records. The exception is a plan whose horizon lies beyond the truncated data, which
+  is gated `beyond_data_end` there, as R2-HZN-AV requires.
+- Submissions: identical attempt numbers and arrival opens. Management: identical fill, exit, cause, excursions and
+  deterioration events. `test_R_CAUSAL_coverage_across_seeds` asserts that all four categories were exercised.
+- `test_R_CAUSAL_exit_uses_no_minute_after_the_exit`: perturbing every minute after an exit changes none of the
+  exit, its cause or the excursion bounds.
+
+**Synthetic runner evidence** (`evidence/rev2/synthetic_run/`).
+- Inputs: 6 seeded random worlds (3 pseudo-instruments × 2 sides, a reserved session and an early close each) plus
+  one scripted world whose first arrival opens above the cap.
+- Output: every ledger, `summary.json` and `REPORT.md`.
+- It exercised:
+  - opportunities: active, vetoed, duplicate and re-breaks;
+  - C retest observations;
+  - decision categories: gate, temporary rejection, cancellation, capacity block, lineage closed, lifecycle ends;
+  - exit causes: stop, stop gap, target, deadline;
+  - a repeated submission after a cancellation;
+  - identical-fill comparisons;
+  - the benchmark-inclusion path.
+- It uses a fixture `results.json`, never the frozen capped results. **These numbers are synthetic and carry no
+  information about the strategy.**
+
+---
+
+## Revision 1
 
 All verification is synthetic or static. **No market data was opened, and no historical run, replay or sweep was
 made.**

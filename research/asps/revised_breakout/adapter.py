@@ -128,12 +128,35 @@ def ema_obs(bars, calendar, p):
 
 
 def ema_on_15m(obs, t15, d):
-    i = map_causal(obs["end"].to_numpy(), t15)
+    """Map one timeframe's completed-candle observations onto 15m closes (causal: source end <= t15).
+    Persistent states (loose, broad, momentum) are repeated on every 15m bar; a crossover is an event of
+    its source candle: `new_event` is true only on the first 15m bar on which that candle is visible, so a
+    single 1H/4H crossover is attributed exactly once. The most recent event is kept separately as context."""
+    end = obs["end"].to_numpy()
+    i = map_causal(end, t15)
     ok = i >= 0
     ii = np.maximum(i, 0)
     g = lambda c: np.where(ok, obs[c].to_numpy()[ii], 0)
-    return {"avail": np.where(ok, obs["avail"].to_numpy()[ii], False), "broad": d * g("broad"),
-            "broad_prev": d * g("broad_prev"), "cross": d * g("cross"), "loose": d * g("loose")}
+    cross_src = obs["cross"].to_numpy()
+    last_idx = np.where(cross_src != 0, np.arange(len(cross_src)), -1)
+    last_idx = np.maximum.accumulate(last_idx) if len(last_idx) else last_idx
+    li = np.where(ok, last_idx[ii] if len(last_idx) else -1, -1)
+    first_view = ok & np.r_[True, i[1:] != i[:-1]]
+    cross = g("cross")
+    mom = np.where(obs["avail"].to_numpy(), np.sign(obs["e5"].to_numpy() - obs["e9"].to_numpy()), 0)
+    mom = np.nan_to_num(mom).astype(int)
+    return {"avail": np.where(ok, obs["avail"].to_numpy()[ii], False), "src_end": np.where(ok, end[ii], 0),
+            "loose": d * g("loose"), "broad": d * g("broad"), "broad_prev": d * g("broad_prev"),
+            "mom": d * np.where(ok, mom[ii], 0), "cross": d * cross, "cross_ts": np.where(cross != 0, end[ii], 0),
+            "new_event": first_view & (cross != 0),
+            "last_cross_dir": d * np.where(li >= 0, cross_src[np.maximum(li, 0)], 0),
+            "last_cross_ts": np.where(li >= 0, end[np.maximum(li, 0)], 0)}
+
+
+def al1h_mismatch(cx_al1h, ema1h_15m_long):
+    """Indices where the engine's cx["al1h"] (lab5 classify alignment, mapped by engine.context) differs from
+    the canonical adapter's loose 1H alignment (long-normalised). Both must represent the same definition."""
+    return np.flatnonzero(np.asarray(cx_al1h, int) != np.asarray(ema1h_15m_long["loose"], int))
 
 
 # ------------------------------------------------------------------ assembly
@@ -156,7 +179,14 @@ def build_ctx(D, sess, c5, d, sym):
                              np.where(cx["st1h"].to_numpy() == ("bearish" if d > 0 else "bullish"), -1, 0))).all()
     tl = trendline_prior(R, X["raw"]["major"], t15, A, _ns(b1["end"]))[d]
     p = dict(c5["a2.ema"])
-    ema = {tf: ema_on_15m(ema_obs(bars[tf], sess.index, p), t15, d) for tf in ("1h", "4h")}
+    obs = {tf: ema_obs(bars[tf], sess.index, p) for tf in ("1h", "4h")}
+    ema = {tf: ema_on_15m(obs[tf], t15, d) for tf in ("1h", "4h")}
+    bad = al1h_mismatch(cx["al1h"].to_numpy(), ema_on_15m(obs["1h"], t15, 1))
+    if len(bad):                         # identify the source before either is used for the veto (amendment §7)
+        raise AssertionError(f"{sym}: cx al1h differs from the canonical 1H EMA adapter on {len(bad)} bars, "
+                             f"first at 15m index {int(bad[0])}")
+    st4 = cx["st4h"].to_numpy()
+    st4_n = np.where(st4 == ("bullish" if d > 0 else "bearish"), 1, np.where(st4 == ("bearish" if d > 0 else "bullish"), -1, 0))
     zones = []
     for z in X["zones"]:
         zones.append(z.copy() if d > 0 or not len(z) else np.c_[-z[:, 1], -z[:, 0], z[:, 2], z[:, 3]])
@@ -176,10 +206,16 @@ def build_ctx(D, sess, c5, d, sym):
         return {"end": _ns(b["end"]), "start": _ns(b.index), "H": Hn, "L": Ln, "C": Cn, "O": On,
                 "fav": np.sort(hi if d > 0 else lo), "sup": np.sort(lo if d > 0 else hi)}
 
+    su = pd.Index(D["m"]["su"])
+    sid15 = su.get_indexer(pd.Index(cx["session"]))
+    assert (sid15 >= 0).all(), "every 15m bar's session must exist in the minute arrays"
+    mask = np.asarray(D["mask"], bool)
+    sess_ok = np.ones(len(su), bool)
+    np.logical_and.at(sess_ok, sid15, mask)
     h1H, h1L, h1O, h1C = _norm_bars(b1.high.to_numpy(float), b1.low.to_numpy(float), b1.open.to_numpy(float),
                                     b1.close.to_numpy(float), d)
     return {"sym": sym, "d": d, "t15": t15, "start15": _ns(b15.index), "O": O, "H": H, "L": L, "C": C, "A": A,
-            "mask": np.asarray(D["mask"], bool), "last15": cx["last"].to_numpy(bool),
+            "mask": mask, "last15": cx["last"].to_numpy(bool), "sid15": sid15, "sess_ok": sess_ok, "st4h": st4_n,
             "et_min": (et.hour * 60 + et.minute).to_numpy(), "close_ns": close_ns,
             "sess15": cx["session"].to_numpy(), "zones": zones, "tl_self": d * tl[0], "tl_proj": d * tl[1],
             "st1h": st_n, "al1h": cx["al1h"].to_numpy(int) * d, "al15": cx["al15"].to_numpy(int) * d,

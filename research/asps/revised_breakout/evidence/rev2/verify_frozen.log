@@ -1,0 +1,24 @@
+SKIP manifest adaptive_playbook_v1/data_verification/REDOWNLOAD_CONTENT_SHA256SUMS: market data manifest (not opened)
+SKIP manifest adaptive_playbook_v1/data_verification/REDOWNLOAD_GZ_SHA256SUMS: market data manifest (not opened)
+SKIP manifest playbook_review/IWM_SHA256SUMS: market data manifest (not opened)
+  PRE-EXISTING SHA256SUMS: PROJECT_STATUS.md (differs from the manifest but identical to baseline 6a69f0b)
+SHA256SUMS: ok=286 mismatch=0 pre_existing=1 missing=0 skipped_market_data=139
+adaptive_cycle/freeze.sha256: ok=2 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
+adaptive_playbook_v1/evidence/SHA256SUMS: ok=7 mismatch=0 pre_existing=0 missing=0 skipped_market_data=19
+adaptive_playbook_v1/freeze.sha256: ok=2 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
+continuation/final_freeze.sha256: ok=6 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
+execution_foundation/contract.sha256: ok=1 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
+foundation_source.sha256: ok=3 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
+source/continuation_rules.sha256: ok=1 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
+source/results/strategy_v2_prospective_protocol.sha256: ok=2 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
+source/results/strategy_v2_rules.sha256: ok=4 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
+source/results/strategy_v3_rules.sha256: ok=4 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
+source/results/strategy_v4_rules.sha256: ok=3 mismatch=0 pre_existing=0 missing=0 skipped_market_data=0
+docs/research_ledger.md (append-only living log): baseline content is a prefix: True
+git diff vs 6a69f0b outside revised_breakout: none
+git diff vs aa47ea8 outside revised_breakout: none
+docs/research_ledger.md: revision-1 content is a prefix: True
+git status outside revised_breakout: clean
+spec.sha256 (revision 1) unchanged since aa47ea8: True; revision-1 spec.json at aa47ea8 sha256 0755e983a8cfcc19aa5f25ce3961ae354fb37fff2780a8762da08504c2f9a625 matches
+spec.json (revision 2) sha256 0b45427ec7a9705b3e6794a5dd3c328cba6a3515b603e375a3a475e1e258dd71 matches spec_rev2.sha256
+RESULT: PASS

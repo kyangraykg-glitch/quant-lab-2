@@ -1,4 +1,4 @@
-"""Synthetic, side-normalised contexts for rb.py tests. No market data is read."""
+"""Synthetic, side-normalised contexts for the rb.py tests and the runner's --synthetic mode. No market data."""
 from __future__ import annotations
 
 import json
@@ -14,7 +14,13 @@ MIN = 60 * 10**9
 DAY = 24 * 60 * MIN
 OPEN0 = pd.Timestamp("2030-01-07 14:30", tz="UTC").value          # 09:30 ET (EST)
 BPS = 26                                                            # 15m bars per regular session
-CN = F.Contract(**json.loads((Path(__file__).resolve().parents[2] / "execution_foundation/contract.json").read_text()))
+CN = F.Contract(**json.loads((Path(__file__).resolve().parents[1] / "execution_foundation/contract.json").read_text()))
+
+
+def empty_ema(n):
+    z = lambda: np.zeros(n, int)
+    return {"avail": np.zeros(n, bool), "src_end": z(), "loose": z(), "broad": z(), "broad_prev": z(), "mom": z(),
+            "cross": z(), "cross_ts": z(), "new_event": np.zeros(n, bool), "last_cross_dir": z(), "last_cross_ts": z()}
 
 
 def world(C, H=None, L=None, O=None, A=1.0, sessions=None, early_close=None, d=1, sym="SYN"):
@@ -42,10 +48,10 @@ def world(C, H=None, L=None, O=None, A=1.0, sessions=None, early_close=None, d=1
          "A": np.full(n, float(A)) if np.isscalar(A) else np.asarray(A, float),
          "mask": mask, "last15": last15, "et_min": et_min, "close_ns": closes[sid15], "sess15": sid15.copy(),
          "zones": [np.zeros((0, 4)) for _ in range(n)], "tl_self": np.full(n, np.nan), "tl_proj": np.full(n, np.nan),
-         "st1h": np.zeros(n, int), "al1h": np.zeros(n, int), "al15": np.zeros(n, int),
+         "st1h": np.zeros(n, int), "st4h": np.zeros(n, int), "al1h": np.zeros(n, int), "al15": np.zeros(n, int),
+         "sid15": sid15.copy(), "sess_ok": np.ones(ns, bool),
          "prot": np.full(n, np.nan), "prot_id": np.full(n, -1),
-         "ema": {tf: {"avail": np.zeros(n, bool), "broad": np.zeros(n, int), "broad_prev": np.zeros(n, int),
-                      "cross": np.zeros(n, int)} for tf in ("1h", "4h")}}
+         "ema": {tf: empty_ema(n) for tf in ("1h", "4h")}}
     df = pd.DataFrame({"high": H, "low": L})
     hi, lo = fractal_idx(df, 2)
     X["sup"] = (lo, lo + 2, L[lo])
@@ -105,4 +111,33 @@ def breakout_world(**kw):
                 {"C": C, "H": H, "L": L, "O": O}[key][i] = v
     X = world(C, H, L, O, **kw)
     set_zone(X, 99.5, 100.0, 2, 1)
+    return X
+
+
+def random_world(seed, n=BPS * 10, sym="SYN", d=1, reserved_session=3):
+    """A seeded random-walk world with significant zones, structure, protected levels, EMA states, one reserved
+    session and an early close: exercises every rb.py path (stops, targets, gaps, rejections, cancellations,
+    re-breaks). Synthetic only."""
+    rng = np.random.default_rng(seed)
+    C = 100 + np.cumsum(rng.normal(0, 0.35, n))
+    O = np.r_[C[0], C[:-1]] + rng.normal(0, 0.05, n)
+    H = np.maximum(O, C) + rng.uniform(0, 0.3, n)
+    L = np.minimum(O, C) - rng.uniform(0, 0.3, n)
+    X = world(C, H, L, O, A=1.0, d=d, sym=sym, early_close={5: 210})
+    for q in range(n):
+        lv = np.round(C[max(q - 8, 0)], 1)
+        X["zones"][q] = np.array([[lv - 0.3, lv, 2 + (q % 3 == 0), 1 + 2 * (q % 2)]])
+    X["st1h"][:] = rng.choice([1, 1, 0, -1], n)
+    X["st4h"][:] = rng.choice([1, 0, -1], n)
+    X["al1h"][:] = rng.choice([1, 0, -1], n)
+    X["al15"][:] = rng.choice([1, 0, -1], n, p=[0.45, 0.45, 0.1])
+    X["prot"][:] = np.where(rng.random(n) < 0.7, np.minimum.accumulate(C) - 0.5, np.nan)
+    X["prot_id"][:] = np.where(np.isfinite(X["prot"]), np.arange(n) // 20, -1)
+    if reserved_session is not None:
+        X["mask"][reserved_session * BPS:(reserved_session + 1) * BPS] = False
+        X["sess_ok"][reserved_session] = False
+    for tf in ("1h", "4h"):
+        X["ema"][tf]["avail"][:] = True
+        X["ema"][tf]["mom"][:] = rng.choice([1, -1], n)
+        X["ema"][tf]["broad"][:] = rng.choice([1, 0, -1], n)
     return X

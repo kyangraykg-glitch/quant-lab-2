@@ -1,4 +1,46 @@
-# Implementation Readiness Verdict (authorization §9 item 12)
+# Implementation Readiness Verdict
+
+## Revision 2
+
+**Verdict: READY FOR THE LIMITED DEVELOPMENT-DATA ASSEMBLY CHECK, once the owner authorizes it. NOT READY FOR
+HISTORICAL TESTING** until that check passes and a historical evaluation is separately authorized.
+
+**Complete in this cycle:**
+- **Amendments.** All of §2–§11 implemented (R2-CAP, R2-HZN, R2-REARM, R2-DUP, R2-MASK, R2-GRADE, R2-EMA, R2-DET,
+  R2-REP, R2-RUN), with no new indicators, filters or stop limits. B is the only active pathway; A, C and D are
+  observational. Options are deferred.
+- **Specification.** `SPEC.md` (Revision 2 section) and `spec.json` (`spec_rev2.sha256` `0b45427e…dd71`). The
+  revision-1 record is unchanged.
+- **Verification.**
+  - 100 synthetic tests pass, including every mandatory scenario and truncated-vs-extended causality over
+    recognition, decisions, submissions and management;
+  - 64 regression tests pass;
+  - `verify_frozen` PASS: nothing outside this package changed since `6a69f0b` or `aa47ea8`, and the ledger is
+    append-only;
+  - the synthetic runner exits with status 0 and produces the full set of evidence.
+- **Defects.** Four found and fixed (D-R2-1 … D-R2-4), and the review was repeated (`REVIEW.md`, `DEFECTS.md`).
+- **Assembly check.** Prepared and guarded (`assembly_check.py`, `ASSEMBLY_CHECK.md`); not executed.
+
+**Open before historical testing:**
+1. **Owner authorization of the assembly check.** This is the first contact of `adapter.build_ctx` with real engine
+   output. It includes the al1h-vs-canonical-EMA agreement, which must hold before the veto is trusted.
+2. **Separate authorization of a historical evaluation.** `historical_testing_authorized` stays false.
+3. **Risks to be measured, not assumed resolved:**
+   - late entries from rearming;
+   - fills with actual RR < 1 under the flexible cap;
+   - wide 1H-alternative swing stops;
+   - profit giveback below 1R.
+
+   Each has a dedicated field in the ledgers (`attempt`, `change_close`, `actual_RR_below_1`, `RR_at_cap`,
+   `plan_stop_source`, `flag_cap`, excursion bounds).
+
+No claim is made about win rate, profit factor, expectancy or drawdown. The objectives (win rate 65–75%+, PF 1.75–2.0+,
+expectancy +0.30R+, DD < 15R) are aspirational and were not optimized against.
+
+---
+
+## Revision 1
+
 
 **Verdict: READY FOR INDEPENDENT CODE REVIEW. NOT YET READY FOR HISTORICAL TESTING.**
 

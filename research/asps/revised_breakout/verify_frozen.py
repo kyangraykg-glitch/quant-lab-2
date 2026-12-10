@@ -4,7 +4,9 @@
    Entries that point at market data (data/, dev/, *.csv.gz, *.pkl, the re-download manifests) are
    reported as skipped and never opened.
 2. git: no file outside research/asps/revised_breakout differs from the audit baseline commit.
-3. This package's own spec hash.
+3. The same check against the revision-1 package commit (REV1 = aa47ea8).
+4. This package's spec records: spec.sha256 (revision 1, never overwritten) must equal the revision-1 spec as
+   committed at REV1; spec_rev2.sha256 must equal the current spec.json.
 Writes a plain-text log to stdout; exit status 1 on any mismatch."""
 from __future__ import annotations
 
@@ -17,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 ASPS = HERE.parent
 REPO = ASPS.parents[1]
 BASELINE = "6a69f0b"
+REV1 = "aa47ea8"
 LEDGER = "docs/research_ledger.md"
 MANIFESTS = ["SHA256SUMS", "adaptive_cycle/freeze.sha256", "adaptive_playbook_v1/evidence/SHA256SUMS",
              "adaptive_playbook_v1/freeze.sha256", "continuation/final_freeze.sha256",
@@ -77,11 +80,29 @@ def main() -> int:
     print(f"{LEDGER} (append-only living log): baseline content is a prefix: {append_only}")
     bad += not append_only
     print(f"git diff vs {BASELINE} outside revised_breakout: {'none' if not diff.strip() else diff.strip()}")
+    diff1 = subprocess.run(["git", "-C", str(REPO), "diff", "--name-only", REV1, "--", ".", *ex],
+                           capture_output=True, text=True, check=True).stdout
+    print(f"git diff vs {REV1} outside revised_breakout: {'none' if not diff1.strip() else diff1.strip()}")
+    bad += bool(diff1.strip())
+    base1 = subprocess.run(["git", "-C", str(REPO), "show", f"{REV1}:{LEDGER}"], capture_output=True, check=True).stdout
+    ok1 = (REPO / LEDGER).read_bytes().startswith(base1)
+    print(f"{LEDGER}: revision-1 content is a prefix: {ok1}")
+    bad += not ok1
     print(f"git status outside revised_breakout: {'clean' if not untracked.strip() else untracked.strip()}")
     bad += bool(diff.strip()) + bool(untracked.strip())
-    want = (HERE / "spec.sha256").read_text().split()[0]
+    rel = HERE.relative_to(REPO).as_posix()
+    rec1 = (HERE / "spec.sha256").read_text().split()[0]
+    rec1_committed = subprocess.run(["git", "-C", str(REPO), "show", f"{REV1}:{rel}/spec.sha256"], capture_output=True,
+                                    text=True, check=True).stdout.split()[0]
+    spec1 = subprocess.run(["git", "-C", str(REPO), "show", f"{REV1}:{rel}/spec.json"], capture_output=True,
+                           check=True).stdout
+    g1 = hashlib.sha256(spec1).hexdigest()
+    print(f"spec.sha256 (revision 1) unchanged since {REV1}: {rec1 == rec1_committed}; "
+          f"revision-1 spec.json at {REV1} sha256 {g1} {'matches' if g1 == rec1 else 'DOES NOT MATCH'}")
+    bad += (rec1 != rec1_committed) + (g1 != rec1)
+    want = (HERE / "spec_rev2.sha256").read_text().split()[0]
     got = hashlib.sha256((HERE / "spec.json").read_bytes()).hexdigest()
-    print(f"spec.json sha256 {got} {'matches' if got == want else 'DOES NOT MATCH'} spec.sha256")
+    print(f"spec.json (revision 2) sha256 {got} {'matches' if got == want else 'DOES NOT MATCH'} spec_rev2.sha256")
     bad += got != want
     print("RESULT:", "PASS" if not bad else "FAIL")
     return 1 if bad else 0

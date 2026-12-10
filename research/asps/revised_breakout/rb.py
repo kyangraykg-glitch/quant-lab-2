@@ -1,24 +1,24 @@
-"""ASPS revised immediate-breakout pathway (B) -- frozen implementation of SPEC.md / spec.json.
+"""ASPS revised immediate-breakout pathway (B) -- frozen implementation of SPEC.md / spec.json (revision 2).
 
-Everything here works on one side-normalised context (one instrument, one direction): N = price for a
-long, -price for a short, with highs and lows swapped, so one code path serves both sides. The context
-is built from the inherited engine by adapter.py (read-only) or directly by the synthetic tests.
+Everything works on one side-normalised context (one instrument, one direction): N = price for a long,
+-price for a short, highs and lows swapped, so one code path serves both sides. The context is built from
+the inherited engine by adapter.py (read-only) or by synthetic.py for tests.
 
-Context keys (15m arrays have length n; index q is the 15m bar that has just completed):
+Context keys (15m arrays have length n; q is the 15m bar that has just completed):
   t15, start15         bar end / start (ns)          O, H, L, C, A   normalised OHLC, ATR15
   mask, last15, et_min unmasked bar, last bar of session, ET minute of the bar end
-  close_ns, sess15     actual session close (ns) and session label of the bar
+  close_ns, sess15     actual session close (ns), session label;  sid15  minute-session index of the bar
   zones[q]             (m, 4) normalised [z0 near, z1 far, strength, source bits] known at the close of q
-  tl_self[q]           trendline known at q, projected to q (inherited TL[q])
-  tl_proj[q]           trendline known at q-1, projected to q (OD-3)
-  st1h[q]              +1 1H structure with the trade, -1 against, 0 neutral
-  al1h[q]              lab5 loose 1H EMA alignment, normalised (0 when unavailable)
-  al15[q]              inherited 15m loose alignment, normalised (benchmark management only)
+  tl_self[q], tl_proj[q]  trendline known at q at q; known at q-1 projected to q (OD-3)
+  st1h[q], st4h[q]     +1 structure with the trade, -1 against, 0 neutral
+  al1h[q]              inherited loose 1H EMA alignment (normalised; 0 unavailable) -- the veto input
+  al15[q]              inherited 15m loose alignment (benchmark management only)
   prot[q], prot_id[q]  genuine protected 1H level protecting the trade (normalised), NaN / -1 if none
   sup                  (ext, conf, px) supporting 15m fractals (lows, normalised), sorted by conf
-  ema                  {"1h": {...}, "4h": {...}} per-15m mapped observations (diagnostic only)
+  ema                  {"1h","4h"} per-15m observation records (adapter.ema_on_15m); diagnostic only
   h1_start, h1_end, h1_C   1H candles (normalised close)
   m                    minute arrays (normalised): t, sid, su, flat, open, high, low, close
+  sess_ok[sid]         every 15m bar of the minute session is unmasked (horizon policy, R-HZN)
   MT                   {"5m": .., "15m": ..} management-timeframe bars for the deterioration logger
 """
 from __future__ import annotations
@@ -28,6 +28,7 @@ from pathlib import Path
 
 import numpy as np
 
+import apv1 as Q
 import model as F
 
 HERE = Path(__file__).resolve().parent
@@ -36,6 +37,8 @@ MIN = F.MIN
 P_R, P_C, P_S, P_P, P_K = SPEC["recognition"], SPEC["confirmation"], SPEC["stop"], SPEC["plan"], SPEC["clock"]
 EPS = 1e-12
 BIT_1H, BIT_4H, BIT_PD, BIT_PW = 1, 2, 4, 8          # engine_v2.BIT
+HORIZONS = ("intraday", "swing")
+TEMPORARY = ("stop_not_below_close", "economics_cost_gt_0p10R", "significant_obstacle_inside_1R")
 
 
 # ===================================================================== small helpers
@@ -61,18 +64,24 @@ def sig_zones(X, q):
     return z[z[:, 2] >= P_R["significant_strength"]] if len(z) else np.zeros((0, 4))
 
 
-# ===================================================================== recognition (OD-3, OD-5, OD-10)
+# ===================================================================== recognition (OD-3, OD-5, OD-10; R-DUP rev. 2)
+def _active_at(r, k):
+    """Equivalent lifecycle still active at bar k, from events at bars <= k only. A lineage recognised on the
+    same bar k is active (two equivalent levels broken by one candle are one breakout: inherited fam_a)."""
+    return r["status"] == "active" and r["k"] <= k <= r["b_last"]
+
+
 def recognize(X, sym=""):
-    """B opportunities on completed 15m bars. Lifecycle fields are computed for the whole 16-bar
-    window, but every field is indexed by the bar on which it became known."""
+    """B opportunities on completed, unmasked 15m bars. Every lifecycle field is indexed by the bar on
+    which it became known; suppression at k reads only events at bars <= k."""
     d = X["d"]
-    H, L, C, A = X["H"], X["L"], X["C"], X["A"]
+    H, L, C, A, mask = X["H"], X["L"], X["C"], X["A"], X["mask"]
     n = len(C)
     buf, tol, W = P_R["break_buffer_atr"], P_C["retest_touch_atr"], P_C["window_bars"]
-    out, recent = [], []                      # recent: recognised (non-duplicate) opportunities
+    out, recent = [], []                      # recent: recognised lineages (duplicates excluded, inherited)
     for k in range(1, n):
         a = A[k]
-        if not np.isfinite(a):
+        if not np.isfinite(a) or not (mask[k] and mask[k - 1]):
             continue
         lv = []
         for z in sig_zones(X, k - 1):        # zones known before the breakout candle
@@ -85,52 +94,58 @@ def recognize(X, sym=""):
         for edge, kind, strength, bits in lv:
             oid = f"{sym}|{'long' if d > 0 else 'short'}|B|{k}|{d * edge:.4f}|{kind}"
             o = {"id": oid, "sym": sym, "d": d, "k": k, "edge": edge, "kind": kind, "strength": strength,
-                 "bits": bits, "T": float(H[k]), "rebreak_of": None, "status": "active"}
+                 "bits": bits, "T": float(H[k]), "predecessor": None, "predecessor_end": None, "status": "active",
+                 "retests": [], "first_retest": None, "invalidated_at": None}
             eq = [r for r in recent if k - r["k"] < P_R["duplicate_level_bars"]
                   and abs(edge - r["edge"]) <= P_R["duplicate_level_atr"] * a]
-            standing = [r for r in eq if not (r["invalidated_at"] is not None and r["invalidated_at"] < k)]
-            if standing:                                         # equivalent opportunity still standing
-                o.update(status="duplicate", duplicate_of=standing[-1]["id"], end_j=k, end="duplicate")
+            live = [r for r in eq if _active_at(r, k)]
+            if live:                                             # equivalent lifecycle genuinely active
+                o.update(status="duplicate", duplicate_of=live[-1]["id"], end_j=k, end="duplicate", b_last=None)
                 out.append(o)
                 continue
-            if eq:                                               # OD-10: new breakout after invalidation
-                o["rebreak_of"] = eq[-1]["id"]
+            if eq:                                               # terminal predecessor: new lineage
+                o["predecessor"], o["predecessor_end"] = eq[-1]["id"], eq[-1]["end"]
             c = candle(X["O"][k], H[k], L[k], C[k])
             o.update(break_body=c["body"], break_loc=c["close_loc"],
                      break_safeguard=bool(c["body"] >= P_C["break_candle_min_body"]
                                           and c["close_loc"] > P_C["break_candle_min_close_loc_exclusive"]))
             if X["st1h"][k] == -1 and X["al1h"][k] == -1:       # inherited combined opposing restriction
-                o.update(status="vetoed", end_j=k, end="rejected: 1h structure and EMA against",
-                         invalidated_at=None, retests=[], first_retest=None, b_last=None)
+                o.update(status="vetoed", end_j=k, end="vetoed", b_last=k)
                 recent.append(o)
                 out.append(o)
                 continue
-            b_end, end_j, end = None, min(k + W, n - 1), "expired"
-            inval, retests = None, []
+            end_j, end = min(k + W, n - 1), "expired"
             for j in range(k + 1, min(k + 1 + W, n)):
+                if not mask[j]:
+                    end_j, end = j, "masked_boundary"
+                    break
                 aj = A[j]
                 if C[j] - edge <= -buf * aj:
-                    inval = j
+                    o["invalidated_at"] = j
+                    end_j, end = j, "invalidated"
                     break
                 if L[j] <= edge + tol * aj and C[j] > edge:
-                    retests.append(j)
-            first_retest = retests[0] if retests else None
-            if first_retest is not None:
-                end_j, end, b_end = first_retest, "retest_transition", first_retest
-            elif inval is not None:
-                end_j, end, b_end = inval, "invalidated", inval - 1
-            else:
-                b_end = end_j
-            o.update(end_j=end_j, end=end, b_last=b_end, invalidated_at=inval, retests=retests,
-                     first_retest=first_retest)
+                    o["retests"].append(j)                       # C observation (never executed)
+                    if o["first_retest"] is None:
+                        o["first_retest"] = j
+                        end_j, end = j, "retest_transition"
+                        break
+            b_last = end_j if end in ("retest_transition", "expired") else end_j - 1
+            o.update(end_j=end_j, end=end, b_last=b_last)
+            if o["first_retest"] is not None:                    # continue observing C retests (record only)
+                for j in range(o["first_retest"] + 1, min(k + 1 + W, n)):
+                    if not mask[j] or C[j] - edge <= -buf * A[j]:
+                        break
+                    if L[j] <= edge + tol * A[j] and C[j] > edge:
+                        o["retests"].append(j)
             recent.append(o)
             out.append(o)
     return out
 
 
-# ===================================================================== stop (OD-7)
+# ===================================================================== stops (OD-7; amendment §3)
 def select_stop(X, k, q):
-    """Latest intact causally confirmed pre-break 15m supporting swing; else the most recent intact
+    """15m stop: latest intact causally confirmed pre-break supporting swing; else the most recent intact
     leg-origin swing; else None. Independent of economics; never widened, tightened or searched."""
     ext, conf, px = X["sup"]
     a = X["A"][q]
@@ -144,23 +159,42 @@ def select_stop(X, k, q):
         s = int(ext[i]) + 1
         return bool(np.all(C[s:q + 1] >= px[i]) and np.all(L[s:q + 1] > px[i] - buf))
 
-    log = []
     for rank, i in enumerate(cand):
         ok = intact(i)
         origin = bool(L[int(ext[i])] <= L[int(ext[i]):k + 1].min())
-        log.append((int(ext[i]), float(px[i]), ok, origin))
-        if rank == 0 and ok:
-            return {"ext": int(ext[i]), "px": float(px[i]), "stop": float(px[i] - buf), "rule": "latest_intact",
-                    "candidates": log}
-        if rank > 0 and ok and origin:
-            return {"ext": int(ext[i]), "px": float(px[i]), "stop": float(px[i] - buf), "rule": "older_leg_origin",
-                    "candidates": log}
-    return {"ext": None, "px": None, "stop": None, "rule": "unassessable", "candidates": log}
+        if (rank == 0 and ok) or (rank > 0 and ok and origin):
+            return {"source": "15m_swing", "rule": "latest_intact" if rank == 0 else "older_leg_origin",
+                    "ext": int(ext[i]), "px": float(px[i]), "stop": float(px[i] - buf)}
+    return None
 
 
-# ===================================================================== plan (OD-9, OD-12, OD-8)
+def protected_stop(X, q):
+    """Swing-only alternative (amendment §3): the genuine protected 1H level, when causally established,
+    protecting the trade, intact (no completed close strictly through it) and with its buffered price not
+    breached since activation, and below the close."""
+    p, pid = X["prot"][q], X["prot_id"][q]
+    if not np.isfinite(p) or pid < 0 or X["st1h"][q] != 1:
+        return None
+    a0 = q
+    while a0 > 0 and X["prot_id"][a0 - 1] == pid and np.isfinite(X["prot"][a0 - 1]):
+        a0 -= 1
+    stop = float(p - P_S["buffer_atr"] * X["A"][q])
+    if not (np.all(X["C"][a0:q + 1] >= p) and np.all(X["L"][a0:q + 1] > stop) and stop < X["C"][q]):
+        return None
+    return {"source": "protected_1h", "rule": "protected_1h_alternative", "ext": int(a0), "px": float(p),
+            "stop": stop, "prot_id": int(pid)}
+
+
+def horizon_stop(X, k, q, horizon):
+    s15 = select_stop(X, k, q)
+    if s15 is not None or horizon == "intraday":
+        return s15
+    return protected_stop(X, q)              # only when no valid 15m stop exists
+
+
+# ===================================================================== plan (OD-8, OD-9 as amended, OD-12)
 def destination(X, q, close, horizon):
-    """Available room (diagnostic): nearest significant zone ahead from horizon-appropriate sources."""
+    """Nearest applicable significant destination ahead: intraday 1H/PD sources, swing all sources."""
     z = sig_zones(X, q)
     z = z[z[:, 0] > close]
     if horizon == "intraday":
@@ -168,29 +202,29 @@ def destination(X, q, close, horizon):
     return float(z[:, 0].min()) if len(z) else None
 
 
-def plan(X, q, stop):
+def plan(X, q, stop, horizon):
     close, a = float(X["C"][q]), float(X["A"][q])
     anchor = close + P_P["anchor_offset"]
     rho = anchor - stop
     T = anchor + P_P["target_R"] * rho
-    p = {"close": close, "atr": a, "anchor": anchor, "stop": stop, "rho": rho, "target": T}
+    p = {"horizon": horizon, "close": close, "atr": a, "anchor": anchor, "stop": stop, "rho": rho, "target": T}
     p["stop_below_close"] = bool(stop < close)
     p["est_cost_R"] = P_P["est_cost_per_share"] / rho if rho > 0 else np.inf
     p["economics_ok"] = bool(rho > 0 and p["est_cost_R"] <= P_P["max_est_cost_R"] + EPS)
     z = sig_zones(X, q)
-    obst = z[(z[:, 0] > close) & (z[:, 0] < T)]
+    obst = z[(z[:, 0] > close) & (z[:, 0] < T)]                  # all significant sources, both horizons
     p["obstacle"] = float(obst[:, 0].min()) if len(obst) else None
     p["obstacle_ok"] = bool(len(obst) == 0)
-    for h in ("intraday", "swing"):
-        dst = destination(X, q, close, h)
-        p[f"dest_{h}"] = dst
-        p[f"room_R_{h}"] = (dst - anchor) / rho if (dst is not None and rho > 0) else None
-    dst_all = destination(X, q, close, "swing")
-    caps = {"entry_allowance": close + P_P["entry_ext_frac_rho"] * rho, "rr_ge_1": (T + stop) / 2,
-            "destination": (dst_all + stop) / 2 if dst_all is not None else np.inf}
+    dst = destination(X, q, close, horizon)
+    p["destination"] = dst
+    p["room_R"] = (dst - anchor) / rho if (dst is not None and rho > 0) else None
+    caps = {"entry_allowance": close + P_P["entry_ext_frac_rho"] * rho}
+    if dst is not None:
+        caps["destination"] = (dst + stop) / 2
+    p["caps"] = caps
     p["cap"] = min(caps.values())
     p["cap_binding"] = min(caps, key=caps.get)
-    p["caps"] = caps
+    p["former_c1_cap"] = (T + stop) / 2                           # diagnostic only (= anchor)
     p["max_entry_risk"] = p["cap"] - stop
     p["planned_RR"] = (T - anchor) / rho if rho > 0 else np.nan
     p["RR_at_cap"] = (T - p["cap"]) / (p["cap"] - stop) if p["cap"] > stop else np.nan
@@ -201,21 +235,87 @@ def plan(X, q, stop):
     return p
 
 
-# ===================================================================== observation (diagnostic only)
-def observe(X, o, q):
-    """EMA observations (OD-2) and a points-only diagnostic grade. Nothing here is read by a decision."""
+# ===================================================================== horizon availability (R-HZN)
+def horizon_sessions(X, q, horizon):
+    sid = int(X["sid15"][q])
+    need = 1 if horizon == "intraday" else P_K["swing_sessions"]
+    last = sid + need - 1
+    if last >= len(X["m"]["flat"]):
+        return sid, last, "beyond_data_end"
+    if not all(X["sess_ok"][sid:last + 1]):
+        return sid, last, "masked_session_in_horizon"
+    return sid, last, None
+
+
+# ===================================================================== diagnostics (never read by a gate)
+def ema_record(X, q):
     r = {}
     for tf in ("1h", "4h"):
         e = X["ema"][tf]
-        for key in ("avail", "broad", "cross", "broad_prev"):
-            r[f"ema{tf}_{key}"] = e[key][q].item() if hasattr(e[key][q], "item") else e[key][q]
-    comp = {"st1h_with": int(X["st1h"][q] == 1), "al1h_with": int(X["al1h"][q] == 1),
-            "broad1h_with": int(r["ema1h_broad"] == 1), "broad4h_with": int(r["ema4h_broad"] == 1),
-            "level_strength_ge3": int(o["strength"] >= 3), "break_body_ge_0p6": int(o["break_body"] >= 0.6)}
-    r.update({f"diag_{k}": v for k, v in comp.items()})
-    r["diag_points"] = int(sum(comp.values()))
-    r["diag_grade"] = f"{r['diag_points']}/{len(comp)}"
+        for key in ("avail", "src_end", "loose", "broad", "broad_prev", "mom", "cross", "cross_ts", "new_event",
+                    "last_cross_dir", "last_cross_ts"):
+            v = e[key][q]
+            r[f"ema{tf}_{key}"] = v.item() if hasattr(v, "item") else v
     return r
+
+
+def diag6(X, o, q, er):
+    comp = {"st1h_with": int(X["st1h"][q] == 1), "al1h_with": int(X["al1h"][q] == 1),
+            "broad1h_with": int(er["ema1h_broad"] == 1), "broad4h_with": int(er["ema4h_broad"] == 1),
+            "level_strength_ge3": int(o["strength"] >= 3), "break_body_ge_0p6": int(o["break_body"] >= 0.6)}
+    out = {f"diag6_{k}": v for k, v in comp.items()}
+    out["diag6_points"] = int(sum(comp.values()))
+    return out
+
+
+def apv1_grade(X, o, q, p, mandatory_ok):
+    """APv1 B-pathway diagnostic score (apv1.score, pathway "B") mapped to the revised setup; see SPEC §9.
+    Uses apv1._cat, apv1.candle, apv1.grade_of and the frozen APv1 scoring constants read-only."""
+    SC = Q.P_SC
+    obs, miss = {}, []
+
+    def ob(name, fn):
+        v = fn()
+        if v is None:
+            miss.append(name)
+        obs[name] = v
+        return v
+    H, L, C, O = X["H"], X["L"], X["C"], X["O"]
+    k = o["k"]
+    a = X["A"][q]
+    m1 = (X["ema"]["1h"]["mom"][q] == 1) if X["ema"]["1h"]["avail"][q] else None
+    m4 = (X["ema"]["4h"]["mom"][q] == 1) if X["ema"]["4h"]["avail"][q] else None
+    st1, st4 = X["st1h"][q], X["st4h"][q]
+    c1 = ob("ctx_o1_htf_structure", lambda: bool(st1 == 1 or (st1 == 0 and st4 == 1)))
+    c2 = ob("ctx_o2_htf_momentum", lambda: None if (m1 is None and m4 is None) else bool(m1) or bool(m4))
+    cs = ob("ctx_s_1h_4h_structure", lambda: bool(st1 == 1 and st4 == 1))
+    ext, conf, px = X["sup"]
+    lat = [i for i in range(len(ext)) if conf[i] <= k and k - P_S["swing_window_bars"] <= ext[i] < k]
+    i = max(lat, key=lambda i: (ext[i], conf[i])) if lat else None
+    s1 = ob("str_o1_boundary", lambda: bool(o["strength"] >= SC["boundary_strength"] or o["kind"] == "trendline"))
+    s2 = ob("str_o2_prebreak_swing_intact",
+            lambda: bool(i is not None and L[int(ext[i]) + 1:q + 1].min() > px[i]))
+    ss = ob("str_s_boundary_strength3", lambda: bool(o["strength"] >= SC["boundary_strength"]))
+    bc = Q.candle(O[k], H[k], L[k], C[k])
+    p1 = ob("pa_o1_break_body0.3", lambda: None if bc is None else bool(bc["body"] >= SC["break_body"] and bc["loc"] >= 0.5))
+    p2 = ob("pa_o2_break_wick", lambda: None if bc is None else bool(bc["wick"] <= SC["max_adverse_wick"] + 1e-12))
+    ps = ob("pa_s_break_body0.6", lambda: None if bc is None else bool(bc["body"] >= SC["strong_body"] and bc["loc"] >= 0.5))
+    tc = Q.candle(O[q], H[q], L[q], C[q])                          # the completed 15m confirmation candle
+    ex = p["anchor"] - o["T"]
+    fav = None if tc is None else bool(tc["loc"] >= 0.5)
+    es = ob("ent_s_fav_close_ext_0.25rho", lambda: None if fav is None else bool(fav and ex <= SC["ext_rho_strong"] * p["rho"]))
+    e1 = ob("ent_o1_acceptance", lambda: bool(q > k and (C[k + 1:q + 1] > o["edge"]).any()))
+    e2 = ob("ent_o2_timely", lambda: bool((q - k) <= SC["timely_bars"]["B"]))
+    rr = p["room_R"]
+    x1 = ob("eco_o1_rr1.25", lambda: None if (rr is None or not p["stop_below_close"]) else bool(rr >= SC["rr_obs"]))
+    x2 = ob("eco_o2_ext_0.25atr", lambda: bool(ex <= SC["ext_atr"] * a))
+    xs = ob("eco_s_rr1.5_cost0.05", lambda: None if (rr is None or not p["stop_below_close"])
+            else bool(rr >= SC["rr_strong"] and p["est_cost_R"] <= SC["cost_strong_R"]))
+    cats = {"context": Q._cat(c1, c2, cs), "structure": Q._cat(s1, s2, ss), "price_action": Q._cat(p1, p2, ps),
+            "entry": Q._cat(e1, e2, es), "economic": Q._cat(x1, x2, xs)}
+    total = int(sum(cats.values()))
+    return {"apv1_score": total, "apv1_cats": cats, "apv1_obs": obs, "apv1_missing": miss,
+            "apv1_grade": Q.grade_of(total, mandatory_ok)}
 
 
 # ===================================================================== decisions (OD-6, OD-7, OD-11)
@@ -226,73 +326,65 @@ def decision_bars(X, o):
 
 
 def evaluate(X, o, q):
-    """All mandatory qualification for both horizon plans at confirmation candidate bar q."""
+    """Every mandatory requirement for both independently constructed horizon plans at bar q."""
     C, H, L = X["C"], X["H"], X["L"]
     r = {"lineage": o["id"], "sym": o["sym"], "d": o["d"], "k": o["k"], "q": q, "t": int(X["t15"][q]),
-         "session": X["sess15"][q], "T_confirm": o["T"], "rebreak_of": o["rebreak_of"],
-         "final_2h": final_two_hours(X, q), "arm_atr": float(X["A"][q - 1])}
+         "session": X["sess15"][q], "T_confirm": o["T"], "predecessor": o["predecessor"],
+         "final_2h": final_two_hours(X, q), "close": float(C[q])}
+    r["mask_ok"] = bool(X["mask"][o["k"]] and X["mask"][q - 1] and X["mask"][q])
     r["confirmed"] = bool(C[q] > o["T"])
     cc = candle(X["O"][q], H[q], L[q], C[q])
     r["confirm_loc"] = cc["close_loc"]
     r["clock_ok"] = clock_ok(X, q)
-    # model.confirmed: the breakout bar, the row bar q-1 and the decision bar must all be unmasked
-    r["mask_ok"] = bool(X["mask"][o["k"]] and X["mask"][q - 1] and X["mask"][q])
     r["break_safeguard"] = o["break_safeguard"]
     r["confirm_safeguard"] = bool(cc["close_loc"] > P_C["confirm_candle_min_close_loc_exclusive"])
-    st = select_stop(X, o["k"], q)
-    r.update(stop_rule=st["rule"], stop_swing_ext=st["ext"], stop_point=st["px"])
-    reason = None
+    gate = None
     for flag, why in (("mask_ok", "masked_session"), ("confirmed", "not_confirmed"),
-                      ("clock_ok", "outside_decision_window"),
-                      ("break_safeguard", "break_candle_safeguard"), ("confirm_safeguard", "confirm_candle_safeguard")):
+                      ("clock_ok", "outside_decision_window"), ("break_safeguard", "break_candle_safeguard"),
+                      ("confirm_safeguard", "confirm_candle_safeguard")):
         if not r[flag]:
-            reason = why
+            gate = why
             break
-    if reason is None and st["stop"] is None:
-        reason = "stop_unassessable"
-    r["pre_plan_reason"] = reason
-    r["plan"] = plan(X, q, st["stop"]) if st["stop"] is not None else None
-    pr = None
-    if reason is None:
-        p = r["plan"]
-        if not p["stop_below_close"]:
-            pr = "stop_not_below_close"
-        elif not p["economics_ok"]:
-            pr = "economics_cost_gt_0p10R"
-        elif not p["obstacle_ok"]:
-            pr = "significant_obstacle_inside_1R"
-    r["plan_reason"] = pr
     prot = X["prot"][q]
     r["prot"] = float(prot) if np.isfinite(prot) else None
     r["prot_id"] = int(X["prot_id"][q])
     r["swing_thesis"] = bool(X["st1h"][q] == 1 and np.isfinite(prot) and prot < C[q])
-    r.update(observe(X, o, q))
+    er = ema_record(X, q)
+    r.update(er)
+    r.update(diag6(X, o, q, er))
+    r["plans"] = {}
+    for h in HORIZONS:
+        st = horizon_stop(X, o["k"], q, h)
+        p = plan(X, q, st["stop"], h) if st is not None else {"horizon": h}
+        p["stop_source"] = None if st is None else st["source"]
+        p["stop_rule"] = None if st is None else st["rule"]
+        p["stop_point"] = None if st is None else st["px"]
+        hz = horizon_sessions(X, q, h)
+        p["horizon_first_sid"], p["horizon_last_sid"], p["horizon_issue"] = hz
+        reason = gate
+        if reason is None and h == "swing" and not r["swing_thesis"]:
+            reason = "swing_thesis_absent"
+        if reason is None and st is None:
+            reason = "stop_unassessable"
+        if reason is None and hz[2] is not None:
+            reason = "horizon_unavailable"
+        kind = "gate" if reason else None
+        if reason is None:
+            if not p["stop_below_close"]:
+                reason = "stop_not_below_close"
+            elif not p["economics_ok"]:
+                reason = "economics_cost_gt_0p10R"
+            elif not p["obstacle_ok"]:
+                reason = "significant_obstacle_inside_1R"
+            kind = "temporary_rejection" if reason else "ok"
+        p["status"], p["reason"] = kind, reason
+        if st is not None:
+            p.update(apv1_grade(X, o, q, p, kind == "ok"))
+        r["plans"][h] = p
     return r
 
 
-def horizon_status(r, horizon):
-    """Non-consuming gate (pre-plan + horizon thesis), then the consuming plan gate."""
-    if r["pre_plan_reason"]:
-        return "gate", r["pre_plan_reason"]
-    if horizon == "swing" and not r["swing_thesis"]:
-        return "gate", "swing_thesis_absent"
-    if r["plan_reason"]:
-        return "plan", r["plan_reason"]
-    return "ok", None
-
-
-def stale(used, r):
-    a = SPEC["rearm_change_atr"] * r["arm_atr"]
-    return any(abs(r["T_confirm"] - T) <= a and abs(r["stop_point"] - I) <= a for T, I in used)
-
-
 # ===================================================================== exits (OD-1, OD-13, OD-14)
-def horizon_end(m, e, horizon):
-    sid = int(m["sid"][e])
-    last = sid if horizon == "intraday" else min(sid + P_K["swing_sessions"] - 1, len(m["flat"]) - 1)
-    return int(m["flat"][last])
-
-
 def protected_ref_series(X, q):
     """Reference from q on: the genuine protecting level, persisting while the adapter shows none."""
     pr = X["prot"]
@@ -320,7 +412,8 @@ def protected_exit_minute(X, q, e, end):
         rv = ref[i]
         if np.isfinite(rv) and X["h1_C"][j] < rv:
             k = int(np.searchsorted(m["t"], X["h1_end"][j] + MIN, "left"))
-            return min(k, end), {"h1_end": int(X["h1_end"][j]), "ref": float(rv), "h1_close": float(X["h1_C"][j])}
+            return min(k, end), {"signal": "protected_1h_invalidation", "signal_h1_end": int(X["h1_end"][j]),
+                                 "ref": float(rv), "h1_close": float(X["h1_C"][j])}
     return None, None
 
 
@@ -331,13 +424,14 @@ def al15_exit_minute(X, e, end):
     last = int(np.searchsorted(t15, m["t"][end], "left"))
     adv = np.flatnonzero(X["al15"][first:last] == -1)
     if not len(adv):
-        return None
-    return min(end, int(np.searchsorted(m["t"], t15[first + adv[0]] + MIN, "left")))
+        return None, None
+    k = min(end, int(np.searchsorted(m["t"], t15[first + adv[0]] + MIN, "left")))
+    return k, {"signal": "ema_al15_exit", "signal_bar_end": int(t15[first + adv[0]])}
 
 
 def run_exit(m, e, end, fill, stop, target, sched, sched_label, Cn):
-    """Precedence per minute: stop gap, capped target gap, scheduled market exit, stop (stop-first), target.
-    sched: minute index of a scheduled exit (< end) or None; the deadline is always `end`."""
+    """Precedence per minute: stop gap, capped target gap, scheduled market exit, deadline, stop (stop-first),
+    target. sched: minute index of a scheduled exit (< end) or None."""
     if fill <= stop:
         return e + 1, float(m["open"][e + 1]) - Cn.market_exit_slippage_per_share, "fill_beyond_stop_unwind"
     through = target + Cn.target_trade_through_per_share
@@ -359,129 +453,193 @@ def run_exit(m, e, end, fill, stop, target, sched, sched_label, Cn):
 
 
 def excursions(m, e, x, why, fill, stop, target, rho):
-    """MFE/MAE from the fill to the exit only; never after the exit (audit issue 10)."""
+    """Conservative excursion bounds from the fill to the exit (never after it). Open-priced exits are exact
+    (ranges of minutes e..x-1 plus the exit minute's open). Intrabar stop/target exits: the exit minute's
+    other extreme has unknown order, so it bounds the excursion from above only."""
     hi, lo = fill, fill
     if x > e:
         hi = max(hi, float(m["high"][e:x].max()))
         lo = min(lo, float(m["low"][e:x].min()))
     if why == "stop":
         lo = min(lo, stop)
+        b = {"mfe_lo": hi, "mfe_hi": max(hi, float(m["high"][x])), "mae_lo": lo, "mae_hi": lo, "exact": False}
     elif why == "target":
         hi = max(hi, target)
+        b = {"mfe_lo": hi, "mfe_hi": hi, "mae_lo": lo, "mae_hi": min(lo, float(m["low"][x])), "exact": False}
     else:
         op = float(m["open"][x])
         hi, lo = max(hi, op), min(lo, op)
-    return (hi - fill) / rho, (fill - lo) / rho
+        b = {"mfe_lo": hi, "mfe_hi": hi, "mae_lo": lo, "mae_hi": lo, "exact": True}
+    return {"mfe_R_lo": (b["mfe_lo"] - fill) / rho, "mfe_R_hi": (b["mfe_hi"] - fill) / rho,
+            "mae_R_lo": (fill - b["mae_lo"]) / rho, "mae_R_hi": (fill - b["mae_hi"]) / rho,
+            "excursion_exact": b["exact"]}
 
 
 def det_log(MT, t_fill, t_exit, fn=2):
-    """OD-4 deterioration diagnostics on one timeframe, fill to actual exit. Never an exit."""
+    """OD-4 deterioration diagnostics (amendment §8), fill to actual exit. Never an exit.
+    latest favourable swing F is tracked separately from the frozen reference of an active warning."""
     e, H, L, C, st = MT["end"], MT["H"], MT["L"], MT["C"], MT["start"]
     b0 = int(np.searchsorted(e, t_fill, "right"))
-    b1 = int(np.searchsorted(e, t_exit, "right"))
+    b1 = int(np.searchsorted(e, t_exit, "right"))           # bars completed by the exit minute only
     favs, sups = MT["fav"], MT["sup"]
-    F_px, F_conf, warn, ev = None, None, False, []
+    F_px, F_conf, warn, ev = None, None, None, []
     for bb in range(b0, b1):
         p = int(np.searchsorted(favs, bb - fn, "left"))
         if p < len(favs) and favs[p] == bb - fn and st[favs[p]] >= t_fill:
             F_px, F_conf = float(H[favs[p]]), bb
-        if F_px is None or bb <= F_conf:
+            ev.append({"kind": "favourable_swing_confirmed", "ts": int(e[bb]), "price": F_px,
+                       "warning_active": warn is not None})
+        if warn is not None:
+            if C[bb] > warn["ref"]:
+                ev.append({"kind": "warning_recovered", "ts": int(e[bb]), "ref": warn["ref"], "price": float(C[bb]),
+                           "warning_ts": warn["ts"]})
+                warn = None
+            elif not warn["broke"]:
+                ps = int(np.searchsorted(sups, bb - fn, "right")) - 1
+                if ps >= 0 and C[bb] < L[sups[ps]]:
+                    warn["broke"] = True
+                    ev.append({"kind": "supporting_break", "ts": int(e[bb]), "ref": warn["ref"], "price": float(C[bb]),
+                               "support": float(L[sups[ps]])})
             continue
-        if warn and C[bb] > F_px:
-            warn = False
-            ev.append(("warning_reset", int(e[bb])))
-        elif not warn and H[bb] >= F_px and C[bb] < F_px:
-            warn = True
-            ev.append(("failed_expansion_warning", int(e[bb])))
-        elif warn:
-            ps = int(np.searchsorted(sups, bb - fn, "right")) - 1
-            if ps >= 0 and C[bb] < L[sups[ps]]:
-                ev.append(("supporting_break", int(e[bb])))
+        if F_px is not None and bb > F_conf and H[bb] >= F_px and C[bb] < F_px:
+            warn = {"ref": F_px, "ts": int(e[bb]), "broke": False}
+            ev.append({"kind": "failed_expansion_warning", "ts": int(e[bb]), "ref": F_px, "price": float(C[bb])})
     return ev
 
 
-def manage(X, r, e, fill, horizon, mode, Cn):
-    """Exit for one fill under `structural` (OD-14) or `benchmark` management (same entry, same horizon)."""
-    m, p = X["m"], r["plan"]
-    end = horizon_end(m, e, horizon)
+def manage(X, r, horizon, e, fill, mode, Cn):
+    """Exit for one fill under `structural` (OD-14) or `benchmark` management (same entry and horizon)."""
+    m, p = X["m"], r["plans"][horizon]
+    end = int(m["flat"][p["horizon_last_sid"]])
     if not (e < end < len(m["t"])):
         return {"status": "no_horizon"}
     if mode == "structural":
         sched, info = protected_exit_minute(X, r["q"], e, end)
         label = "protected_1h_invalidation"
     else:
-        sched, info, label = al15_exit_minute(X, e, end), None, "ema_al15_exit"
+        (sched, info), label = al15_exit_minute(X, e, end), "ema_al15_exit"
     x, px, why = run_exit(m, e, end, fill, p["stop"], p["target"], sched, label, Cn)
     rho, act = p["rho"], fill - p["stop"]
-    mfe, mae = excursions(m, e, x, why, fill, p["stop"], p["target"], rho)
+    if info is not None:
+        known = info.get("signal_h1_end", info.get("signal_bar_end"))
+        if known > int(m["t"][x]):          # signal completed after the actual exit: post-exit data, not recorded
+            info = None
+        else:
+            info = {**info, "scheduled_minute_ns": int(m["t"][sched]), "executed": why == label}
     net = lambda c: (px - fill - c) / rho
     out = {"status": "filled", "mode": mode, "horizon": horizon, "e": e, "fill": fill, "fill_ns": int(m["t"][e]),
-           "x": x, "exit": px, "exit_ns": int(m["t"][x]), "why": why, "deadline_ns": int(m["t"][end]),
-           "sched_info": info, "planned_risk": rho, "max_entry_risk": p["max_entry_risk"], "actual_risk": act,
-           "planned_RR": p["planned_RR"], "actual_RR": (p["target"] - fill) / act if act > 0 else np.nan,
+           "x": x, "exit": px, "exit_ns": int(m["t"][x]), "why": why, "exit_cause": why,
+           "deadline_ns": int(m["t"][end]), "scheduled_signal": info,
+           "stop": p["stop"], "target": p["target"], "planned_risk": rho, "max_entry_risk": p["max_entry_risk"],
+           "actual_risk": act, "planned_RR": p["planned_RR"], "RR_at_cap": p["RR_at_cap"],
+           "actual_RR": (p["target"] - fill) / act if act > 0 else np.nan,
+           "actual_RR_below_1": bool(act > 0 and (p["target"] - fill) / act < 1 - EPS),
+           "would_fill_under_former_c1": bool(fill <= p["former_c1_cap"] + EPS), "cap_binding": p["cap_binding"],
            "gross_R": (px - fill) / rho, "net_R_stress": net(Cn.stress_round_trip_per_share),
            "net_R_base": net(Cn.base_round_trip_per_share),
            "net_actual_risk_R": (px - fill - Cn.stress_round_trip_per_share) / act if act > 0 else np.nan,
            "net_exposure_R": (px - fill - Cn.stress_round_trip_per_share) / p["max_entry_risk"],
-           "mfe_R": mfe, "mae_R": mae, "hold_min": int((m["t"][x] - m["t"][e]) // MIN),
-           "quantity": SPEC["portfolio"]["quantity_recorded"][horizon]}
+           "hold_min": int((m["t"][x] - m["t"][e]) // MIN),
+           "quantity_recorded": SPEC["portfolio"]["quantity_recorded"][horizon], "risk_weight_R": 1.0}
+    out.update(excursions(m, e, x, why, fill, p["stop"], p["target"], rho))
     mt = X["MT"].get("5m" if horizon == "intraday" else "15m") if X.get("MT") else None
     out["deterioration_events"] = det_log(mt, out["fill_ns"], out["exit_ns"]) if mt is not None else []
     return out
 
 
-def submit(X, r, Cn):
+def submit(X, r, horizon, Cn):
     """One order: 1-minute latency, the pre-submission cap, conservative cancellation (model.arrival)."""
     due = r["t"] + Cn.entry_latency_minutes * MIN
-    e, raw, why = F.arrival(X["m"], due, r["session"], r["plan"]["cap"], Cn.entry_slippage_per_share)
+    e, raw, why = F.arrival(X["m"], due, r["session"], r["plans"][horizon]["cap"], Cn.entry_slippage_per_share)
     if why:
         return None, raw, ("cancelled_above_cap" if why == "opening_price_outside_limit" else why)
     return e, raw, None
 
 
+# ===================================================================== attempt log (amendment §4)
+class Attempts:
+    """Per-lineage attempt history: no consumption by rejection or cancellation; every row re-qualifies."""
+
+    def __init__(self):
+        self.n, self.last_reject, self.last_cancel, self.prev = 0, None, None, None
+
+    def reject(self, why):
+        self.last_reject = why
+
+    def record(self, r, p, row):
+        self.n += 1
+        row.update(attempt=self.n, previous_rejection=self.last_reject, previous_cancellation=self.last_cancel)
+        cur = {"close": r["close"], "stop": p["stop"], "target": p["target"], "cap": p["cap"]}
+        for key, v in cur.items():
+            row[f"change_{key}"] = None if self.prev is None else v - self.prev[key]
+        self.prev = cur
+
+    def cancel(self, why):
+        self.last_cancel = why
+
+
+def _lifecycle_row(o, book):
+    end = {"invalidated": "structural_invalidation", "expired": "expiration", "retest_transition": "retest_transition",
+           "masked_boundary": "masked_boundary"}.get(o["end"], o["end"])
+    return {"lineage": o["id"], "sym": o["sym"], "d": o["d"], "book": book, "q": o["end_j"], "category": "lifecycle_end",
+            "state": end}
+
+
+def _trade(r, p, t, lineage):
+    base = {k: v for k, v in r.items() if k != "plans"}
+    plan_fields = {f"plan_{k}": v for k, v in p.items() if k not in ("apv1_obs", "apv1_missing", "caps", "apv1_cats")}
+    return {**base, **plan_fields, "plan_caps": p["caps"], "apv1_cats": p.get("apv1_cats"),
+            "apv1_obs": p.get("apv1_obs"), **t, "lineage": lineage}
+
+
 # ===================================================================== books (OD-11)
 def setup_book(X, opps, horizon, Cn, mode="structural"):
     """Every lineage evaluated independently for one horizon: no capacity, no frequency cap."""
-    rows, trades, filled = [], [], set()
+    rows, trades, blocked = [], [], set()
     for o in opps:
         if o["status"] != "active":
-            rows.append({"lineage": o["id"], "horizon": horizon, "state": o["status"]})
+            rows.append({"lineage": o["id"], "sym": o["sym"], "d": o["d"], "book": horizon, "q": o["k"],
+                         "category": "recognition", "state": o["status"]})
             continue
-        if o["rebreak_of"] in filled:
-            rows.append({"lineage": o["id"], "horizon": horizon, "state": "predecessor_filled"})
+        if o["predecessor"] in blocked:                      # filled-lineage protection (chained)
+            blocked.add(o["id"])
+            rows.append({"lineage": o["id"], "sym": o["sym"], "d": o["d"], "book": horizon, "q": o["k"],
+                         "category": "recognition", "state": "predecessor_filled"})
             continue
-        used = []
+        att, filled = Attempts(), False
         for q in decision_bars(X, o):
             r = evaluate(X, o, q)
-            row = {"lineage": o["id"], "horizon": horizon, "q": q, "t": r["t"], "diag_points": r["diag_points"]}
-            kind, why = horizon_status(r, horizon)
-            if kind == "gate":
-                row["state"] = why
-            elif stale(used, r):
-                row["state"] = "stale_arm_no_material_rearm"
-            elif kind == "plan":
-                used.append((r["T_confirm"], r["stop_point"]))
-                row["state"] = why
-            else:
-                used.append((r["T_confirm"], r["stop_point"]))
-                e, raw, why = submit(X, r, Cn)
-                row["arrival_open"] = raw
-                if e is None:
-                    row["state"] = why
-                else:
-                    t = manage(X, r, e, raw + Cn.entry_slippage_per_share, horizon, mode, Cn)
-                    row["state"] = "filled" if t["status"] == "filled" else t["status"]
-                    if t["status"] == "filled":
-                        trades.append({**{k: v for k, v in r.items() if k != "plan"}, **r["plan"], **t, "lineage": o["id"]})
-                        filled.add(o["id"])
+            p = r["plans"][horizon]
+            row = {"lineage": o["id"], "sym": o["sym"], "d": o["d"], "book": horizon, "q": q, "t": r["t"],
+                   "category": p["status"], "state": p["reason"] or "submitted",
+                   "apv1_grade": p.get("apv1_grade"), "diag6_points": r["diag6_points"]}
             rows.append(row)
-            if o["id"] in filled:
+            if p["status"] == "gate":
+                continue
+            if p["status"] == "temporary_rejection":
+                att.reject(p["reason"])
+                continue
+            att.record(r, p, row)
+            e, raw, why = submit(X, r, horizon, Cn)
+            row["arrival_open"] = raw
+            if e is None:
+                row.update(category="cancellation", state=why)
+                att.cancel(why)
+                continue
+            t = manage(X, r, horizon, e, raw + Cn.entry_slippage_per_share, mode, Cn)
+            row.update(category="filled" if t["status"] == "filled" else "no_horizon", state=t["status"])
+            if t["status"] == "filled":
+                trades.append({**_trade(r, p, t, o["id"]), "attempt": row["attempt"]})
+                blocked.add(o["id"])
+                filled = True
                 break
+        if not filled:
+            rows.append(_lifecycle_row(o, horizon))
     return rows, trades
 
 
 def portfolio(ctxs, opps_by, Cn, mode="structural"):
-    """Capacity-aware portfolio over all instruments and both sides; one plan per lineage."""
+    """Capacity-aware portfolio over all instruments and both sides; one plan and one fill per lineage."""
     ev = []
     for key, X in ctxs.items():
         for o in opps_by[key]:
@@ -490,56 +648,54 @@ def portfolio(ctxs, opps_by, Cn, mode="structural"):
             for q in decision_bars(X, o):
                 ev.append((int(X["t15"][q]), o["sym"], o["id"], key, o, q))
     ev.sort(key=lambda z: z[:3])
-    rows, trades, filled, used, active, repeated = [], [], set(), {}, {}, {}
+    rows, trades, blocked, active, repeated, att = [], [], set(), {}, {}, {}
     dup = SPEC["portfolio"]["duplicate_minutes"] * MIN
     for t, sym, oid, key, o, q in ev:
         X = ctxs[key]
         active = {s: x for s, x in active.items() if x > t}
-        row = {"lineage": oid, "q": q, "t": t, "sym": sym, "d": o["d"]}
+        row = {"lineage": oid, "q": q, "t": t, "sym": sym, "d": o["d"], "book": "portfolio"}
         rows.append(row)
-        if oid in filled:
-            row["state"] = "lineage_already_filled"
+        if oid in blocked:
+            row.update(category="lineage_closed", state="lineage_already_filled_or_blocked")
             continue
-        if o["rebreak_of"] in filled:
-            row["state"] = "predecessor_filled"
+        if o["predecessor"] in blocked:
+            blocked.add(oid)
+            row.update(category="recognition", state="predecessor_filled")
             continue
         r = evaluate(X, o, q)
         order = ["swing", "intraday"] if r["final_2h"] else ["intraday", "swing"]
         row["priority"] = order[0]
-        st = {h: horizon_status(r, h) for h in order}
-        open_h = [h for h in order if st[h][0] != "gate"]
-        u = used.setdefault(oid, [])
-        if not open_h:
-            row["state"] = st[order[0]][1]
+        pick = next((h for h in order if r["plans"][h]["status"] == "ok"), None)
+        a = att.setdefault(oid, Attempts())
+        if pick is None:
+            tmp = [h for h in order if r["plans"][h]["status"] == "temporary_rejection"]
+            h0 = tmp[0] if tmp else order[0]
+            row.update(category=r["plans"][h0]["status"], state=r["plans"][h0]["reason"], horizon=h0)
+            if tmp:
+                a.reject(r["plans"][h0]["reason"])
             continue
-        if stale(u, r):
-            row["state"] = "stale_arm_no_material_rearm"
-            continue
-        if r["plan_reason"]:                       # one shared plan: rejected for every open horizon
-            u.append((r["T_confirm"], r["stop_point"]))
-            row["state"] = r["plan_reason"]
-            continue
-        pick = open_h[0]
-        row["horizon"] = pick
+        p = r["plans"][pick]
+        row.update(horizon=pick, apv1_grade=p.get("apv1_grade"))
         if t - repeated.get((sym, o["d"]), -dup) < dup:
-            row["state"] = "submission_duplicate"
+            row.update(category="submission_spacing", state="submission_duplicate")
             continue
         if sym in active or len(active) >= SPEC["portfolio"]["max_total"]:
-            row["state"] = "capacity_blocked"
+            row.update(category="capacity_block", state="capacity_blocked")
             continue
         repeated[(sym, o["d"])] = t
-        u.append((r["T_confirm"], r["stop_point"]))
-        e, raw, why = submit(X, r, Cn)
+        a.record(r, p, row)
+        e, raw, why = submit(X, r, pick, Cn)
         row["arrival_open"] = raw
         if e is None:
-            row["state"] = why
+            row.update(category="cancellation", state=why)
+            a.cancel(why)
             continue
-        tr = manage(X, r, e, raw + Cn.entry_slippage_per_share, pick, mode, Cn)
-        row["state"] = "filled" if tr["status"] == "filled" else tr["status"]
+        tr = manage(X, r, pick, e, raw + Cn.entry_slippage_per_share, mode, Cn)
+        row.update(category="filled" if tr["status"] == "filled" else "no_horizon", state=tr["status"])
         if tr["status"] == "filled":
             active[sym] = tr["exit_ns"]
-            filled.add(oid)
-            trades.append({**{k: v for k, v in r.items() if k != "plan"}, **r["plan"], **tr, "lineage": oid})
+            blocked.add(oid)
+            trades.append({**_trade(r, p, tr, oid), "attempt": row["attempt"]})
     return rows, trades
 
 
@@ -547,10 +703,16 @@ def same_entry_comparison(X, trades, Cn):
     """Comparisons 2 and 3: identical fills (timestamp, price, stop, target, horizon) under both managements."""
     out = []
     for tr in trades:
-        r = {"q": tr["q"], "plan": {k: tr[k] for k in ("stop", "target", "rho", "max_entry_risk", "planned_RR")}}
-        a = manage(X, r, tr["e"], tr["fill"], tr["horizon"], "benchmark", Cn)
-        b = manage(X, r, tr["e"], tr["fill"], tr["horizon"], "structural", Cn)
-        out.append({"lineage": tr["lineage"], "fill_ns": tr["fill_ns"], "fill": tr["fill"], "horizon": tr["horizon"],
-                    "benchmark_mgmt": {k: a.get(k) for k in ("why", "exit", "net_R_stress")},
-                    "structural_mgmt": {k: b.get(k) for k in ("why", "exit", "net_R_stress")}})
+        h = tr["horizon"]
+        r = {"q": tr["q"], "plans": {h: {"stop": tr["stop"], "target": tr["target"], "rho": tr["planned_risk"],
+                                         "max_entry_risk": tr["max_entry_risk"], "planned_RR": tr["planned_RR"],
+                                         "RR_at_cap": tr["RR_at_cap"], "former_c1_cap": tr["plan_former_c1_cap"],
+                                         "cap_binding": tr["cap_binding"],
+                                         "horizon_last_sid": tr["plan_horizon_last_sid"]}}}
+        a = manage(X, r, h, tr["e"], tr["fill"], "benchmark", Cn)
+        b = manage(X, r, h, tr["e"], tr["fill"], "structural", Cn)
+        out.append({"lineage": tr["lineage"], "sym": tr["sym"], "d": tr["d"], "fill_ns": tr["fill_ns"],
+                    "fill": tr["fill"], "horizon": h, "stop": tr["stop"], "target": tr["target"],
+                    "benchmark_why": a.get("why"), "benchmark_exit": a.get("exit"), "benchmark_net_R": a.get("net_R_stress"),
+                    "structural_why": b.get("why"), "structural_exit": b.get("exit"), "structural_net_R": b.get("net_R_stress")})
     return out

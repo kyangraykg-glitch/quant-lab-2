@@ -1,6 +1,6 @@
 # ASPS Revised Immediate Breakout (B) — Frozen Deterministic Specification
 
-Frozen 2026-12-10. Parameters are in `spec.json` (sha256 in `spec.sha256`). Authority: *ASPS — Final Approved Owner
+Frozen 2026-12-10; amended by Revision 2 (below). Parameters are in `spec.json` (revision 2: `spec_rev2.sha256`; revision 1: `spec.sha256`). Authority: *ASPS — Final Approved Owner
 Decisions and Implementation Authorization* (OD-1 … OD-14). Source audit: commit `6a69f0b`
 (`research/asps/pre_implementation_contract_audit/AUDIT.md`). Code: `rb.py` (rules), `adapter.py` (read-only exposure of
 inherited quantities), `run_rb.py` (runner, guarded and not run).
@@ -14,6 +14,137 @@ Every rule below has an R-id. `TRACEABILITY.md` maps each R-id to code lines and
 
 ---
 
+## Revision 2 (authoritative where it differs from sections 1–12)
+
+Authority: *ASPS — Independent Review Corrections and Final Pre-Test Verification* (baseline `aa47ea8`). Parameters:
+`spec.json` (revision 2, sha256 in `spec_rev2.sha256`; the revision-1 record `spec.sha256` is kept unchanged and is
+verified against the revision-1 file at `aa47ea8`). Historical testing and the development-data assembly check are
+both **not authorized** (`historical_testing_authorized: false`, `assembly_check_authorized: false`).
+
+Rules below carry R2-ids and supersede the revision-1 text they name. Everything not named is unchanged.
+
+### R2-CAP — C1 amendment (supersedes "C1", R-PLAN cap and the cap row of §11)
+
+- **Unchanged:** the target T = A + 1·ρ (fixed planned 1R), the stop, the obstacle rule, economics, one-minute
+  latency, adverse entry slippage, cancellation when the arrival open + slippage exceeds the cap, target conventions.
+- **Cap** = min(close + 0.25ρ, (D + stop)/2), where D is the nearest applicable significant destination of the
+  **horizon's own plan** (intraday: 1H/PD sources; swing: all sources). With no destination the ceiling is omitted
+  (open space). The mandatory (T + stop)/2 ceiling is removed.
+- Because any significant zone with close < z0 < T is an obstacle (temporary rejection), a plan that passes always has
+  D ≥ T, so the destination ceiling is ≥ (T + stop)/2 = A and binds only when D < T + 0.5ρ − (anchor − close)
+  (approximately).
+- **Recorded per plan / trade:** planned RR (= 1), actual RR (T − fill)/(fill − stop), RR at the cap, max entry risk
+  (cap − stop), actual risk (fill − stop), `cap_binding` (`entry_allowance` | `destination`), `former_c1_cap` = A and
+  `would_fill_under_former_c1` (diagnostic only). Actual RR < 1 is permitted and flagged (`actual_RR_below_1`).
+- Target and stop never move after a fill; the stop is never widened.
+
+### R2-HZN — independent horizon plans (supersedes R-BOOK1, R-BOOK2, R-PF1 "same plan")
+
+- Each horizon builds its own plan: anchor, stop, risk, target, destination, cap, obstacle check and exposure.
+- **Intraday stop:** the 15m swing stop only (latest intact, else the most recent intact older leg origin). Never a 1H
+  stop. No valid 15m stop → `stop_unassessable`.
+- **Swing:** requires the swing thesis (1H structure with the trade and a genuine protected 1H level below the close).
+  Stop: the 15m stop if valid; **only if no valid 15m stop exists**, the protected 1H level − 0.05·ATR15, accepted only
+  if causally established (genuine id at q), supporting the thesis (`st1h == +1`), intact (no completed 15m close below
+  the level since its activation bar), its buffered price not breached by any low since activation, and below the
+  close. Otherwise `stop_unassessable`. The 1H alternative is never used because a valid 15m stop failed economics,
+  and there is no stop search.
+- 4H context is diagnostic only. The significant-zone threshold stays 2; ordinary fractals are diagnostic.
+- **Horizon availability (R2-HZN-AV):** the full horizon (1 session intraday, 3 swing, counted from the decision
+  session) must exist in the data and lie entirely in unmasked sessions at decision time; otherwise the plan is gated
+  `horizon_unavailable` (`beyond_data_end` / `masked_session_in_horizon`). No order is placed, so no horizon is ever
+  shortened, censored or managed with reserved minutes. Such decisions are reported in the rejection ledger.
+- **Portfolio priority:** intraday first before the final two hours, swing first inside them; if the preferred horizon
+  is not `ok`, the other is used when it is. One plan and at most one fill per lineage; no conversion or widening.
+
+### R2-REARM — rearming (supersedes R-BOOK3 and the rearming row of §11; benchmark rearming unchanged)
+
+- Temporary rejections (`stop_not_below_close`, `economics_cost_gt_0p10R`, `significant_obstacle_inside_1R`) and
+  cancellations do not consume the lineage. Every completed 15m bar of an active lifecycle is re-evaluated from scratch
+  (confirmation reference H[k], 16-bar window, B1 safeguards, stop validity, economics, cap). Capacity and the 15-minute
+  submission spacing still apply in the portfolio.
+- At most one order per lineage per decision bar; no maximum attempt count. A fill consumes the lineage.
+- Logged per order: `attempt`, `previous_rejection`, `previous_cancellation`, `change_close`, `change_stop`,
+  `change_target`, `change_cap`. Decision categories: `gate`, `temporary_rejection`, `cancellation`, `capacity_block`,
+  `submission_spacing`, `filled`, `lifecycle_end` (`structural_invalidation`, `expiration`, `retest_transition`,
+  `masked_boundary`), `recognition` (`duplicate`, `vetoed`, `predecessor_filled`).
+
+### R2-DUP — duplicates (supersedes the duplicate text of §2 and R-BOOK4)
+
+- An equivalent breakout (level within 0.25·ATR, within 26 bars) is a duplicate only while an earlier equivalent
+  lifecycle is genuinely active at the recognition bar, judged from events at bars ≤ k: k_prev ≤ k ≤ b_last_prev, where
+  b_last is the last bar on which that lineage can decide. Equivalent levels broken by the same candle are one breakout.
+- Vetoed, invalidated, expired, retest-transitioned and masked-ended lineages do not suppress. A new lineage records
+  `predecessor` and `predecessor_end`. Old lineages are never reactivated.
+- Filled-lineage protection: a lineage whose predecessor filled (or was itself protected) in the same book is
+  `predecessor_filled` (chained).
+
+### R2-MASK — masked and reserved sessions
+
+- Recognition requires bars k and k−1 unmasked. A lifecycle ends at its first masked bar (`masked_boundary`) without
+  reading that bar's prices. Masked bars never decide, never submit, and supply no execution or management
+  observation (R2-HZN-AV). Session closes, early closes and the session list come from the exchange calendar.
+
+### R2-GRADE — APv1 diagnostic grade restored (supersedes the grade text of §1)
+
+`apv1_grade` reproduces `apv1.score` for pathway B using `apv1._cat`, `apv1.candle`, `apv1.grade_of` and `apv1.P_SC`
+read-only. Mapping to the revised setup:
+
+| APv1 observation | Revised mapping | Note |
+|---|---|---|
+| ctx o1 / o2 / strong | st1h with, or neutral with st4h with / 1H or 4H EMA5 > EMA9 / st1h and st4h with | EMA momentum from the canonical adapter (exclusion applied); APv1 used `engine_v2._ema3` without the exclusion window — documented difference |
+| str o1 / o2 / strong | level strength ≥ 3 or trendline / latest pre-break 15m swing intact (15m lows after it above it) / strength ≥ 3 | 15m lows over the same span as APv1's 5m lows |
+| pa o1 / o2 / strong | break candle body ≥ 0.3 and loc ≥ 0.5 / adverse wick ≤ 1/3 / body ≥ 0.6 | unchanged |
+| ent strong / o1 / o2 | completed 15m confirmation candle loc ≥ 0.5 and anchor − H[k] ≤ 0.25ρ / any close beyond the level in k+1..q / q − k ≤ 4 | the trigger candle is the 15m confirmation candle |
+| eco o1 / o2 / strong | room to the horizon's destination ≥ 1.25R / anchor − H[k] ≤ 0.25 ATR / room ≥ 1.5R and cost ≤ 0.05R | **unmappable when no destination exists**: recorded in `apv1_missing`, never invented |
+
+The six revised diagnostics are kept as `diag6_*`. Neither score affects eligibility, size, priority, cap, target, stop
+or management; `grade_of(total, mandatory_ok)` uses the plan's status only to report F.
+
+### R2-EMA — EMA observations
+
+lab5 conventions (valid bars, calendar restart, 100-bar warm-up, 20-bar invalid-bar exclusion). Per 15m bar and
+timeframe: availability, source candle end, persistent loose and broad alignment, previous broad alignment (transition),
+momentum sign, the source candle's crossover and its timestamp, `new_event` (true only on the first 15m bar on which
+that source candle is visible, so one HTF crossover is counted once), and the most recent crossover. `adapter.build_ctx`
+compares the engine's `cx["al1h"]` with the canonical adapter's loose 1H alignment and raises, naming the first
+differing bar, before either can be used for the veto. No new gate.
+
+### R2-DET — deterioration (supersedes R-DET)
+
+The latest confirmed favourable swing F is tracked separately from the **frozen reference of an active warning**. A
+warning (bar trades ≥ F and closes < F) freezes ref = F. A later pivot updates F but cannot redefine the warning. The
+warning is recovered only by a completed close strictly beyond the frozen ref; afterwards a new warning may form.
+Warning and recovery prices and timestamps are recorded; only bars completed by the exit minute are read. Never an
+exit. Exits remain exactly stop, target, protected 1H invalidation and deadline; benchmark management is unchanged.
+
+### R2-REP — reporting edge cases (supersedes R-EXC)
+
+- **Excursions** are reported as bounds from the fill to the exit only: `mfe_R_lo/hi`, `mae_R_lo/hi`,
+  `excursion_exact`. Open-priced exits are exact. For an intrabar stop exit the exit minute's high is unordered, so it
+  enters only the upper MFE bound; for a target exit the exit minute's low enters only the upper MAE bound.
+- **Scheduled signals:** `scheduled_signal` (protected 1H invalidation or benchmark al15) is recorded only if its source
+  candle completed at or before the actual exit, with `executed` true only when it caused the exit; `exit_cause` is
+  the actual cause.
+- **Risk:** planned-R (`net_R_stress`, `net_R_base`), actual-risk R, max-entry-risk R (`net_exposure_R`). Every
+  position weighs 1 planned R (`risk_weight_R`); the swing quantity 2 is recorded only. Simultaneous exposure and
+  adverse-gap losses (`stop_gap`) are reported.
+
+### R2-RUN — runner
+
+`run_rb.py --synthetic OUT` runs the complete pipeline on `synthetic.py` worlds; `--historical` is refused unless the
+spec is re-frozen with authorization and `--authorized-by` is given. Outputs: opportunity, decision, rejection,
+order, cancellation and trade ledgers per book (setup intraday, setup swing, portfolio); C retest and A/D observations;
+the frozen capped benchmark results verbatim with sha256; identical-fill benchmark-vs-structural comparisons (setup
+books, separate from the portfolio); `summary.json`; `REPORT.md`. Statistics and their definitions are in
+`run_rb.stats`/`REPORT.md`: count, win rate, gross/net expectancy, PF, average win/loss, total R, realized drawdown
+(closed-trade equity in exit order), marked drawdown (also applying each trade's upper MAE bound before its exit,
+overlaps not netted), losing streak, holding time, costs, exit reasons, decision categories, actual-RR distribution,
+excursion medians, repeated submissions, by instrument / direction / year / horizon, week-block bootstrap 95% interval
+(2000 reps, seed 20261210), max-entry-risk-normalised results. No causal claims. `main()` returns 0.
+
+---
+
 ## 1. Scope
 
 | Pathway | Status |
@@ -22,7 +153,7 @@ Every rule below has an R-id. `TRACEABILITY.md` maps each R-id to code lines and
 | C retest | observational only. Retest bars are recorded on each B opportunity (`retests`, `first_retest`); never executed |
 | A continuation, D reversal | observational only. `adapter.observe_A_D` calls the frozen APv1 recogniser read-only; its output is never routed to a decision |
 
-Diagnostic grades are kept (`diag_points`, `diag_grade`, components), but no threshold exists. Grades affect no gate,
+[Amended by R2-GRADE] Diagnostic grades are kept (`diag_points`, `diag_grade`, components), but no threshold exists. Grades affect no gate,
 size, priority, price or management (R-GRADE).
 
 Mandatory qualification consists of six parts: recognition, completed confirmation, structural validity, stop
@@ -141,7 +272,7 @@ placement, economics and portfolio exposure. Nothing else qualifies or disqualif
 - **R-PLAN6 (recorded only).** The flags natural > 1 ATR, floor (0.4 ATR / $0.20) and cap 2.5 ATR are recorded and gate
   nothing. Stops are never widened.
 
-### C1 — material consequence of OD-9 (flagged for owner confirmation before historical testing)
+### C1 — material consequence of OD-9 [revision 1; superseded by R2-CAP]
 
 With the fixed 1R target, (T + stop)/2 = (A + ρ + stop)/2 = A exactly.
 
@@ -162,15 +293,15 @@ because it determines how many breakouts can fill.
 
 ## 6. Horizons, books and portfolio (OD-11) — `rb.horizon_status`, `rb.setup_book`, `rb.portfolio`
 
-- **R-BOOK1 Shared plan, independent books.** Intraday and swing use the same stop, target, cap and economics. Each
+- [Superseded by R2-HZN] **R-BOOK1 Shared plan, independent books.** Intraday and swing use the same stop, target, cap and economics. Each
   has its own setup book, and every lineage is evaluated in both with no capacity or frequency cap.
-- **R-BOOK2 Swing thesis.** The swing plan requires, at q:
+- [Amended by R2-HZN] **R-BOOK2 Swing thesis.** The swing plan requires, at q:
   - 1H structure with the trade (`st1h == +1`);
   - an established genuine protected 1H level protecting the trade, below the close;
   - all common mandatory checks.
 
   Late entry alone is never sufficient. With no protected structure, the intraday plan stays eligible.
-- **R-BOOK3 Gate order and rearming** (inherited `model.replay` order):
+- [Superseded by R2-REARM] **R-BOOK3 Gate order and rearming** (inherited `model.replay` order):
   1. **Gates** (not consuming): masked, unconfirmed, clock, B1 safeguards, stop unassessable, swing thesis.
   2. **Stale arm.** A later decision is stale if both its T and its stop point are within 0.1·A[q−1] of a consumed
      pair.
@@ -178,9 +309,9 @@ because it determines how many breakouts can fill.
   4. **Submission** consumes the pair.
 
   A cancelled order is therefore followed only by a materially different stop point.
-- **R-BOOK4.** One fill per lineage per book. A re-break lineage whose predecessor filled in the same book is
+- [Amended by R2-DUP] **R-BOOK4.** One fill per lineage per book. A re-break lineage whose predecessor filled in the same book is
   suppressed (`predecessor_filled`). This implements "after an unfilled opportunity was invalidated".
-- **R-PF1 Selection.** Candidate decisions from all instruments and sides are processed chronologically, sorted by (τ,
+- [Amended by R2-HZN] **R-PF1 Selection.** Candidate decisions from all instruments and sides are processed chronologically, sorted by (τ,
   instrument, lineage id). For each:
   - priority = **intraday** before the final two hours of the actual session, **swing** inside them;
   - the first horizon that is not gated is chosen.
@@ -238,7 +369,7 @@ because it determines how many breakouts can fill.
   - Equality does not exit.
   - A scheduled exit falling at or beyond the deadline is labelled `deadline`.
   - The exit applies to both horizons whenever a reference exists.
-- **R-DET Deterioration (OD-4)** is diagnostic only. It is logged on 5m bars for intraday and 15m bars for swing, from
+- [Superseded by R2-DET] **R-DET Deterioration (OD-4)** is diagnostic only. It is logged on 5m bars for intraday and 15m bars for swing, from
   the fill to the actual exit:
   - a favourable pivot F formed after the fill;
   - a failed-expansion warning when a bar trades ≥ F and closes < F;
@@ -249,7 +380,7 @@ because it determines how many breakouts can fill.
 - **R-LBL Exit labels** (fixes audit issue 1): `stop`, `stop_gap`, `target`, `target_gap_capped`,
   `protected_1h_invalidation`, `deadline`, `fill_beyond_stop_unwind`. A deadline is never labelled as deterioration.
   Benchmark management uses `ema_al15_exit`.
-- **R-EXC Excursions** (fixes audit issue 10). MFE and MAE use only minutes from the fill to the exit:
+- [Superseded by R2-REP] **R-EXC Excursions** (fixes audit issue 10). MFE and MAE use only minutes from the fill to the exit:
   - full ranges of minutes e … x−1;
   - for an open-priced exit, the exit minute's open;
   - for a stop exit, the stop price only (the minute's high is excluded, because order is unknown and the stop is first);
@@ -289,14 +420,14 @@ Same-entry results are kept separate from capacity-aware portfolio results.
 | Older-swing selection | R-STOP3: latest intact, else the most recent intact leg origin, else unassessable | OD-7 (relationship documented here) |
 | Horizon zone eligibility | Obstacles: all significant zones, both horizons. Destination (room): intraday 1H/PD bits; swing all | OD-8, OD-9, `apv1._destinations` bit usage |
 | Retest observation and lineage | Retests recorded through the window; B ends after the first retest bar (which can still confirm); C never executes | `fam_a` rows, `model.confirmed` (q = j+1) |
-| Entry rearming | R-BOOK3: (T, I) consumption on plan rejection and submission; 0.1·A[q−1] | `model.replay` `used[key]`, `rearm_change_atr` |
+| Entry rearming [superseded by R2-REARM] | R-BOOK3: (T, I) consumption on plan rejection and submission; 0.1·A[q−1] | `model.replay` `used[key]`, `rearm_change_atr` |
 | Protected persistence and update order | `structure_pass` updates prot on 15m closes (BOS sets, CHoCH or leaving the trend clears); R-PROT persists the last genuine level and reads it before each 1H candle | `lab5/events.py:22-98`, OD-1 |
 | Max-entry-risk sizing | Exposure R uses cap − stop; with C1 this equals ρ | OD-12 |
 | Target, cap and cost | T = A + ρ fixed; cap = min(three ceilings) = A (C1); costs as in §9 | OD-9, OD-12, contract.json |
 
 ## 12. Remaining items (not reopening decisions)
 
-- **C1** (above) is a consequence of the literal rule. It needs the owner's confirmation before historical testing.
+- **C1** was resolved by the owner's C1 amendment (R2-CAP).
 - **A1 (minor, resolved by convention):** when the 15-minute submission-duplicate rule is applied to both sides, it is
   keyed by instrument and direction (R-PF3).
 - **A2 (minor, resolved by convention):** a protected reference established only after entry also governs the OD-1

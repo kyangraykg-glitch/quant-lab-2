@@ -1,4 +1,171 @@
-# Independent Review of Material Corrections (authorization §7)
+# Independent Review
+
+## Revision 2 — second-pass review of the correction cycle
+
+**Ground rules:**
+- No historical data was run, so every performance statement is **empirically unverified**.
+- A passing synthetic test shows only that the code implements the written rule.
+
+**Evidence base:** the revision-1 review below, which holds the APv1 ledger facts. They come from
+`pre_implementation_contract_audit/AUDIT.md`, `adaptive_playbook_v1/REPORT.md` and the frozen capped benchmark.
+
+**The twelve questions, per correction:**
+1. Root problem?
+2. Does prior research support or contradict it?
+3. Does it duplicate another rule?
+4. Does it recreate a historical problem?
+5. Is it excessively restrictive?
+6. Does it invite chasing or false signals?
+7. Is the stop placement inappropriate?
+8. Does it worsen another component?
+9. Is a simpler implementation available?
+10. Is it manually reproducible?
+11. Is it automatable?
+12. Does it contribute to profitability?
+
+### R2-1 C1 amendment: flexible cap, actual RR < 1 permitted
+
+| Q | Answer |
+|---|---|
+| 1 | Under the fixed 1R target, (T+stop)/2 equals the anchor. Revision 1's cap therefore admitted only arrivals at or below the decision close, so a strong confirmation that gapped up was always missed (revision-1 C1) |
+| 2 | Supports: the frozen capped benchmark (`capped_entry_025R`) used a 0.25R entry allowance, and this restores the same scale. Contradicts: APv1 showed that fills worse than planned degrade realised R (42.7% of APv1 fills risked more than ρ). Accepting fills up to close + 0.25ρ brings that risk back, though bounded and recorded |
+| 3 | No. The destination ceiling is now a distinct, sometimes binding constraint. It binds only when D lies in roughly [T, T + 0.5ρ], because a destination below T is an obstacle |
+| 4 | Partly. The worst case is a fill at the cap with actual RR = (T − cap)/(cap − stop) ≈ 0.6. Win rate must exceed about 1/(1 + RR_at_cap) on such fills. `actual_RR_below_1`, `RR_at_cap` and `would_fill_under_former_c1` make it measurable |
+| 5 | No. It is less restrictive than revision 1 |
+| 6 | The cap is fixed before submission and an arrival above it cancels: no chasing within a decision. Chasing across decisions is reviewed under R2-3 |
+| 7 | The stop is unchanged and never moved |
+| 8 | Capacity is used more often (more fills), so other lineages may meet capacity blocks |
+| 9 | No: one `min()` over at most two ceilings |
+| 10, 11 | Yes, yes |
+| 12 | It raises the fill rate on strong confirmations, at a cost of RR on the filled excess. The net effect is **empirically unverified** |
+
+### R2-2 Independent horizon plans; the swing 1H alternative stop
+
+| Q | Answer |
+|---|---|
+| 1 | Revision 1 shared one plan (one destination, one cap) between horizons, although their destinations differ (OD-8). A swing setup without a valid 15m stop was unassessable even with a genuine protected 1H level |
+| 2 | Supports: OD-1 already makes the protected 1H level the swing thesis and the exit reference, so a stop just beyond it is consistent with that thesis. Contradicts: nothing direct; APv1 never used it |
+| 3 | The 1H stop and the protected-invalidation exit sit at nearly the same level, 0.05·ATR15 apart, so for such swing trades the stop usually triggers first or at about the same time. This is noted, not removed (both are mandated) |
+| 4 | No. The fallback is not a candle fallback (revision-1 audit issue), only a genuine BOS level |
+| 5 | Swing is still gated by the thesis and by horizon availability |
+| 6 | No |
+| 7 | **Risk:** the protected level can be far below, giving a wide stop and small R per point. Economics passes more easily with a wide stop, so the only bound on width is the recorded 2.5·ATR flag (`flag_cap`). Classified *empirically unverified* |
+| 8 | Different caps per horizon can make the portfolio's fallback horizon fill at a different price than the preferred one would have. Logged by `horizon` and `priority` |
+| 9 | No |
+| 10, 11 | Yes: the BOS level and its activation bar are chart-readable; deterministic |
+| 12 | It adds swing opportunities that the 15m-only rule could not assess. Net effect unknown |
+
+**Nuance found in this review.** Re-evaluation (R2-3) can move a swing plan from a 15m stop to the 1H alternative on a
+later bar. This happens only if the 15m swing becomes structurally invalid (a close through it, or a buffered breach),
+never because economics failed. `change_stop` and `stop_source` record it per attempt. Tested in
+`test_R_STOP_no_substitution_after_economic_rejection_then_rearm`, where economics fails and the stop is not
+substituted.
+
+### R2-3 Rearming without consumption
+
+| Q | Answer |
+|---|---|
+| 1 | Revision-1 `stale()` consumed the (T, stop) pair on a plan rejection or a cancellation. One unlucky bar, such as an obstacle that later cleared or an arrival above the cap, ended the opportunity |
+| 2 | Supports: OD-6 defines a 16-bar window of valid decisions. Contradicts: the inherited `model.replay` consumption (kept for the benchmark) was designed against repeated same-price orders |
+| 3 | No; the 15-minute spacing and capacity remain portfolio-level limits |
+| 4 | **Risk of late entries and chasing:** each bar re-anchors on its own close, so a runaway move can produce successive orders at higher prices up to k+16. Bounded by: confirmation still beyond H[k]; the obstacle and economics checks on the new plan; the per-bar cap. Logged by `attempt` and `change_close` |
+| 5 | No |
+| 6 | See 4. It may also re-enter after an adverse wick that left the breakout intact, which is by design |
+| 7 | The stop is re-derived on each bar from the same pre-break candidates; it can only stay or move to an older swing (wider) when the latest one fails |
+| 8 | More submissions mean more capacity pressure in the portfolio |
+| 9 | It is already simpler than `stale()` |
+| 10, 11 | Yes, yes |
+| 12 | It recovers fills lost to transient rejections. Whether late re-entries are profitable is **empirically unverified**; `attempt_distribution` and results by attempt number are reported |
+
+### R2-4 Duplicate suppression only while genuinely active
+
+| Q | Answer |
+|---|---|
+| 1 | Revision 1 suppressed an equivalent breakout for 26 bars after any earlier one, including expired, vetoed or retest-transitioned lineages, so genuine new breakouts were lost |
+| 2 | Supports: OD-10 (a re-break after an unfilled invalidation is new) |
+| 3 | No. Filled-lineage protection is separate and chained |
+| 4 | **Defect found in pass 1 (D-R2-1):** the first revision-2 rule (k_prev < k) let two equivalent levels broken by the same candle become two lineages, which could fill twice. That is the inherited same-candle duplicate problem. Fixed (k_prev ≤ k), and tested by `test_R_DUP_multiple_nearby_levels` |
+| 5 | No |
+| 6 | More lineages around a contested level mean more false-breakout attempts. Each needs its own confirmation, and a filled predecessor blocks the chain |
+| 7, 8 | n/a; no effect on other components |
+| 9 | No |
+| 10, 11 | Yes, yes |
+| 12 | Recovers valid re-breaks; unverified |
+
+### R2-5 APv1 grade restored / R2-6 EMA observation record
+
+| Q | Answer |
+|---|---|
+| 1 | Revision 1 replaced the APv1 grade with new diagnostics, so the revised setups could not be compared with the APv1 grade evidence. HTF crossovers were also counted repeatedly on every 15m bar |
+| 2 | Supports the comparability requirement |
+| 3 | `diag6_*` and the APv1 grade overlap in some inputs (structure, strength). Both are diagnostic only |
+| 4 | No, because no grade affects any rule (`test_R_GRADE_independent`) |
+| 5, 6, 7 | n/a (diagnostic only) |
+| 8 | No. The al1h-vs-canonical check can stop an authorized run at assembly. That is intended: a difference must be identified before use |
+| 9 | No |
+| 10, 11 | Yes. Unmappable observations (rr without a destination) are recorded as missing, never invented |
+| 12 | None directly: diagnostic |
+
+### R2-7 Deterioration frozen reference / R2-8 reporting edge cases / R2-9 runner
+
+| Q | Answer |
+|---|---|
+| 1 | Revision 1 let a new pivot redefine an active warning; the protected-signal record could contain a post-exit signal; excursions were point values that hid unordered intrabar extremes; incomplete horizons were not policy-defined; there was no complete runner |
+| 2 | Supports the misleading-statistics findings of the audit (errata) |
+| 3 | No |
+| 4 | **Defect found in pass 1 (D-R2-2):** `scheduled_signal` recorded a protected-1H signal whose candle completed after a stop exit, which is post-exit information. Fixed, and tested by `test_R_EXIT_scheduled_signal_is_not_the_exit_cause` |
+| 5 | The horizon policy gates decisions whose full horizon is not in the data or touches a reserved session. That is a restriction, but it is the only option that neither shortens nor censors a horizon or reads masked minutes. Its frequency is reported |
+| 6, 7 | n/a |
+| 8 | No. The exits are unchanged |
+| 9 | No |
+| 10, 11 | Yes, yes |
+| 12 | Reporting only: prevents misleading statistics |
+
+### Problem-list classification (revision 2)
+
+| Problem | Status | Basis |
+|---|---|---|
+| Excessive restrictions | **Partially addressed** | C1 cap relaxed (R2-CAP); rearming (R2-3); 1H alternative stop (R2-2); duplicates narrowed (R2-4). The swing thesis, ρ ≥ $0.80 and the horizon-availability policy remain |
+| Missed winners | **Partially addressed** | Gap-up confirmations within 0.25ρ now fill; above that they still cancel. A cancellation no longer ends the lineage |
+| Late entries | **Recurring (risk)** | Re-anchoring rearms up to k+16 (R2-3); measured by `attempt` and `change_close` |
+| Premature entries | Implementation-resolved | Completed 15m confirmation only; no 5m authority |
+| False breakouts | Partially addressed | Confirmation, B1 safeguards, veto. More lineages may form at contested levels (R2-4) |
+| LTF noise | Implementation-resolved | No LTF entry or exit authority; deterioration diagnostic |
+| Tight stops | Implementation-resolved | Structural swings only; never tightened |
+| Wide stops | **Empirically unverified** | The 1H alternative can be wide; only recorded flags bound it |
+| Premature exits | Implementation-resolved (rules) | Four exits only |
+| Profit giveback | **Recurring (risk)** | No protection below 1R (OD-14) |
+| Weak directional advantage | Empirically unverified | No run |
+| Redundant parameters | Partially addressed | The entry allowance and destination ceiling now both bind (R2-CAP). The stop and the protected exit nearly coincide for 1H-alternative swing trades (R2-2 Q3) |
+| Unnecessary complexity | Partially addressed | Diagnostics grew (APv1 grade plus diag6 plus the EMA record), all inert |
+| Misleading statistics | Implementation-resolved | Bounds, scheduled signal vs cause, 1R weighting, setup/portfolio separation, defined drawdowns, horizon policy |
+| Unrealistic execution | Implementation-resolved | Corrected contract; at most one order per lineage per bar; masked sessions never execute |
+| Inconsistent profitability | Empirically unverified | No run; week-block intervals prepared |
+
+### Review repetition
+
+**Pass 1** (code reading against each amendment, plus the new mandatory tests) found:
+- **D-R2-1:** same-candle equivalent levels escaped suppression.
+- **D-R2-2:** a post-exit scheduled signal could be recorded.
+- **D-R2-3:** the runner's historical path imported `lab2` instead of `lab5`.
+- **D-R2-4:** the first synthetic runner evidence did not exercise stops, targets, cancellations or rejections.
+
+All were fixed (`DEFECTS.md`).
+
+**Pass 2** repeated the full suite, the causality checks, the regression suite and `verify_frozen` after the fixes. It
+also re-read:
+- the cap algebra (destination ≥ T after the obstacle check);
+- the lifecycle `b_last` semantics for each end reason;
+- the attempt log;
+- the portfolio's horizon fallback and spacing order;
+- the masking of recognition, lifecycle, decisions and execution.
+
+It found no further defects. The remaining items are the risks classified above.
+
+---
+
+## Revision 1
+
 
 **Ground rules for this review:**
 - No historical data was run, so every performance statement is **empirically unverified**.
