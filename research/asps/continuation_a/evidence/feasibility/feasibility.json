@@ -1,0 +1,124 @@
+{
+ "freeze_sha256": "5eb35caa3912bec06778367fbe51f0588d165cc50fe1df1b909bd41cbf0675c4",
+ "source_sha256": "0f26008617c415a5d589e7a5bed408b8276244fe5076435300bdbd5b8303499f",
+ "consistency_with_playbook_review": {
+  "interaction_ids_identical": true,
+  "n_interactions": 14635,
+  "T3_identical_where_fired_here": true,
+  "evidence_T3_not_fired_here": 1124,
+  "of_which_label_rejected_then_accepted": 1122
+ },
+ "attrition": {
+  "interactions": 14635,
+  "with-trend interactions": 2790,
+  "with-trend T3 decisions": 786,
+  "stage: no trigger": 2004,
+  "stage: qualified": 486,
+  "stage: plan: no TP1 area": 102,
+  "stage: readiness: outside decision window": 81,
+  "stage: plan: stop under minimum-risk floor": 53,
+  "stage: plan: stressed cost >= 10% of planned risk": 47,
+  "stage: plan: TP1 not beyond anchor": 15,
+  "stage: readiness: ineligible session": 2
+ },
+ "duplicate_signals_same_bar": 112,
+ "qualified_distinct": 374,
+ "qualified_by_symbol": {
+  "IWM": 131,
+  "QQQ": 130,
+  "SPY": 113
+ },
+ "qualified_by_side": {
+  "short": 219,
+  "long": 155
+ },
+ "qualified_by_symbol_year": {
+  "IWM|2016": 9,
+  "IWM|2017": 13,
+  "IWM|2018": 26,
+  "IWM|2019": 30,
+  "IWM|2020": 25,
+  "IWM|2021": 28,
+  "QQQ|2016": 13,
+  "QQQ|2017": 17,
+  "QQQ|2018": 28,
+  "QQQ|2019": 24,
+  "QQQ|2020": 20,
+  "QQQ|2021": 28,
+  "SPY|2016": 20,
+  "SPY|2017": 4,
+  "SPY|2018": 19,
+  "SPY|2019": 28,
+  "SPY|2020": 24,
+  "SPY|2021": 18
+ },
+ "qualified_by_symbol_side": {
+  "IWM|long": 65,
+  "IWM|short": 66,
+  "QQQ|long": 48,
+  "QQQ|short": 82,
+  "SPY|long": 42,
+  "SPY|short": 71
+ },
+ "geometry": {
+  "rho_atr": {
+   "n": 374,
+   "p10": 1.4164936249614228,
+   "p25": 1.9778949645190336,
+   "p50": 2.6994293948473183,
+   "p75": 3.5126504496971123,
+   "p90": 4.704956333165944
+  },
+  "rho_usd": {
+   "n": 374,
+   "p10": 0.6294246666959652,
+   "p25": 0.9071647615204199,
+   "p50": 1.4067632817323457,
+   "p75": 2.1770601214858516,
+   "p90": 3.6272888658323006
+  },
+  "tp1_R": {
+   "n": 374,
+   "p10": 0.09256348857425921,
+   "p25": 0.1949049392005763,
+   "p50": 0.49845971635265696,
+   "p75": 1.0116640358897355,
+   "p90": 1.9678012185088398
+  },
+  "runner_R": {
+   "n": 323,
+   "p10": 0.4047131076342962,
+   "p25": 0.7073616223136869,
+   "p50": 1.2645348152579678,
+   "p75": 2.39727768366608,
+   "p90": 4.584621133617816
+  },
+  "runner_missing_share": 0.13636363636363635,
+  "cost_share_of_rho": {
+   "n": 374,
+   "p10": 0.01102802478899185,
+   "p25": 0.01837350521322172,
+   "p50": 0.028434197478762545,
+   "p75": 0.044094770190681976,
+   "p90": 0.06355057840183158
+  },
+  "cap_minus_close_R": {
+   "n": 374,
+   "p10": 0.023140872143562235,
+   "p25": 0.048726234800144964,
+   "p50": 0.12461492908815816,
+   "p75": 0.24999999999996153,
+   "p90": 0.2500000000000039
+  },
+  "bars_interaction_to_decision": {
+   "n": 374,
+   "p10": 1.0,
+   "p25": 2.0,
+   "p50": 5.0,
+   "p75": 9.0,
+   "p90": 17.69999999999999
+  }
+ },
+ "feasibility_pass": true,
+ "proceed": true
+}
