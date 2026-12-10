@@ -22,7 +22,9 @@ restriction or management trigger is added. B is the only active pathway; A, C a
 
 Parameters: `spec.json` (revision 3, sha256 in `spec_rev3.sha256`). Earlier records are never overwritten:
 `spec.sha256` (revision 1, verified against `aa47ea8`) and `spec_rev2.sha256` (revision 2, verified against
-`1ff017e`). `spec.json` `revision.record` names the record that must match the current file.
+`1ff017e`). `spec.json` `revision.record` names the record that must match the current file. The assembly
+authorization (§15) re-froze `spec.json` with `assembly_check_authorized: true` under `spec_rev3a.sha256`; the
+revision-3 record `spec_rev3.sha256` is verified against `d355167`.
 
 ### R3-STOP — 15m reference lifecycle (§3)
 
