@@ -2,14 +2,46 @@
 
 ## Revision 3
 
-**Status at the corrections commit:** all §3–§14 corrections are implemented and verified synthetically:
-- 126 synthetic tests pass;
-- 64 regression tests pass;
-- `verify_frozen` PASS;
-- the synthetic runner exits with status 0.
+**Verdict: the corrections are verified, and the limited development-data assembly check PASSED on all 6 contexts.
+NOT AUTHORIZED FOR HISTORICAL TESTING.** A historical evaluation needs a separate authorization after independent
+review.
 
-The limited assembly check (§15) follows under its own commit. Its result and the final verdict are recorded below
-once it has run.
+**Corrections** (`d355167`):
+- all of §3–§14 implemented;
+- 126 synthetic tests pass, 64 regression tests pass, `verify_frozen` PASS, synthetic runner exit 0;
+- 5 defects found and fixed (D-R3-1 … D-R3-5).
+
+**Assembly check** (authorization record `fd9b74e`, `spec_rev3a.sha256`; results
+`evidence/rev3/assembly/assembly_check.json`).
+- *Preflight:*
+  - exactly the 18 SPY/QQQ/IWM 2016–2021 files, all checksum-verified;
+  - fresh cache, deleted after the run;
+  - reserved sessions masked by the loader.
+- *Result:* every context (SPY, QQQ, IWM × long, short) has an empty failure list, including liquidation per own
+  session with 12 shortened sessions, fractal delay, protected-level origin and activation, trendline and EMA
+  causality, and date bounds.
+- *Descriptive counts per context:*
+  - 39,140–39,142 15m bars and 1,511 sessions;
+  - masked share 0.171;
+  - EMA availability 0.988–0.990 (1H) and 0.966 (4H);
+  - protected-level share 0.11–0.24 (80–121 activation runs).
+- Nothing else was computed: no opportunities, decisions, orders, fills, trades or profitability.
+
+**Limitations.**
+1. **Counts are not proof.** The checks test the invariants listed in SPEC R3-ASM, not every property of the engine.
+2. **Missing ATR.** 13 unmasked 15m bars per context have no ATR (the start of the data, before warm-up). `rb.py`
+   treats them as `activation_atr_unavailable` / non-finite, and never as a valid stop.
+3. **Ambiguity A-R3-1** (latest reference failing after the break) awaits an owner decision.
+4. **Retest precedence** materially reduced B decisions in the synthetic worlds (REVIEW.md). Its real-data effect is
+   unknown.
+5. **Recurring risks to measure, not assumed resolved:** late entries, actual RR < 1, wide protected-1H swing stops,
+   profit giveback and re-break churn after closure.
+6. **Synthetic numbers** carry no information about the strategy. No profitability claim is made.
+
+**Commits:**
+- `d355167` (corrections);
+- `fd9b74e` and `75c472c` (authorization record);
+- the assembly-results commit on branch `claude/asps-adaptive-playbook-v1-febmms`.
 
 ---
 

@@ -3,7 +3,8 @@
 ## Revision 3 (final independent audit corrections) — logs in `evidence/rev3/`
 
 All verification here is synthetic or static. No historical backtest, replay, simulation or sweep was made. The
-assembly check is reported separately in `evidence/rev3/assembly/` (see `ASSEMBLY_CHECK.md`). Earlier evidence in
+authorized assembly check PASSED on all 6 contexts: `evidence/rev3/assembly/assembly_check.json` (see
+`READINESS.md`, `ASSEMBLY_CHECK.md`). Earlier evidence in
 `evidence/` and `evidence/rev2/` is unchanged.
 
 | Check | Command | Result |
