@@ -1,0 +1,30 @@
+== portfolio_ABC_trades.csv.gz: 431 trades
+issue1 labelled_failed_expansion=288 no_signal_or_exit_at_horizon_end=97 (t_det missing=95) liquidation/horizon labels in ledger=0
+                                  n  net_mean  mfe_mean
+corrected_why                                          
+deterioration_failed_expansion  191    -0.025     0.545
+deterioration_protected_break    54    -0.315     0.325
+horizon                           2     0.418     0.803
+liquidation                      95     0.168     0.585
+stop                             65    -1.016     0.248
+stop_gap                          3    -1.337     0.243
+target                           21     1.545     1.687
+issue1 corrected deterioration exits=245 share=0.568 with_mfe>=0.5R=99
+issue2 B fills=253 at_15m_close=92 trigger_labels={'5m': 253}
+issue9 fill_risk>planned_rho share=0.427 max_fill_risk/rho=1.233 fill_based_RR min=1.000 median=1.619 planned_RR median=1.562 stop_exit_R min=-1.525
+issue10 exits_at_open=345 intrabar_stop_first=65
+== setup_ABC_trades.csv.gz: 550 trades
+issue1 labelled_failed_expansion=380 no_signal_or_exit_at_horizon_end=126 (t_det missing=124) liquidation/horizon labels in ledger=0
+                                  n  net_mean  mfe_mean
+corrected_why                                          
+deterioration_failed_expansion  254    -0.046     0.544
+deterioration_protected_break    61    -0.314     0.317
+horizon                           4     0.418     0.803
+liquidation                     122     0.165     0.604
+stop                             78    -1.021     0.245
+stop_gap                          3    -1.337     0.243
+target                           28     1.485     1.606
+issue1 corrected deterioration exits=315 share=0.573 with_mfe>=0.5R=131
+issue2 B fills=311 at_15m_close=117 trigger_labels={'5m': 311}
+issue9 fill_risk>planned_rho share=0.447 max_fill_risk/rho=1.233 fill_based_RR min=1.000 median=1.645 planned_RR median=1.580 stop_exit_R min=-1.525
+issue10 exits_at_open=444 intrabar_stop_first=78
