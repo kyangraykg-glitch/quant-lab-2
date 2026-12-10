@@ -1,0 +1,8 @@
+Original ledger decisions.csv.gz (uncompressed content sha256 92c2f519fa0a191e0413faf321e9e53fb1cd9be617b3d6b421821248676f0e01) was split by sym/side on raw text lines.
+Reassemble: header of the first part + data lines (all lines after the header) of each part in this order:
+SPY_long
+SPY_short
+QQQ_long
+QQQ_short
+IWM_long
+IWM_short

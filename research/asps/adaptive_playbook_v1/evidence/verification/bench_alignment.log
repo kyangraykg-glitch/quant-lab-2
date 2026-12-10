@@ -1,0 +1,3 @@
+SPY: rows=109 t15[j]==t:0 t15[jd]==t:109 jd==j+1:True
+QQQ: rows=92 t15[j]==t:0 t15[jd]==t:92 jd==j+1:True
+bar_index_alignment_ok (corrected): True

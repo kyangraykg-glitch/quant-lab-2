@@ -1,0 +1,5 @@
+prefix invariance OK: 28628 decision rows before 2018-06-29 20:00:00+00:00 identical (all columns)
+
+real	0m31.854s
+user	0m31.588s
+sys	0m0.751s

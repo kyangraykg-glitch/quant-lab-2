@@ -82,3 +82,16 @@ Frozen source snapshot: local commit 1f5dbee18d5bed11f981f021649779d4130400a9. T
 - Existing ledgers re-aggregated only; no new runs. Report: `rule_attribution/REPORT.md`.
 - Recommended single foundation: immediate structural breakout under the corrected contract with the capped entry (close + 0.25ρ). Least-refuted, not validated: portfolio +0.033R (CI spans zero), 2016 −11R.
 - Retest, Family B continuation, MPO and standalone Strategy A remain rejected. Stopped after delivery.
+
+## 2026-12-10: Adaptive Playbook V1 (adaptive_playbook_v1/), single controlled run
+- **Process.** Data re-download verified by content (a110085). Audit (956d52b), then the frozen specification with owner resolutions U1–U17 (fc1e8a2). Implementation and pre-run errata E1–E2 (4795846). One run; no sweeps or variants.
+- **Verification.** Corrected and capped-entry benchmarks reproduced exactly. 8/8 unit tests pass; prefix invariance passes.
+- **Result: fails; no reliable profitable foundation.** Portfolio A/B/C:
+
+  | Fills | Stressed net/trade | PF | CI | DD | Positive years |
+  |---|---|---|---|---|---|
+  | 431 | −0.099R | 0.68 | [−0.166, −0.032] | 48R | 2/6 |
+
+  Gross is −0.071R. Setups: B −0.042R (311), C −0.128R (183), A −0.208R (74), D 1 fill.
+- **Diagnostics.** Grades do not order outcomes. The primary deterioration management is worse than the inherited +1R control on identical fills.
+- Report: `adaptive_playbook_v1/REPORT.md`. Stopped after delivery.

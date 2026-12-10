@@ -1,0 +1,145 @@
+SPY recognized
+QQQ recognized
+IWM recognized
+setup A 74
+setup B 311
+setup C 183
+setup D 1
+setup ABC 550
+portfolio 431
+/home/user/quant-lab-2/research/asps/source/lab5/stats_a2.py:32: RuntimeWarning: divide by zero encountered in divide
+  t = (mb - m) / seb
+/tmp/claude-0/s/491195502001/scratchpad/venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:4671: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+/home/user/quant-lab-2/research/asps/source/lab5/stats_a2.py:32: RuntimeWarning: divide by zero encountered in divide
+  t = (mb - m) / seb
+/home/user/quant-lab-2/research/asps/source/lab5/stats_a2.py:32: RuntimeWarning: divide by zero encountered in divide
+  t = (mb - m) / seb
+/home/user/quant-lab-2/research/asps/source/lab5/stats_a2.py:32: RuntimeWarning: divide by zero encountered in divide
+  t = (mb - m) / seb
+/home/user/quant-lab-2/research/asps/source/lab5/stats_a2.py:32: RuntimeWarning: divide by zero encountered in divide
+  t = (mb - m) / seb
+/home/user/quant-lab-2/research/asps/source/lab5/stats_a2.py:32: RuntimeWarning: divide by zero encountered in divide
+  t = (mb - m) / seb
+{
+ "A": {
+  "gates": {
+   "min_fills": false,
+   "min_per_instrument": false,
+   "positive_expectancy": false,
+   "ci_lower_gt_0": false,
+   "pf_ge_1.2": false,
+   "dd_le_15R": false,
+   "positive_years_ge_4": false,
+   "positive_each_instrument": false
+  },
+  "verdict": "inconclusive (insufficient sample)",
+  "positive_years": 0,
+  "targets": {
+   "win_rate": 0.24324324324324326,
+   "net_exp": -0.20795216538814676,
+   "pf": 0.4629531573271498,
+   "dd": 16.727456940227796
+  }
+ },
+ "B": {
+  "gates": {
+   "min_fills": true,
+   "min_per_instrument": true,
+   "positive_expectancy": false,
+   "ci_lower_gt_0": false,
+   "pf_ge_1.2": false,
+   "dd_le_15R": false,
+   "positive_years_ge_4": false,
+   "positive_each_instrument": false
+  },
+  "verdict": "fails criteria",
+  "positive_years": 2,
+  "targets": {
+   "win_rate": 0.4115755627009646,
+   "net_exp": -0.0417230513456243,
+   "pf": 0.8328184995582936,
+   "dd": 18.878103042026307
+  }
+ },
+ "C": {
+  "gates": {
+   "min_fills": true,
+   "min_per_instrument": true,
+   "positive_expectancy": false,
+   "ci_lower_gt_0": false,
+   "pf_ge_1.2": false,
+   "dd_le_15R": false,
+   "positive_years_ge_4": true,
+   "positive_each_instrument": false
+  },
+  "verdict": "fails criteria",
+  "positive_years": 4,
+  "targets": {
+   "win_rate": 0.366120218579235,
+   "net_exp": -0.1283432072697968,
+   "pf": 0.6493155444455524,
+   "dd": 29.09952681495996
+  }
+ },
+ "D": {
+  "gates": {
+   "min_fills": false,
+   "min_per_instrument": false,
+   "positive_expectancy": true,
+   "ci_lower_gt_0": false,
+   "pf_ge_1.2": false,
+   "dd_le_15R": true,
+   "positive_years_ge_4": false,
+   "positive_each_instrument": false
+  },
+  "verdict": "inconclusive (insufficient sample)",
+  "positive_years": 1,
+  "targets": {
+   "win_rate": 1.0,
+   "net_exp": 0.5250148110216257,
+   "pf": null,
+   "dd": 0.0
+  }
+ },
+ "ABC": {
+  "gates": {
+   "min_fills": true,
+   "min_per_instrument": true,
+   "positive_expectancy": false,
+   "ci_lower_gt_0": false,
+   "pf_ge_1.2": false,
+   "dd_le_15R": false,
+   "positive_years_ge_4": false,
+   "positive_each_instrument": false
+  },
+  "verdict": "fails criteria",
+  "positive_years": 2,
+  "targets": {
+   "win_rate": 0.3781818181818182,
+   "net_exp": -0.09282682583463672,
+   "pf": 0.6948430809931394,
+   "dd": 60.00722332458102
+  }
+ }
+}
+{
+ "gates": {
+  "min_fills": true,
+  "min_per_instrument": true,
+  "positive_expectancy": false,
+  "ci_lower_gt_0": false,
+  "pf_ge_1.2": false,
+  "dd_le_15R": false,
+  "positive_years_ge_4": false,
+  "positive_each_instrument": false
+ },
+ "verdict": "fails criteria",
+ "positive_years": 2,
+ "targets": {
+  "win_rate": 0.3805104408352668,
+  "net_exp": -0.09883047974582959,
+  "pf": 0.6818288100885316,
+  "dd": 48.033415577342
+ }
+}

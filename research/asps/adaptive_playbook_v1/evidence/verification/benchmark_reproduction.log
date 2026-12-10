@@ -1,0 +1,56 @@
+corrected causal_execution_legacy_lifecycle_portfolio_matched.csv.gz: shape (381, 9) equal_content=True (ref causal_execution_legacy_lifecycle_portfolio_matched.csv.gz)
+corrected causal_execution_legacy_lifecycle_portfolio_orders.csv.gz: shape (2596, 32) equal_content=True (ref causal_execution_legacy_lifecycle_portfolio_orders.csv.gz)
+corrected causal_execution_legacy_lifecycle_portfolio_trades.csv.gz: shape (203, 34) equal_content=True (ref causal_execution_legacy_lifecycle_portfolio_trades.csv.gz)
+corrected causal_execution_legacy_lifecycle_setup_matched.csv.gz: shape (421, 9) equal_content=True (ref causal_execution_legacy_lifecycle_setup_matched.csv.gz)
+corrected causal_execution_legacy_lifecycle_setup_orders.csv.gz: shape (2596, 32) equal_content=True (ref causal_execution_legacy_lifecycle_setup_orders.csv.gz)
+corrected causal_execution_legacy_lifecycle_setup_trades.csv.gz: shape (220, 34) equal_content=True (ref causal_execution_legacy_lifecycle_setup_trades.csv.gz)
+corrected corrected_execution_foundation_portfolio_matched.csv.gz: shape (379, 9) equal_content=True (ref corrected_execution_foundation_portfolio_matched.csv.gz)
+corrected corrected_execution_foundation_portfolio_orders.csv.gz: shape (3607, 32) equal_content=True (ref corrected_execution_foundation_portfolio_orders.csv.gz)
+corrected corrected_execution_foundation_portfolio_trades.csv.gz: shape (201, 34) equal_content=True (ref corrected_execution_foundation_portfolio_trades.csv.gz)
+corrected corrected_execution_foundation_setup_matched.csv.gz: shape (421, 9) equal_content=True (ref corrected_execution_foundation_setup_matched.csv.gz)
+corrected corrected_execution_foundation_setup_orders.csv.gz: shape (3607, 32) equal_content=True (ref corrected_execution_foundation_setup_orders.csv.gz)
+corrected corrected_execution_foundation_setup_trades.csv.gz: shape (217, 34) equal_content=True (ref corrected_execution_foundation_setup_trades.csv.gz)
+corrected final_portfolio_slices.csv: no reference compared
+corrected fixed_trade_conservative_portfolio_matched.csv.gz: shape (366, 9) equal_content=True (ref fixed_trade_conservative_portfolio_matched.csv.gz)
+corrected fixed_trade_conservative_portfolio_trades.csv.gz: shape (366, 60) equal_content=True (ref fixed_trade_conservative_portfolio_trades.csv.gz)
+corrected fixed_trade_conservative_setup_matched.csv.gz: shape (411, 9) equal_content=True (ref fixed_trade_conservative_setup_matched.csv.gz)
+corrected fixed_trade_conservative_setup_trades.csv.gz: shape (411, 60) equal_content=True (ref fixed_trade_conservative_setup_trades.csv.gz)
+corrected frozen_B1_portfolio_trades.csv.gz: shape (366, 59) equal_content=True (ref frozen_B1_portfolio_trades.csv.gz)
+corrected frozen_B1_setup_trades.csv.gz: shape (411, 59) equal_content=True (ref frozen_B1_setup_trades.csv.gz)
+corrected results.json: no reference compared
+corrected target_cap_only_portfolio_matched.csv.gz: shape (366, 9) equal_content=True (ref target_cap_only_portfolio_matched.csv.gz)
+corrected target_cap_only_portfolio_trades.csv.gz: shape (366, 59) equal_content=True (ref target_cap_only_portfolio_trades.csv.gz)
+corrected target_cap_only_setup_matched.csv.gz: shape (411, 9) equal_content=True (ref target_cap_only_setup_matched.csv.gz)
+corrected target_cap_only_setup_trades.csv.gz: shape (411, 59) equal_content=True (ref target_cap_only_setup_trades.csv.gz)
+corrected terminal_only_portfolio_matched.csv.gz: shape (367, 9) equal_content=True (ref terminal_only_portfolio_matched.csv.gz)
+corrected terminal_only_portfolio_trades.csv.gz: shape (361, 59) equal_content=True (ref terminal_only_portfolio_trades.csv.gz)
+corrected terminal_only_setup_matched.csv.gz: shape (411, 9) equal_content=True (ref terminal_only_setup_matched.csv.gz)
+corrected terminal_only_setup_trades.csv.gz: shape (402, 59) equal_content=True (ref terminal_only_setup_trades.csv.gz)
+capped capped_entry_025R_portfolio_diagnostics.csv.gz: equal_content=True vs capped_entry/evidence/run/capped_entry_025R_portfolio_diagnostics.csv.gz
+capped capped_entry_025R_portfolio_orders.csv.gz: equal_content=True vs capped_entry/evidence/run/capped_entry_025R_portfolio_orders.csv.gz
+capped capped_entry_025R_portfolio_trades.csv.gz: equal_content=True vs capped_entry/evidence/run/capped_entry_025R_portfolio_trades.csv.gz
+capped capped_entry_025R_setup_diagnostics.csv.gz: equal_content=True vs capped_entry/evidence/run/capped_entry_025R_setup_diagnostics.csv.gz
+capped capped_entry_025R_setup_orders.csv.gz: equal_content=True vs capped_entry/evidence/run/capped_entry_025R_setup_orders.csv.gz
+capped capped_entry_025R_setup_trades.csv.gz: equal_content=True vs capped_entry/evidence/run/capped_entry_025R_setup_trades.csv.gz
+capped control_portfolio_diagnostics.csv.gz: equal_content=True vs capped_entry/evidence/run/control_portfolio_diagnostics.csv.gz
+capped control_portfolio_orders.csv.gz: equal_content=True vs capped_entry/evidence/run/control_portfolio_orders.csv.gz
+capped control_portfolio_trades.csv.gz: equal_content=True vs capped_entry/evidence/run/control_portfolio_trades.csv.gz
+capped control_setup_diagnostics.csv.gz: equal_content=True vs capped_entry/evidence/run/control_setup_diagnostics.csv.gz
+capped control_setup_orders.csv.gz: equal_content=True vs capped_entry/evidence/run/control_setup_orders.csv.gz
+capped control_setup_trades.csv.gz: equal_content=True vs capped_entry/evidence/run/control_setup_trades.csv.gz
+capped matched_portfolio.csv.gz: equal_content=True vs capped_entry/evidence/run/matched_portfolio.csv.gz
+capped matched_setup.csv.gz: equal_content=True vs capped_entry/evidence/run/matched_setup.csv.gz
+capped results.json: equal_json=True vs capped_entry/evidence/run/results.json
+SPY 1161781 12290
+QQQ 1050860 11931
+B1 reconciled 411
+causal_execution_legacy_lifecycle 220 203
+corrected_execution_foundation 217 201
+SPY 1161781 12290
+QQQ 1050860 11931
+control setup 217
+control portfolio 201
+capped_entry_025R setup 387
+capped_entry_025R portfolio 338
+Benchmark reconciled
+Classification research_foundation_improvement -0.053448088966972805
