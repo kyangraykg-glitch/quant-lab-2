@@ -25,3 +25,9 @@ Frozen source snapshot: local commit 1f5dbee18d5bed11f981f021649779d4130400a9. T
 - Owner decision: P1 and P2 will not be run (P1 is confounded with 2016–2017).
 - Overnight decomposition (`capped_entry/OVERNIGHT.md`): realized overnight +2.63 R vs matched drift +19.01 R; excess −16.4 R, CI [−42.4, +7.2]. It does not exceed drift.
 - **Hold:** no new configurations until the owner's real trades arrive for the recall check.
+
+## 2026-12-10: H1 range fade
+- Pre-registered (2f96ece).
+- Stopped at the feasibility check: 1 qualifying opportunity (≥100 required).
+- Binding constraint: few family-C rejections occur in the router's range state, and in that state the zone is rarely at the 1H range low.
+- Not run, no confirmation runs, no downloads. No new hypothesis started.

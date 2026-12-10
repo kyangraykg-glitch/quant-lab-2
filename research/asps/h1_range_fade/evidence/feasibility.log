@@ -1,0 +1,67 @@
+SPY 1161781 12290
+QQQ 1050860 11931
+{
+ "attrition_rows_opportunities": {
+  "bullish C rejection opportunities (eligible sessions)": [
+   2844,
+   2844
+  ],
+  "completed 15m triggers": [
+   472,
+   362
+  ],
+  "market state range": [
+   49,
+   39
+  ],
+  "4h not strongly bearish": [
+   49,
+   39
+  ],
+  "active 1h range": [
+   49,
+   39
+  ],
+  "zone at lower boundary": [
+   2,
+   2
+  ],
+  "close inside range": [
+   2,
+   2
+  ],
+  "decision window and final-60-min rule": [
+   2,
+   2
+  ],
+  "plan qualifies (floor, cap, cost<10%, target>=0.5R)": [
+   1,
+   1
+  ]
+ },
+ "context_reasons": {
+  "market state trend": 233,
+  "market state transition": 190,
+  "zone not at range boundary (interior)": 47,
+  "pass": 2
+ },
+ "plan_reasons": {
+  "limit risk exceeds swing cap": 1
+ },
+ "qualifying_opportunities": 1,
+ "by_instrument": {
+  "SPY": 1
+ },
+ "by_year_instrument": {
+  "2016|SPY": 1
+ },
+ "target_source": {
+  "midpoint": 1
+ },
+ "bearish_mirror_recognition_only": {
+  "triggers": 322,
+  "context_pass_rows": 9,
+  "context_pass_opportunities": 8
+ },
+ "feasible": false
+}
