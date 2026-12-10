@@ -1,5 +1,14 @@
 # Identified Defects and Corrections
 
+## Revision 4 (final safeguards)
+
+| # | Finding | Correction | Test |
+|---|---|---|---|
+| F-R4-1 | `run_rb.historical_inputs` called the inherited loader without the assembly preflight (independent source review) | `historical_preflight` + `verify_contexts` + cache deletion; loader unchanged | `test_R4_HIST_*` |
+| F-R4-2 | The "conservative minute-low bound" does not cover exit-minute excursions, so it is not a worst-case bound | Relabelled `approx_adverse_intraminute_drawdown` in code, spec and reports | `test_R4_ACCT_approximate_intraminute_label` |
+| A-R3-1 | Ambiguity closed by owner decision | Documented; subgroup reported | `test_R4_STOP_a_r3_1_older_reference_after_latest_fails_post_break` |
+
+
 ## Revision 3 (final independent audit corrections)
 
 ### Audit findings corrected
@@ -27,11 +36,12 @@
 | D-R3-4 | The session-mapping check compared raw session labels, so it was sensitive to timestamp dtype or timezone and could raise a false failure on real data | Minor | Review | Uses the same `get_indexer` lookup as `build_ctx` | `test_R3_ASM_incorrect_session_membership` |
 | D-R3-5 | Trade records lacked the breakout level needed to verify equivalent-position blocking | Minor (reporting) | Test design | `level` added to trades | `_check_blocks` in the `test_R_DUP_*` tests |
 
-### Open ambiguity (reported, no rule added)
+### Ambiguity A-R3-1 — CLOSED (owner decision, revision 4; SPEC.md R4-A-R3-1)
 
 **A-R3-1.** If the latest 15m reference fails *after* the break while an older leg-origin reference is valid, may the
 older reference be used, or does the failure invalidate the setup? Revision 3 keeps the approved selection, flags
-`stop_latest_failed_after_break` and leaves the choice to the owner.
+`stop_latest_failed_after_break` and leaves the choice to the owner. **Resolved in revision 4:** the existing
+selection is approved under the stated conditions; the subgroup is reported separately.
 
 ## Revision 2 (independent review corrections)
 

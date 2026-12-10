@@ -1305,7 +1305,7 @@ def test_R_RUNNER_synthetic_end_to_end(tmp_path):
     out = tmp_path / "syn"
     assert run_rb.main(["--synthetic", str(out)]) == 0
     s = json.loads((out / "summary.json").read_text())
-    assert set(s["books"]) == {"setup_intraday", "setup_swing", "portfolio"}
+    assert set(s["books"]) == {"setup_intraday", "setup_swing", "portfolio", "portfolio_benchmark_management"}
     for name in s["books"]:
         for f in ("decisions", "rejections", "orders", "cancellations", "unsuccessful", "trades"):
             assert (out / f"{f}_{name}.csv.gz").exists()
@@ -1313,7 +1313,7 @@ def test_R_RUNNER_synthetic_end_to_end(tmp_path):
         for u in ("planned_R", "max_entry_R"):
             assert eq[u]["chrono_minute_close_drawdown"] >= eq[u]["realized_drawdown"] - 1e-12 or \
                 eq[u]["chrono_minute_close_drawdown"] >= 0
-            assert eq[u]["conservative_minute_low_bound_drawdown"] >= eq[u]["chrono_minute_close_drawdown"] - 1e-12
+            assert eq[u]["approx_adverse_intraminute_drawdown"] >= eq[u]["chrono_minute_close_drawdown"] - 1e-12
     for f in ("opportunities", "c_retest_observations", "ad_observations", "same_entry_comparison_setup_intraday",
               "same_entry_comparison_setup_swing"):
         assert (out / f"{f}.csv.gz").exists()
@@ -1343,11 +1343,14 @@ def test_R_RUNNER_stats_definitions():
 
 
 # ============================================================ authorization and freeze
-def test_R_AUTH_runner_refuses_without_authorization(tmp_path):
+def test_R_AUTH_runner_refuses_without_authorization(tmp_path, monkeypatch):
     import run_rb
-    for who in (None, "someone"):
-        with pytest.raises(run_rb.NotAuthorized):
-            run_rb.guard_historical(who)                         # spec.json: historical_testing_authorized false
+    with pytest.raises(run_rb.NotAuthorized):
+        run_rb.guard_historical(None)                            # --authorized-by is always required
+    sp = run_rb.spec()
+    monkeypatch.setattr(run_rb, "spec", lambda: {**sp, "historical_testing_authorized": False})
+    with pytest.raises(run_rb.NotAuthorized):
+        run_rb.guard_historical("someone")
     with pytest.raises(SystemExit):
         run_rb.main(["--historical", str(tmp_path / "h"), "--authorized-by", "x"])
     assert not (tmp_path / "h").exists()
@@ -1359,7 +1362,13 @@ def test_R_FREEZE_spec_hash():
     assert hashlib.sha256((ROOT / "spec.json").read_bytes()).hexdigest() == rec.read_text().split()[0]
     assert (ROOT / "spec.sha256").read_text().split()[0].startswith("0755e983")       # revision-1 record kept
     assert (ROOT / "spec_rev2.sha256").read_text().split()[0].startswith("0b45427e")  # revision-2 record kept
-    assert sp["revision"]["n"] == 3 and sp["historical_testing_authorized"] is False
+    assert (ROOT / "spec_rev3.sha256").read_text().split()[0].startswith("df51bf55")  # revision-3 record kept
+    assert (ROOT / "spec_rev3a.sha256").read_text().split()[0].startswith("28ce4225")
+    assert sp["revision"]["n"] == 4 and sp["historical_testing_authorized"] is True
+    assert sp["stop"]["a_r3_1"].startswith("resolved")
+
+
+# ---- revision 4: historical runner safeguards (synthetic only; no market data)
 
 
 def test_R_ASSEMBLY_guard_and_invariants_on_synthetic(tmp_path):
@@ -1536,7 +1545,7 @@ def test_R3_ACCT_simultaneous_unrealized_losses_two_instruments():
     eq = run_rb.portfolio_equity(tr, ctxs, CN)["planned_R"]
     assert eq["realized_drawdown"] == 0.0
     assert eq["chrono_minute_close_drawdown"] == pytest.approx(2 * 2.04)           # both marked at 98 together
-    assert eq["conservative_minute_low_bound_drawdown"] == pytest.approx(2 * 2.54)
+    assert eq["approx_adverse_intraminute_drawdown"] == pytest.approx(2 * 2.54)
     approx = run_rb._marked_dd(np.array([0.96, 0.96]), np.array([2.04, 2.04]))
     assert approx < eq["chrono_minute_close_drawdown"]                             # the approximation understates
     assert run_rb.portfolio_equity(tr, ctxs, CN)["max_entry_R"]["chrono_minute_close_drawdown"] == pytest.approx(2.04)
@@ -1812,6 +1821,146 @@ def test_R3_ASM_preflight_scope_and_fresh_cache(tmp_path):
     (tmp_path / "c/SPY.pkl").write_bytes(b"x")
     with pytest.raises(AC.PreflightError, match="fresh"):
         AC.preflight(dev, tmp_path / "c", AC.SYMS)
+
+
+def _hist_env(tmp_path, monkeypatch, ctx_fn=None, dirty=False, pre_fail=None):
+    import run_rb
+    import assembly_check as AC
+    monkeypatch.setattr(run_rb, "git_state", lambda: ("abc123", ["?? x"] if dirty else []))
+
+    def fake_pre(dev, cache, syms):
+        if pre_fail:
+            raise AC.PreflightError(pre_fail)
+        return {"instruments": list(syms), "files_verified": 18, "cache_fresh": True}
+    monkeypatch.setattr(AC, "preflight", fake_pre)
+    monkeypatch.setattr(AC, "DEV_LO", S.OPEN0 - 10**15)
+    monkeypatch.setattr(AC, "DEV_HI", S.OPEN0 + 10**16)
+
+    def fake_inputs(dev, cache):
+        Path(cache).mkdir(parents=True, exist_ok=True)
+        (Path(cache) / "SPY.pkl").write_bytes(b"x")                    # what the loader would leave behind
+        X = S.breakout_world(sym="SPY") if ctx_fn is None else ctx_fn()
+        return {("SPY", 1): X}, []
+    monkeypatch.setattr(run_rb, "historical_inputs", fake_inputs)
+    return run_rb
+
+
+def _argv(tmp_path, out="h"):
+    return ["--historical", str(tmp_path / out), "--authorized-by", "owner", "--dev", str(tmp_path / "dev"),
+            "--cache", str(tmp_path / "cache")]
+
+
+def test_R4_HIST_complete_run_records_provenance_and_deletes_cache(tmp_path, monkeypatch):
+    run_rb = _hist_env(tmp_path, monkeypatch)
+    assert run_rb.main(_argv(tmp_path)) == 0
+    out = tmp_path / "h"
+    prov = json.loads((out / "provenance.json").read_text())
+    assert prov["implementation_commit"] == "abc123" and prov["authorized_by"] == "owner"
+    assert prov["spec"]["spec_sha256"] == hashlib.sha256((ROOT / "spec.json").read_bytes()).hexdigest()
+    assert prov["benchmark_sha256"].startswith("ee0b24bf") and prov["benchmark_keys_verified"] == 16
+    assert len(prov["input_sha256"]) == 18 and prov["context_invariants"]["SPY_+1"]["failures"] == []
+    assert not (tmp_path / "cache").exists()                            # temporary cache deleted
+    sums = (out / "SHA256SUMS").read_text().split("\n")
+    assert any(l.endswith("  summary.json") for l in sums) and any(l.endswith("  provenance.json") for l in sums)
+    for l in filter(None, sums):
+        h, f = l.split("  ")
+        assert hashlib.sha256((out / f).read_bytes()).hexdigest() == h
+    s = json.loads((out / "summary.json").read_text())
+    assert "portfolio_benchmark_management" in s["books"]
+    with pytest.raises(run_rb.SafeguardError, match="already exists"):  # previous evidence cannot be overwritten
+        run_rb.main(_argv(tmp_path))
+
+
+def test_R4_HIST_aborts_before_data_on_each_failed_safeguard(tmp_path, monkeypatch):
+    import assembly_check as AC
+    run_rb = _hist_env(tmp_path, monkeypatch, dirty=True)
+    with pytest.raises(run_rb.SafeguardError, match="not clean"):
+        run_rb.main(_argv(tmp_path))
+    run_rb = _hist_env(tmp_path, monkeypatch, pre_fail="cache not empty: a fresh cache is required")
+    with pytest.raises(AC.PreflightError):
+        run_rb.main(_argv(tmp_path))
+    sp = run_rb.spec()
+    monkeypatch.setattr(run_rb, "spec", lambda: {**sp, "benchmark": {**sp["benchmark"], "sha256": "0" * 64}})
+    run_rb = _hist_env(tmp_path, monkeypatch)
+    with pytest.raises(run_rb.SafeguardError, match="checksum"):
+        run_rb.main(_argv(tmp_path))
+    monkeypatch.setattr(run_rb, "spec", lambda: sp)
+    with pytest.raises(run_rb.SafeguardError, match="required"):
+        run_rb.main(["--historical", str(tmp_path / "h"), "--authorized-by", "owner"])
+    assert not (tmp_path / "h").exists() and not (tmp_path / "cache").exists()   # no data was loaded
+
+
+def test_R4_HIST_spec_record_mismatch_aborts(tmp_path):
+    import run_rb
+    for f in ("spec.json", "spec_rev4.sha256"):
+        (tmp_path / f).write_bytes((ROOT / f).read_bytes())
+    assert run_rb.verify_spec_record(tmp_path)["record"] == "spec_rev4.sha256"
+    (tmp_path / "spec.json").write_text((ROOT / "spec.json").read_text().replace('"seed": 20261210', '"seed": 1'))
+    with pytest.raises(run_rb.SafeguardError, match="does not match"):
+        run_rb.verify_spec_record(tmp_path)
+
+
+def test_R4_HIST_context_invariant_failure_aborts_and_deletes_cache(tmp_path, monkeypatch):
+    def bad():
+        X = S.breakout_world(sym="SPY")
+        X["verify"]["tf_end"]["4h"] = np.array([S.OPEN0 + 10**17])     # outside the authorized dates
+        X["verify"]["tf_start"]["4h"] = np.array([S.OPEN0])
+        return X
+    run_rb = _hist_env(tmp_path, monkeypatch, ctx_fn=bad)
+    with pytest.raises(run_rb.SafeguardError, match="within_authorized_dates"):
+        run_rb.main(_argv(tmp_path))
+    assert not (tmp_path / "cache").exists() and not (tmp_path / "h" / "summary.json").exists()
+
+
+def test_R4_STOP_a_r3_1_older_reference_after_latest_fails_post_break():
+    """Owner decision (A-R3-1): if the latest reference fails after the break, a valid older leg-origin reference
+    stays eligible pre-entry, the lifecycle permitting; the subgroup flag is set and economics still apply."""
+    X = S.breakout_world(L={2: 97.5, 6: 98.0, 9: 98.6})
+    X["sup"] = (np.array([2, 6]), np.array([4, 8]), np.array([97.5, 98.0]))
+    X["C"][11], X["L"][11], X["O"][11], X["H"][11] = 100.9, 97.9, 100.5, 101.0    # latest 98.0 breached at q=11 > k
+    st = rb.select_stop(X, 10, 11)
+    assert st["rule"] == "older_leg_origin" and st["px"] == 97.5 and st["latest_failed_after_break"] is True
+    assert st["superseded"][0]["failure_bar"] == 11
+    p = rb.evaluate(X, opp(X)[0], 11)["plans"]["intraday"]
+    assert p["stop_latest_failed_after_break"] is True and p["stop_rule"] == "older_leg_origin"
+    assert p["status"] in ("ok", "temporary_rejection")                 # economics/obstacles still decide
+
+
+def test_R4_ACCT_approximate_intraminute_label():
+    import run_rb
+    eq = run_rb.portfolio_equity([], {}, CN)
+    for u in ("planned_R", "max_entry_R"):
+        assert set(eq[u]) >= {"realized_drawdown", "chrono_minute_close_drawdown", "approx_adverse_intraminute_drawdown"}
+    assert "not a guaranteed worst case" in run_rb.portfolio_equity.__doc__.replace("\n", " ").replace("  ", " ") or \
+        "NOT a guaranteed worst case" in run_rb.portfolio_equity.__doc__
+
+
+def test_R4_ANALYSIS_on_synthetic_run(tmp_path):
+    import run_rb
+    import analyze_hist as AH
+    out = tmp_path / "syn"
+    assert run_rb.main(["--synthetic", str(out)]) == 0
+    assert AH.main([str(out)]) == 0
+    r = json.loads((out / "analysis.json").read_text())
+    assert set(r["books"]) == {"setup_intraday", "setup_swing", "portfolio", "portfolio_benchmark_management"}
+    f = r["books"]["portfolio"]["funnel"]
+    assert f["filled"] == r["books"]["portfolio"]["performance"]["n"] and f["retest_transitions"] > 0
+    assert f["implied_min_planned_risk_usd"] == pytest.approx(0.80)
+    c1 = r["comparison_1_frozen_benchmark"]
+    assert c1["benchmark_portfolio_immediate_breakout"]["n"] == 136                 # fam A immediate, frozen
+    assert c1["files"]["capped_entry_025R_portfolio_trades.csv.gz"]
+    m = r["books"]["setup_intraday"]["management"]
+    assert m["comparison_2_benchmark_management_identical_fills"]["n"] == \
+        m["comparison_3_structural_management_identical_fills"]["n"] == r["books"]["setup_intraday"]["performance"]["n"]
+    crit = r["criteria"]
+    assert {"portfolio_fills_ge_150", "SPY_fills_ge_30", "QQQ_fills_ge_30", "positive_stressed_expectancy",
+            "ci95_lower_bound_above_zero", "profit_factor_ge_1p20", "drawdown_le_15R", "profitable_years_ge_4_of_6",
+            "SPY_positive_individually", "QQQ_positive_individually"} <= set(crit)
+    assert crit["all_pass"] is False                                                  # synthetic: no credibility
+    assert "Credibility criteria" in (out / "HISTORICAL_REPORT.md").read_text()
+    for l in filter(None, (out / "SHA256SUMS").read_text().split("\n")):
+        h, fn = l.split("  ")
+        assert hashlib.sha256((out / fn).read_bytes()).hexdigest() == h
 
 
 # @@APPEND

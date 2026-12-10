@@ -1,6 +1,6 @@
 # ASPS Revised Immediate Breakout (B) — Frozen Deterministic Specification
 
-Frozen 2026-12-10; amended by Revision 2 and Revision 3 (below). Parameters are in `spec.json` (revision 3: `spec_rev3.sha256`; revision 2: `spec_rev2.sha256`; revision 1: `spec.sha256`). Authority: *ASPS — Final Approved Owner
+Frozen 2026-12-10; amended by Revisions 2, 3 and 4 (below). Parameters are in `spec.json` (revision 4: `spec_rev4.sha256`; revision 3: `spec_rev3.sha256`; revision 2: `spec_rev2.sha256`; revision 1: `spec.sha256`). Authority: *ASPS — Final Approved Owner
 Decisions and Implementation Authorization* (OD-1 … OD-14). Source audit: commit `6a69f0b`
 (`research/asps/pre_implementation_contract_audit/AUDIT.md`). Code: `rb.py` (rules), `adapter.py` (read-only exposure of
 inherited quantities), `run_rb.py` (runner, guarded and not run).
@@ -13,6 +13,75 @@ with highs and lows swapped). "Bar q" is the 15m bar that has just completed; de
 Every rule below has an R-id. `TRACEABILITY.md` maps each R-id to code lines and tests.
 
 ---
+
+## Revision 4 (final approval; frozen for the historical evaluation)
+
+Authority: *ASPS — Revision 3 Final Approval and Historical Testing Authorization* (baseline `14352d5`).
+- `spec.json` revision 4 has `historical_testing_authorized: true`. Its record is `spec_rev4.sha256`.
+- Earlier records (`spec.sha256`, `spec_rev2.sha256`, `spec_rev3.sha256`, `spec_rev3a.sha256`) are unchanged, and
+  each is verified against its commit.
+- No trading rule changed from revision 3.
+
+### R4-A-R3-1 — owner decision (ambiguity closed)
+
+If the latest 15m reference fails after the breakout, an older reference stays eligible pre-entry provided that:
+1. it was causally established (confirmed at or before k) and is the leg origin (`L[ext] = min L[ext..k]`);
+2. its original fixed protective boundary is intact (R3-STOP);
+3. the lineage is not invalidated, expired or retest-transitioned — decisions exist only on bars ≤ `b_last`;
+4. the plan independently passes economics and obstacles (`rb.evaluate`).
+
+No existing position's stop is ever modified: stops are fixed at the fill.
+
+The existing `rb.select_stop` already satisfies these conditions and is unchanged. The subgroup
+`stop_latest_failed_after_break = true` is reported separately (`analyze_hist.py`, stop quality). Test:
+`test_R4_STOP_a_r3_1_older_reference_after_latest_fails_post_break`.
+
+### R4-RUN — historical runner safeguards
+
+`run_rb.historical_preflight` runs before any market data is opened, and aborts on any failure.
+
+**Authorization and output directory:**
+- the authorization flag and `--authorized-by` are both present;
+- `--historical`, `--dev` and `--cache` are all given;
+- the output directory is new.
+
+**Frozen inputs:**
+- the spec matches the record named by `revision.record`;
+- the frozen benchmark checksum and its 16 keys verify;
+- the working tree is clean, and the implementation commit is recorded.
+
+**Data preflight.** This is `assembly_check.preflight`:
+- instruments SPY, QQQ and IWM;
+- exactly the 18 files, with pinned checksums;
+- a fresh cache;
+- the reserved-session list present.
+
+**After loading:**
+- `verify_contexts` runs the assembly invariants on every context, including the authorized date bounds. Existing
+  masks are kept, because the inherited loader is unchanged.
+- `provenance.json` records the authorization, commit, spec checksum, input checksums, benchmark checksum and
+  invariant results.
+- `SHA256SUMS` lists every output file.
+- The temporary cache is deleted in all cases (`finally`).
+
+### R4-DD — drawdown labels (reporting only)
+
+The drawdown measures are:
+- realized drawdown;
+- chronological minute-close marked drawdown;
+- approximate adverse intraminute exposure, `approx_adverse_intraminute_drawdown`. This was previously called the
+  "conservative bound". It is **not** a guaranteed worst case: exit-minute excursions and minutes without a print are
+  not covered, and no intrabar ordering is invented;
+- max-entry-risk-normalized versions of the same accounts.
+
+### R4-CMP — comparisons
+
+- **Comparison 1:** the frozen capped results, verified, plus the saved trade ledgers, read only (immediate-breakout
+  subgroup `fam A / immediate`).
+- **Comparisons 2 and 3:** identical setup-book fills under benchmark and structural management, now with base, gross,
+  hold and max-entry fields.
+- **Portfolio under benchmark management:** `portfolio_benchmark_management`, reported with the caveat that capacity
+  interactions differ, so its fills are not identical.
 
 ## Revision 3 (authoritative where it differs from Revision 2 and sections 1–12)
 

@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /tmp/claude-0/s/491195502001/scratchpad/venv/bin/python
+rootdir: /home/user/quant-lab-2
+configfile: pytest.ini
+collecting ... collected 133 items / 117 deselected / 16 selected
+
+tests/test_rb.py::test_R_AUTH_runner_refuses_without_authorization PASSED [  6%]
+tests/test_rb.py::test_R_FREEZE_spec_hash PASSED                         [ 12%]
+tests/test_rb.py::test_R_ASSEMBLY_guard_and_invariants_on_synthetic PASSED [ 18%]
+tests/test_rb.py::test_R3_ASM_valid_synthetic_context_passes PASSED      [ 25%]
+tests/test_rb.py::test_R3_ASM_incorrect_liquidation_deadline PASSED      [ 31%]
+tests/test_rb.py::test_R3_ASM_incorrect_session_membership PASSED        [ 37%]
+tests/test_rb.py::test_R3_ASM_shortened_session_deadline PASSED          [ 43%]
+tests/test_rb.py::test_R3_ASM_incorrect_fractal_timing PASSED            [ 50%]
+tests/test_rb.py::test_R3_ASM_protected_origin_activation_and_id PASSED  [ 56%]
+tests/test_rb.py::test_R3_ASM_trendline_and_ema_causality PASSED         [ 62%]
+tests/test_rb.py::test_R3_ASM_unauthorized_timeframe_date_bounds_and_masks PASSED [ 68%]
+tests/test_rb.py::test_R3_ASM_preflight_scope_and_fresh_cache PASSED     [ 75%]
+tests/test_rb.py::test_R4_HIST_complete_run_records_provenance_and_deletes_cache PASSED [ 81%]
+tests/test_rb.py::test_R4_HIST_aborts_before_data_on_each_failed_safeguard PASSED [ 87%]
+tests/test_rb.py::test_R4_HIST_spec_record_mismatch_aborts PASSED        [ 93%]
+tests/test_rb.py::test_R4_HIST_context_invariant_failure_aborts_and_deletes_cache PASSED [100%]
+
+====================== 16 passed, 117 deselected in 1.13s ======================

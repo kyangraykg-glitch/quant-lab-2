@@ -147,6 +147,10 @@ def main() -> int:
     print(f"frozen capped benchmark {bp.relative_to(REPO)} sha256 {bg} "
           f"{'matches' if bg == sp['benchmark']['sha256'] else 'DOES NOT MATCH'} spec.json benchmark.sha256")
     bad += bg != sp["benchmark"]["sha256"]
+    rec_ev = subprocess.run(["git", "-C", str(REPO), "diff", "--name-only", "5894182", "--",
+                             str(bp.parent.relative_to(REPO))], capture_output=True, text=True, check=True).stdout
+    print(f"frozen capped benchmark evidence directory unchanged since 5894182: {not rec_ev.strip()}")
+    bad += bool(rec_ev.strip())
     print("RESULT:", "PASS" if not bad else "FAIL")
     return 1 if bad else 0
 

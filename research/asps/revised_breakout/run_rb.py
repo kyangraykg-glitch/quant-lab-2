@@ -1,4 +1,4 @@
-"""Runner for the revised breakout (amendment §10). Historical execution is NOT authorized.
+"""Runner for the revised breakout. Historical execution: one frozen development evaluation (rev. 4 authorization).
 
 Modes
   --synthetic OUT        builds synthetic contexts (synthetic.py; no market data) and runs the complete
@@ -39,6 +39,71 @@ def spec():
 def guard_historical(authorized_by):
     if not spec().get("historical_testing_authorized") or not authorized_by:
         raise NotAuthorized("Historical testing is not authorized (spec.json and --authorized-by required).")
+
+
+class SafeguardError(SystemExit):
+    pass
+
+
+def git_state():
+    """(HEAD commit, porcelain status lines of the whole repository)."""
+    import subprocess
+    head = subprocess.run(["git", "-C", str(HERE), "rev-parse", "HEAD"], capture_output=True, text=True,
+                          check=True).stdout.strip()
+    st = subprocess.run(["git", "-C", str(HERE), "status", "--porcelain"], capture_output=True, text=True,
+                        check=True).stdout
+    return head, [ln for ln in st.splitlines() if ln.strip()]
+
+
+def verify_spec_record(here=None):
+    """The frozen specification must match the checksum record named by spec.json revision.record."""
+    here = Path(here or HERE)
+    sp = json.loads((here / "spec.json").read_text())
+    rec = sp["revision"]["record"]
+    want = (here / rec).read_text().split()[0]
+    got = hashlib.sha256((here / "spec.json").read_bytes()).hexdigest()
+    if got != want:
+        raise SafeguardError(f"spec.json sha256 {got} does not match {rec} ({want})")
+    return {"spec_sha256": got, "record": rec, "revision": sp["revision"]["n"]}
+
+
+def historical_preflight(dev, cache, out, authorized_by):
+    """Every safeguard of the final authorization (section 2), before any market data is opened. Aborts
+    (SystemExit subclass) on the first failure. Returns the provenance record."""
+    import assembly_check as AC
+    guard_historical(authorized_by)
+    if not dev or not cache or not out:
+        raise SafeguardError("--historical OUT, --dev and --cache are all required")
+    out = Path(out)
+    if out.exists():
+        raise SafeguardError(f"output directory {out} already exists: a new directory is required")
+    rec = verify_spec_record()
+    sb = spec()["benchmark"]
+    try:
+        bench = load_benchmark(HERE / sb["results_path"], sb["sha256"], sb["required_keys"])
+    except BenchmarkError as ex:
+        raise SafeguardError(str(ex))
+    head, dirty = git_state()
+    if dirty:
+        raise SafeguardError(f"working tree not clean: {dirty[:5]}")
+    pre = AC.preflight(dev, cache, SYMS)          # scope, exact 18 files, pinned checksums, fresh cache, masks
+    sums = dict(line.split()[::-1] for line in (HERE.parent / "adaptive_playbook_v1/data_verification/"
+                                                 "REDOWNLOAD_GZ_SHA256SUMS").read_text().splitlines() if line.strip())
+    return {"authorized_by": authorized_by, "authorization": spec().get("historical_authorization"),
+            "implementation_commit": head, "spec": rec, "benchmark_sha256": bench["sha256"],
+            "benchmark_keys_verified": len(bench["results"]), "preflight": pre,
+            "input_sha256": {f: sums[f] for f in sorted(sums) if f.split("_")[0] in SYMS},
+            "date_bounds_utc": ["2016-01-01", "2022-01-01"], "cache": str(cache), "output": str(out)}
+
+
+def verify_contexts(ctxs):
+    """Assembly invariants (assembly_check.ctx_checks, incl. authorized date bounds) on every historical context."""
+    import assembly_check as AC
+    res = {f"{k[0]}_{k[1]:+d}": AC.ctx_checks(X, AC.DEV_LO, AC.DEV_HI) for k, X in ctxs.items()}
+    bad = {k: c["failures"] for k, c in res.items() if c["failures"]}
+    if bad:
+        raise SafeguardError(f"context invariants failed: {bad}")
+    return {k: {"failures": c["failures"], "n15": c["n15"]} for k, c in res.items()}
 
 
 # ===================================================================== statistics
@@ -139,13 +204,14 @@ def portfolio_equity(trades, ctxs, Cn):
     round-trip commission). Equity at a time = realised P&L of closed positions + latest marks of every open
     position (a position without a mark at that minute carries its previous mark: no synthetic prices).
     Two unit systems: planned R (P&L / planned risk) and max-entry-risk units (P&L / (cap - stop)).
-    `chrono_minute_close_drawdown` is minute-close marked, NOT an exact intraminute maximum. The conservative
-    bound applies, at each minute end, every open position's own minute low at once: a bound, not a synchronised
-    observation."""
+    `chrono_minute_close_drawdown` is minute-close marked, NOT an exact intraminute maximum.
+    `approx_adverse_intraminute_drawdown` applies, at each minute end, the own minute low of every position marked in
+    that minute at once. It is an APPROXIMATE adverse intraminute exposure, NOT a guaranteed worst case: exit-minute
+    excursions and positions without a print in a minute are not covered, and lows are not assumed synchronised."""
     out = {}
     if not trades:
         return {u: {"realized_drawdown": 0.0, "chrono_minute_close_drawdown": 0.0,
-                    "conservative_minute_low_bound_drawdown": 0.0} for u in ("planned_R", "max_entry_R")}
+                    "approx_adverse_intraminute_drawdown": 0.0} for u in ("planned_R", "max_entry_R")}
     cost = Cn.stress_round_trip_per_share
     for unit in ("planned_R", "max_entry_R"):
         ev = []
@@ -186,7 +252,7 @@ def portfolio_equity(trades, ctxs, Cn):
             peak_r = max(peak_r, realized)
             dd_r = max(dd_r, peak_r - realized)
         out[unit] = {"realized_drawdown": float(dd_r), "chrono_minute_close_drawdown": float(dd),
-                     "conservative_minute_low_bound_drawdown": float(dd_l), "final": float(realized)}
+                     "approx_adverse_intraminute_drawdown": float(dd_l), "final": float(realized)}
     return out
 
 
@@ -267,12 +333,14 @@ def load_benchmark(path, expected_sha256, required_keys):
                            "flexible caps, rearming and setup/portfolio separation, so the figures are not paired"}
 
 
-def run_pipeline(ctxs, Cn, out, bench=None, ad_obs=None, source="historical"):
-    """bench: (path, expected_sha256, required_keys) or None."""
+def run_pipeline(ctxs, Cn, out, bench=None, ad_obs=None, source="historical", provenance=None):
+    """bench: (path, expected_sha256, required_keys) or None. provenance: the historical preflight record."""
     import rb
     out = Path(out)
+    benchmark = load_benchmark(*bench) if bench else None          # verified before anything is written
     out.mkdir(parents=True, exist_ok=True)
-    benchmark = load_benchmark(*bench) if bench else None          # verified before anything else is written
+    if provenance is not None:
+        (out / "provenance.json").write_text(json.dumps(provenance, indent=1, default=str))
     opps = {k: rb.recognize(X, k[0]) for k, X in ctxs.items()}
     opp_rows, c_rows = [], []
     for k, os_ in opps.items():
@@ -296,6 +364,9 @@ def run_pipeline(ctxs, Cn, out, bench=None, ad_obs=None, source="historical"):
         books[f"setup_{h}"] = (rows, trades)
         fixed[f"setup_{h}"] = fx
     books["portfolio"] = rb.portfolio(ctxs, opps, Cn)
+    # comparison 2 at portfolio level: the same revised entries under benchmark management. Different holding
+    # periods change later capacity, so its fills are NOT identical to the structural portfolio's.
+    books["portfolio_benchmark_management"] = rb.portfolio(ctxs, opps, Cn, mode="benchmark")
     _flat(opp_rows).to_csv(out / "opportunities.csv.gz", index=False)
     _flat(c_rows).to_csv(out / "c_retest_observations.csv.gz", index=False)
     _flat(ad_obs or []).to_csv(out / "ad_observations.csv.gz", index=False)
@@ -330,6 +401,9 @@ def run_pipeline(ctxs, Cn, out, bench=None, ad_obs=None, source="historical"):
     summary["benchmark"] = benchmark
     (out / "summary.json").write_text(json.dumps(summary, indent=1, default=str))
     (out / "REPORT.md").write_text(report(summary))
+    sums = [f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(out).as_posix()}"
+            for f in sorted(out.rglob("*")) if f.is_file() and f.name != "SHA256SUMS"]
+    (out / "SHA256SUMS").write_text("\n".join(sums) + "\n")
     return summary
 
 
@@ -337,7 +411,8 @@ def report(s):
     L = [f"# Revised breakout run report ({s['source']})", "",
          "Definitions: net R = (exit − fill − $0.04)/planned risk. Realized drawdown: closed-trade equity in exit "
          "order. Chronological drawdown: all simultaneously open positions marked at minute closes (not an exact "
-         "intraminute maximum); its conservative bound applies every open position's own minute low at once. "
+         "intraminute maximum). Approximate adverse intraminute exposure applies every marked position's own minute "
+         "low at once; it is not a guaranteed worst case (exit-minute excursions are not covered). "
          "`approx_exit_order_mae_drawdown_R` is a per-trade approximation that does not combine simultaneous "
          "positions. Excursions are bounds (lo/hi). Every position carries 1 planned R; max-entry-risk units divide by "
          "cap − stop. The swing quantity 2 is descriptive. Comparisons in which several rules differ imply no "
@@ -359,6 +434,9 @@ def report(s):
               "", f"Exit reasons: {st.get('exit_reasons')}", "", f"By instrument: {st.get('by_instrument')}", "",
               f"By direction: {st.get('by_direction')}", "", f"By year: {st.get('by_year')}", "",
               f"By horizon: {st.get('by_horizon')}", ""]
+    L += ["Note: `portfolio_benchmark_management` uses the same revised entries under benchmark management; its "
+          "holding periods differ, which changes later available capacity, so its fills are not identical to the "
+          "structural portfolio's.", ""]
     L += ["## Identical-fill management comparison (per setup book, separate from the portfolio)", ""]
     for name, c in s["same_entry_comparison"].items():
         L += [f"### {name}", "", json.dumps(c, indent=1, default=str), ""]
@@ -390,7 +468,7 @@ def synthetic_inputs(out):
     return {(X["sym"], X["d"]): X for X in worlds}, fixture, ad
 
 
-def historical_inputs(dev, cache):  # pragma: no cover - requires authorization and market data
+def historical_inputs(dev, cache):  # pragma: no cover - requires market data
     from adapter import build_ctx, observe_A_D
     from lab5 import config, data
     from load import load
@@ -421,12 +499,17 @@ def main(argv=None):
         ctxs, bench, ad = synthetic_inputs(a.synthetic)
         run_pipeline(ctxs, Cn, a.synthetic, bench, ad, source="synthetic")
         return 0
-    guard_historical(a.authorized_by)
-    ctxs, ad = historical_inputs(a.dev, a.cache)  # pragma: no cover
-    sb = spec()["benchmark"]                                       # pragma: no cover
-    bench = (HERE / sb["results_path"], sb["sha256"], sb["required_keys"])  # pragma: no cover
-    run_pipeline(ctxs, Cn, a.historical, bench, ad, source="historical")  # pragma: no cover
-    return 0  # pragma: no cover
+    prov = historical_preflight(a.dev, a.cache, a.historical, a.authorized_by)
+    sb = spec()["benchmark"]
+    bench = (HERE / sb["results_path"], sb["sha256"], sb["required_keys"])
+    import shutil
+    try:
+        ctxs, ad = historical_inputs(a.dev, a.cache)
+        prov["context_invariants"] = verify_contexts(ctxs)
+        run_pipeline(ctxs, Cn, a.historical, bench, ad, source="historical", provenance=prov)
+    finally:
+        shutil.rmtree(a.cache, ignore_errors=True)        # temporary cache of market-derived data
+    return 0
 
 
 if __name__ == "__main__":

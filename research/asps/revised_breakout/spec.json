@@ -1,8 +1,8 @@
 {
- "name": "asps_revised_breakout_v1_rev3",
+ "name": "asps_revised_breakout_v1_rev4",
  "frozen": "2026-12-10",
  "authority": "ASPS Final Approved Owner Decisions OD-1..OD-14 and Implementation Authorization; source audit commit 6a69f0b",
- "historical_testing_authorized": false,
+ "historical_testing_authorized": true,
  "pathways": {
   "active": [
    "B_immediate_breakout"
@@ -51,7 +51,8 @@
   "fallback": null,
   "selection": "latest activated reference if valid; else the most recent older leg-origin reference (low == min L[i..k]) that is itself valid by the same rules; else unassessable. A latest reference that failed after the break is recorded (latest_failed_after_break) but no additional rule is applied (ambiguity A-R3-1, reported)",
   "swing_alternative": "genuine protected 1H level - 0.05 x ATR15 of its activation bar (first bar exposing the protected id, BOS close); validity checked only on completed bars after activation (closes beyond the level, extremes through the buffered price); used only when no valid 15m reference exists, never after an economic rejection of a valid 15m stop",
-  "activation": "15m swing reference: activated at the completed close of its fractal confirmation bar (ext + fractal_n); buffer = 0.05 x ATR15 of that bar, fixed for the life of the reference and recorded with ref_id, activation_ts, activation_atr and buffered price; structural failure = first completed close beyond the swing price after the extreme; protective breach = first completed-bar extreme through the buffered price after activation; either makes the reference permanently invalid (no ATR change can revive it, no retrospective buffer, no widening or tightening)"
+  "activation": "15m swing reference: activated at the completed close of its fractal confirmation bar (ext + fractal_n); buffer = 0.05 x ATR15 of that bar, fixed for the life of the reference and recorded with ref_id, activation_ts, activation_atr and buffered price; structural failure = first completed close beyond the swing price after the extreme; protective breach = first completed-bar extreme through the buffered price after activation; either makes the reference permanently invalid (no ATR change can revive it, no retrospective buffer, no widening or tightening)",
+  "a_r3_1": "resolved (owner decision, rev. 4): if the latest 15m reference fails after the breakout, an older reference stays eligible pre-entry when it was causally established, satisfies the leg-origin definition, its original fixed protective boundary is intact, the lineage is not invalidated, expired or retest-transitioned (decision bars only within b_last), and the plan independently passes economics; no existing position's stop is ever modified. The existing select_stop already satisfies this; stop_latest_failed_after_break is reported as a subgroup"
  },
  "plan": {
   "anchor_offset": 0.02,
@@ -123,8 +124,8 @@
   "options premium simulation"
  ],
  "revision": {
-  "n": 3,
-  "base_commit": "1ff017e",
+  "n": 4,
+  "base_commit": "14352d5",
   "previous": [
    {
     "n": 1,
@@ -140,10 +141,15 @@
     "n": 3,
     "commit": "d355167",
     "record": "spec_rev3.sha256"
+   },
+   {
+    "n": 3,
+    "commit": "fd9b74e",
+    "record": "spec_rev3a.sha256"
    }
   ],
-  "authority": "ASPS Final Independent Audit Corrections and Assembly Authorization (sections 3-17)",
-  "record": "spec_rev3a.sha256"
+  "authority": "ASPS Revision 3 Final Approval and Historical Testing Authorization (sections 1-13)",
+  "record": "spec_rev4.sha256"
  },
  "assembly_check_authorized": true,
  "rearm": {
@@ -160,7 +166,8 @@
   "drawdown": {
    "realized": "closed-trade equity in exit order",
    "chronological": "all open positions marked at minute closes (contemporaneous), realised plus unrealised, stress costs; not an exact intraminute maximum",
-   "conservative_bound": "each open position's own minute low applied at once at each minute end (bound, not synchronised)",
+   "approx_adverse_intraminute": "each marked position's own minute low applied at once at each minute end; approximate adverse exposure, NOT a guaranteed worst-case bound (exit-minute excursions and unprinted minutes not covered); no intrabar ordering invented",
+   "max_entry_risk_normalized": "the same accounts in units of (cap - stop)",
    "approx_exit_order_mae": "labelled approximation, does not combine simultaneous positions"
   },
   "units": {
@@ -208,5 +215,12 @@
   "scope": "SPY, QQQ, IWM development data 2016-2021, both directions, existing masks, read-only engine and adapter",
   "output": "invariants, counts, availability shares and assertion results only",
   "not_authorized": "opportunities, decisions, orders, fills, trades, profitability, historical backtests, replays, sweeps, reserved validation, 2022-2024 reference, holdout, sealed chart review"
+ },
+ "historical_authorization": {
+  "authority": "ASPS Revision 3 Final Approval and Historical Testing Authorization, section 6 (baseline 14352d5)",
+  "scope": "one frozen evaluation: SPY, QQQ (primary), IWM (secondary diagnostic); 2016-01 to 2021-12; long and short; existing development masks; intraday and swing setup books; capacity-aware portfolio; comparisons 1-3",
+  "execution": "existing contract: 1-minute latency, capped entries, adverse slippage, conservative gaps, stop-first intrabar, stress and base costs; underlying prices only, no options proxies",
+  "safeguards": "assembly preflight (exact 18 files, pinned checksums, fresh cache, instrument scope), spec record, benchmark checksum and keys, clean tree and commit, new output directory, context invariants incl. date bounds, cache deleted afterwards",
+  "not_authorized": "sweeps, optimisation, variants, benchmark replays, unrequested reruns, retest execution, reserved validation, 2022-2024 reference, 2025-2026 holdout, sealed chart review, options simulations, paper or live orders, modification of frozen evidence"
  }
 }

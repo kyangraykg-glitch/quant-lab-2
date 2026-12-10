@@ -1,5 +1,14 @@
 # Traceability Matrix — owner decisions → rules → code → tests
 
+## Revision 4 (final approval → code → tests)
+
+| § | Rule (SPEC.md) | Code | Tests |
+|---|---|---|---|
+| 1 | R4-A-R3-1 older reference eligible pre-entry after a post-break failure of the latest; subgroup reported | `rb.select_stop` (unchanged), `analyze_hist.stop_quality` | `test_R4_STOP_a_r3_1_older_reference_after_latest_fails_post_break`, `test_R4_ANALYSIS_on_synthetic_run` |
+| 2 | R4-RUN preflight, spec record, benchmark, clean tree, new output dir, provenance, cache deletion | `run_rb.historical_preflight`, `verify_spec_record`, `verify_contexts`, `main` | `test_R4_HIST_complete_run_records_provenance_and_deletes_cache`, `test_R4_HIST_aborts_before_data_on_each_failed_safeguard`, `test_R4_HIST_spec_record_mismatch_aborts`, `test_R4_HIST_context_invariant_failure_aborts_and_deletes_cache`, `test_R_AUTH_runner_refuses_without_authorization` |
+| 3 | R4-DD drawdown labels | `run_rb.portfolio_equity` | `test_R4_ACCT_approximate_intraminute_label`, `test_R3_ACCT_*` |
+| 7-10 | R4-CMP comparisons, funnel, diagnostics, criteria | `rb.same_entry_comparison`, `run_rb.run_pipeline`, `analyze_hist.py` | `test_R4_ANALYSIS_on_synthetic_run`, `test_R_RUNNER_synthetic_end_to_end` |
+
 ## Revision 3 (audit § → rule → code → tests)
 
 Line numbers refer to the revision-3 files in this commit. All tests are in `tests/test_rb.py` (116 test functions,

@@ -1,5 +1,16 @@
 # ASPS Revised Immediate Breakout (B) — implementation package
 
+**Revision 4 (final approval):** A-R3-1 closed; historical runner safeguards; drawdown labels; one frozen
+development evaluation authorized. Spec `spec_rev4.sha256`. Pre-run verification is in `evidence/rev4/pre_run/`,
+and the evaluation is in `evidence/hist_rev4/` (see `HISTORICAL_EVALUATION.md`).
+
+Historical evaluation (exactly as run; clean tree; new output directory; fresh cache, deleted afterwards):
+```
+export PYTHONPATH=.:tests:../source:..:../execution_foundation:../playbook_review:../adaptive_playbook_v1
+python run_rb.py --historical evidence/hist_rev4 --dev ../dev --cache "$FRESH_CACHE" --authorized-by "<owner>"
+python analyze_hist.py evidence/hist_rev4
+```
+
 This package implements OD-1 … OD-14 (revision 1, `aa47ea8`), the *Independent Review Corrections* (revision 2,
 `1ff017e`) and the *Final Independent Audit Corrections* (revision 3, this cycle).
 

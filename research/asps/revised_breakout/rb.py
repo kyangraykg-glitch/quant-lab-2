@@ -829,6 +829,10 @@ def same_entry_comparison(X, trades, Cn):
         b = manage(X, r, h, tr["e"], tr["fill"], "structural", Cn)
         out.append({"lineage": tr["lineage"], "sym": tr["sym"], "d": tr["d"], "fill_ns": tr["fill_ns"],
                     "fill": tr["fill"], "horizon": h, "stop": tr["stop"], "target": tr["target"],
-                    "benchmark_why": a.get("why"), "benchmark_exit": a.get("exit"), "benchmark_net_R": a.get("net_R_stress"),
-                    "structural_why": b.get("why"), "structural_exit": b.get("exit"), "structural_net_R": b.get("net_R_stress")})
+                    "planned_risk": tr["planned_risk"], "max_entry_risk": tr["max_entry_risk"],
+                    **{f"{lab}_{k}": z.get(src) for lab, z in (("benchmark", a), ("structural", b))
+                       for k, src in (("why", "why"), ("exit", "exit"), ("exit_ns", "exit_ns"), ("net_R", "net_R_stress"),
+                                      ("net_R_base", "net_R_base"), ("gross_R", "gross_R"), ("hold_min", "hold_min"),
+                                      ("net_exposure_R", "net_exposure_R"), ("mfe_R_lo", "mfe_R_lo"),
+                                      ("mae_R_hi", "mae_R_hi"))}})
     return out
