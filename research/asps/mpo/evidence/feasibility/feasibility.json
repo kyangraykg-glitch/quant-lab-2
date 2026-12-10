@@ -1,0 +1,176 @@
+{
+ "freeze_sha256": "0c3d1214f4fc20e1e4f4f00f6864218c2c4df207d9f9454ece3ab35d0d26f50a",
+ "source_sha256": "315c5549076192fbe707536632e17c94b817d2fca66578c278c0e4a0e777b2e2",
+ "screen_from_committed_csv": {
+  "n": 1244,
+  "by_symbol": {
+   "SPY": 476,
+   "QQQ": 422,
+   "IWM": 346
+  },
+  "by_side": {
+   "long": 685,
+   "short": 559
+  },
+  "median_structural_reward_R": 2.514700995129537,
+  "median_planned_risk_usd": 0.6075052310472833,
+  "median_risk_atr": 0.8489140208353367,
+  "median_stressed_cost_share": 0.06584305753772647,
+  "same_session_mfe_reaching_1R": 0.6438906752411575,
+  "same_session_mfe_reaching_opposing_area": 0.27491961414790994
+ },
+ "implementation_vs_csv": {
+  "interaction_ids_identical": true,
+  "geometry_pass_identical_to_screen": true,
+  "implementation_geometry_pass": 1244
+ },
+ "attrition": {
+  "interactions": 14635,
+  "stage: geometry: close not beyond near edge": 7814,
+  "stage: geometry: planned risk <= $0.40 (stressed cost >= 10%)": 4663,
+  "stage: qualified": 1130,
+  "stage: geometry: room to opposing area < 1R": 813,
+  "stage: readiness: outside decision window": 114,
+  "stage: geometry: no opposing significant area": 101
+ },
+ "qualified": 1130,
+ "qualified_by_symbol": {
+  "SPY": 424,
+  "QQQ": 386,
+  "IWM": 320
+ },
+ "qualified_by_side": {
+  "long": 622,
+  "short": 508
+ },
+ "qualified_by_symbol_year": {
+  "IWM|2016": 19,
+  "IWM|2017": 15,
+  "IWM|2018": 33,
+  "IWM|2019": 38,
+  "IWM|2020": 77,
+  "IWM|2021": 138,
+  "QQQ|2016": 17,
+  "QQQ|2017": 8,
+  "QQQ|2018": 57,
+  "QQQ|2019": 48,
+  "QQQ|2020": 116,
+  "QQQ|2021": 140,
+  "SPY|2016": 29,
+  "SPY|2017": 4,
+  "SPY|2018": 92,
+  "SPY|2019": 63,
+  "SPY|2020": 135,
+  "SPY|2021": 101
+ },
+ "qualified_by_symbol_side": {
+  "IWM|long": 180,
+  "IWM|short": 140,
+  "QQQ|long": 214,
+  "QQQ|short": 172,
+  "SPY|long": 228,
+  "SPY|short": 196
+ },
+ "duplicate_exposure_flags": {
+  "same_symbol_same_bar_opposite_sides": 0,
+  "same_symbol_same_side_within_15min": 0
+ },
+ "planned_geometry": {
+  "risk0_usd": {
+   "n": 1130,
+   "p10": 0.4286,
+   "p25": 0.4808,
+   "p50": 0.6049,
+   "p75": 0.8655,
+   "p90": 1.2843
+  },
+  "risk0_atr": {
+   "n": 1130,
+   "p10": 0.4371,
+   "p25": 0.5915,
+   "p50": 0.8414,
+   "p75": 1.1933,
+   "p90": 1.7796
+  },
+  "rho_usd": {
+   "n": 1130,
+   "p10": 0.4486,
+   "p25": 0.5008,
+   "p50": 0.6249,
+   "p75": 0.8855,
+   "p90": 1.3043
+  },
+  "T_R": {
+   "n": 1130,
+   "p10": 1.1343,
+   "p25": 1.4955,
+   "p50": 2.441,
+   "p75": 4.1983,
+   "p90": 7.1958
+  },
+  "runner_R": {
+   "n": 1130,
+   "p10": 1.202,
+   "p25": 1.5994,
+   "p50": 2.5578,
+   "p75": 4.2586,
+   "p90": 7.2298
+  },
+  "runner_is_area_share": 0.9991150442477876,
+  "stressed_cost_share_of_rho": {
+   "n": 1130,
+   "p10": 0.0307,
+   "p25": 0.0452,
+   "p50": 0.064,
+   "p75": 0.0799,
+   "p90": 0.0892
+  },
+  "cap_minus_close_usd": {
+   "n": 1130,
+   "p10": 0.069,
+   "p25": 0.1143,
+   "p50": 0.1409,
+   "p75": 0.2008,
+   "p90": 0.2836
+  },
+  "cap_minus_close_R": {
+   "n": 1130,
+   "p10": 0.1031,
+   "p25": 0.25,
+   "p50": 0.25,
+   "p75": 0.25,
+   "p90": 0.25
+  },
+  "cap_binding": {
+   "0.25 rho": 870,
+   "0.25 (T - anchor)": 0,
+   "(T + stop)/2": 260
+  },
+  "close_loc": {
+   "n": 1130,
+   "p10": 0.355,
+   "p25": 0.5112,
+   "p50": 0.7163,
+   "p75": 0.8775,
+   "p90": 0.9616
+  },
+  "approach_speed_atr_per_bar": {
+   "n": 1130,
+   "p10": -0.401,
+   "p25": -0.1248,
+   "p50": 0.1221,
+   "p75": 0.3797,
+   "p90": 0.6327
+  }
+ },
+ "context_counts": {
+  "router": {
+   "transition": 521,
+   "trend": 450,
+   "range": 159
+  },
+  "1h_with_side": 362
+ },
+ "feasibility_pass": true,
+ "proceed": true
+}
