@@ -1,8 +1,15 @@
 {
  "name": "sss_c2_historical_evaluation_protocol_h0",
- "status": "frozen before any historical SSS result exists; H1 integrity checks added; not executed",
- "historical_evaluation_authorized": false,
- "authorization": null,
+ "status": "authorized; frozen before any historical SSS result exists; executed once after this commit",
+ "historical_evaluation_authorized": true,
+ "authorization": {
+  "by": "Kyan Gray",
+  "date": "2026-12-11",
+  "statement": "I, Kyan Gray, authorize the predefined SSS C2 historical evaluation under the H0 protocol at commit f7e822d, subject to ChatGPT's final integrity requirements. Complete the integrity checks, record my authorization, commit the frozen evaluation package and execute the 16 predefined runs once. Do not change the strategy, optimize parameters, alter performance criteria or access restricted data. Return all results regardless of performance. Stop after completing the evaluation and evidence package for ChatGPT's independent review.",
+  "source": "owner message in the Claude Code session, received after the H1 integrity commit 023dd03",
+  "scope": "one execution of the 16 predefined runs (hist/protocol.json runs), SPY/QQQ primary and IWM secondary 2016-2021 development data",
+  "integrity_commit": "023dd03"
+ },
  "authorization_required_fields": [
   "by",
   "date",
