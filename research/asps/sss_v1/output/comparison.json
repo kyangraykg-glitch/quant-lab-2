@@ -1,0 +1,1100 @@
+{
+ "scenarios": {
+  "breakout_initial_crossing/long": {
+   "what": "initial crossing of the strength-5 zone at 99.95 enters",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 43,
+    "4_warning_ema_unknown vs baseline none": 4,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1,
+    "5_plan_or_economics vs baseline none": 1
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "4_warning_ema_unknown": 2,
+    "5_actionable": 1,
+    "5_plan_or_economics": 1
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 0,
+    "branch3_wait": 0,
+    "branch4_wait": 45,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 0
+   }
+  },
+  "breakout_initial_crossing/short_mirror": {
+   "what": "initial crossing of the strength-5 zone at 99.95 enters",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 43,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1,
+    "5_plan_or_economics vs baseline none": 1,
+    "4_warning_ema_unknown vs baseline none": 4
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "5_actionable": 1,
+    "5_plan_or_economics": 1,
+    "4_warning_ema_unknown": 2
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 0,
+    "branch3_wait": 0,
+    "branch4_wait": 45,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 0
+   }
+  },
+  "crossing_below_prior_wick/long": {
+   "what": "crossing close below the prior candle's high still enters",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 43,
+    "4_warning_ema_unknown vs baseline none": 4,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1,
+    "5_plan_or_economics vs baseline none": 1
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "4_warning_ema_unknown": 2,
+    "5_actionable": 1,
+    "5_plan_or_economics": 1
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 0,
+    "branch3_wait": 0,
+    "branch4_wait": 45,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 0
+   }
+  },
+  "crossing_below_prior_wick/short_mirror": {
+   "what": "crossing close below the prior candle's high still enters",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 43,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1,
+    "5_plan_or_economics vs baseline none": 1,
+    "4_warning_ema_unknown vs baseline none": 4
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "5_actionable": 1,
+    "5_plan_or_economics": 1,
+    "4_warning_ema_unknown": 2
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 0,
+    "branch3_wait": 0,
+    "branch4_wait": 45,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 0
+   }
+  },
+  "equality_not_crossing/long": {
+   "what": "close equal to the edge is not a crossing; next strict close is",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 43,
+    "4_warning_ema_unknown vs baseline none": 4,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "4_warning_ema_unknown": 2,
+    "5_actionable": 1
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 0,
+    "branch3_wait": 0,
+    "branch4_wait": 45,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 0
+   }
+  },
+  "equality_not_crossing/short_mirror": {
+   "what": "close equal to the edge is not a crossing; next strict close is",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 43,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1,
+    "4_warning_ema_unknown vs baseline none": 4
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "5_actionable": 1,
+    "4_warning_ema_unknown": 2
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 0,
+    "branch3_wait": 0,
+    "branch4_wait": 45,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 0
+   }
+  },
+  "negative_body_gap/long": {
+   "what": "gap crossing with a negative body but favorable closing progress enters",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 43,
+    "4_warning_ema_unknown vs baseline none": 4,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1,
+    "5_plan_or_economics vs baseline none": 1
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "4_warning_ema_unknown": 2,
+    "5_actionable": 1,
+    "5_plan_or_economics": 1
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 0,
+    "branch3_wait": 0,
+    "branch4_wait": 45,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 0
+   }
+  },
+  "negative_body_gap/short_mirror": {
+   "what": "gap crossing with a negative body but favorable closing progress enters",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 43,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1,
+    "5_plan_or_economics vs baseline none": 1,
+    "4_warning_ema_unknown vs baseline none": 4
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "5_actionable": 1,
+    "5_plan_or_economics": 1,
+    "4_warning_ema_unknown": 2
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 0,
+    "branch3_wait": 0,
+    "branch4_wait": 45,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 0
+   }
+  },
+  "contested_then_reclaim/long": {
+   "what": "close back inside the frozen zone is contested (not invalidation) until reclaim",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 43,
+    "4_warning_ema_unknown vs baseline none": 4,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1,
+    "5_plan_or_economics vs baseline none": 1
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "4_warning_ema_unknown": 2,
+    "5_actionable": 1,
+    "5_plan_or_economics": 1
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 0,
+    "branch3_wait": 0,
+    "branch4_wait": 45,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 0
+   }
+  },
+  "contested_then_reclaim/short_mirror": {
+   "what": "close back inside the frozen zone is contested (not invalidation) until reclaim",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 43,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1,
+    "5_plan_or_economics vs baseline none": 1,
+    "4_warning_ema_unknown vs baseline none": 4
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "5_actionable": 1,
+    "5_plan_or_economics": 1,
+    "4_warning_ema_unknown": 2
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 0,
+    "branch3_wait": 0,
+    "branch4_wait": 45,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 0
+   }
+  },
+  "failed_crossing_new_lineage/long": {
+   "what": "close below the adverse edge fails the lineage; re-crossing is a new lineage",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 43,
+    "4_warning_ema_unknown vs baseline none": 4,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1,
+    "5_plan_or_economics vs baseline none": 1
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "4_warning_ema_unknown": 2,
+    "5_actionable": 1,
+    "5_plan_or_economics": 1
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 0,
+    "branch3_wait": 0,
+    "branch4_wait": 45,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 0
+   }
+  },
+  "failed_crossing_new_lineage/short_mirror": {
+   "what": "close below the adverse edge fails the lineage; re-crossing is a new lineage",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 43,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1,
+    "5_plan_or_economics vs baseline none": 1,
+    "4_warning_ema_unknown vs baseline none": 4
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "5_actionable": 1,
+    "5_plan_or_economics": 1,
+    "4_warning_ema_unknown": 2
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 0,
+    "branch3_wait": 0,
+    "branch4_wait": 45,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 0
+   }
+  },
+  "single_retreat/long": {
+   "what": "a single retreat is not a correction",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 43,
+    "4_warning_ema_unknown vs baseline none": 4,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1,
+    "5_plan_or_economics vs baseline none": 1
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "4_warning_ema_unknown": 2,
+    "5_actionable": 1,
+    "5_plan_or_economics": 1
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 0,
+    "branch3_wait": 0,
+    "branch4_wait": 45,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 0
+   }
+  },
+  "single_retreat/short_mirror": {
+   "what": "a single retreat is not a correction",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 43,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1,
+    "5_plan_or_economics vs baseline none": 1,
+    "4_warning_ema_unknown vs baseline none": 4
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "5_actionable": 1,
+    "5_plan_or_economics": 1,
+    "4_warning_ema_unknown": 2
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 0,
+    "branch3_wait": 0,
+    "branch4_wait": 45,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 0
+   }
+  },
+  "correction_conflict_recovery/long": {
+   "what": "two-close correction aliases the breakout; local break waits (branch 2); recovery beyond the internal swing resolves and enters on the same close",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 43,
+    "4_warning_ema_unknown vs baseline none": 4,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1,
+    "5_plan_or_economics vs baseline none": 1,
+    "2_local_conflict vs baseline none": 1
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "4_warning_ema_unknown": 2,
+    "5_actionable": 1,
+    "5_plan_or_economics": 1,
+    "2_local_conflict": 1
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 1,
+    "branch3_wait": 0,
+    "branch4_wait": 45,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 1
+   }
+  },
+  "correction_conflict_recovery/short_mirror": {
+   "what": "two-close correction aliases the breakout; local break waits (branch 2); recovery beyond the internal swing resolves and enters on the same close",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 43,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1,
+    "5_plan_or_economics vs baseline none": 1,
+    "2_local_conflict vs baseline none": 1,
+    "4_warning_ema_unknown vs baseline none": 4
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "5_actionable": 1,
+    "5_plan_or_economics": 1,
+    "2_local_conflict": 1,
+    "4_warning_ema_unknown": 2
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 1,
+    "branch3_wait": 0,
+    "branch4_wait": 45,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 1
+   }
+  },
+  "multi_zone_one_bar/long": {
+   "what": "one bar crossing several zones is one opportunity (aliases)",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 44,
+    "4_warning_ema_unknown vs baseline none": 4,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "4_warning_ema_unknown": 2,
+    "5_actionable": 1
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 0,
+    "branch3_wait": 0,
+    "branch4_wait": 46,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 0
+   }
+  },
+  "multi_zone_one_bar/short_mirror": {
+   "what": "one bar crossing several zones is one opportunity (aliases)",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 44,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1,
+    "4_warning_ema_unknown vs baseline none": 4
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "5_actionable": 1,
+    "4_warning_ema_unknown": 2
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 0,
+    "branch3_wait": 0,
+    "branch4_wait": 46,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 0
+   }
+  },
+  "intermediate_vs_strong/long": {
+   "what": "lone 1h level at 100.48 is intermediate; primary target is the strength-3 zone",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 38,
+    "2_local_conflict vs baseline none": 13,
+    "4_warning_ema_unknown vs baseline none": 4,
+    "4_warning_opposing_ema vs baseline enter": 3,
+    "5_actionable vs baseline none": 2,
+    "5_plan_or_economics vs baseline none": 6,
+    "1_outside_decision_window vs baseline none": 2,
+    "none vs baseline observe": 4,
+    "none vs baseline wait": 4,
+    "none vs baseline enter": 1
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 7,
+    "2_local_conflict": 3,
+    "4_warning_ema_unknown": 2,
+    "5_actionable": 2,
+    "5_plan_or_economics": 3,
+    "1_outside_decision_window": 1,
+    "none": 2
+   },
+   "fills": {
+    "contextual": 7,
+    "structural_baseline": 6
+   },
+   "fill_differences": {
+    "contextual_only": 4,
+    "baseline_only": 3
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 13,
+    "branch3_wait": 0,
+    "branch4_wait": 44,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 2
+   }
+  },
+  "intermediate_vs_strong/short_mirror": {
+   "what": "lone 1h level at 100.48 is intermediate; primary target is the strength-3 zone",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 38,
+    "4_warning_opposing_ema vs baseline enter": 3,
+    "5_actionable vs baseline none": 2,
+    "5_plan_or_economics vs baseline none": 6,
+    "2_local_conflict vs baseline none": 13,
+    "1_outside_decision_window vs baseline none": 2,
+    "none vs baseline observe": 4,
+    "none vs baseline wait": 4,
+    "none vs baseline enter": 1,
+    "4_warning_ema_unknown vs baseline none": 4
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 7,
+    "5_actionable": 2,
+    "5_plan_or_economics": 3,
+    "2_local_conflict": 3,
+    "1_outside_decision_window": 1,
+    "none": 2,
+    "4_warning_ema_unknown": 2
+   },
+   "fills": {
+    "contextual": 7,
+    "structural_baseline": 6
+   },
+   "fill_differences": {
+    "contextual_only": 4,
+    "baseline_only": 3
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 13,
+    "branch3_wait": 0,
+    "branch4_wait": 44,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 2
+   }
+  },
+  "m2a_destination_rejection/long": {
+   "what": "M2-A: touch of 100.93 without trade-through, rejection, then support break with positive profit",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 43,
+    "4_warning_ema_unknown vs baseline none": 4,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1,
+    "5_plan_or_economics vs baseline none": 1,
+    "2_local_conflict vs baseline none": 9
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "4_warning_ema_unknown": 2,
+    "5_actionable": 1,
+    "5_plan_or_economics": 1,
+    "2_local_conflict": 1
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 10,
+    "branch3_wait": 0,
+    "branch4_wait": 45,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 0
+   }
+  },
+  "m2a_destination_rejection/short_mirror": {
+   "what": "M2-A: touch of 100.93 without trade-through, rejection, then support break with positive profit",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 43,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 1,
+    "5_plan_or_economics vs baseline none": 1,
+    "2_local_conflict vs baseline none": 9,
+    "4_warning_ema_unknown vs baseline none": 4
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 3,
+    "5_actionable": 1,
+    "5_plan_or_economics": 1,
+    "2_local_conflict": 1,
+    "4_warning_ema_unknown": 2
+   },
+   "fills": {
+    "contextual": 3,
+    "structural_baseline": 3
+   },
+   "fill_differences": {
+    "contextual_only": 1,
+    "baseline_only": 1
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 10,
+    "branch3_wait": 0,
+    "branch4_wait": 45,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 0
+   }
+  },
+  "m2b_stalled_advancement/long": {
+   "what": "M2-B: two stalled attempts at 100.48, support break with opposing fast EMA",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 38,
+    "2_local_conflict vs baseline none": 16,
+    "4_warning_ema_unknown vs baseline none": 4,
+    "4_warning_opposing_ema vs baseline enter": 3,
+    "5_actionable vs baseline none": 2,
+    "5_plan_or_economics vs baseline none": 6,
+    "1_outside_decision_window vs baseline none": 2,
+    "none vs baseline observe": 2,
+    "none vs baseline wait": 7,
+    "none vs baseline enter": 4
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 7,
+    "2_local_conflict": 3,
+    "4_warning_ema_unknown": 2,
+    "5_actionable": 2,
+    "5_plan_or_economics": 3,
+    "1_outside_decision_window": 1,
+    "none": 4
+   },
+   "fills": {
+    "contextual": 9,
+    "structural_baseline": 9
+   },
+   "fill_differences": {
+    "contextual_only": 6,
+    "baseline_only": 6
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 16,
+    "branch3_wait": 0,
+    "branch4_wait": 44,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 2
+   }
+  },
+  "m2b_stalled_advancement/short_mirror": {
+   "what": "M2-B: two stalled attempts at 100.48, support break with opposing fast EMA",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 38,
+    "4_warning_opposing_ema vs baseline enter": 3,
+    "5_actionable vs baseline none": 2,
+    "5_plan_or_economics vs baseline none": 6,
+    "2_local_conflict vs baseline none": 16,
+    "1_outside_decision_window vs baseline none": 2,
+    "none vs baseline observe": 2,
+    "none vs baseline wait": 7,
+    "none vs baseline enter": 4,
+    "4_warning_ema_unknown vs baseline none": 4
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 7,
+    "5_actionable": 2,
+    "5_plan_or_economics": 3,
+    "2_local_conflict": 3,
+    "1_outside_decision_window": 1,
+    "none": 4,
+    "4_warning_ema_unknown": 2
+   },
+   "fills": {
+    "contextual": 9,
+    "structural_baseline": 9
+   },
+   "fill_differences": {
+    "contextual_only": 6,
+    "baseline_only": 6
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 16,
+    "branch3_wait": 0,
+    "branch4_wait": 44,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 2
+   }
+  },
+  "m2b_recovery_reset/long": {
+   "what": "M2-B counterexample: recovery close beyond the first attempt clears the warning",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 38,
+    "2_local_conflict vs baseline none": 15,
+    "4_warning_ema_unknown vs baseline none": 4,
+    "4_warning_opposing_ema vs baseline enter": 3,
+    "5_actionable vs baseline none": 2,
+    "5_plan_or_economics vs baseline none": 6,
+    "1_outside_decision_window vs baseline none": 2,
+    "none vs baseline observe": 4,
+    "none vs baseline wait": 7,
+    "none vs baseline enter": 4
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 7,
+    "2_local_conflict": 3,
+    "4_warning_ema_unknown": 2,
+    "5_actionable": 2,
+    "5_plan_or_economics": 3,
+    "1_outside_decision_window": 1,
+    "none": 4
+   },
+   "fills": {
+    "contextual": 9,
+    "structural_baseline": 8
+   },
+   "fill_differences": {
+    "contextual_only": 6,
+    "baseline_only": 5
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 15,
+    "branch3_wait": 0,
+    "branch4_wait": 44,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 2
+   }
+  },
+  "m2b_recovery_reset/short_mirror": {
+   "what": "M2-B counterexample: recovery close beyond the first attempt clears the warning",
+   "first_scripted_bar": 182,
+   "decision_action_differences": {
+    "4_warning_opposing_ema vs baseline none": 38,
+    "4_warning_opposing_ema vs baseline enter": 3,
+    "5_actionable vs baseline none": 2,
+    "5_plan_or_economics vs baseline none": 6,
+    "2_local_conflict vs baseline none": 15,
+    "1_outside_decision_window vs baseline none": 2,
+    "none vs baseline observe": 4,
+    "none vs baseline wait": 7,
+    "none vs baseline enter": 4,
+    "4_warning_ema_unknown vs baseline none": 4
+   },
+   "distinct_lineages_with_action_difference": {
+    "4_warning_opposing_ema": 7,
+    "5_actionable": 2,
+    "5_plan_or_economics": 3,
+    "2_local_conflict": 3,
+    "1_outside_decision_window": 1,
+    "none": 4,
+    "4_warning_ema_unknown": 2
+   },
+   "fills": {
+    "contextual": 9,
+    "structural_baseline": 8
+   },
+   "fill_differences": {
+    "contextual_only": 6,
+    "baseline_only": 5
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 15,
+    "branch3_wait": 0,
+    "branch4_wait": 44,
+    "branch4_block": 4,
+    "branch2_resolved_same_bar_entry": 2
+   }
+  }
+ },
+ "random_worlds": {
+  "3": {
+   "decision_action_differences": {
+    "5_plan_or_economics vs baseline none": 56,
+    "2_local_conflict vs baseline none": 125,
+    "4_warning_opposing_ema vs baseline none": 264,
+    "2_local_conflict vs baseline enter": 3,
+    "1_outside_decision_window vs baseline none": 3,
+    "5_actionable vs baseline none": 3,
+    "4_warning_opposing_ema vs baseline enter": 6,
+    "none vs baseline observe": 1,
+    "none vs baseline wait": 2,
+    "none vs baseline enter": 6,
+    "4_warning_ema_unknown vs baseline wait": 7,
+    "4_warning_ema_unknown vs baseline enter": 2,
+    "4_warning_ema_unknown vs baseline none": 24
+   },
+   "distinct_lineages_with_action_difference": {
+    "5_plan_or_economics": 24,
+    "2_local_conflict": 12,
+    "4_warning_opposing_ema": 32,
+    "1_outside_decision_window": 2,
+    "5_actionable": 3,
+    "none": 9,
+    "4_warning_ema_unknown": 5
+   },
+   "fills": {
+    "contextual": 18,
+    "structural_baseline": 26
+   },
+   "fill_differences": {
+    "contextual_only": 3,
+    "baseline_only": 11
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 261,
+    "branch3_wait": 1,
+    "branch4_wait": 370,
+    "branch4_block": 33,
+    "branch2_resolved_same_bar_entry": 14
+   }
+  },
+  "5": {
+   "decision_action_differences": {
+    "5_plan_or_economics vs baseline none": 27,
+    "2_local_conflict vs baseline none": 152,
+    "2_local_conflict vs baseline enter": 4,
+    "1_outside_decision_window vs baseline none": 14,
+    "5_actionable vs baseline none": 5,
+    "4_warning_opposing_ema vs baseline none": 72,
+    "none vs baseline wait": 5,
+    "4_warning_ema_unknown vs baseline wait": 7,
+    "4_warning_ema_unknown vs baseline enter": 2,
+    "4_warning_ema_unknown vs baseline none": 24
+   },
+   "distinct_lineages_with_action_difference": {
+    "5_plan_or_economics": 7,
+    "2_local_conflict": 6,
+    "1_outside_decision_window": 2,
+    "5_actionable": 5,
+    "4_warning_opposing_ema": 6,
+    "none": 1,
+    "4_warning_ema_unknown": 5
+   },
+   "fills": {
+    "contextual": 15,
+    "structural_baseline": 16
+   },
+   "fill_differences": {
+    "contextual_only": 5,
+    "baseline_only": 6
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 199,
+    "branch3_wait": 0,
+    "branch4_wait": 92,
+    "branch4_block": 33,
+    "branch2_resolved_same_bar_entry": 14
+   }
+  },
+  "7": {
+   "decision_action_differences": {
+    "5_plan_or_economics vs baseline none": 62,
+    "4_warning_opposing_ema vs baseline none": 168,
+    "2_local_conflict vs baseline enter": 3,
+    "none vs baseline wait": 3,
+    "1_outside_decision_window vs baseline none": 28,
+    "2_local_conflict vs baseline none": 125,
+    "4_warning_opposing_ema vs baseline enter": 1,
+    "5_actionable vs baseline none": 7,
+    "4_warning_ema_unknown vs baseline wait": 7,
+    "4_warning_ema_unknown vs baseline enter": 2,
+    "4_warning_ema_unknown vs baseline none": 24
+   },
+   "distinct_lineages_with_action_difference": {
+    "5_plan_or_economics": 5,
+    "4_warning_opposing_ema": 5,
+    "2_local_conflict": 5,
+    "none": 3,
+    "1_outside_decision_window": 3,
+    "5_actionable": 6,
+    "4_warning_ema_unknown": 5
+   },
+   "fills": {
+    "contextual": 17,
+    "structural_baseline": 17
+   },
+   "fill_differences": {
+    "contextual_only": 6,
+    "baseline_only": 6
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 139,
+    "branch3_wait": 0,
+    "branch4_wait": 181,
+    "branch4_block": 33,
+    "branch2_resolved_same_bar_entry": 8
+   }
+  },
+  "9": {
+   "decision_action_differences": {
+    "5_plan_or_economics vs baseline none": 35,
+    "4_warning_opposing_ema vs baseline none": 89,
+    "2_local_conflict vs baseline none": 89,
+    "3_contested vs baseline none": 4,
+    "2_local_conflict vs baseline enter": 1,
+    "1_outside_decision_window vs baseline none": 4,
+    "5_actionable vs baseline none": 5,
+    "none vs baseline wait": 5,
+    "4_warning_ema_unknown vs baseline wait": 7,
+    "4_warning_ema_unknown vs baseline enter": 2,
+    "4_warning_ema_unknown vs baseline none": 24,
+    "4_warning_opposing_ema vs baseline enter": 3,
+    "none vs baseline observe": 1,
+    "none vs baseline enter": 1
+   },
+   "distinct_lineages_with_action_difference": {
+    "5_plan_or_economics": 13,
+    "4_warning_opposing_ema": 15,
+    "2_local_conflict": 8,
+    "3_contested": 4,
+    "1_outside_decision_window": 2,
+    "5_actionable": 5,
+    "none": 6,
+    "4_warning_ema_unknown": 5
+   },
+   "fills": {
+    "contextual": 23,
+    "structural_baseline": 25
+   },
+   "fill_differences": {
+    "contextual_only": 5,
+    "baseline_only": 7
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 138,
+    "branch3_wait": 6,
+    "branch4_wait": 148,
+    "branch4_block": 33,
+    "branch2_resolved_same_bar_entry": 19
+   }
+  },
+  "11": {
+   "decision_action_differences": {
+    "5_plan_or_economics vs baseline none": 36,
+    "2_local_conflict vs baseline none": 229,
+    "4_warning_opposing_ema vs baseline none": 83,
+    "2_local_conflict vs baseline enter": 7,
+    "4_warning_opposing_ema vs baseline enter": 2,
+    "4_warning_ema_unknown vs baseline wait": 7,
+    "4_warning_ema_unknown vs baseline enter": 2,
+    "5_actionable vs baseline none": 2,
+    "4_warning_ema_unknown vs baseline none": 24,
+    "1_outside_decision_window vs baseline none": 18
+   },
+   "distinct_lineages_with_action_difference": {
+    "5_plan_or_economics": 10,
+    "2_local_conflict": 12,
+    "4_warning_opposing_ema": 13,
+    "4_warning_ema_unknown": 5,
+    "5_actionable": 2,
+    "1_outside_decision_window": 4
+   },
+   "fills": {
+    "contextual": 10,
+    "structural_baseline": 16
+   },
+   "fill_differences": {
+    "contextual_only": 2,
+    "baseline_only": 8
+   },
+   "contextual_branch_reach": {
+    "branch2_wait": 290,
+    "branch3_wait": 0,
+    "branch4_wait": 109,
+    "branch4_block": 33,
+    "branch2_resolved_same_bar_entry": 10
+   }
+  }
+ },
+ "totals": {
+  "5_plan_or_economics vs baseline none": 216,
+  "2_local_conflict vs baseline none": 720,
+  "4_warning_opposing_ema vs baseline none": 676,
+  "2_local_conflict vs baseline enter": 18,
+  "1_outside_decision_window vs baseline none": 67,
+  "5_actionable vs baseline none": 22,
+  "4_warning_opposing_ema vs baseline enter": 12,
+  "none vs baseline observe": 2,
+  "none vs baseline wait": 15,
+  "none vs baseline enter": 7,
+  "4_warning_ema_unknown vs baseline wait": 35,
+  "4_warning_ema_unknown vs baseline enter": 10,
+  "4_warning_ema_unknown vs baseline none": 120,
+  "3_contested vs baseline none": 4
+ }
+}

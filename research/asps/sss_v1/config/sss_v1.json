@@ -1,0 +1,52 @@
+{
+  "name": "sss_v1_1",
+  "spec": "SSS Consolidated Technical Specification v1.1",
+  "historical_evaluation_authorized": false,
+  "source_pin": "377cbd37c81b97892fdcc1b6ce3021ecfa0d6360",
+  "tick": 0.01,
+  "timeframes": {"execution": "1m", "emerging": "5m", "current": "15m", "prevailing": "1h", "context": "4h"},
+  "bars_minutes": {"5m": 5, "15m": 15, "1h": 60, "4h": 240},
+  "perception": {
+    "atr_length": 14,
+    "atr_method": "wilder",
+    "s2_k_atr": 2.0,
+    "s2_timeframes": ["1h", "4h"],
+    "fractal_n": 2,
+    "fractal_timeframes": ["5m", "15m"],
+    "ema_periods": [5, 9, 20],
+    "ema_timeframes": ["15m", "1h"]
+  },
+  "zones": {
+    "sources": {"swing_1h": {"weight": 1, "live_sessions": 30}, "swing_4h": {"weight": 2, "live_sessions": 60},
+                "PD": {"weight": 1}, "PW": {"weight": 2}},
+    "merge_atr15": 0.25,
+    "display_per_side": 6,
+    "significant_strength": 2
+  },
+  "trendline": {"min_spacing_1h_bars": 3, "max_projection_1h_bars": 35, "min_distance_atr15": 0.25},
+  "plan": {
+    "stop_buffer_atr15": 0.05,
+    "q": 1.0,
+    "control_extension_R": 0.25
+  },
+  "execution": {
+    "entry_latency_minutes": 1,
+    "entry_slippage": 0.02,
+    "market_exit_slippage": 0.02,
+    "target_trade_through": 0.01,
+    "base_round_trip": 0.02,
+    "stress_round_trip": 0.04,
+    "decision_window_et": ["09:45", "15:30"],
+    "flat_minutes_before_close": 5,
+    "swing_sessions": 3,
+    "final_hours_prefer_swing": 2
+  },
+  "portfolio": {"per_instrument": 1, "total": 2, "budget_R": 1.0},
+  "variants": {
+    "interpretation": ["contextual", "structural_baseline"],
+    "cap_policy": ["emax", "emax_control_025R"],
+    "destination_policy": ["primary", "all_reference"],
+    "management": ["M0", "M1", "M2"]
+  },
+  "primary_variant": {"interpretation": "contextual", "cap_policy": "emax", "destination_policy": "primary", "management": null, "management_note": "spec v1.1 designates no primary among M0/M1/M2; all three are reported on identical fills"}
+}

@@ -1,0 +1,16 @@
+{
+ "SYN|1": {
+  "branch2_wait": 154,
+  "branch3_wait": 1,
+  "branch4_wait": 148,
+  "branch4_block": 6,
+  "branch2_resolved_same_bar_entry": 7
+ },
+ "SYN|-1": {
+  "branch2_wait": 107,
+  "branch3_wait": 0,
+  "branch4_wait": 222,
+  "branch4_block": 27,
+  "branch2_resolved_same_bar_entry": 7
+ }
+}

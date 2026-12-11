@@ -1,0 +1,117 @@
+{
+ "resolved": {
+  "calendar": "XNYS",
+  "timezone": "America/New_York",
+  "min_coverage_flag": 0.5,
+  "tf_minutes": {
+   "15m": 15,
+   "1h": 60,
+   "4h": 240
+  },
+  "atr_length": 14,
+  "atr_method": "wilder",
+  "atr_threshold_tf_rule": "own_timeframe",
+  "atr_across_sessions": "continuous",
+  "s2_k_atr_default": 2.0,
+  "ema_periods": [
+   5,
+   9,
+   20
+  ],
+  "ema_warmup_bars": 100,
+  "ema_invalid_bar_exclusion": 20,
+  "fractal_n_internal_15m": 2,
+  "zones": {
+   "sources": {
+    "swing_1h": {
+     "weight": 1,
+     "live_sessions": 30
+    },
+    "swing_4h": {
+     "weight": 2,
+     "live_sessions": 60
+    },
+    "PDH_PDL": {
+     "weight": 1
+    },
+    "PWH_PWL": {
+     "weight": 2
+    }
+   },
+   "merge_atr": 0.25,
+   "keep_per_side": 6,
+   "significant_strength": 2,
+   "trendline": {
+    "min_spacing_1h_bars": 3,
+    "max_projection_1h_bars": 35,
+    "min_distance_from_swing_atr": 0.25
+   }
+  },
+  "decision_window": [
+   "09:45",
+   "15:30"
+  ],
+  "flat_minutes_before_close": 5,
+  "swing_sessions": 3,
+  "stop_buffer_atr": 0.05,
+  "break_buffer_atr_inherited": 0.15
+ },
+ "agreement_checked": [
+  "PD_weight",
+  "PW_weight",
+  "atr_length",
+  "atr_method",
+  "decision_window",
+  "display_per_side",
+  "ema_periods",
+  "flat_minutes",
+  "fractal_n",
+  "merge_atr15",
+  "s2_k_atr",
+  "significant_strength",
+  "stop_buffer",
+  "swing_1h",
+  "swing_4h",
+  "swing_sessions",
+  "tl_distance",
+  "tl_projection",
+  "tl_spacing"
+ ],
+ "deliberate_changes": {
+  "break_buffer_atr": {
+   "inherited": 0.15,
+   "sss": 0.0,
+   "clause": "spec 3: compare exact tick-normalized prices; equality is not a strict break"
+  },
+  "ema_bear_alignment": {
+   "inherited": "loose bear e20>e5 and e20>e9 (asymmetric)",
+   "sss": "symmetric: fast ordering e5 vs e9; both fast vs e20; full ordering",
+   "clause": "spec 2: symmetric strict ordering"
+  },
+  "reference_availability": {
+   "inherited": "engine_v2 zones/trendlines use swings confirmed at the same close",
+   "sss": "a reference confirmed at t cannot be the boundary broken at t",
+   "clause": "spec 2: no new reference can be used as a boundary broken by its own confirming candle"
+  },
+  "fractal_n": {
+   "inherited_lab5_S0_default": 3,
+   "inherited_rules_v2_internal": 2,
+   "sss": 2,
+   "clause": "spec 2: internal fractal n=2"
+  }
+ },
+ "source_sha256": {
+  "lab2": "4b17f3e6ef44d2c65d7771930830dbe540a4164612927db696b2df40f1c0fc16",
+  "lab5": "47716f79983ddc6fc9cd413178c9cd0ce7f831fee7dee8f2d4019d9c55d3b93e",
+  "rules_v2": "6c89e1f1ca35de228724ae16c78294a7b6ba1e2b7e76dbbaabe9f5b3bef1bf69",
+  "bars": "e3efb6c084e18d26cc978ac580628b5a986524530bcc318183e132d48f7dde90",
+  "indicators": "ef8d146ce7897f9aee6cf6281a533680216b4ac9adc31771e6b1d2d0bfdb7b82",
+  "calendar": "99c1e79f320415471425646690656c73e2939bece80eb1f05482f144bb23c8a2",
+  "s2": "3ee2d7c272f0c0d9b5e0b3946caff60625c49ef18957bb1b32910d7315fb67f7",
+  "common": "e0737b9c62dcb7c43f44ebed95b253ccc39aa22925af3aab64bc8f281caa7b59",
+  "ema_core": "fe7b9436e264ec32d1044c37dc333274272b2ac21feab8497e634616658d23a4",
+  "engine_v2": "59ba7b15c8796a2d1ad763860ff1573f859f9deea43d1e0cdbaf0a0d6ba1c4b8",
+  "events": "3edfc256a31da5c76a9f27dbbee91246360a30c8653b11096e75da4004b7f9ff",
+  "execution_model": "c9d72da49c102f752efd0cb94d7af3c7c045bc9a451735a3af369b243c91eacf"
+ }
+}
