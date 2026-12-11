@@ -75,7 +75,11 @@ class Engine:
         return int(self.b15.end[j])
 
     def avail_j(self, ns):
-        return int(np.searchsorted(self.b15.end, ns, "left"))
+        c = self.__dict__.setdefault("_aj_cache", {})     # memo (performance only): b15.end is static
+        v = c.get(ns)
+        if v is None:
+            v = c[ns] = int(np.searchsorted(self.b15.end, ns, "left"))
+        return v
 
     def protected_refs(self, j, inclusive=True, sides=None):
         """Opposing-side (and optionally own-side) 1H/4H protected references, normalized."""
@@ -673,6 +677,17 @@ class Engine:
         return found
 
     def _warning_episode(self, j, r, lo_j):
+        """Vectorized form of `_warning_episode_scan` (performance only; identical results, including
+        `_warn_hist`). Uses the same tick-exact comparisons (a/TICK vs b/TICK +- EPS) in float64. Setting the
+        environment variable SSS_VERIFY_FAST=1 runs both forms and asserts equality."""
+        out, hist = _warn_fast(self.C, self.H, self.L, self.sup_px, j, r, lo_j)
+        if _VERIFY_FAST:
+            ref = self._warning_episode_scan(j, r, lo_j)
+            assert _same(ref, out) and self._warn_hist == hist, ("warning_episode mismatch", j, r, lo_j)
+        self._warn_hist = hist
+        return out
+
+    def _warning_episode_scan(self, j, r, lo_j):
         """C3: the same exhaustion / compression patterns, each tied to its interaction episode and the
         directional leg that approached r. Only the latest episode of each kind carries authority; it loses it
         when resolved (close beyond its extreme), failed (close below the approach leg's supporting 15m swing,
@@ -962,3 +977,91 @@ class Engine:
         a["status"] = "closed_window_renewed"
         self._new_auth(L, j, e, "window")
         return e
+
+
+# ---------------------------------------------------------------- exact vectorized helpers (performance only)
+import os as _os
+
+from .types import EPS as _EPS, TICK as _TICK
+
+_VERIFY_FAST = _os.environ.get("SSS_VERIFY_FAST") == "1"
+
+
+def _same(a, b):
+    if a is None or b is None:
+        return a is None and b is None
+    return tuple(a) == tuple(b)
+
+
+def _vgt(a, b):
+    return (np.asarray(a, float) / _TICK) > (np.asarray(b, float) / _TICK + _EPS)
+
+
+def _vlt(a, b):
+    return (np.asarray(a, float) / _TICK) < (np.asarray(b, float) / _TICK - _EPS)
+
+
+def _warn_fast(C, H, Lw, sup, j, r, lo_j):
+    hist, found = [], None
+    r = float(r)
+    if j > lo_j:
+        ks = np.arange(lo_j, j)
+        m = (~_vlt(H[lo_j:j], r)) & (~_vgt(C[lo_j:j], r))
+        att = ks[m]
+    else:
+        att = np.zeros(0, int)
+    exh = None
+    if len(att) >= 2:
+        dn = np.zeros(len(C), bool)
+        dn[1:] = _vlt(C[1:], C[:-1])
+        cum = np.concatenate([[0], np.cumsum(dn)])      # cum[x] = sum dn[0..x-1]
+        Ha, Ca = H[att], C[att]
+        for a2i in range(len(att) - 1, 0, -1):
+            a2 = att[a2i]
+            a1s = att[:a2i]
+            retreat = (cum[a2 + 1] - cum[a1s + 1]) > 0
+            okH = ~_vgt(H[a2], Ha[:a2i])
+            okC = (r - C[a2]) > (r - Ca[:a2i]) + 1e-9
+            hit = np.nonzero(retreat & okH & okC)[0]
+            if len(hit):
+                exh = (int(a1s[hit[-1]]), int(a2))
+                break
+    if exh is not None:
+        a1, a2 = exh
+        ext = float(H[a1])
+        leg = float(sup[a1]) if np.isfinite(sup[a1]) else None
+        if a2 + 1 < j and np.any(_vgt(C[a2 + 1:j], ext)):
+            hist.append({"kind": "exhaustion", "bars": [a1, a2], "end": "resolved"})
+        elif leg is not None and a1 + 1 < j and np.any(_vlt(C[a1 + 1:j], leg)):
+            hist.append({"kind": "exhaustion", "bars": [a1, a2], "end": "approach_leg_failed"})
+        else:
+            found = ("exhaustion", ext, (a1, a2), leg)
+    if found is None:
+        k0 = max(lo_j, 2)
+        if j - 1 >= k0:
+            k = np.arange(k0, j)
+            def ovi(i):
+                return (~_vgt(Lw[i], H[i - 1])) & (~_vlt(H[i], Lw[i - 1]))
+            ov = ovi(k - 1) & ovi(k)
+            rg = H - Lw
+            dec = (rg[k - 1] < rg[k - 2] - 1e-9) & (rg[k] < rg[k - 1] - 1e-9)
+            noadv = (~_vgt(C[k - 1], H[k - 2])) & (~_vgt(C[k], np.maximum(H[k - 2], H[k - 1])))
+            hi_c = np.maximum(np.maximum(H[k - 2], H[k - 1]), H[k])
+            lo_c = np.minimum(np.minimum(Lw[k - 2], Lw[k - 1]), Lw[k])
+            ok = ov & dec & noadv & (~_vgt(lo_c, r)) & (~_vlt(hi_c, r))
+            idx = np.nonzero(ok)[0]
+            if len(idx):
+                kk = int(k[idx[-1]])
+                hc = float(hi_c[idx[-1]])
+                leg = float(sup[kk - 2]) if np.isfinite(sup[kk - 2]) else None
+                seg = slice(kk + 1, j)
+                if kk + 1 < j and np.any(_vgt(C[seg], hc)):
+                    hist.append({"kind": "compression", "bars": [kk - 2, kk], "end": "resolved"})
+                elif kk + 1 < j and np.any(np.isfinite(sup[seg]) & _vlt(C[seg], np.where(np.isfinite(sup[seg]), sup[seg], 0.0))):
+                    hist.append({"kind": "compression", "bars": [kk - 2, kk], "end": "approach_leg_failed"})
+                else:
+                    found = ("compression", hc, (kk - 2, kk), leg)
+    if found is not None and gt(C[j], found[1]):
+        hist.append({"kind": found[0], "bars": list(found[2]), "end": "resolved_by_decision_close"})
+        found = None
+    return found, hist

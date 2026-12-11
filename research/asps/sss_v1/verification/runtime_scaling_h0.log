@@ -1,0 +1,5 @@
+# H0 runtime scaling: setup book, one synthetic instrument, contextual (seed 3); H0 package
+sessions=160 run_s=7.6 trades=93
+sessions=320 run_s=33.9 trades=183
+sessions=640 run_s=170.2 trades=414
+pre-H0 (3a21ff9 sources, measured during preparation): 40 sessions 2.5 s, 80 sessions 12 s, 160 sessions ~100 s

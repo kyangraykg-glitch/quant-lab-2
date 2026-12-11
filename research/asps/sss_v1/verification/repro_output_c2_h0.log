@@ -1,0 +1,4 @@
+# H0: regenerate C2 synthetic evidence with the H0 package and compare to output_c2/SHA256SUMS (ledgers; charts/packet/attribution/review/manifest excluded as in C2)
+run-exit=0
+    497 OK
+files_compared=497

@@ -1,0 +1,10 @@
+........................................................................ [ 52%]
+................................................................         [100%]
+=============================== warnings summary ===============================
+research/asps/sss_v1/tests/test_hist.py::test_loader_reads_exact_files_and_enforces_bounds
+research/asps/sss_v1/tests/test_hist.py::test_loader_reads_exact_files_and_enforces_bounds
+  /home/user/quant-lab-2/research/asps/sss_v1/sss/hist_data.py:208: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+    x = pd.concat(parts)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+136 passed, 2 warnings in 100.08s (0:01:40)

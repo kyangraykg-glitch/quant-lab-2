@@ -1,0 +1,29 @@
+{
+ "version": "h0",
+ "note": "Required columns of every ledger the historical runner writes (runs/<group>/<interpretation>/<book>/). Extra columns are allowed. Units: *_R_alloc / R_alloc_* = allocated risk D; R_actual_* = actual entry risk A; never mixed. All prices in ledgers ending _norm are direction-normalized (raw = d * norm); _raw are exchange prices.",
+ "ledgers": {
+  "decisions": {"required": ["instrument", "d", "j", "t", "lineage", "pathway", "action", "branch", "reason"],
+                "describes": "every engine decision at a completed 15m close (enter / wait / observe) with its branch, reason, plan fields when a plan exists, and the order outcome"},
+  "orders": {"required": ["order", "instrument", "d", "t", "j", "lineage", "pathway", "horizon", "cap", "stop", "target", "state"],
+             "describes": "every entry submission or non-submission: filled, cancelled_*, capacity_blocked, not_selected_one_order_per_instrument, equivalent_open_position, masked_reserved_session"},
+  "trades": {"required": ["trade_id", "instrument", "d", "direction", "lineage", "pathway", "horizon", "event", "decision_t", "decision_j", "fill_ns", "fill_norm", "fill_raw", "plan_stop", "plan_stop_ref", "plan_target", "plan_target_kind", "plan_worst_risk_D", "management", "exit_reason", "unresolved", "exit_ns", "exit_raw", "D", "A", "gross_R_alloc", "R_alloc_base", "R_alloc_stress", "R_actual_base", "R_actual_stress", "actual_R_undefined", "mfe_close_R", "mae_close_R", "year", "decision_session", "trend", "volatility", "entry_bars_from_origin", "progression_R_1", "progression_R_4", "progression_R_13", "stop_atr15", "planned_rr", "ema15_context", "ema1h_context", "htf_1h_protection", "htf_1h_last_break", "overnight", "overnight_gap_R", "holds_reserved_session", "exit_efficiency", "giveback_R", "actual_risk_over_allocated", "premature_target_after_stop"],
+             "describes": "one row per fill and management (setup book: M0, M1, M2 on identical fills; portfolio: its management)"},
+  "events": {"required": ["id", "kind", "d", "j", "t"], "describes": "engine events (crossings, failed crossings, authorizations, windows, renewals, warning episodes)"},
+  "opportunities": {"required": ["lineage", "instrument", "d", "family", "origin_event", "origin_j", "boundary", "significance", "state", "end_reason"],
+                    "describes": "every lineage (opportunity) with its final state"},
+  "rejections": {"required": ["instrument", "d", "j", "lineage", "action", "branch", "reason"], "describes": "non-entry decisions (contextual waits, plan/economics rejections, observations)"},
+  "cancellations": {"required": ["order", "instrument", "d", "t", "lineage", "state"], "describes": "orders cancelled at arrival (cap, session, latency)"},
+  "authorization_history": {"required": ["id", "kind", "d", "j", "t"], "describes": "authorization, window-readiness, renewal, execution-not-filled and warning-episode events"},
+  "manifest": {"required": ["category", "rank", "hash", "trade_id", "instrument", "window_first_session", "window_last_session"],
+               "describes": "predeclared chart-review sample (chart_review/manifest.csv.gz)"}
+ },
+ "files": {
+  "summary.json": "per run: decision/order/authorization counts; per management: stats (allocated gross/base/stress, actual base/stress), equity drawdowns (allocated and actual units), exposure, grouped diagnostics, measures; comparisons; benchmarks verbatim; criteria; chart review",
+  "criteria.json": "the ten predeclared credibility criteria with value and pass, aspirational objectives separately",
+  "equity/<run>.csv.gz": "chronological allocated stressed equity (t, equity_R, drawdown_R) of each portfolio",
+  "provenance.json": "preflight record: authorization, commit, frozen record, input checksums, coverage, causal checks",
+  "protocol.json": "copy of the frozen protocol",
+  "REPORT.md": "human-readable report",
+  "SHA256SUMS": "checksums of every output file"
+ }
+}

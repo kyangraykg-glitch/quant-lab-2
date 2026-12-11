@@ -1,0 +1,4 @@
+# python -m sss.hist_eval --synthetic output_h0_synthetic --sessions 40 (twice; SHA256SUMS compared)
+exit=0 elapsed_s=31
+second run byte-identical: True
+files_ok=197

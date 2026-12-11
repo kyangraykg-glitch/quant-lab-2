@@ -46,7 +46,11 @@ def gt_(a, b):
 
 
 def run(markets: dict, cfg: dict, variant: dict, book: str = "portfolio", management: str | None = None,
-        shared: dict | None = None):
+        shared: dict | None = None, allowed: dict | None = None):
+    """allowed (historical evaluation only; None = every session, the unchanged behaviour): instrument ->
+    boolean array over session ordinals. An entry decision in a session that is not allowed (reserved
+    session, or outside the evaluation period) is not submitted: it is recorded as order state
+    `masked_reserved_session` and the engine receives the existing `cancelled` notification (no new rule)."""
     shared = shared or {k: shared_for(M, cfg) for k, M in markets.items()}
     engines = {(k, d): Engine(M, cfg, d, variant, shared[k]) for k, M in markets.items() for d in (1, -1)}
     views = {(k, d): X.minute_view(M, d) for k, M in markets.items() for d in (1, -1)}
@@ -87,6 +91,12 @@ def run(markets: dict, cfg: dict, variant: dict, book: str = "portfolio", manage
             o = {"order": seq, "instrument": k, "d": dec.d, "t": t, "j": j, "lineage": dec.lineage,
                  "pathway": p.pathway, "horizon": p.horizon, "cap": p.cap, "stop": p.stop, "target": p.target,
                  "fingerprint": str(p.fingerprint), "alternatives_same_bar": len(cands) - 1}
+            if allowed is not None and not bool(allowed[k][int(E.b15.session[j])]):
+                o["state"] = "masked_reserved_session"
+                E.notify(dec.lineage, "cancelled", p)
+                row["outcome"] = o["state"]
+                orders.append(o)
+                continue
             if k in taken_inst:
                 o["state"] = "not_selected_one_order_per_instrument"
                 E.notify(dec.lineage, "not_selected", p)

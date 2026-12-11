@@ -70,16 +70,20 @@ class Destinations:
         for rid, p in prot:
             out.append({"id": rid, "kind": "protected", "lo": p, "hi": p, "strength": 0.0, "protected": True,
                         "since": 0, "kinds": ("protected",)})
-        if horizon == "intraday":
-            src = [s for s in M.swings["15m"] if s.side == d and s.avail_ns <= E.t(j)]
-            kind = "swing_15m"
-        else:
-            src = [s for s in M.swings["1h"] if s.side == d and s.avail_ns <= E.t(j)]
-            kind = "swing_1h"
-        for s in src:
-            p = d * s.price
-            out.append({"id": s.id, "kind": kind, "lo": p, "hi": p, "strength": 0.0, "protected": False,
-                        "since": E.avail_j(s.avail_ns), "kinds": (kind,)})
+        tf, kind = ("15m", "swing_15m") if horizon == "intraday" else ("1h", "swing_1h")
+        # memo (performance only; same swings, same order): own-side swings of the static swing list with
+        # their normalized price and availability index, filtered by publication time at each call.
+        sc = self.__dict__.setdefault("_sw_cache", {})
+        if tf not in sc:
+            own = [s for s in M.swings[tf] if s.side == d]
+            sc[tf] = (own, np.array([s.avail_ns for s in own], dtype=np.int64),
+                      [(s.id, d * s.price, E.avail_j(s.avail_ns)) for s in own])
+        own, av, rows = sc[tf]
+        t = E.t(j)
+        for i in np.nonzero(av <= t)[0]:
+            sid, p, since = rows[i]
+            out.append({"id": sid, "kind": kind, "lo": p, "hi": p, "strength": 0.0, "protected": False,
+                        "since": since, "kinds": (kind,)})
         sig = E.cfg["zones"]["significant_strength"]
         for b in out:
             if b["strength"] >= sig:

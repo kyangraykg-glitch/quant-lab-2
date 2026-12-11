@@ -1,0 +1,120 @@
+{
+ "stage": "development-stage minimum credibility; not validation and not a live authorization",
+ "applies_to": {
+  "book": "portfolio",
+  "group": "primary",
+  "interpretation": "contextual",
+  "management": "M1",
+  "metric": "R_alloc_stress",
+  "normalization": "allocated risk D = worst_risk_D (planned at decision)",
+  "costs": "stress: round trip $0.04/share + $0.02 entry slippage (in fill) + $0.02 market-exit slippage (in exit price)"
+ },
+ "criteria": [
+  {
+   "id": "C1_min_trades",
+   "rule": "primary portfolio trades >= 150",
+   "threshold": 150,
+   "value": 22,
+   "pass": false
+  },
+  {
+   "id": "C2_min_trades_SPY",
+   "rule": "SPY trades >= 30",
+   "threshold": 30,
+   "value": 9,
+   "pass": false
+  },
+  {
+   "id": "C3_min_trades_QQQ",
+   "rule": "QQQ trades >= 30",
+   "threshold": 30,
+   "value": 13,
+   "pass": false
+  },
+  {
+   "id": "C4_stressed_expectancy_positive",
+   "rule": "mean R_alloc_stress > 0",
+   "threshold": 0.0,
+   "value": -0.27259016977255524,
+   "pass": false
+  },
+  {
+   "id": "C5_bootstrap_lower_bound_positive",
+   "rule": "95% week-block CI lower bound of mean R_alloc_stress > 0",
+   "threshold": 0.0,
+   "value": -0.606458582217517,
+   "pass": false
+  },
+  {
+   "id": "C6_profit_factor",
+   "rule": "profit factor (R_alloc_stress) >= 1.20",
+   "threshold": 1.2,
+   "value": 0.47246644948178934,
+   "pass": false
+  },
+  {
+   "id": "C7_max_drawdown",
+   "rule": "chronological marked drawdown (allocated stressed R) <= 15",
+   "threshold": 15.0,
+   "value": 6.796983734996219,
+   "pass": true
+  },
+  {
+   "id": "C8_profitable_years",
+   "rule": ">= 4 of 6 calendar years (fill year) with total R_alloc_stress > 0",
+   "threshold": 4,
+   "value": 0,
+   "pass": false
+  },
+  {
+   "id": "C9_SPY_positive",
+   "rule": "SPY mean R_alloc_stress > 0",
+   "threshold": 0.0,
+   "value": -0.17972598288993483,
+   "pass": false
+  },
+  {
+   "id": "C10_QQQ_positive",
+   "rule": "QQQ mean R_alloc_stress > 0",
+   "threshold": 0.0,
+   "value": -0.3368807606912926,
+   "pass": false
+  }
+ ],
+ "all_pass": false,
+ "aspirational": {
+  "win_rate": {
+   "value": 0.2727272727272727,
+   "target": 0.65,
+   "met": false
+  },
+  "expectancy_R": {
+   "value": -0.27259016977255524,
+   "target": 0.3,
+   "met": false
+  },
+  "profit_factor": {
+   "value": 0.47246644948178934,
+   "target": 1.75,
+   "met": false
+  },
+  "max_drawdown_R": {
+   "value": 6.796983734996219,
+   "target_below": 15.0,
+   "met": true
+  },
+  "consistency": {
+   "profitable_years": {
+    "2016": -5.996983734996216,
+    "2017": 0.0,
+    "2018": 0.0,
+    "2019": 0.0,
+    "2020": 0.0,
+    "2021": 0.0
+   },
+   "SPY": -0.17972598288993483,
+   "QQQ": -0.3368807606912926
+  }
+ },
+ "note": "each criterion reported separately; thresholds frozen in protocol.json before results"
+}

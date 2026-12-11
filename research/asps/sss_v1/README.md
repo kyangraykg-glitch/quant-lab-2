@@ -85,3 +85,6 @@ See `CORRECTIONS.md` §9. The flags are `window_readiness` and `retest_stop_zone
 
 - **Evidence:** `output_c2/`. Regenerate with `python -m sss.run --out output_c2`, `python -m sss.attribution --stage c2 --out output_c2`, `python -m sss.review_metrics --out output_c2` and `python -m sss.packet --stage c2 --out output_c2/packet`.
 - **Checksums:** `SHA256SUMS_C2`.
+
+## Historical evaluation preparation (H0)
+`hist/PROTOCOL.md` (frozen protocol), `hist/protocol.json`, `hist/SCHEMAS.json` and `hist/FROZEN_H0_SHA256SUMS`, plus the runner `sss/hist_eval.py`, safeguards `sss/hist_data.py` and tests `tests/test_hist.py`. Historical runs are refused while `historical_evaluation_authorized` is false. Synthetic runner evidence is in `output_h0_synthetic/`. The engine changes since C2 (3a21ff9) are performance-only and verified result-identical.

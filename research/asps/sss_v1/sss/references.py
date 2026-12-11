@@ -213,6 +213,37 @@ class Structure15:
 
 
 def rejection_then_advance(M, S15, d, lo, since_j, upto_j):
+    """Memoized wrapper (performance only; identical results). The scan is a pure function of (M, S15, d, lo,
+    since_j, upto_j) and proceeds bar by bar, so the state reached at a previous upto_j is resumed instead of
+    rescanned. A call with an earlier upto_j than the cached scan falls back to the full scan."""
+    cache = S15.__dict__.setdefault("_rta_cache", {})
+    key = (id(M), d, float(lo), int(since_j))
+    st = cache.get(key)
+    if st is None or upto_j < st["upto"]:
+        if st is not None:
+            return _rejection_then_advance_scan(M, S15, d, lo, since_j, upto_j)
+        st = {"next_k": max(since_j, 1), "upto": max(since_j, 1) - 1, "rej": None, "done": None}
+        cache[key] = st
+    if st["done"] is not None:
+        if st["done"]["advance_j"] <= upto_j:
+            return True, dict(st["done"])
+        return _rejection_then_advance_scan(M, S15, d, lo, since_j, upto_j)
+    b = M.tf["15m"]
+    H, C = d * (b.H if d == 1 else b.L), d * b.C
+    sup = S15.sup[d][0]
+    rej = st["rej"]
+    for k in range(st["next_k"], upto_j + 1):
+        if rej is None:
+            if lt(C[k - 1], lo) and ge(H[k], lo) and lt(C[k], lo):
+                rej = k
+        elif np.isfinite(sup[k]) and lt(C[k], sup[k]):
+            st.update(rej=rej, done={"rejection_j": rej, "advance_j": k}, next_k=k + 1, upto=upto_j)
+            return True, {"rejection_j": rej, "advance_j": k}
+    st.update(rej=rej, next_k=max(st["next_k"], upto_j + 1), upto=max(st["upto"], upto_j))
+    return False, {"rejection_j": rej}
+
+
+def _rejection_then_advance_scan(M, S15, d, lo, since_j, upto_j):
     """Barrier [lo, ...] ahead in normalized space. True if, between since_j and upto_j (inclusive), a bar
     touched it from the approach side (previous close below lo, high >= lo) and closed back below lo, and a
     later bar closed strictly below the preknown 15m supporting swing (opposing structural advancement).

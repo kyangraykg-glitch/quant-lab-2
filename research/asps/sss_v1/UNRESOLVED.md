@@ -70,3 +70,12 @@ The six authorized corrections and the 5m-stop conformance fix are implemented b
 - **(e) Same-bar selection:** retained as C1 behaviour; all crossed references are preserved as aliases.
 
 Still open: R-1, R-2, R-3, (b), (c), (d), (f). See `CORRECTIONS.md` §9.
+
+## F. Historical evaluation preparation H0 (added; nothing above changed)
+Protocol frozen in `hist/PROTOCOL.md` / `hist/protocol.json`; not executed. Open items carried into the evaluation, none resolved by a new rule:
+- **H-1 runtime:** the reference inventory grows with history as specified, so runtime is about quadratic (~15–20 min per instrument-run at six years, 4 workers). Performance-only changes are verified result-identical to 3a21ff9.
+- **H-2 reserved-session semantics:** entries are masked, but reserved bars remain context and open positions may traverse them (`holds_reserved_session` counted). A masked entry follows the existing cancel/renewal path.
+- **H-3 no pre-2016 warm-up:** early-2016 context is thin (reported by year).
+- **H-4 market-condition grouping:** predeclared, simple and causal; descriptive only.
+- **H-5 synthetic-only verification:** the runner has not seen market data; the synthetic numbers carry no performance meaning.
+- Still open from C1/C2: R-1, R-2, R-3, (b), (c), (d), (f).
