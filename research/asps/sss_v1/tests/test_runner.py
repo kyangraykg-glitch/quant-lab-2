@@ -8,7 +8,7 @@ import pytest
 
 from sss import run as R, synthetic as SY
 from sss.scenarios import SCENARIOS
-from helpers import cfg
+from helpers import cfg, CFG11
 
 ASPS = Path(__file__).resolve().parents[2]
 
@@ -28,9 +28,10 @@ def test_runner_has_no_market_data_input():
 
 
 def test_paired_comparison_shared_stream():
+    """v1.1 regression pin (commit 99bbdc3): there the branch-2 wait came from a stale-event reassessment."""
     script, spikes, _ = SCENARIOS["correction_conflict_recovery"]
     m, s, k0 = SY.scenario(script, spikes=spikes)
-    M, res = R.run_world("x", m, s, cfg, None)
+    M, res = R.run_world("x", m, s, CFG11, None)
     comp, rows = R.compare(res)
     lin_a = {x["lineage"] for x in res["contextual"]["lineages"]}
     lin_b = {x["lineage"] for x in res["structural_baseline"]["lineages"]}

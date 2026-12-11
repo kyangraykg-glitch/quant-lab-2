@@ -1,0 +1,114 @@
+{
+ "v1.1": {
+  "contextual": {
+   "entry_decisions": 245,
+   "submitted_orders": 195,
+   "fills": 193,
+   "lineages_with_fill": 193
+  },
+  "structural_baseline": {
+   "entry_decisions": 294,
+   "submitted_orders": 208,
+   "fills": 206,
+   "lineages_with_fill": 206
+  }
+ },
+ "only:authorization": {
+  "contextual": {
+   "entry_decisions": 203,
+   "submitted_orders": 171,
+   "fills": 170,
+   "lineages_with_fill": 170
+  },
+  "structural_baseline": {
+   "entry_decisions": 229,
+   "submitted_orders": 175,
+   "fills": 174,
+   "lineages_with_fill": 174
+  }
+ },
+ "only:warning_episodes": {
+  "contextual": {
+   "entry_decisions": 258,
+   "submitted_orders": 202,
+   "fills": 200,
+   "lineages_with_fill": 200
+  },
+  "structural_baseline": {
+   "entry_decisions": 294,
+   "submitted_orders": 208,
+   "fills": 206,
+   "lineages_with_fill": 206
+  }
+ },
+ "only:branch3_removed": {
+  "contextual": {
+   "entry_decisions": 245,
+   "submitted_orders": 195,
+   "fills": 193,
+   "lineages_with_fill": 193
+  },
+  "structural_baseline": {
+   "entry_decisions": 294,
+   "submitted_orders": 208,
+   "fills": 206,
+   "lineages_with_fill": 206
+  }
+ },
+ "only:ema_unknown_no_veto": {
+  "contextual": {
+   "entry_decisions": 245,
+   "submitted_orders": 195,
+   "fills": 193,
+   "lineages_with_fill": 193
+  },
+  "structural_baseline": {
+   "entry_decisions": 294,
+   "submitted_orders": 208,
+   "fills": 206,
+   "lineages_with_fill": 206
+  }
+ },
+ "only:stop_5m_fallback": {
+  "contextual": {
+   "entry_decisions": 250,
+   "submitted_orders": 201,
+   "fills": 199,
+   "lineages_with_fill": 199
+  },
+  "structural_baseline": {
+   "entry_decisions": 296,
+   "submitted_orders": 213,
+   "fills": 211,
+   "lineages_with_fill": 211
+  }
+ },
+ "only:proposal_continuation_after_fill_same_impulse": {
+  "contextual": {
+   "entry_decisions": 247,
+   "submitted_orders": 197,
+   "fills": 195,
+   "lineages_with_fill": 195
+  },
+  "structural_baseline": {
+   "entry_decisions": 296,
+   "submitted_orders": 210,
+   "fills": 208,
+   "lineages_with_fill": 208
+  }
+ },
+ "C1": {
+  "contextual": {
+   "entry_decisions": 217,
+   "submitted_orders": 178,
+   "fills": 177,
+   "lineages_with_fill": 177
+  },
+  "structural_baseline": {
+   "entry_decisions": 233,
+   "submitted_orders": 178,
+   "fills": 177,
+   "lineages_with_fill": 177
+  }
+ }
+}

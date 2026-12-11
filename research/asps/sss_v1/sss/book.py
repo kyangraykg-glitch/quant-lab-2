@@ -52,6 +52,8 @@ def run(markets: dict, cfg: dict, variant: dict, book: str = "portfolio", manage
     views = {(k, d): X.minute_view(M, d) for k, M in markets.items() for d in (1, -1)}
     times = sorted({(int(t), k) for k, M in markets.items() for t in M.tf["15m"].end})
     jidx = {k: {int(t): j for j, t in enumerate(M.tf["15m"].end)} for k, M in markets.items()}
+    if book == "portfolio" and management is None:
+        management = (cfg.get("primary_variant") or {}).get("management") or "M0"
     mgmts = MANAGEMENTS if book == "setup" else (management,)
     active = {}                       # instrument -> exit ns (portfolio)
     open_setup = {}                   # (instrument, d) -> [(exit ns, (horizon, S, T))] (setup book)
@@ -65,7 +67,7 @@ def run(markets: dict, cfg: dict, variant: dict, book: str = "portfolio", manage
             for dec, extra in E.step(j):
                 row = {"instrument": k, "d": d, "j": j, "t": t, "lineage": dec.lineage, "pathway": dec.pathway,
                        "action": dec.action, "branch": dec.branch, "reason": dec.reason, **{
-                           kk: (str(v) if kk in ("plan_log", "alternatives", "warning") else v)
+                           kk: (str(v) if kk in ("plan_log", "alternatives", "warning", "warning_history") else v)
                            for kk, v in extra.items()}}
                 if dec.plan is not None:
                     row.update({f"plan_{kk}": v for kk, v in _plan_dict(dec.plan, extra.get("plan_log")).items()

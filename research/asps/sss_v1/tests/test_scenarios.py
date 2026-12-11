@@ -3,7 +3,7 @@ identical normalized decision and event sequence (`both`). Counterexamples accom
 import numpy as np
 import pytest
 
-from helpers import BASE, BO, HOLD, VAR, both, c, engine, actions, path, t_of
+from helpers import BASE, BO, CFG11, HOLD, VAR, both, c, engine, actions, path, t_of
 
 ZONE_U = 99.95       # the PD high + 1h swing zone (strength 5) crossed by the scripted breakout
 
@@ -96,8 +96,9 @@ def test_two_close_retreat_correction_aliases_breakout_and_recovery_enters():
 
 
 def test_local_conflict_waits_then_resolves_on_same_actionable_close():
+    """v1.1 regression pin (commit 99bbdc3); the corrected behaviour is in test_corrections.py."""
     s = BO + path(STAIRS)
-    M, E, out, k0 = both(s)
+    M, E, out, k0 = both(s, conf=CFG11)
     j_brk, j_rec = k0 + 6 + 11, k0 + 6 + 12
     L = zone_lineage(E, k0)
     ev = [(e["j"], e["kind"]) for e in E.events if e.get("lineage") == L.lineage]
@@ -105,7 +106,7 @@ def test_local_conflict_waits_then_resolves_on_same_actionable_close():
     assert ("wait", "2_local_conflict", "reassess_changed_plan") in acts(out, k0, j_brk)
     assert ("enter", "5_actionable", "recovery_internal_swing") in acts(out, k0, j_rec)
     # baseline: no contextual wait on the conflict bar
-    Mb, Eb, outb, _ = both(s, BASE)
+    Mb, Eb, outb, _ = both(s, BASE, conf=CFG11)
     assert not any(a[1].startswith("2_") for a in acts(outb, k0, j_brk))
 
 

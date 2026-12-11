@@ -40,3 +40,26 @@ These items need an owner or reviewer decision before any freeze for historical 
 - **M2-A recovery reset:** unreachable when the target is the exact near edge (P12).
 - **Branch 4 on an initial crossing with opposing fast EMA:** not scriptable without an implausible bar. The branch acts mainly on reassessments and retests. The predicate is unit-tested with counterexamples.
 - **Options policy (6):** out of scope; there is no premium simulation.
+
+## D. Correction pass C1 (added; sections above unchanged)
+The six authorized corrections and the 5m-stop conformance fix are implemented behind flags. With every flag off the engine reproduces 99bbdc3 exactly. See `CORRECTIONS.md`.
+
+**Superseded by C1 when its flags are on (the text above stays as the v1.1 record):**
+- the reassessment behaviour behind I-items on stale events and economic waits becoming pullback entries;
+- branch 3 as a gate;
+- the unknown-EMA block.
+
+**Open for review:**
+
+| Id | Topic | Section of `CORRECTIONS.md` |
+|---|---|---|
+| R-1 | Renewal is granted once per actionable event | §5 |
+| R-2 | An equivalent open position (setup book) is not renewable | §5 |
+| R-3 | Renewal is evaluated on the next completed bar only | §5 |
+| R-W | Events occurring outside the decision window need a fresh event | §5 |
+| (a) | Wide-zone retest stop | §4 |
+| (b) | Preference between 5m and 15m stops | §4 |
+| (c) | 5m alternative actionable close | §4 |
+| (d) | The 1H EMA is a dead input | §4 |
+| (e) | Same-bar crossing selection by significance | §4 |
+| (f) | Post-fill continuation inside the same impulse (toggle off) | §4 |

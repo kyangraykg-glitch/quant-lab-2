@@ -69,3 +69,12 @@ python verify_frozen.py    # all checksum manifests mismatch=0 (see the note bel
 - **Contextual vs structural baseline (five random worlds):** 83 vs 100 fills; 21 fills only in the contextual book and 38 only in the baseline. Distinct lineages with an action difference: branch 2: 43; branch 4: 71 (opposing EMA) plus 25 (EMA unknown); branch 3: no entry difference. These are decision differences only. No profitability is claimed or computed.
 
 Stop here: independent review of the code and charts comes before any historical authorization.
+
+## Correction pass C1
+
+`CORRECTIONS.md` covers the specification changes, attribution, focused review, open choices, historical-problem classification and critical audit.
+
+- **Configuration:** the flags are in `config/sss_v1.json → corrections`; all false reproduces 99bbdc3.
+- **Evidence:** `output_c1/`. The packet is in `output_c1/packet/`.
+- **Checksums:** `SHA256SUMS_C1` covers the package after the pass. `SHA256SUMS` and `output/SHA256SUMS` are the untouched 99bbdc3 records.
+- **Historical evaluation:** remains unauthorized.

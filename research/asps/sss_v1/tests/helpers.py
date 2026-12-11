@@ -2,6 +2,17 @@
 from sss import book as B, inherited as I, perception as P, synthetic as SY
 
 cfg = I.load_config()
+# commit 99bbdc3 (SSS v1.1) behaviour: every correction-pass flag off; used to pin v1.1 regression tests
+CFG11 = {**cfg, "corrections": {k: False for k in cfg["corrections"] if k != "note"},
+         "primary_variant": {**cfg["primary_variant"], "management": None}}
+FLAGS = [k for k in cfg["corrections"] if k != "note"]
+
+
+def only(*flags):
+    """Config with only the named correction flags on (attribution)."""
+    return {**cfg, "corrections": {k: (k in flags) for k in FLAGS}}
+
+
 c = SY.c
 VAR = {"interpretation": "contextual", "cap_policy": "emax", "destination_policy": "primary"}
 BASE = dict(VAR, interpretation="structural_baseline")
@@ -12,16 +23,17 @@ from sss.scenarios import BO, HOLD  # noqa: E402
 SPIKES = ((84, 100.9),)
 
 
-def build(script, mirror=False, spikes=SPIKES, **kw):
+def build(script, mirror=False, spikes=SPIKES, conf=None, **kw):
     m, s, k0 = SY.scenario(script, spikes=spikes, **kw)
     if mirror:
         m = SY.mirror_minutes(m)
-    return P.build("SYN", m, s, cfg), m, s, k0
+    return P.build("SYN", m, s, conf or cfg), m, s, k0
 
 
-def run(script, variant=VAR, book="setup", mirror=False, spikes=SPIKES, management=None, **kw):
-    M, m, s, k0 = build(script, mirror, spikes, **kw)
-    r = B.run({"SYN": M}, cfg, variant, book, management=management or (None if book == "setup" else "M0"))
+def run(script, variant=VAR, book="setup", mirror=False, spikes=SPIKES, management=None, conf=None, **kw):
+    conf = conf or cfg
+    M, m, s, k0 = build(script, mirror, spikes, conf, **kw)
+    r = B.run({"SYN": M}, conf, variant, book, management=management or (None if book == "setup" else "M0"))
     return M, r, k0
 
 
@@ -29,11 +41,12 @@ def path(closes, start=100.05):
     return SY.path_candles(closes, start_open=start, wick=0.03).tolist()
 
 
-def engine(script, variant=VAR, mirror=False, spikes=SPIKES, **kw):
+def engine(script, variant=VAR, mirror=False, spikes=SPIKES, conf=None, **kw):
     """Step one direction engine over the whole scenario without execution feedback (no fills), so lineage
     state can be inspected. Long scenario -> d=+1; mirrored scenario -> d=-1."""
-    M, m, s, k0 = build(script, mirror, spikes, **kw)
-    Es, sh = B.engines_for(M, cfg, variant)
+    conf = conf or cfg
+    M, m, s, k0 = build(script, mirror, spikes, conf, **kw)
+    Es, sh = B.engines_for(M, conf, variant)
     E = Es[-1 if mirror else 1]
     out = B.step_to(E, len(M.tf["15m"].C) - 1)
     return M, E, out, k0

@@ -26,6 +26,17 @@ class Engine:
     def __init__(self, M, cfg, d, variant, shared):
         self.M, self.cfg, self.d, self.v = M, cfg, d, variant
         self.ctx = variant["interpretation"] == "contextual"
+        # correction pass C1 (see CORRECTIONS.md); every flag False reproduces commit 99bbdc3 exactly
+        fl = dict(cfg.get("corrections", {}))
+        fl.update(variant.get("corrections", {}))
+        self.AUTH = bool(fl.get("authorization"))          # C1/C2 unique authorizations; economics vs execution
+        self.WEP = bool(fl.get("warning_episodes"))        # C3 warnings tied to their episode / leg
+        self.NO_B3 = bool(fl.get("branch3_removed"))       # C4 branch 3 is an observation, not a gate
+        self.EMA_NV = bool(fl.get("ema_unknown_no_veto"))  # C5 unknown EMA does not veto
+        self.STOP5 = bool(fl.get("stop_5m_fallback"))      # R2 spec 5.1: 15m or 5m supporting extreme
+        self.CSPEC = bool(fl.get("proposal_continuation_after_fill_same_impulse"))  # review item (f): NOT adopted
+        self._cur_j = None
+        self._warn_hist = []
         self.T1, self.T4, self.T15 = shared["T1h"], shared["T4h"], shared["T15m"]
         self.inv, self.S15 = shared["inv"], shared["S15"]
         b = M.tf["15m"]
@@ -152,7 +163,31 @@ class Engine:
             is_origin = p <= float(self.L[s.ext_idx:j + 1].min()) + 1e-9
             if intact and (rank == 0 or is_origin):
                 return p, f"{s.id}|{'latest_intact' if rank == 0 else 'older_leg_origin'}", origin_px
+        if self.STOP5:
+            r5 = self._stop_5m(o_idx, j)
+            if r5 is not None:
+                return r5[0], r5[1], origin_px
         return None, None, origin_px
+
+    def _stop_5m(self, o_idx, j):
+        """Spec 5.1 'intraday 15m or 5m supporting extreme directly linked to the actionable event': when the
+        breakout leg has no confirmed intact 15m supporting swing, the latest intact confirmed 5m supporting
+        swing inside the same leg (an older one only if it is the actual leg origin)."""
+        b5 = self.M.tf["5m"]
+        t, t0 = self.t(j), int(self.b15.start[o_idx])
+        C5 = self.d * b5.C
+        L5 = self.d * b5.L if self.d == 1 else -b5.H
+        k_end = int(np.searchsorted(b5.end, t, "right"))          # 5m bars completed by t
+        cand = [s for s in self.M.swings["5m"] if s.side == -self.d and s.avail_ns <= t
+                and int(b5.start[s.ext_idx]) >= t0 and s.ext_idx < k_end]
+        cand.sort(key=lambda s: (s.ext_idx, s.id), reverse=True)
+        for rank, s in enumerate(cand):
+            p = self.d * s.price
+            intact = not np.any(C5[s.ext_idx + 1:k_end] < p - 1e-9)
+            is_origin = p <= float(L5[s.ext_idx:k_end].min()) + 1e-9
+            if intact and (rank == 0 or is_origin):
+                return p, f"{s.id}|5m_{'latest_intact' if rank == 0 else 'older_leg_origin'}"
+        return None
 
     # ------------------------------------------------------------ main step
     def step(self, j):
@@ -161,6 +196,7 @@ class Engine:
             return out
         t = self.t(j)
         b = self.b15
+        self._cur_j = j
         data_ok = bool(b.valid[j] and b.valid[j - 1] and not b.gap_before[j] and np.isfinite(b.A[j]))
         active = [L for L in self.lin.values() if L.state in ("active", "consumed")]
         if not data_ok:
@@ -186,6 +222,8 @@ class Engine:
                 continue
             if not in_window:
                 out.append(self._dec(L, j, "observe", "1_outside_decision_window", evt["event"]))
+                if self.AUTH:
+                    self._close_auth(L, "observed_outside_window")
                 continue
             r = self._decide(L, j, evt)
             if r is not None:
@@ -406,7 +444,8 @@ class Engine:
         sref = self.sup_ref[ep["origin_j"]]
         leg0 = sref.ext_idx if sref is not None else ep["origin_j"]
         for L in self.lin.values():
-            if L.pathway_family == "breakout" and L.state in ("active", "consumed") \
+            ok_state = ("active",) if self.CSPEC else ("active", "consumed")
+            if L.pathway_family == "breakout" and L.state in ok_state \
                     and not L.info.get("failed_after_fill") and leg0 <= L.info["j0"] <= e_j:
                 # the correction belongs to the impulse leg containing this breakout's crossing: same
                 # opportunity (earliest origin). A consumed lineage stays consumed: no second entitlement.
@@ -531,8 +570,21 @@ class Engine:
             evt["new_event"] = True
             i["last_evt"] = evt
             i["last_event_j"] = j
+            if self.AUTH:
+                self._new_auth(L, j, evt, "event")
             return evt
         cw = i.get("ctx_wait")
+        if cw is not None and self.WEP and cw["branch"] == "4" and cw.get("leg_support") is not None \
+                and lt(C[j], cw["leg_support"]):
+            # the warning's approach leg failed: the deferral loses its authority (C3)
+            i["ctx_wait"] = None
+            self.ev("warning_episode_failed_deferral_void", j, L.lineage, lineage=L.lineage)
+            if self.AUTH:
+                self._close_auth(L, "deferral_void_episode_failed")
+            cw = None
+        if cw is not None and self.AUTH and (i.get("auth") is None or i["auth"]["status"] != "deferred"):
+            i["ctx_wait"] = None
+            cw = None
         if cw is not None and i.get("last_evt") is not None:
             ok = ((cw["branch"] == "2" and i.get("conflict") is None and i.get("resolved_now"))
                   or (cw["branch"] == "3" and not i.get("contested"))
@@ -547,7 +599,13 @@ class Engine:
                     e["rev_ext"] = float(min(i["rev_ext"], Lw[j]))
                 if e["pathway"] == "continuation" and L.pathway_family == "continuation":
                     e["corr_ext"] = min(e["corr_ext"], float(Lw[j]))
+                if self.AUTH:
+                    e["auth"] = i["auth"]["id"] if i.get("auth") else None
+                    if i.get("auth"):
+                        i["auth"]["status"] = "open"
                 return e
+        if self.AUTH:
+            return self._renewal(L, j)
         if i.get("reassess") is not None and i.get("last_evt") is not None:
             e = dict(i["last_evt"])
             e.update(event="reassess_changed_plan", new_event=False)
@@ -572,6 +630,8 @@ class Engine:
         lo_j = max(1, min(int(L.info.get("since_j", L.origin_j)), L.origin_j))
         sup = self.sup_px
         found = None
+        if self.WEP:
+            return self._warning_episode(j, r, lo_j)
         att = [k for k in range(lo_j, j) if ge(H[k], r) and le(C[k], r)]
         for a2i in range(len(att) - 1, 0, -1):
             a2 = att[a2i]
@@ -602,6 +662,58 @@ class Engine:
             return None
         return found
 
+    def _warning_episode(self, j, r, lo_j):
+        """C3: the same exhaustion / compression patterns, each tied to its interaction episode and the
+        directional leg that approached r. Only the latest episode of each kind carries authority; it loses it
+        when resolved (close beyond its extreme), failed (close below the approach leg's supporting 15m swing,
+        i.e. the leg that produced the attempts no longer exists) or superseded by a later episode. Inactive
+        episodes stay as historical context in `_warn_hist`. No numerical lookback is used."""
+        C, H, Lw, sup = self.C, self.H, self.L, self.sup_px
+        hist, found = [], None
+        att = [k for k in range(lo_j, j) if ge(H[k], r) and le(C[k], r)]
+        exh = None
+        for a2i in range(len(att) - 1, 0, -1):
+            a2 = att[a2i]
+            for a1 in reversed(att[:a2i]):
+                retreat = any(lt(C[k], C[k - 1]) for k in range(a1 + 1, a2 + 1))
+                if retreat and le(H[a2], H[a1]) and (r - C[a2]) > (r - C[a1]) + 1e-9:
+                    exh = (int(a1), int(a2))
+                    break
+            if exh:
+                break
+        if exh is not None:
+            a1, a2 = exh
+            ext = float(H[a1])
+            leg = float(sup[a1]) if np.isfinite(sup[a1]) else None
+            if any(gt(C[k], ext) for k in range(a2 + 1, j)):
+                hist.append({"kind": "exhaustion", "bars": [a1, a2], "end": "resolved"})
+            elif leg is not None and any(lt(C[k], leg) for k in range(a1 + 1, j)):
+                hist.append({"kind": "exhaustion", "bars": [a1, a2], "end": "approach_leg_failed"})
+            else:
+                found = ("exhaustion", ext, (a1, a2), leg)
+        if found is None:
+            for k in range(j - 1, max(lo_j, 2) - 1, -1):
+                w = (k - 2, k - 1, k)
+                rng = [H[i] - Lw[i] for i in w]
+                ov = all(le(Lw[i], H[i - 1]) and ge(H[i], Lw[i - 1]) for i in (k - 1, k))
+                dec = rng[1] < rng[0] - 1e-9 and rng[2] < rng[1] - 1e-9
+                noadv = le(C[k - 1], H[k - 2]) and le(C[k], max(H[k - 2], H[k - 1]))
+                hi_c, lo_c = float(max(H[i] for i in w)), float(min(Lw[i] for i in w))
+                if ov and dec and noadv and le(lo_c, r) and ge(hi_c, r):
+                    leg = float(sup[k - 2]) if np.isfinite(sup[k - 2]) else None
+                    if any(gt(C[i], hi_c) for i in range(k + 1, j)):
+                        hist.append({"kind": "compression", "bars": [k - 2, k], "end": "resolved"})
+                    elif any(np.isfinite(sup[i]) and lt(C[i], sup[i]) for i in range(k + 1, j)):
+                        hist.append({"kind": "compression", "bars": [k - 2, k], "end": "approach_leg_failed"})
+                    else:
+                        found = ("compression", hi_c, (k - 2, k), leg)
+                    break
+        if found is not None and gt(C[j], found[1]):
+            hist.append({"kind": found[0], "bars": list(found[2]), "end": "resolved_by_decision_close"})
+            found = None
+        self._warn_hist = hist
+        return found
+
     # ------------------------------------------------------------ decision
     def _dec(self, L, j, action, branch, reason, plan=None, **extra):
         d = EntryDecision(self.M.instrument, self.d, j, self.t(j), L.lineage, L.info.get("last_pathway", ""),
@@ -616,24 +728,37 @@ class Engine:
         if self.ctx:
             if i.get("conflict") is not None:
                 i["ctx_wait"] = {"branch": "2"}
+                if self.AUTH:
+                    i["auth"]["status"] = "deferred"
                 self.reach["branch2_wait"] += 1
                 return self._dec(L, j, "wait", "2_local_conflict", "opposing_local_break_unresolved", **extra)
-            if i.get("contested"):
+            if i.get("contested") and self.NO_B3:
+                extra["contested_observed"] = True
+            elif i.get("contested"):
                 i["ctx_wait"] = {"branch": "3"}
                 self.reach["branch3_wait"] += 1
                 return self._dec(L, j, "wait", "3_contested", "close_back_inside_frozen_zone", **extra)
             w = self._warning(L, j, evt["ref_px"])
+            if self.WEP and self._warn_hist:
+                extra["warning_history"] = self._warn_hist[-3:]
             if w is not None:
                 extra["warning"] = {"kind": w[0], "ref": w[1], "bars": w[2]}
-                if not self.ema_known[j]:
+                if not self.ema_known[j] and self.EMA_NV:
+                    extra["warning_ema"] = "unknown_no_veto"
+                elif not self.ema_known[j]:
                     i["ctx_wait"] = {"branch": "4", "ref": w[1]}
+                    if self.AUTH:
+                        i["auth"]["status"] = "deferred"
                     self.reach["branch4_block"] += 1
                     return self._dec(L, j, "block", "4_warning_ema_unknown", "unknown_required_input_ema", **extra)
-                if self.fast[j] < -1e-12:
-                    i["ctx_wait"] = {"branch": "4", "ref": w[1]}
+                elif self.fast[j] < -1e-12:
+                    i["ctx_wait"] = {"branch": "4", "ref": w[1], "leg_support": w[3] if len(w) > 3 else None}
+                    if self.AUTH:
+                        i["auth"]["status"] = "deferred"
                     self.reach["branch4_wait"] += 1
                     return self._dec(L, j, "wait", "4_warning_opposing_ema", f"{w[0]}_at_entry_boundary", **extra)
-                extra["warning_ema"] = "not_opposing"
+                else:
+                    extra["warning_ema"] = "not_opposing"
             if i.get("resolved_now"):
                 self.reach["branch2_resolved_same_bar_entry"] += 1
         plans = {}
@@ -651,6 +776,14 @@ class Engine:
         elif plans["swing"] is not None:
             hz = "swing"
         else:
+            if self.AUTH:
+                # an economics / plan rejection consumes this authorization (C2): fresh development required
+                extra["plan_log"] = {k: v[1] for k, v in reasons.items()}
+                extra["auth"] = i["auth"]["id"]
+                self._close_auth(L, "rejected_" + ("economics" if any("economics" in str(v[0]) for v in reasons.values())
+                                                   else "plan_unavailable"))
+                return self._dec(L, j, "wait", "5_plan_or_economics",
+                                 f"intraday:{reasons['intraday'][0]}|swing:{reasons['swing'][0]}", **extra)
             fp = ("no_plan", reasons["intraday"][0], reasons["swing"][0],
                   tuple(sorted((k, str(v[1].get("stop"))) for k, v in reasons.items())))
             prev = i.get("reassess")
@@ -665,6 +798,12 @@ class Engine:
             return self._dec(L, j, "wait", "5_plan_or_economics",
                              f"intraday:{reasons['intraday'][0]}|swing:{reasons['swing'][0]}", **extra)
         p = plans[hz]
+        if self.AUTH:
+            extra["alternatives"] = {k: (v.fingerprint if v else reasons[k][0]) for k, v in plans.items()}
+            extra["plan_log"] = reasons[hz][1]
+            extra["auth"] = i["auth"]["id"]
+            i["auth"]["status"] = "submitted"
+            return self._dec(L, j, "enter", "5_actionable", "plan_viable", p, **extra)
         seen = i.get("failed_fps", set())
         cmp_fp = p.fingerprint if p.cap_policy == "emax" else p.fingerprint[:4] + (None,)
         if not evt["new_event"] and (i.get("reassess") == p.fingerprint or p.fingerprint in seen or cmp_fp in seen):
@@ -713,7 +852,67 @@ class Engine:
             L.info["fill_j"] = j
             self.consumed_fill_j.append(j)
             L.info["orders"].append(plan.fingerprint)
+            if self.AUTH and L.info.get("auth") is not None:
+                L.info["auth"]["status"] = "used_filled"
+        elif outcome in ("cancelled", "capacity_blocked", "not_selected", "duplicate_blocked") and self.AUTH:
+            a = L.info.get("auth")
+            if a is not None and (outcome == "duplicate_blocked" or a["kind"] == "renewal"):
+                # an equivalent open position already represents the opportunity; a renewal is granted once
+                # per actionable event (a renewed authorization that again fails to execute is closed)
+                self._close_auth(L, "execution_" + outcome + ("_after_renewal" if a["kind"] == "renewal" else ""))
+                self.ev("execution_not_filled", self._cur_j, a["id"], lineage=lineage, outcome=outcome, renewable=False)
+            elif a is not None:
+                a.update(status="renewal_pending", cancel_j=self._cur_j, cancel_reason=outcome)
+                self.ev("execution_not_filled", self._cur_j, a["id"], lineage=lineage, outcome=outcome)
         elif outcome in ("cancelled", "capacity_blocked", "not_selected", "duplicate_blocked"):
             L.info["reassess"] = plan.fingerprint
             if outcome == "cancelled":
                 L.info["orders"].append(plan.fingerprint)
+
+    # ------------------------------------------------------------ authorizations (C1, C2)
+    def _new_auth(self, L, j, evt, kind):
+        a = {"id": f"{L.lineage}|{kind}|{evt['event']}|{self.t(j)}", "j": j, "kind": kind, "status": "open",
+             "evt": dict(evt)}
+        prev = L.info.get("auth")
+        if prev is not None and prev["status"] in ("open", "deferred", "renewal_pending"):
+            self.ev("authorization_superseded", j, prev["id"], lineage=L.lineage, by=a["id"])
+        L.info["auth"] = a
+        L.info["ctx_wait"] = None if kind == "event" else L.info.get("ctx_wait")
+        evt["auth"] = a["id"]
+        return a
+
+    def _close_auth(self, L, status):
+        a = L.info.get("auth")
+        if a is not None and a["status"] not in ("used",) and not a["status"].startswith("closed"):
+            a["status"] = "closed_" + status
+            L.info["ctx_wait"] = None
+
+    def _renewal(self, L, j):
+        """After an execution cancellation (IOC cancel, capacity, not selected, equivalent open position), the
+        next completed bar may renew authorization if it establishes continued readiness: close strictly beyond
+        the event's reference, no unresolved local conflict, thesis intact (the lineage is active). A price or
+        plan change alone never renews; a failed observation ends the authorization."""
+        i = L.info
+        a = i.get("auth")
+        if a is None or a["status"] != "renewal_pending":
+            return None
+        if j != a["cancel_j"] + 1:
+            self._close_auth(L, "renewal_window_passed")
+            return None
+        e0 = a["evt"]
+        if not (gt(self.C[j], e0["ref_px"]) and i.get("conflict") is None):
+            self.ev("renewal_not_ready", j, a["id"], lineage=L.lineage)
+            self._close_auth(L, "renewal_not_ready")
+            return None
+        e = dict(e0)
+        Lw = self.L
+        if e["pathway"] == "retest":
+            e["retest_ext"] = min(e["retest_ext"], float(Lw[j]))
+        if e["pathway"] == "reversal":
+            e["rev_ext"] = float(min(i["rev_ext"], Lw[j]))
+        if e["pathway"] == "continuation" and L.pathway_family == "continuation":
+            e["corr_ext"] = min(e["corr_ext"], float(Lw[j]))
+        e.update(event="readiness_renewal", new_event=True, renews=a["id"])
+        a["status"] = "closed_renewed"
+        self._new_auth(L, j, e, "renewal")
+        return e

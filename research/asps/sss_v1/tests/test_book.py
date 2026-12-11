@@ -155,6 +155,8 @@ def test_setup_book_identical_fills_across_managements():
 
 
 def test_consumed_breakout_impulse_gives_no_second_entitlement():
+    """D6 (spec: new lineage only after failure or a new impulse). Kept in the correction pass; the opposite
+    reading is review item (f), toggle proposal_continuation_after_fill_same_impulse (see CORRECTIONS.md)."""
     from sss.scenarios import BO, STAIRS, path
     M, r, k0 = run(BO + path(STAIRS))
     fills = [o for o in r["orders"] if o["state"] == "filled" and o["d"] == 1 and o["j"] >= k0]

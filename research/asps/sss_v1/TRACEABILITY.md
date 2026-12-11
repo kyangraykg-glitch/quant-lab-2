@@ -88,3 +88,20 @@ Conventions:
 | Saved benchmark arithmetic | N `test_saved_capped_entry_benchmark_arithmetic` (read-only) |
 | Frozen execution fixtures and regression | `verification/regression_64.log`, `verification/revised_breakout_tests.log`, `verification/verify_frozen_pre_commit.log` |
 | Historical refusal | N `test_historical_refused`, `test_runner_has_no_market_data_input` |
+
+## Correction pass C1 (added)
+
+| Item | Code | Tests (`tests/test_corrections.py` unless noted) |
+|---|---|---|
+| C1/C2 unique authorization per actionable event; no stale reassessment | `engine._new_auth`, `_close_auth`, `_actionable` | `test_authorizations_unique_and_never_reused` |
+| C2 economics rejection consumes the authorization | `engine._decide` (no-plan branch) | `test_economics_rejection_consumes_authorization_fresh_retest_still_trades` |
+| C2 execution cancellation → renewal after a completed ready observation | `engine.notify`, `_renewal` | `test_execution_cancel_renews_on_completed_ready_close` (×2 interpretations ×2 directions), `test_cancel_with_failed_thesis_does_not_renew_but_new_crossing_trades`, `test_cancel_without_readiness_does_not_renew_price_alone_insufficient`, `test_renewal_granted_once_per_actionable_event` |
+| C3 warnings tied to episode and approach leg; history kept | `engine._warning_episode`, deferral void in `_actionable` | `test_failed_approach_leg_removes_warning_authority`, `test_active_episode_still_warns` |
+| C4 branch 3 observation only | `engine._decide` | `test_branch3_is_observation_only` |
+| C5 unknown EMA no veto; data safeguards kept | `engine._decide` | `test_unknown_ema_does_not_veto_valid_structure`, `test_data_quality_safeguards_unchanged` |
+| Spec 5.1 5m supporting extreme | `engine._stop_5m` | `test_5m_supporting_swing_when_no_15m_swing_in_leg`, `test_15m_stop_preferred_when_available` |
+| C6 M1 primary management | `config primary_variant`, `book.run` | `test_primary_management_is_m1_and_setup_book_reports_all` |
+| Review (f) proposal toggle | `engine._attach_continuation` | `test_proposal_post_fill_same_impulse_continuation_is_off_by_default` |
+| All flags off = 99bbdc3 | every flag guarded | `test_v11_reproduction_byte_identical` |
+| Attribution and counts | `sss/attribution.py`, `sss/review_metrics.py`, `sss/packet.py` | `output_c1/` |
+| Regression after C1 | | `verification/sss_tests_c1.log`, `regression_64_c1.log`, `revised_breakout_tests_c1.log`, `verify_frozen_c1.log` |
