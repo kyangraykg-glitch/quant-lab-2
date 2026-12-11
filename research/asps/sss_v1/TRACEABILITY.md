@@ -105,3 +105,11 @@ Conventions:
 | All flags off = 99bbdc3 | every flag guarded | `test_v11_reproduction_byte_identical` |
 | Attribution and counts | `sss/attribution.py`, `sss/review_metrics.py`, `sss/packet.py` | `output_c1/` |
 | Regression after C1 | | `verification/sss_tests_c1.log`, `regression_64_c1.log`, `revised_breakout_tests_c1.log`, `verify_frozen_c1.log` |
+
+## Final pass C2 (added)
+
+| Item | Code | Tests (`tests/test_corrections.py`) |
+|---|---|---|
+| C2-1 window readiness; fresh-event precedence | `engine.step`, `_window_readiness`, `_new_auth` | `test_window_readiness_continued_acceptance_authorizes`, `test_window_fresh_pathway_event_takes_precedence`, `test_window_not_ready_closes_and_later_development_still_trades` |
+| C2-2 zone reclaim stop at the adverse edge (buffer once; economics recomputed) | `engine._plan` (retest), `plan.make_plan` | `test_zone_reclaim_stop_at_adverse_edge_buffer_once_and_economics_recomputed`, `test_zone_stop_correction_touches_only_wide_zone_reclaims` |
+| C2 flags off = C1 | flags | `test_c1_reproduction_byte_identical` |

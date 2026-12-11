@@ -78,3 +78,10 @@ Stop here: independent review of the code and charts comes before any historical
 - **Evidence:** `output_c1/`. The packet is in `output_c1/packet/`.
 - **Checksums:** `SHA256SUMS_C1` covers the package after the pass. `SHA256SUMS` and `output/SHA256SUMS` are the untouched 99bbdc3 records.
 - **Historical evaluation:** remains unauthorized.
+
+## Final pass C2
+
+See `CORRECTIONS.md` §9. The flags are `window_readiness` and `retest_stop_zone_edge`; both false reproduces C1.
+
+- **Evidence:** `output_c2/`. Regenerate with `python -m sss.run --out output_c2`, `python -m sss.attribution --stage c2 --out output_c2`, `python -m sss.review_metrics --out output_c2` and `python -m sss.packet --stage c2 --out output_c2/packet`.
+- **Checksums:** `SHA256SUMS_C2`.

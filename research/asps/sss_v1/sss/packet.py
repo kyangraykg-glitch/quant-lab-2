@@ -32,7 +32,7 @@ def _scn(script):
 def examples(cfg):
     cf = configs(cfg)
     v11, c1 = cf["v1.1"], cf["C1"]
-    prop = {**cfg, "corrections": {**cfg["corrections"], "proposal_continuation_after_fill_same_impulse": True}}
+    prop = {**c1, "corrections": {**c1["corrections"], "proposal_continuation_after_fill_same_impulse": True}}
     W = {w: (m, s) for w, m, s in worlds()}
     k = SY.scenario(BO, spikes=SPIKE)[2]
     return [
@@ -144,15 +144,39 @@ def panel(ax, M, res, d, j0, j1, label, variant="contextual", focus=None):
     ax.grid(alpha=0.2)
 
 
+def examples_c2(cfg):
+    cf = configs(cfg, "c2")
+    c1, c2 = cf["C1"], cf["C2"]
+    W = {w: (m, s) for w, m, s in worlds()}
+    return [
+        ("11_window_readiness", W["random_7"], 1, (440, 480),
+         [("C1", c1, ["T03d618a45f98", "reversal"]), ("C2", c2, ["T03d618a45f98", "reversal"])],
+         "C2-1 window readiness (lineage T03d618a45f98). renewed_expansion at 466/467 is observed outside the decision\n"
+         "window; its authorization stays pending. At the first in-window bar (468) the close is still beyond the\n"
+         "event reference (continued acceptance): window_readiness authorizes (not selected that bar; the\n"
+         "cancellation renewal fills at 469). C1 waited for the next fresh event (476)."),
+        ("12_window_fresh_event_precedence", W["random_7"], 1, (456, 472),
+         [("C1", c1, ["Z426780eff865"]), ("C2", c2, ["Z426780eff865"])],
+         "C2-1 precedence (lineage Z426780eff865). The initial-crossing authorization was pending the window; on the\n"
+         "first in-window bar (468) a fresh retest_reclaim occurred, so the fresh pathway event supersedes it (no\n"
+         "window_readiness). Identical in C1 and C2."),
+        ("13_zone_reclaim_stop", W["multi_zone_one_bar/long"], 1, (180, 198),
+         [("C1", c1), ("C2", c2)],
+         "C2-2 zone reclaim stop. C1: stop at the observed retest extreme inside the 99.95-100.00 zone. C2: the zone's\n"
+         "adverse edge 99.95 minus the protective buffer applied once; cap, risk and R:R are recomputed on it."),
+    ]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(I.PKG / "output_c1" / "packet"))
+    ap.add_argument("--stage", default="c1", choices=("c1", "c2"))
     a = ap.parse_args(argv)
     cfg = I.load_config()
     guard(cfg, "synthetic")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    for name, ms, d, (j0, j1), confs, cap in examples(cfg):
+    for name, ms, d, (j0, j1), confs, cap in (examples_c2(cfg) if a.stage == "c2" else examples(cfg)):
         m, s = ms[0], ms[1]
         fig, axs = plt.subplots(2, 1, figsize=(13, 9.5), dpi=110, sharex=True)
         for ax, spec in zip(axs, confs):

@@ -1,0 +1,58 @@
+{
+ "C1": {
+  "contextual": {
+   "entry_decisions": 217,
+   "submitted_orders": 178,
+   "fills": 177,
+   "lineages_with_fill": 177
+  },
+  "structural_baseline": {
+   "entry_decisions": 233,
+   "submitted_orders": 178,
+   "fills": 177,
+   "lineages_with_fill": 177
+  }
+ },
+ "C1+window_readiness": {
+  "contextual": {
+   "entry_decisions": 218,
+   "submitted_orders": 180,
+   "fills": 179,
+   "lineages_with_fill": 179
+  },
+  "structural_baseline": {
+   "entry_decisions": 234,
+   "submitted_orders": 180,
+   "fills": 179,
+   "lineages_with_fill": 179
+  }
+ },
+ "C1+retest_stop_zone_edge": {
+  "contextual": {
+   "entry_decisions": 217,
+   "submitted_orders": 178,
+   "fills": 177,
+   "lineages_with_fill": 177
+  },
+  "structural_baseline": {
+   "entry_decisions": 233,
+   "submitted_orders": 178,
+   "fills": 177,
+   "lineages_with_fill": 177
+  }
+ },
+ "C2": {
+  "contextual": {
+   "entry_decisions": 218,
+   "submitted_orders": 180,
+   "fills": 179,
+   "lineages_with_fill": 179
+  },
+  "structural_baseline": {
+   "entry_decisions": 234,
+   "submitted_orders": 180,
+   "fills": 179,
+   "lineages_with_fill": 179
+  }
+ }
+}

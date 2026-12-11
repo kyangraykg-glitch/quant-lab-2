@@ -49,5 +49,5 @@
     "management": ["M0", "M1", "M2"]
   },
   "primary_variant": {"interpretation": "contextual", "cap_policy": "emax", "destination_policy": "primary", "management": "M1", "management_note": "correction pass C1 (item 6): M1 is the initial primary management variant; M0 and M2 are still reported on identical fills in the setup book. v1.1 (commit 99bbdc3) had null"},
-  "corrections": {"note": "correction pass C1 (CORRECTIONS.md); all false reproduces commit 99bbdc3", "authorization": true, "warning_episodes": true, "branch3_removed": true, "ema_unknown_no_veto": true, "stop_5m_fallback": true, "proposal_continuation_after_fill_same_impulse": false}
+  "corrections": {"note": "correction pass C1 (CORRECTIONS.md); all false reproduces commit 99bbdc3", "authorization": true, "warning_episodes": true, "branch3_removed": true, "ema_unknown_no_veto": true, "stop_5m_fallback": true, "proposal_continuation_after_fill_same_impulse": false, "window_readiness": true, "retest_stop_zone_edge": true}
 }

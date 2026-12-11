@@ -35,7 +35,11 @@ class Engine:
         self.EMA_NV = bool(fl.get("ema_unknown_no_veto"))  # C5 unknown EMA does not veto
         self.STOP5 = bool(fl.get("stop_5m_fallback"))      # R2 spec 5.1: 15m or 5m supporting extreme
         self.CSPEC = bool(fl.get("proposal_continuation_after_fill_same_impulse"))  # review item (f): NOT adopted
+        # final pass C2: every flag False reproduces C1 (commit b24f3b9) exactly
+        self.WR = bool(fl.get("window_readiness"))        # C2-1 readiness at the window opening
+        self.RSZ = bool(fl.get("retest_stop_zone_edge"))  # C2-2 zone reclaim stop at the adverse edge
         self._cur_j = None
+        self._in_window = True
         self._warn_hist = []
         self.T1, self.T4, self.T15 = shared["T1h"], shared["T4h"], shared["T15m"]
         self.inv, self.S15 = shared["inv"], shared["S15"]
@@ -213,6 +217,7 @@ class Engine:
         self._reversal(j)
         # 3. decisions
         in_window = self.win[0] <= self.tod[j] <= self.win[1] and t + MIN < int(self.M.m1["flat_ns"][b.session[j]])
+        self._in_window = in_window
         for L in list(self.lin.values()):
             if L.state != "active":
                 continue
@@ -222,7 +227,12 @@ class Engine:
                 continue
             if not in_window:
                 out.append(self._dec(L, j, "observe", "1_outside_decision_window", evt["event"]))
-                if self.AUTH:
+                if self.AUTH and self.WR and L.info.get("auth") is not None \
+                        and L.info["auth"]["status"] in ("open", "deferred"):
+                    L.info["auth"]["status"] = "window_pending"
+                    L.info["ctx_wait"] = None
+                    self.ev("authorization_awaits_window", j, L.info["auth"]["id"], lineage=L.lineage)
+                elif self.AUTH:
                     self._close_auth(L, "observed_outside_window")
                 continue
             r = self._decide(L, j, evt)
@@ -825,6 +835,12 @@ class Engine:
             elif pw == "retest":
                 stop, ref = float(min(evt["retest_ext"], self.L[j])), "retest_extreme|developing"
                 origin, inval = stop, "failed_crossing_close_below_adverse_edge"
+                bd = L.boundary
+                if self.RSZ and bd is not None and bd.kind == "zone" and bd.line is None and lt(bd.lo, stop):
+                    # C2-2: the zone reclaim is invalidated only by a close below the zone's adverse edge, so the
+                    # raw stop is that edge (the protective buffer is applied once, in make_plan). The structural
+                    # origin stays the observed retest extreme.
+                    stop, ref = float(bd.lo), "retest_zone_adverse_edge|frozen"
             elif pw == "continuation":
                 stop, ref = float(evt["corr_ext"]), "correction_extreme|developing"
                 origin, inval = stop, "1h_protected_invalidation"
@@ -874,7 +890,7 @@ class Engine:
         a = {"id": f"{L.lineage}|{kind}|{evt['event']}|{self.t(j)}", "j": j, "kind": kind, "status": "open",
              "evt": dict(evt)}
         prev = L.info.get("auth")
-        if prev is not None and prev["status"] in ("open", "deferred", "renewal_pending"):
+        if prev is not None and prev["status"] in ("open", "deferred", "renewal_pending", "window_pending"):
             self.ev("authorization_superseded", j, prev["id"], lineage=L.lineage, by=a["id"])
         L.info["auth"] = a
         L.info["ctx_wait"] = None if kind == "event" else L.info.get("ctx_wait")
@@ -894,6 +910,8 @@ class Engine:
         plan change alone never renews; a failed observation ends the authorization."""
         i = L.info
         a = i.get("auth")
+        if a is not None and a["status"] == "window_pending":
+            return self._window_readiness(L, j, a)
         if a is None or a["status"] != "renewal_pending":
             return None
         if j != a["cancel_j"] + 1:
@@ -915,4 +933,32 @@ class Engine:
         e.update(event="readiness_renewal", new_event=True, renews=a["id"])
         a["status"] = "closed_renewed"
         self._new_auth(L, j, e, "renewal")
+        return e
+
+    def _window_readiness(self, L, j, a):
+        """C2-1. An actionable event observed outside the decision window keeps its authorization pending. A
+        fresh pathway event takes precedence (it supersedes the pending authorization when it occurs). At the
+        first in-window completed bar without one, readiness is continued acceptance: close strictly beyond the
+        pending event's reference, thesis intact (lineage active), no unresolved local conflict. Otherwise the
+        authorization closes and the lineage waits for fresh development (a retest reclaim or recovery is such
+        development; uninterrupted expansion beyond the original reference is never required)."""
+        if not self._in_window:
+            return None
+        i = L.info
+        e0 = a["evt"]
+        if not (gt(self.C[j], e0["ref_px"]) and i.get("conflict") is None):
+            self.ev("window_not_ready", j, a["id"], lineage=L.lineage)
+            self._close_auth(L, "window_not_ready")
+            return None
+        e = dict(e0)
+        Lw = self.L
+        if e["pathway"] == "retest":
+            e["retest_ext"] = min(e["retest_ext"], float(Lw[j]))
+        if e["pathway"] == "reversal":
+            e["rev_ext"] = float(min(i["rev_ext"], Lw[j]))
+        if e["pathway"] == "continuation" and L.pathway_family == "continuation":
+            e["corr_ext"] = min(e["corr_ext"], float(Lw[j]))
+        e.update(event="window_readiness", new_event=True, renews=a["id"])
+        a["status"] = "closed_window_renewed"
+        self._new_auth(L, j, e, "window")
         return e

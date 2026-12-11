@@ -236,3 +236,67 @@ sha256sum -c SHA256SUMS_C1                      # package files after this pass 
   `test_consumed_breakout_impulse…` is unchanged in its assertion and runs under C1.
 - **`output_c1/review_metrics_v1.1.json`:** the same measurements under the all-off configuration.
 - **Logs:** `verification/sss_tests_c1.log`, `regression_64_c1.log` (64 passed), `revised_breakout_tests_c1.log` (133 passed), `verify_frozen_c1.log`.
+
+## 9. Final bounded pass C2 (reviewer clarifications)
+
+Sections 1–8 remain the record of C1 (commit b24f3b9). C1 is kept as a reproducible comparison: with the two C2 flags false, every C1 ledger in `output_c1/` is reproduced byte-for-byte. This is checked by a full runner comparison and by `test_c1_reproduction_byte_identical`. The new evidence is in `output_c2/`; `output_c1/` and its checksums are unchanged.
+
+**How to read the numbers.** Synthetic verification establishes mechanics only. Fewer trades, wider stops or more (or fewer) contextual decision differences are **not** evidence of improvement, and nothing below claims profitability.
+
+### 9.1 Changes
+
+| Flag | Clarification | Change | Source |
+|---|---|---|---|
+| `window_readiness` | 1 | **Pending:** an actionable event observed outside the decision window no longer closes its authorization. It becomes `window_pending` (event `authorization_awaits_window`).<br>**Precedence:** a fresh pathway event (retest reclaim, recovery, renewed expansion, acceptance and so on) always takes precedence and supersedes the pending authorization. Readiness is measured against the latest pending event, never against an earlier original reference.<br>**Window opening:** at the first in-window completed bar without a fresh event, the pending authorization is renewed as `window_readiness` when acceptance continues. That requires a close strictly beyond the pending event's reference, an active (intact) lineage and no unresolved local conflict. Economics are then evaluated afresh, and a rejection consumes it as before.<br>**Not ready:** otherwise it closes (`window_not_ready`), and later development (a retest reclaim or recovery) authorizes normally. Uninterrupted expansion is never required.<br>**Unchanged:** the cancellation renewal (R-1, R-3) uses the same readiness test, and fresh events supersede it in the same way. | `engine.step` (observe path), `_window_readiness`, `_new_auth` |
+| `retest_stop_zone_edge` | 2 | Applies only to the zone-dependent reclaim pathway: `retest`, a frozen `zone` boundary, intraday horizon. When the observed retest extreme lies inside the zone, the raw stop is the zone's adverse edge, the level whose close-through invalidates the thesis.<br>The protective buffer (`stop_buffer_atr15`) is applied once, in `plan.make_plan`. Position risk, destination choice, cap and execution economics are all recomputed from the corrected stop by the same `make_plan` path.<br>Not changed:<br>• point zones, protected levels and trendlines;<br>• continuation, reversal and breakout stops;<br>• the 1H swing stops;<br>• the structural origin (still the retest extreme). | `engine._plan` (retest branch) |
+| — | 3 | Same-bar crossing selection: **C1 behaviour retained.** Every crossed reference stays preserved, as `L.aliases` and as `crossing_same_bar_alias` events with their significance. No deterministic, causal and structurally justified alternative was demonstrated, so §4(e) stays a reported observation, not a defect. | `_recognize_breakouts` |
+
+### 9.2 Attribution against C1
+
+Setup book, same worlds as §3. Source: `output_c2/attribution.json` and `attribution_differences.csv.gz`.
+
+| Configuration | Interp. | ED | SO | F | L_ed | L_fill | Fills added / removed vs C1 | Filled lineages added / removed |
+|---|---|---|---|---|---|---|---|---|
+| C1 | contextual | 217 | 178 | 177 | 201 | 177 | — | — |
+| | baseline | 233 | 178 | 177 | 205 | 177 | — | — |
+| C1 + window_readiness | contextual | 218 | 180 | 179 | 202 | 179 | +3 / −1 | +2 / 0 |
+| | baseline | 234 | 180 | 179 | 206 | 179 | +3 / −1 | +2 / 0 |
+| C1 + retest_stop_zone_edge | both | unchanged | | | | | 0 / 0 (plans change, see 9.3) | 0 / 0 |
+| **C2 (frozen)** | contextual | **218** | **180** | **179** | 202 | **179** | +3 / −1 | +2 / 0 |
+| | baseline | **234** | **180** | **179** | 206 | **179** | +3 / −1 | +2 / 0 |
+
+### 9.3 Effect of each change
+
+**Window readiness:**
+- 39 `window_readiness` evaluations per interpretation: 1 entry decision and 38 economics rejections. The rejections consume the authorization, the same final state as C1.
+- The one removed fill is the same lineage filling 7 bars earlier: `random_7` T03d618a45f98, now authorized at bar 468 and filled at 469 through the cancellation renewal, instead of bar 476. Two reversal fills that C1 displaced (bars 476 and 488) recur.
+- Precedence example: `random_7` bar 468, lineage Z426780eff865. Its pending initial-crossing authorization is superseded by a fresh `retest_reclaim`, which enters.
+- Not-ready example: `random_7` bar 234. The authorization closes, and the lineage later enters and fills on a fresh `renewed_expansion` (bar 309).
+- Packet: `output_c2/packet/11_window_readiness.png`, `12_window_fresh_event_precedence.png`.
+
+**Zone reclaim stop:**
+- Changed 3 entries per interpretation, all wide zones, e.g. `multi_zone_one_bar` bar 192: stop 99.98 → 99.93 = floor_tick(99.95 − buffer). Worst net R:R moved 1.021 → 1.000 and the cap 100.40 → 100.38. All remained viable and filled.
+- Stops inside the zone fell from 3 to 0. The median intraday retest stop stays 0.34 ATR15, because point zones dominate.
+- No other plan changed (`test_zone_stop_correction_touches_only_wide_zone_reclaims`).
+- Packet: `output_c2/packet/13_zone_reclaim_stop.png`.
+
+**Regression check (clarification 5).**
+- Neither change removed an executable opportunity. Window readiness changes one lineage's entry bar and adds two fills; the stop change alters only the three plans.
+- No restriction was added. Both are adopted in the frozen configuration.
+- Paired contextual vs baseline across the five random worlds: 4 / 10 fill differences, unchanged from C1. Fills are 73 / 79, against 71 / 77 in C1.
+
+### 9.4 Tests and logs
+
+- **Added to `tests/test_corrections.py`:**
+  - `test_window_readiness_continued_acceptance_authorizes`;
+  - `test_window_fresh_pathway_event_takes_precedence`;
+  - `test_window_not_ready_closes_and_later_development_still_trades`;
+  - `test_zone_reclaim_stop_at_adverse_edge_buffer_once_and_economics_recomputed`;
+  - `test_zone_stop_correction_touches_only_wide_zone_reclaims`;
+  - `test_c1_reproduction_byte_identical` (×2).
+- **Logs:** `verification/*_c2.log`.
+- **Checksums:** `SHA256SUMS_C2` and `output_c2/SHA256SUMS`. `SHA256SUMS`, `SHA256SUMS_C1`, `output/` and `output_c1/` are unchanged.
+
+**Open for review (unchanged):** R-1, R-2, R-3, and items (b), (c), (d), (f). Item (a) is implemented as C2-2; item (e) is retained as C1 behaviour (9.1); R-W is replaced by C2-1.
+
+Historical evaluation remains unauthorized. This pass stops here for historical-evaluation preparation.

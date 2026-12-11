@@ -63,3 +63,10 @@ The six authorized corrections and the 5m-stop conformance fix are implemented b
 | (d) | The 1H EMA is a dead input | §4 |
 | (e) | Same-bar crossing selection by significance | §4 |
 | (f) | Post-fill continuation inside the same impulse (toggle off) | §4 |
+
+## E. Final pass C2 (added)
+- **R-W:** replaced by C2-1, window readiness (fresh events take precedence; continued acceptance at the window opening).
+- **(a) Wide-zone retest stop:** implemented as C2-2, for the zone reclaim pathway only.
+- **(e) Same-bar selection:** retained as C1 behaviour; all crossed references are preserved as aliases.
+
+Still open: R-1, R-2, R-3, (b), (c), (d), (f). See `CORRECTIONS.md` §9.

@@ -214,3 +214,99 @@ def test_v11_reproduction_byte_identical(world, tmp_path):
             assert hashlib.sha256(p.read_bytes()).hexdigest() == sums[rel], rel
             n += 1
     assert n >= 10
+
+
+# ================================================================ final pass C2 (CORRECTIONS.md §9)
+def _c1():
+    return {**cfg, "corrections": {**cfg["corrections"], "window_readiness": False, "retest_stop_zone_edge": False}}
+
+
+def _c2_only(flag):
+    c = _c1()
+    c["corrections"][flag] = True
+    return c
+
+
+def test_window_readiness_continued_acceptance_authorizes():
+    w, lin = "random_7", "SYN|L|breakout|1390921200000000000|T03d618a45f98"
+    m, s = _world(w)
+    _, r1 = run_world(w, m, s, _c1(), None)
+    _, r2 = run_world(w, m, s, _c2_only("window_readiness"), None)
+    assert not _dec(r1, 1, 468, lin)                            # C1: stale-window event never authorizes
+    x = _dec(r2, 1, 468, lin)[0]
+    assert x["action"] == "enter" and x["event"] == "window_readiness" and "|window|" in x["auth"]
+    assert any(e["kind"] == "authorization_awaits_window" and e["lineage"] == lin for e in r2["contextual"]["events"])
+
+
+def test_window_fresh_pathway_event_takes_precedence():
+    w, lin = "random_7", "SYN|L|breakout|1390942800000000000|Z426780eff865"
+    m, s = _world(w)
+    _, r2 = run_world(w, m, s, cfg, None)
+    x = _dec(r2, 1, 468, lin)[0]
+    assert x["action"] == "enter" and x["event"] == "retest_reclaim" and "|event|" in x["auth"]
+    ev = r2["contextual"]["events"]
+    pending = {e["ref_version"] for e in ev if e["kind"] == "authorization_awaits_window" and e["lineage"] == lin}
+    sup = [e for e in ev if e["kind"] == "authorization_superseded" and e["j"] == 468 and e["lineage"] == lin]
+    assert sup and sup[0]["ref_version"] in pending and sup[0]["by"] == x["auth"]
+
+
+def test_window_not_ready_closes_and_later_development_still_trades():
+    w = "random_7"
+    m, s = _world(w)
+    _, r2 = run_world(w, m, s, cfg, None)
+    nr = [e for e in r2["contextual"]["events"] if e["kind"] == "window_not_ready" and e["j"] == 234]
+    assert nr
+    lin = "SYN|S|breakout|1389630600000000000|Z50241c38bbc3"
+    assert lin in {e["lineage"] for e in nr}
+    later = [x for x in r2["contextual"]["decisions"] if x["lineage"] == lin and x["j"] > 234 and x["action"] == "enter"]
+    assert later and all(x["event"] != "window_readiness" for x in later)
+    assert any(o["lineage"] == lin and o["state"] == "filled" for o in r2["contextual"]["orders"])
+
+
+def test_zone_reclaim_stop_at_adverse_edge_buffer_once_and_economics_recomputed():
+    from sss.types import floor_tick
+    w = "multi_zone_one_bar/long"
+    m, s = _world(w)
+    M, r1 = run_world(w, m, s, _c1(), None)
+    _, r2 = run_world(w, m, s, _c2_only("retest_stop_zone_edge"), None)
+    a = [x for x in r1["contextual"]["decisions"] if x["d"] == 1 and x["j"] == 192 and x["action"] == "enter"][0]
+    b = [x for x in r2["contextual"]["decisions"] if x["d"] == 1 and x["j"] == 192 and x["action"] == "enter"][0]
+    assert a["lineage"] == b["lineage"] and a["pathway"] == b["pathway"] == "retest"
+    buf = cfg["plan"]["stop_buffer_atr15"] * float(M.tf["15m"].A[192])
+    assert b["plan_stop"] == pytest.approx(floor_tick(99.95 - buf))   # zone adverse edge minus one buffer
+    assert a["plan_stop"] > 99.95 - buf                              # C1: inside the zone
+    assert b["plan_stop_ref"] == "retest_zone_adverse_edge|frozen"
+    assert b["plan_worst_risk_D"] > a["plan_worst_risk_D"]          # sizing recomputed on the corrected stop
+    assert (b["plan_cap"], b["plan_worst_net_rr"]) != (a["plan_cap"], a["plan_worst_net_rr"])
+
+
+def test_zone_stop_correction_touches_only_wide_zone_reclaims():
+    for w in ("multi_zone_one_bar/long", "correction_conflict_recovery/long", "random_3", "random_9"):
+        m, s = _world(w)
+        _, r1 = run_world(w, m, s, _c1(), None)
+        _, r2 = run_world(w, m, s, _c2_only("retest_stop_zone_edge"), None)
+        for v in r1:
+            A = {(x["d"], x["j"], x["lineage"]): x for x in r1[v]["decisions"] if x["action"] == "enter"}
+            for x in r2[v]["decisions"]:
+                k = (x["d"], x["j"], x["lineage"])
+                if x["action"] != "enter" or k not in A or A[k].get("plan_stop") == x.get("plan_stop"):
+                    continue
+                assert x["pathway"] == "retest" and x["plan_horizon"] == "intraday"
+                assert x["plan_stop_ref"] == "retest_zone_adverse_edge|frozen"
+
+
+@pytest.mark.parametrize("world", ["correction_conflict_recovery/long", "random_7"])
+def test_c1_reproduction_byte_identical(world, tmp_path):
+    import hashlib
+    from sss import inherited as I
+    sums = dict(reversed(l.split("  ", 1)) for l in (I.PKG / "output_c1" / "SHA256SUMS").read_text().splitlines())
+    m, s = _world(world)
+    sub = (f"scenarios/{world}" if "/" in world else f"random/seed_{world.split('_')[1]}")
+    run_world(world, m, s, _c1(), tmp_path / sub)
+    n = 0
+    for p in sorted((tmp_path / sub).rglob("*.*")):
+        rel = str(p.relative_to(tmp_path))
+        if rel in sums:
+            assert hashlib.sha256(p.read_bytes()).hexdigest() == sums[rel], rel
+            n += 1
+    assert n >= 10

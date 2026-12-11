@@ -15,13 +15,25 @@ from .run import RANDOM_SEEDS, VARIANTS, _json, _write, guard, run_world
 from .scenarios import SCENARIOS
 
 
-def configs(cfg):
-    flags = [k for k in cfg["corrections"] if k != "note"]
-    off = {k: False for k in flags}
+C2_FLAGS = ("window_readiness", "retest_stop_zone_edge")
+
+
+def configs(cfg, stage="c1"):
+    """stage c1: v1.1, each C1 flag alone, C1 (the C2 flags off; reproduces output_c1). stage c2: C1, C1 plus each
+    C2 flag, C2 (the frozen configuration)."""
+    c1 = {**cfg, "corrections": {**cfg["corrections"], **{k: False for k in C2_FLAGS}}}
+    if stage == "c2":
+        out = {"C1": c1}
+        for f in C2_FLAGS:
+            out[f"C1+{f}"] = {**cfg, "corrections": {**c1["corrections"], f: True}}
+        out["C2"] = cfg
+        return out
+    flags = [k for k in cfg["corrections"] if k != "note" and k not in C2_FLAGS]
+    off = {k: False for k in flags + list(C2_FLAGS)}
     out = {"v1.1": {**cfg, "corrections": off, "primary_variant": {**cfg["primary_variant"], "management": None}}}
     for f in flags:
         out[f"only:{f}"] = {**cfg, "corrections": {**off, f: True}}
-    out["C1"] = cfg
+    out["C1"] = c1
     return out
 
 
@@ -63,7 +75,7 @@ def counts(r):
     }
 
 
-def paired(a, b):
+def paired(a, b, ref="v1.1"):
     """Decision-level (d, j, lineage) action differences of run a against reference run b; fill set changes."""
     k = lambda x: (x["d"], x["j"], x["lineage"])
     A = {k(x): x for x in a["decisions"]}
@@ -74,9 +86,9 @@ def paired(a, b):
         aa = f"{xa['action']}:{xa['branch']}" if xa else "none"
         bb = f"{xb['action']}:{xb['branch']}" if xb else "none"
         if aa.split(":")[0] != bb.split(":")[0]:
-            diff[f"{aa} | v1.1 {bb}"] += 1
-            rows.append({"d": key[0], "j": key[1], "lineage": key[2], "action": aa, "action_v1.1": bb,
-                         "event": (xa or {}).get("event"), "event_v1.1": (xb or {}).get("event")})
+            diff[f"{aa} | {ref} {bb}"] += 1
+            rows.append({"d": key[0], "j": key[1], "lineage": key[2], "action": aa, f"action_{ref}": bb,
+                         "event": (xa or {}).get("event"), f"event_{ref}": (xb or {}).get("event")})
     fa = {(o["d"], o["j"], o["lineage"]) for o in a["orders"] if o["state"] == "filled"}
     fb = {(o["d"], o["j"], o["lineage"]) for o in b["orders"] if o["state"] == "filled"}
     la = {x[2] for x in fa}
@@ -88,12 +100,14 @@ def paired(a, b):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(I.PKG / "output_c1"))
+    ap.add_argument("--stage", default="c1", choices=("c1", "c2"))
     a = ap.parse_args(argv)
     cfg = I.load_config()
     guard(cfg, "synthetic")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    cf = configs(cfg)
+    cf = configs(cfg, a.stage)
+    base = next(iter(cf))
     rep = {"configs": {}, "notes": "setup book; counts summed over scenarios (long + mirror) and random worlds"}
     ledger = []
     W = list(worlds())
@@ -103,7 +117,7 @@ def main(argv=None):
         per_world = {}
         for wname, m, s in W:
             _, res = run_world(wname, m, s, conf, None)
-            if cname == "v1.1":
+            if cname == base:
                 per_world[wname] = res
                 ref = res
             else:
@@ -115,13 +129,13 @@ def main(argv=None):
                         sub[v].update({f"{kk}:{x}": y for x, y in vv.items()})
                     else:
                         tot[v][kk] += vv
-                if cname != "v1.1":
-                    p, rows = paired(res[v], ref[v])
+                if cname != base:
+                    p, rows = paired(res[v], ref[v], base)
                     for kk in ("fills_added", "fills_removed", "filled_lineages_added", "filled_lineages_removed"):
-                        tot[v][f"vs_v1.1:{kk}"] += p[kk]
-                    sub[v].update({f"vs_v1.1:{x}": y for x, y in p["decision_action_differences"].items()})
+                        tot[v][f"vs_{base}:{kk}"] += p[kk]
+                    sub[v].update({f"vs_{base}:{x}": y for x, y in p["decision_action_differences"].items()})
                     ledger += [{"config": cname, "variant": v, "world": wname, **r} for r in rows]
-        if cname == "v1.1":
+        if cname == base:
             REF.update(per_world)
         rep["configs"][cname] = {v: {**dict(tot[v]), "detail": dict(sorted(sub[v].items()))} for v in VARIANTS}
     _write(ledger, out / "attribution_differences.csv.gz")
