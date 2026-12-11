@@ -1,6 +1,6 @@
 # SSS C2 historical evaluation protocol (H0)
 
-**Status:** frozen and prepared, but not executed. `historical_evaluation_authorized` is false in
+**Status:** frozen and prepared, but not executed. H1 integrity checks added (section 14). `historical_evaluation_authorized` is false in
 `hist/protocol.json`, and in `config/sss_v1.json` too. No market-data file was opened to prepare this
 protocol, and no historical SSS result exists.
 
@@ -463,3 +463,42 @@ $PY -c "from sss import hist_data as HD; print(HD.verify_frozen_record())"
 # historical (REFUSED until authorized: protocol.json + authorization record + re-frozen record + --authorized-by)
 $PY -m sss.hist_eval --historical OUT --dev DEV_DIR --authorized-by NAME --workers 4
 ```
+
+---
+
+## 14. H1 evaluation-integrity checks (added after the H0 approval at f7e822d)
+
+The H0 protocol was approved for historical evaluation subject to eight integrity checks. They add
+verification and reporting only. No trading logic, configuration, pathway, threshold, management rule or
+primary criterion changed, and no SSS engine file (`engine.py`, `plan.py`, `references.py`, `book.py`)
+changed.
+
+| # | Requirement | Implementation | Test |
+|---|---|---|---|
+| 1 | Authorization identity matches the written record; reserved list pinned and identical to the established record | `guard`: `--authorized-by` must equal `authorization.by`, and the record needs `by`, `date`, `statement`, `source`. `verify_reserved_list`: sha256 `441175a1…82d30` must equal the pin, `research/asps/dev/SHA256SUMS` and `research/asps/SHA256SUMS` | `test_guard_requires_flag_record_and_name`, `test_reserved_list_identity` |
+| 2 | Inherited dependencies identical to the approved versions | `hist/DEPENDENCIES_SHA256SUMS`: every inherited module the runner imports, discovered in a fresh isolated interpreter (42 modules), plus the inherited YAML and data-verification records (47 files). Each must match the record and the git blob at the approved commit `f7e822d`. Any unrecorded inherited import refuses. `hist/PACKAGES.json` versions must match | `test_dependencies_identical_to_approved_commit` |
+| 3 | Reserved-session policy preserved; exposure reported with a sensitivity; reserved sessions are not described as unseen | Policy unchanged (entries masked). Trades holding or exiting in a reserved session are counted and reported separately, and the ten criteria are recomputed without them (equity recomputed). The report states that reserved-session prices were visible to the owner (ledger 2026-12-09) and are not unseen validation data | `test_integrity_sensitivities_reported` |
+| 4 | Primary minute-close drawdown preserved; intraminute sensitivity | C7 is unchanged. `approx_adverse_intraminute_drawdown` values each marked position at its own adverse minute extreme simultaneously. It is approximate, not a guaranteed worst case, and is reported in allocated and actual units and in the criteria file | `test_integrity_sensitivities_reported` |
+| 5 | Unresolved trades separate; conservative sensitivity; materiality | The conservative outcome is the worse of a stop exit (with exit slippage) and the last observable close mark, at stress costs. Criteria are recomputed with these values (drawdown plus their losses), with `pass_fail_changes` and `material` | `test_unresolved_conservative_sensitivity` |
+| 6 | Equivalence assertions where practical; coverage documented | Runtime wrappers installed by the runner (not engine edits). Deterministic counter sampling: `rejection_then_advance` every 200th call, `warning_episode` every 5th, swing barriers every 20th, `avail_j` every 500th. Each checked call evaluates the original 3a21ff9 code path; a mismatch aborts the run. Overhead is about 15% (synthetic 320 sessions: 16,466 checks, identical trades). Calls and checks per function are reported | `test_equivalence_wrappers_identical_and_detect_divergence` |
+| 7 | Missed-by-both acknowledgement | Baseline-only and capacity-displaced diagnostics only see opportunities at least one interpretation acted on. Opportunities missed by both are not captured. Stated in `protocol.json` and the report | report text |
+| 8 | Credential-free; no environment printing; no market-data API | `credential_free()` refuses when any credential-like variable is present and reports only a count. Execution runs under `env -i` with PATH and HOME only. The runner has no network path. Test subprocesses receive a minimal environment | `test_credential_free_refuses_without_revealing` |
+
+**Execution audit (also added).** `execution_audit` re-checks every resolved trade of every run against the
+minute data:
+
+- latency ≥ 1 minute;
+- fill in the decision session;
+- fill − slippage ≤ cap;
+- gross, base and stress cost identities, and the actual-risk identity;
+- the exit-price rule for each exit reason;
+- no stop touch and no target trade-through on the path before the exit (stop-first and trade-through);
+- no target credit in the entry minute;
+- horizon deadlines;
+- no entry in a masked session; positive risk.
+
+Masked orders are confirmed to lie in masked sessions.
+
+**Equivalence-assertion limitation.** Sampling checks a deterministic subset of calls. Unchecked calls rely
+on the synthetic evidence: byte-identical `output_c2`, the git side-by-side test, and the full suite with
+`SSS_VERIFY_FAST=1`. The order of memo-state updates is not itself re-checked; only outputs are.

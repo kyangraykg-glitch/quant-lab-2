@@ -61,15 +61,115 @@ def run_name(g, interp, book, mg):
 _CTX = {}
 
 
+# ====================================================================== sampled equivalence assertions (H1 check 6)
+class EquivalenceError(AssertionError):
+    pass
+
+
+EQ = {}            # function -> {"every", "calls", "checked"}
+_ORIG = {}
+
+
+def install_equivalence(every):
+    """Wraps the four performance-only H0 changes. On every `every[name]`-th call (deterministic counter) the
+    original 3a21ff9 code path is evaluated as well and the results must be identical, else EquivalenceError
+    aborts the run. Results returned are always those of the frozen H0 code; the wrappers change nothing.
+      rejection_then_advance  memo  vs references._rejection_then_advance_scan (the original scan)
+      warning_episode         fast  vs Engine._warning_episode_scan (the original loops; also _warn_hist)
+      barriers_swings         memo  vs the original per-call swing comprehension
+      avail_j                 memo  vs np.searchsorted on the static bar ends"""
+    from . import engine as EN, plan as PL, references as RF
+    if _ORIG:
+        return
+    for k in ("rejection_then_advance", "warning_episode", "barriers_swings", "avail_j"):
+        EQ[k] = {"every": int(every[k]), "calls": 0, "checked": 0}
+
+    def tick(k):
+        c = EQ[k]
+        c["calls"] += 1
+        if c["every"] > 0 and c["calls"] % c["every"] == 0:
+            c["checked"] += 1
+            return True
+        return False
+
+    fast_rta = RF.rejection_then_advance
+    _ORIG.update(rta=(RF, PL, EN, fast_rta), warn=EN.Engine._warning_episode, bar=PL.Destinations.barriers,
+                 aj=EN.Engine.avail_j)
+
+    def rta(M, S15, d, lo, since_j, upto_j):
+        out = fast_rta(M, S15, d, lo, since_j, upto_j)
+        if tick("rejection_then_advance"):
+            ref = RF._rejection_then_advance_scan(M, S15, d, lo, since_j, upto_j)
+            if (bool(ref[0]), ref[1]) != (bool(out[0]), out[1]):
+                raise EquivalenceError(("rejection_then_advance", d, lo, since_j, upto_j))
+        return out
+
+    orig_warn = _ORIG["warn"]
+
+    def warn(self, j, r, lo_j):
+        out = orig_warn(self, j, r, lo_j)
+        if tick("warning_episode"):
+            hist = self._warn_hist
+            ref = self._warning_episode_scan(j, r, lo_j)
+            same = (ref is None and out is None) or (ref is not None and out is not None and tuple(ref) == tuple(out))
+            if not same or self._warn_hist != hist:
+                raise EquivalenceError(("warning_episode", j, r, lo_j))
+            self._warn_hist = hist
+        return out
+
+    orig_bar = _ORIG["bar"]
+
+    def bar(self, j, horizon, own_ids=()):
+        out = orig_bar(self, j, horizon, own_ids)
+        if tick("barriers_swings"):
+            E = self.E
+            d, M = E.d, E.M
+            tf, kind = ("15m", "swing_15m") if horizon == "intraday" else ("1h", "swing_1h")
+            ref = [(s.id, d * s.price, int(np.searchsorted(E.b15.end, s.avail_ns, "left")))
+                   for s in M.swings[tf] if s.side == d and s.avail_ns <= E.t(j)]
+            got = [(b["id"], b["lo"], b["since"]) for b in out if b["kind"] == kind]
+            if ref != got:
+                raise EquivalenceError(("barriers_swings", j, horizon))
+        return out
+
+    orig_aj = _ORIG["aj"]
+
+    def aj(self, ns):
+        v = orig_aj(self, ns)
+        if tick("avail_j") and v != int(np.searchsorted(self.b15.end, ns, "left")):
+            raise EquivalenceError(("avail_j", ns))
+        return v
+
+    RF.rejection_then_advance = PL.rejection_then_advance = EN.rejection_then_advance = rta
+    EN.Engine._warning_episode = warn
+    PL.Destinations.barriers = bar
+    EN.Engine.avail_j = aj
+
+
+def uninstall_equivalence():
+    if not _ORIG:
+        return
+    RF, PL, EN, fast = _ORIG["rta"]
+    RF.rejection_then_advance = PL.rejection_then_advance = EN.rejection_then_advance = fast
+    EN.Engine._warning_episode = _ORIG["warn"]
+    PL.Destinations.barriers = _ORIG["bar"]
+    EN.Engine.avail_j = _ORIG["aj"]
+    _ORIG.clear()
+    EQ.clear()
+
+
 def _job(job):
     g, interp, book, mg = job
     C = _CTX
+    for c in EQ.values():
+        c["calls"] = c["checked"] = 0
     mk = {k: C["markets"][k] for k in C["groups"][g]}
     al = {k: C["allowed"][k] for k in mk}
     r = B.run(mk, C["cfg"], INTERPS[interp], book, management=mg, allowed=al)
     trades = enrich(r, mk, C["cfg"], C["protocol"], C["reserved_sid"])
     r.pop("shared", None)
     r["trades"] = trades
+    r["equivalence"] = {k: dict(v) for k, v in EQ.items()}
     return job, r
 
 
@@ -77,12 +177,18 @@ def execute(markets, allowed, reserved_sid, cfg, protocol, groups, workers=1):
     _CTX.update(markets=markets, allowed=allowed, reserved_sid=reserved_sid, cfg=cfg, protocol=protocol,
                 groups=groups)
     js = jobs(groups)
-    if workers <= 1:
-        res = [_job(j) for j in js]
-    else:  # pragma: no cover - exercised on long runs only
-        import multiprocessing as mp
-        with mp.get_context("fork").Pool(workers) as pool:
-            res = pool.map(_job, js, chunksize=1)
+    every = (protocol.get("integrity") or {}).get("equivalence_sampling_every")
+    if every:
+        install_equivalence(every)
+    try:
+        if workers <= 1:
+            res = [_job(j) for j in js]
+        else:  # pragma: no cover - exercised on long runs only
+            import multiprocessing as mp
+            with mp.get_context("fork").Pool(workers) as pool:
+                res = pool.map(_job, js, chunksize=1)
+    finally:
+        uninstall_equivalence()
     return {run_name(*j): r for j, r in res}
 
 
@@ -159,9 +265,16 @@ def enrich(r, markets, cfg, protocol, reserved_sid):
         lb = int(T1.last_break[i1]) if i1 >= 0 else 0
         row["htf_1h_last_break"] = {d: "with", -d: "against"}.get(lb, "none")
         if t.get("unresolved") or t.get("exit_ns") is None:
+            # H1 check 5: conservative outcome = the worse of a stop exit (with market-exit slippage) and the mark
+            # at the last observable minute close, stress round trip charged.
+            e = int(np.searchsorted(mv["t"], t["fill_ns"]))
+            X_ = cfg["execution"]
+            stop_R = (t["plan_stop"] - X_["market_exit_slippage"] - t["fill_norm"] - X_["stress_round_trip"]) / D
+            last_R = (mv["close"][-1] - X_["market_exit_slippage"] - t["fill_norm"] - X_["stress_round_trip"]) / D
             row.update(overnight=None, overnight_gap_R=None, exit_efficiency=None, giveback_R=None,
-                       actual_risk_over_allocated=None, holds_reserved_session=None, premature_target_after_stop=None,
-                       hold_minutes=None)
+                       actual_risk_over_allocated=None, premature_target_after_stop=None, hold_minutes=None,
+                       holds_reserved_session=bool(np.isin(np.unique(mv["sid"][e:]), reserved_sid[k]).any()),
+                       R_alloc_stress_conservative=float(min(stop_R, last_R)))
             out.append(row)
             continue
         e = int(np.searchsorted(mv["t"], t["fill_ns"]))
@@ -301,11 +414,18 @@ def measures(df):
 def equity(df, markets, cfg):
     """Chronological account of one book (run_rb.portfolio_equity method): every open position marked at the
     close of each minute it is held (stress round trip charged from the fill), realised at its exit. Returns
-    the equity curve (allocated stressed R) and drawdowns in allocated and actual units."""
+    the equity curve (allocated stressed R) and drawdowns in allocated and actual units.
+
+    `chrono_minute_close_drawdown` is the PRIMARY measure (minute-close marking; not an exact intraminute
+    maximum). `approx_adverse_intraminute_drawdown` is the sensitivity (integrity check 4): at each minute end
+    every position marked in that minute is valued at its own adverse minute extreme at once (normalized low).
+    It is an approximate adverse exposure, NOT a guaranteed worst case: lows are not assumed synchronised and
+    the exit minute's excursion beyond the exit price is not counted (the position is closed at that price)."""
     rd = resolved(df)
     cost = cfg["execution"]["stress_round_trip"]
     if rd is None or rd.empty:
-        z = {"realized_drawdown": 0.0, "chrono_minute_close_drawdown": 0.0, "final": 0.0}
+        z = {"realized_drawdown": 0.0, "chrono_minute_close_drawdown": 0.0,
+             "approx_adverse_intraminute_drawdown": 0.0, "final": 0.0}
         return {"allocated": z, "actual": z}, pd.DataFrame(columns=["t", "equity_R", "drawdown_R"])
     res, curve = {}, None
     views = {}
@@ -318,35 +438,40 @@ def equity(df, markets, cfg):
             mv = views.setdefault((t.instrument, t.d), X.minute_view(markets[t.instrument], t.d))
             e = int(np.searchsorted(mv["t"], t.fill_ns))
             xi = int(np.searchsorted(mv["t"], t.exit_ns))
-            ev.append((int(t.fill_ns), 0, n_, -cost / den))
+            ev.append((int(t.fill_ns), 0, n_, -cost / den, -cost / den))
             ts = mv["t"][e:xi] + MIN
             vals = (mv["close"][e:xi] - t.fill_norm - cost) / den
-            ev.extend((int(a), 0, n_, float(b)) for a, b in zip(ts, vals))
-            ev.append((int(t.exit_ns) + MIN, 1, n_, float((t.exit_norm - t.fill_norm - cost) / den)))
+            lows = (mv["low"][e:xi] - t.fill_norm - cost) / den
+            ev.extend((int(a), 0, n_, float(v), float(lo)) for a, v, lo in zip(ts, vals, lows))
+            ev.append((int(t.exit_ns) + MIN, 1, n_, float((t.exit_norm - t.fill_norm - cost) / den), None))
         ev.sort(key=lambda z: (z[0], z[1]))
         realized, mark = 0.0, {}
-        peak = peak_r = dd = dd_r = 0.0
+        peak = peak_r = dd = dd_r = dd_l = 0.0
         pts = []
         i = 0
         while i < len(ev):
             t0 = ev[i][0]
+            low_now = {}
             while i < len(ev) and ev[i][0] == t0:
-                _, kind, n_, v = ev[i]
+                _, kind, n_, v, lo = ev[i]
                 if kind == 1:
                     realized += v
                     mark.pop(n_, None)
                 else:
                     mark[n_] = v
+                    low_now[n_] = lo
                 i += 1
             eq = realized + sum(mark.values())
+            eq_low = realized + sum(min(low_now.get(k, v), v) for k, v in mark.items())
             peak = max(peak, eq)
             dd = max(dd, peak - eq)
+            dd_l = max(dd_l, peak - eq_low)
             peak_r = max(peak_r, realized)
             dd_r = max(dd_r, peak_r - realized)
             if unit == "allocated":
                 pts.append((t0, eq, peak - eq))
         res[unit] = {"realized_drawdown": float(dd_r), "chrono_minute_close_drawdown": float(dd),
-                     "final": float(realized)}
+                     "approx_adverse_intraminute_drawdown": float(dd_l), "final": float(realized)}
         if unit == "allocated":
             curve = pd.DataFrame(pts, columns=["t", "equity_R", "drawdown_R"])
     return res, curve
@@ -408,6 +533,134 @@ def displaced(port_orders, port_trades, setup_trades, mg):
 
 
 # ====================================================================== criteria
+def execution_audit(trades, orders, markets, cfg, allowed):
+    """H1 execution audit: independent re-check of every trade of one run against the minute data and the
+    execution contract. Returns violation counts per check (all must be 0) and up to 10 example ids."""
+    from .types import ge, gt, le, lt
+    Xc = cfg["execution"]
+    lat, es, xs = Xc["entry_latency_minutes"] * MIN, Xc["entry_slippage"], Xc["market_exit_slippage"]
+    fees = {"R_alloc_stress": Xc["stress_round_trip"], "R_alloc_base": Xc["base_round_trip"], "gross_R_alloc": 0.0}
+    bad = {k: [] for k in ("latency", "fill_session", "cap", "cost_identity", "actual_identity", "exit_price_rule",
+                           "stop_first_path", "target_trade_through_path", "entry_minute_target_credit", "deadline",
+                           "masked_session_entry", "risk_positive")}
+    checked = 0
+    views = {}
+    rd = resolved(trades)
+    for t in (rd.itertuples(index=False) if rd is not None and not rd.empty else []):
+        checked += 1
+        M = markets[t.instrument]
+        mv = views.setdefault((t.instrument, t.d), X.minute_view(M, t.d))
+        e = int(np.searchsorted(mv["t"], t.fill_ns))
+        xi = int(np.searchsorted(mv["t"], t.exit_ns))
+        S, T, D, f, xp = t.plan_stop, t.plan_target, t.plan_worst_risk_D, t.fill_norm, t.exit_norm
+        tid = t.trade_id
+        sdec = int(M.tf["15m"].session[int(t.decision_j)])
+        if t.fill_ns < t.decision_t + lat:
+            bad["latency"].append(tid)
+        if int(mv["sid"][e]) != sdec:
+            bad["fill_session"].append(tid)
+        if gt(f - es, t.plan_cap):
+            bad["cap"].append(tid)
+        if not (D > 0):
+            bad["risk_positive"].append(tid)
+        for col, fee in fees.items():
+            if abs(getattr(t, col) - (xp - f - fee) / D) > 1e-9:
+                bad["cost_identity"].append(tid)
+                break
+        A = f - S + Xc["stress_round_trip"] + xs
+        if A > 0 and abs(t.R_actual_stress - (xp - f - Xc["stress_round_trip"]) / A) > 1e-9:
+            bad["actual_identity"].append(tid)
+        if not bool(allowed[t.instrument][sdec]):
+            bad["masked_session_entry"].append(tid)
+        why = t.exit_reason
+        op, hi, lo = float(mv["open"][xi]), float(mv["high"][xi]), float(mv["low"][xi])
+        through = T + Xc["target_trade_through"]
+        ok = True
+        if why == "stop":
+            ok = abs(xp - (S - xs)) < 1e-9 and le(lo, S)
+        elif why == "target":
+            ok = abs(xp - T) < 1e-9 and ge(hi, through) and gt(lo, S) and xi > e
+        elif why == "stop_gap":
+            ok = le(op, S) and abs(xp - (op - xs)) < 1e-9 and xi > e
+        elif why == "target_gap_capped":
+            ok = ge(op, through) and abs(xp - T) < 1e-9 and xi > e
+        elif why == "fill_beyond_stop_unwind":
+            ok = le(f, S) and xi == e + 1 and abs(xp - (op - xs)) < 1e-9
+        else:                                   # deadline or management exit at the modeled open
+            ok = abs(xp - (op - xs)) < 1e-9
+        if not ok:
+            bad["exit_price_rule"].append(tid)
+        if why != "fill_beyond_stop_unwind":
+            pre = range(e, xi)
+            if any(le(float(mv["low"][k]), S) for k in pre):
+                bad["stop_first_path"].append(tid)
+            if any(ge(float(mv["high"][k]), through) for k in pre if k > e) or \
+               any(k > e and ge(float(mv["open"][k]), through) for k in pre):
+                bad["target_trade_through_path"].append(tid)
+        if why in ("target", "target_gap_capped") and xi == e:
+            bad["entry_minute_target_credit"].append(tid)
+        s0 = int(mv["sid"][e])
+        last = s0 if t.horizon == "intraday" else s0 + Xc["swing_sessions"] - 1
+        if int(mv["sid"][xi]) > last or (last < len(M.m1["flat_ns"]) and mv["t"][xi] > M.m1["flat_ns"][last] + MIN):
+            bad["deadline"].append(tid)
+    om = {}
+    if orders is not None and not orders.empty:
+        mo = orders[orders["state"] == "masked_reserved_session"]
+        om["masked_orders"] = int(len(mo))
+        om["masked_orders_in_allowed_session"] = int(sum(
+            bool(allowed[r.instrument][int(markets[r.instrument].tf["15m"].session[int(r.j)])])
+            for r in mo.itertuples(index=False)))
+    return {"trades_checked": checked, "violations": {k: len(v) for k, v in bad.items()},
+            "examples": {k: v[:10] for k, v in bad.items() if v}, "orders": om,
+            "all_pass": not any(bad.values()) and not om.get("masked_orders_in_allowed_session")}
+
+
+def unresolved_sensitivity(protocol, prim_df, eq, base_crit):
+    """H1 check 5: unresolved trades reported separately; criteria recomputed with every unresolved trade at
+    its conservative outcome (drawdown criterion: primary drawdown plus the sum of their conservative losses)."""
+    if prim_df is None or prim_df.empty:
+        return {"n_unresolved": 0}
+    u = prim_df[prim_df["unresolved"].astype(bool)]
+    out = {"n_unresolved": int(len(u)),
+           "rows": u[["trade_id", "instrument", "horizon", "exit_reason", "R_alloc_stress_conservative"]]
+           .to_dict("records") if len(u) and "R_alloc_stress_conservative" in u else []}
+    if not len(u):
+        out["note"] = "no unresolved trades: the credibility assessment is unaffected"
+        return out
+    df = prim_df.copy()
+    m = df["unresolved"].astype(bool)
+    df["R_alloc_stress"] = pd.to_numeric(df["R_alloc_stress"], errors="coerce").astype(float)
+    df.loc[m, "R_alloc_stress"] = pd.to_numeric(df.loc[m, "R_alloc_stress_conservative"]).astype(float)
+    df.loc[m, "unresolved"] = False
+    df.loc[m, "exit_ns"] = df.loc[m, "fill_ns"]
+    loss = float(-np.minimum(df.loc[m, "R_alloc_stress"].to_numpy(float), 0).sum())
+    eq2 = {"allocated": {"chrono_minute_close_drawdown": eq["allocated"]["chrono_minute_close_drawdown"] + loss}}
+    c = criteria(protocol, df, eq2)
+    out["criteria_with_conservative_outcomes"] = [{k: x[k] for k in ("id", "value", "pass")} for x in c["criteria"]]
+    out["pass_fail_changes"] = [x["id"] for x, y in zip(c["criteria"], base_crit["criteria"]) if x["pass"] != y["pass"]]
+    out["material"] = bool(out["pass_fail_changes"])
+    return out
+
+
+def reserved_sensitivity(protocol, prim_df, markets, cfg, base_crit):
+    """H1 check 3: trades exposed to reserved-session prices (held through or exiting in a reserved session)
+    reported separately, and the criteria recomputed excluding them (chronological equity recomputed)."""
+    if prim_df is None or prim_df.empty:
+        return {"n_exposed": 0}
+    m = _flag(prim_df["holds_reserved_session"])
+    ex = prim_df[m]
+    rest = prim_df[~m]
+    eq, _ = equity(rest, markets, cfg)
+    c = criteria(protocol, rest, eq)
+    return {"n_exposed": int(len(ex)), "exposed_stats": basic(resolved(ex), "R_alloc_stress"),
+            "excluding_exposed": {"stats": basic(resolved(rest), "R_alloc_stress"), "equity": eq["allocated"],
+                                  "criteria": [{k: x[k] for k in ("id", "value", "pass")} for x in c["criteria"]],
+                                  "pass_fail_changes": [x["id"] for x, y in zip(c["criteria"], base_crit["criteria"])
+                                                        if x["pass"] != y["pass"]]},
+            "note": "reserved sessions are masked for entries only; their prices were visible to the owner (ledger "
+                    "2026-12-09) and remain structural context, so they are NOT unseen validation data"}
+
+
 def criteria(protocol, prim_df, eq):
     rd = resolved(prim_df)
     x = rd["R_alloc_stress"].dropna() if rd is not None and not rd.empty else pd.Series(dtype=float)
@@ -667,10 +920,35 @@ def run_pipeline(markets, allowed, reserved_sid, cfg, protocol, out, source, pro
         prim = tdf[pname]
         eqp = summary["runs"][pname]["by_management"][pr["management"]]["equity"]
         crit = criteria(protocol, prim, eqp)
+        crit["intraminute_drawdown_sensitivity"] = {
+            "primary_chrono_minute_close_drawdown": eqp["allocated"]["chrono_minute_close_drawdown"],
+            "approx_adverse_intraminute_drawdown": eqp["allocated"]["approx_adverse_intraminute_drawdown"],
+            "C7_would_pass_on_adverse": bool(eqp["allocated"]["approx_adverse_intraminute_drawdown"] <= 15.0),
+            "note": "sensitivity only; C7 is evaluated on the primary minute-close measure"}
+        crit["unresolved_sensitivity"] = unresolved_sensitivity(protocol, prim, eqp, crit)
+        crit["reserved_session_sensitivity"] = reserved_sensitivity(protocol, prim, markets, cfg, crit)
     else:
         crit = {"criteria": [], "note": "primary group not present in this run"}
     (out / "criteria.json").write_text(json.dumps(crit, indent=1, default=_json))
     summary["criteria"] = crit
+    # ---- execution audit and equivalence coverage (H1)
+    summary["execution_audit"] = {name: execution_audit(tdf[name], tdf["orders:" + name], markets, cfg, allowed)
+                                  for name in runs}
+    summary["execution_audit_all_pass"] = all(v["all_pass"] for v in summary["execution_audit"].values())
+    cov = {}
+    for r in runs.values():
+        for k, v in (r.get("equivalence") or {}).items():
+            c = cov.setdefault(k, {"every": v["every"], "calls": 0, "checked": 0})
+            c["calls"] += v["calls"]
+            c["checked"] += v["checked"]
+    summary["equivalence_assertions"] = {
+        "coverage": cov, "mismatches": 0 if cov else None,
+        "note": ("deterministic sampled online assertions against the original 3a21ff9 code paths; any mismatch "
+                 "aborts the run, so completion implies zero mismatches on every checked call. Unchecked calls are "
+                 "covered by the synthetic equivalence evidence only.") if cov else "assertions not enabled"}
+    summary["unresolved_trades"] = {name: int(tdf[name]["unresolved"].astype(bool).sum()) if len(tdf[name]) else 0
+                                    for name in runs}
+    summary["missed_opportunity_scope"] = protocol.get("integrity", {}).get("missed_opportunity_scope")
     # ---- chart sampling
     man, excl = sample_charts(protocol, tdf, markets, reserved_sid)
     _write(man, out / "chart_review" / "manifest.csv.gz")
@@ -728,6 +1006,19 @@ def report(s):
     for x in c.get("criteria", []):
         L.append(f"| {x['id']} | {x['rule']} | {_fmt(x['value'])} | {'PASS' if x['pass'] else 'FAIL'} |")
     L += ["", f"Aspirational objectives (not gates): {json.dumps(c.get('aspirational'), default=str)}", ""]
+    L += ["## Evaluation-integrity sensitivities (H1; sensitivities never replace the primary criteria)", "",
+          f"- Intraminute adverse-exposure drawdown: {json.dumps(c.get('intraminute_drawdown_sensitivity'), default=str)}",
+          f"- Unresolved trades: {json.dumps(c.get('unresolved_sensitivity'), default=str)}",
+          f"- Reserved-session exposure: {json.dumps(c.get('reserved_session_sensitivity'), default=str)}",
+          "", "Reserved sessions are masked for entries only. Their prices were visible to the owner and remain "
+          "structural context; they are not unseen validation data.", "",
+          f"Missed-opportunity scope: {s.get('missed_opportunity_scope')}", "",
+          f"Execution audit, all runs pass: {s.get('execution_audit_all_pass')}", "",
+          "| Run | Trades checked | Violations (all checks) | Masked orders |", "|---|---|---|---|"]
+    for name, a in (s.get("execution_audit") or {}).items():
+        L.append(f"| {name} | {a['trades_checked']} | {sum(a['violations'].values())} | {a['orders'].get('masked_orders')} |")
+    L += ["", f"Equivalence assertions: {json.dumps(s.get('equivalence_assertions'), default=str)}", "",
+          f"Unresolved trades per run: {s.get('unresolved_trades')}", ""]
     for name, r in s["runs"].items():
         L += [f"## {name}", "", f"Decision actions {r['decision_actions']}; order states {r['order_states']}; "
               f"duplicates (equivalent open position) {r['duplicates_equivalent_open_position']}.", ""]

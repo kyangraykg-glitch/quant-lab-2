@@ -1,0 +1,10 @@
+{
+ "source": "synthetic fixtures (sss.synthetic), no market data",
+ "sessions": 40,
+ "reserved_fixture_sessions": [
+  "2016-01-15",
+  "2016-01-29",
+  "2016-02-11",
+  "2016-02-25"
+ ]
+}

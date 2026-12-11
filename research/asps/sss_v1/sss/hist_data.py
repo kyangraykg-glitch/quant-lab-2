@@ -75,7 +75,121 @@ def guard(authorized_by, hist=None):
     if pr.get("historical_evaluation_authorized") is not True or not pr.get("authorization") or not authorized_by:
         raise NotAuthorized("SSS C2 historical evaluation is not authorized (hist/protocol.json "
                             "historical_evaluation_authorized + authorization record, and --authorized-by, required)")
+    a = pr["authorization"]
+    miss = [k for k in pr.get("authorization_required_fields", ()) if not a.get(k)]
+    if miss:
+        raise NotAuthorized(f"authorization record incomplete: missing {miss}")
+    if str(authorized_by).strip() != str(a.get("by", "")).strip():          # integrity check 1
+        raise NotAuthorized("--authorized-by does not match the identity in the written authorization record")
     return pr
+
+
+# ------------------------------------------------------------------ integrity checks (H1)
+def verify_reserved_list(dev, protocol):
+    """Integrity check 1: the reserved-session list must equal the pinned checksum and the established
+    development records (research/asps/dev/SHA256SUMS and research/asps/SHA256SUMS)."""
+    rp = protocol["reserved_sessions_list"]
+    p = Path(dev) / RESERVED_LIST
+    got = hashlib.sha256(p.read_bytes()).hexdigest()
+    rec = {}
+    for r in rp["established_records"]:
+        lines = (ASPS.parent.parent / r["record"]).read_text().splitlines()
+        hit = [l.split()[0] for l in lines if l.strip() and l.split()[-1] == r["entry"]]
+        rec[r["record"]] = hit[0] if hit else None
+    ok = got == rp["sha256"] and all(v == rp["sha256"] for v in rec.values())
+    if not ok:
+        raise SafeguardError(f"reserved-session list identity mismatch: {got} vs pinned {rp['sha256']} / records {rec}")
+    return {"sha256": got, "pinned": rp["sha256"], "established_records": rec, "identical": True,
+            "sessions_listed": int(len(pd.read_csv(p)))}
+
+
+def runner_dependencies():
+    """Every inherited (non-sss_v1) module file the runner imports, plus the inherited configuration and
+    data-verification records it reads (paths relative to the repository root)."""
+    import os
+    code = ("import sys, json; sys.path.insert(0, sys.argv[1]); import importlib; "
+            "from sss import hist_eval, hist_data; "
+            "[importlib.import_module(m) for m in ('assembly_check', 'run_apv1', 'lab5.config', 'lab5.data')]; "
+            "print(json.dumps(sorted({getattr(m, '__file__', None) or '' for m in list(sys.modules.values())})))")
+    env = {"PATH": os.environ.get("PATH", ""), "HOME": tempfile.gettempdir(), "PYTHONHASHSEED": "0"}
+    out = subprocess.run([sys.executable, "-I", "-c", code, str(PKG)], capture_output=True, text=True, env=env,
+                         cwd=tempfile.gettempdir())
+    if out.returncode != 0:
+        raise SafeguardError("dependency discovery failed (fresh interpreter could not import the runner)")
+    root = ASPS.parent.parent.resolve()
+    files = set()
+    for f in json.loads(out.stdout):
+        if not f:
+            continue
+        rp = Path(f).resolve()
+        if rp.is_relative_to(ASPS.resolve()) and not rp.is_relative_to(PKG.resolve()):
+            files.add(rp)
+    files |= {Path(p).resolve() for p in INH.FILES.values()}
+    files |= {(ASPS / x).resolve() for x in DEP_RECORDS}
+    return sorted(f.relative_to(root).as_posix() for f in files)
+
+
+DEP_RECORDS = ("adaptive_playbook_v1/data_verification/REDOWNLOAD_GZ_SHA256SUMS", "dev/SHA256SUMS", "SHA256SUMS",
+               "source/config/lab2.yaml", "source/config/lab5.yaml", "source/strategy/rules_v2.yaml")
+PACKAGES = ("numpy", "pandas", "matplotlib", "exchange_calendars", "numba", "yaml")
+
+
+def package_versions():
+    import importlib
+    import platform
+    return {"python": platform.python_version(),
+            **{m: getattr(importlib.import_module(m), "__version__", None) for m in PACKAGES}}
+
+
+def write_dependency_record(root=None):
+    root = Path(root or PKG)
+    repo = ASPS.parent.parent
+    rows = [f"{hashlib.sha256((repo / f).read_bytes()).hexdigest()}  {f}" for f in runner_dependencies()]
+    (root / "hist/DEPENDENCIES_SHA256SUMS").write_text("\n".join(rows) + "\n")
+    (root / "hist/PACKAGES.json").write_text(json.dumps(package_versions(), indent=1) + "\n")
+    return root / "hist/DEPENDENCIES_SHA256SUMS"
+
+
+def verify_dependencies(protocol, hist=None):
+    """Integrity check 2: every inherited dependency the runner imports or reads is byte-identical to the
+    record AND to the approved commit (git blob), no unrecorded inherited module is imported, and package
+    versions equal the recorded environment."""
+    hist = Path(hist or HIST)
+    repo = ASPS.parent.parent
+    rec = dict(l.split()[::-1] for l in (hist / "DEPENDENCIES_SHA256SUMS").read_text().splitlines() if l.strip())
+    now = runner_dependencies()
+    unrecorded = sorted(set(now) - set(rec))
+    changed, not_approved = [], []
+    approved = protocol["approved_commit"]
+    for f, h in rec.items():
+        p = repo / f
+        if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != h:
+            changed.append(f)
+        blob = subprocess.run(["git", "-C", str(repo), "show", f"{approved}:{f}"], capture_output=True)
+        if blob.returncode != 0 or hashlib.sha256(blob.stdout).hexdigest() != h:
+            not_approved.append(f)
+    pk = json.loads((hist / "PACKAGES.json").read_text())
+    pk_now = package_versions()
+    pk_diff = {k: (pk.get(k), v) for k, v in pk_now.items() if pk.get(k) != v}
+    if unrecorded or changed or not_approved or pk_diff:
+        raise SafeguardError(f"dependency integrity failed: unrecorded={unrecorded[:5]} changed={changed[:5]} "
+                             f"not_in_approved_commit={not_approved[:5]} packages={pk_diff}")
+    return {"files_verified": len(rec), "identical_to_approved_commit": approved, "packages": pk_now,
+            "record_sha256": hashlib.sha256((hist / "DEPENDENCIES_SHA256SUMS").read_bytes()).hexdigest()}
+
+
+CREDENTIAL_MARKERS = ("ALPACA", "API_KEY", "API_SECRET", "SECRET", "TOKEN", "PASSWORD", "APCA")
+
+
+def credential_free():
+    """Integrity check 8: refuse to run if any credential-like environment variable is present. Only the
+    COUNT is reported; names and values are never printed or logged."""
+    import os
+    n = sum(1 for k in os.environ if any(m in k.upper() for m in CREDENTIAL_MARKERS))
+    if n:
+        raise SafeguardError(f"{n} credential-like environment variable(s) present: run with a credential-free "
+                             "environment (env -i)")
+    return {"credential_like_variables": 0, "network_code_paths": "none (local files only)"}
 
 
 def verify_frozen_record(hist=None, root=None):
@@ -157,7 +271,9 @@ def preflight(dev, out, authorized_by, hist=None):
     check_scope_path(dev)
     if out.exists():
         raise SafeguardError(f"output directory {out} already exists: a new directory is required")
+    cred = credential_free()
     frozen = verify_frozen_record(hist)
+    deps = verify_dependencies(pr, hist)
     try:
         bench = load_benchmarks(pr)
     except BenchmarkError as ex:
@@ -168,10 +284,12 @@ def preflight(dev, out, authorized_by, hist=None):
     import assembly_check as AC                          # established preflight, reused unchanged
     with tempfile.TemporaryDirectory() as tmp:
         pre = AC.preflight(dev, Path(tmp) / "unused_cache", SYMS)
+    reserved = verify_reserved_list(dev, pr)
     sums = dict(line.split()[::-1] for line in (ASPS / "adaptive_playbook_v1/data_verification/"
                                                  "REDOWNLOAD_GZ_SHA256SUMS").read_text().splitlines() if line.strip())
     return {"authorized_by": authorized_by, "authorization": pr.get("authorization"), "implementation_commit": head,
             "frozen_candidate_commit": pr["frozen_candidate"]["commit"], "frozen_record": frozen,
+            "dependencies": deps, "reserved_list": reserved, "credential_free": cred,
             "benchmarks_verified": {k: v["sha256"] for k, v in bench.items()}, "preflight": pre,
             "input_sha256": {f: sums[f] for f in sorted(sums) if f.split("_")[0] in SYMS},
             "date_bounds_utc": [str(DEV_LO), str(DEV_HI)], "output": str(out)}
@@ -282,7 +400,8 @@ def build_markets(dev, syms, sess, cfg):  # pragma: no cover - requires market d
     return markets, prov
 
 
-FROZEN_FILES = ("config/sss_v1.json", "sss/*.py", "hist/protocol.json", "hist/SCHEMAS.json", "hist/PROTOCOL.md")
+FROZEN_FILES = ("config/sss_v1.json", "sss/*.py", "hist/protocol.json", "hist/SCHEMAS.json", "hist/PROTOCOL.md",
+                "hist/DEPENDENCIES_SHA256SUMS", "hist/PACKAGES.json")
 
 
 def frozen_listing(root=None):

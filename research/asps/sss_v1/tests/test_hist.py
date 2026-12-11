@@ -62,15 +62,21 @@ def test_guard_requires_flag_record_and_name(tmp_path):
     h, _ = _hist_copy(tmp_path, historical_evaluation_authorized=True, authorization=None)
     with pytest.raises(HD.NotAuthorized):
         HD.guard("x", h)
-    h2, _ = _hist_copy(tmp_path / "b", historical_evaluation_authorized=True,
-                       authorization={"by": "reviewer", "date": "test"})
+    full = {"by": "Reviewer Name", "date": "2026-12-11", "statement": "test", "source": "test"}
+    h2, _ = _hist_copy(tmp_path / "b", historical_evaluation_authorized=True, authorization=full)
     with pytest.raises(HD.NotAuthorized):
         HD.guard(None, h2)
-    assert HD.guard("reviewer", h2)["historical_evaluation_authorized"] is True
+    with pytest.raises(HD.NotAuthorized):                       # identity must match the written record
+        HD.guard("Someone Else", h2)
+    assert HD.guard("Reviewer Name", h2)["historical_evaluation_authorized"] is True
+    h3, _ = _hist_copy(tmp_path / "c", historical_evaluation_authorized=True, authorization={"by": "Reviewer Name"})
+    with pytest.raises(HD.NotAuthorized):                       # incomplete record
+        HD.guard("Reviewer Name", h3)
 
 
 def test_preflight_refusals(tmp_path):
-    h, pr = _hist_copy(tmp_path, historical_evaluation_authorized=True, authorization={"by": "t"})
+    h, pr = _hist_copy(tmp_path, historical_evaluation_authorized=True,
+                       authorization={"by": "t", "date": "d", "statement": "s", "source": "x"})
     with pytest.raises(HD.SafeguardError):                      # sealed chart-review path
         HD.preflight(ASPS / "results/lab5_chartreview", tmp_path / "o", "t", h)
     (tmp_path / "exists").mkdir()
@@ -412,3 +418,110 @@ def test_chart_sampling_deterministic_and_excludes_reserved(synth):
         assert not win.isin(reserved).any()
     for cat, g in m1.groupby("category"):
         assert list(g["hash"]) == sorted(g["hash"]) and len(g) <= pr["chart_sampling"]["n_per_category"]
+
+
+# ------------------------------------------------------------------ H1 integrity checks
+def test_reserved_list_identity(tmp_path):
+    pr = HD.load_protocol()
+    rp = pr["reserved_sessions_list"]
+    assert rp["sha256"] == "441175a1c531dee50a2e64e7d5936ab458d872e132ad4c57811075ca7f682d30"
+    fake = tmp_path / "dev"
+    fake.mkdir()
+    (fake / HD.RESERVED_LIST).write_text("session\n2016-03-01\n")
+    with pytest.raises(HD.SafeguardError):
+        HD.verify_reserved_list(fake, pr)
+    real = ASPS / "dev"
+    if (real / HD.RESERVED_LIST).is_file():
+        assert HD.verify_reserved_list(real, pr)["identical"]
+
+
+def test_dependencies_identical_to_approved_commit(tmp_path):
+    pr = HD.load_protocol()
+    r = HD.verify_dependencies(pr)
+    assert r["files_verified"] >= 40 and r["identical_to_approved_commit"] == pr["approved_commit"]
+    h = tmp_path / "hist"
+    shutil.copytree(HD.HIST, h)
+    lines = (h / "DEPENDENCIES_SHA256SUMS").read_text().splitlines()
+    lines[0] = "0" * 64 + lines[0][64:]
+    (h / "DEPENDENCIES_SHA256SUMS").write_text("\n".join(lines) + "\n")
+    with pytest.raises(HD.SafeguardError):
+        HD.verify_dependencies(pr, h)
+    pk = json.loads((HD.HIST / "PACKAGES.json").read_text())
+    (h / "DEPENDENCIES_SHA256SUMS").write_text((HD.HIST / "DEPENDENCIES_SHA256SUMS").read_text())
+    (h / "PACKAGES.json").write_text(json.dumps({**pk, "numpy": "0.0"}))
+    with pytest.raises(HD.SafeguardError):
+        HD.verify_dependencies(pr, h)
+
+
+def test_credential_free_refuses_without_revealing(monkeypatch):
+    monkeypatch.setenv("FAKE_TEST_API_KEY", "not-a-real-value")
+    with pytest.raises(HD.SafeguardError) as ex:
+        HD.credential_free()
+    assert "FAKE_TEST_API_KEY" not in str(ex.value) and "not-a-real-value" not in str(ex.value)
+
+
+def test_equivalence_wrappers_identical_and_detect_divergence(world):
+    M, s = world
+    ref = B.run({"SPY": M}, cfg, VAR, "setup")
+    HE.install_equivalence({"rejection_then_advance": 1, "warning_episode": 1, "barriers_swings": 1, "avail_j": 1})
+    try:
+        got = B.run({"SPY": M}, cfg, VAR, "setup")
+        assert got["trades"] == ref["trades"] and got["decisions"] == ref["decisions"]
+        assert all(v["checked"] > 0 and v["checked"] == v["calls"] for v in HE.EQ.values())
+    finally:
+        HE.uninstall_equivalence()
+    from sss import references as RF
+    real = RF._rejection_then_advance_scan
+    try:
+        RF._rejection_then_advance_scan = lambda *a: (True, {"rejection_j": -1, "advance_j": -1})
+        HE.install_equivalence({"rejection_then_advance": 1, "warning_episode": 0, "barriers_swings": 0, "avail_j": 0})
+        with pytest.raises(HE.EquivalenceError):
+            B.run({"SPY": M}, cfg, VAR, "setup")
+    finally:
+        HE.uninstall_equivalence()
+        RF._rejection_then_advance_scan = real
+    assert B.run({"SPY": M}, cfg, VAR, "setup")["trades"] == ref["trades"]
+
+
+def test_execution_audit_passes_and_detects(synth):
+    out, s, markets, sess, reserved, rsid, pr = synth
+    assert s["execution_audit_all_pass"]
+    assert sum(a["trades_checked"] for a in s["execution_audit"].values()) > 0
+    t = pd.read_csv(out / "runs/primary/contextual/setup/trades.csv.gz")
+    o = pd.read_csv(out / "runs/primary/contextual/setup/orders.csv.gz")
+    allowed, _ = HE.prepare(markets, sess, reserved, cfg)
+    bad = t.copy()
+    bad.loc[bad.index[0], "R_alloc_stress"] += 0.5
+    bad.loc[bad.index[1], "fill_ns"] = bad.loc[bad.index[1], "decision_t"]
+    a = HE.execution_audit(bad, o, markets, cfg, allowed)
+    assert not a["all_pass"] and a["violations"]["cost_identity"] >= 1 and a["violations"]["latency"] >= 1
+
+
+def test_integrity_sensitivities_reported(synth):
+    out, s, *_ = synth
+    c = s["criteria"]
+    d = c["intraminute_drawdown_sensitivity"]
+    assert d["approx_adverse_intraminute_drawdown"] >= d["primary_chrono_minute_close_drawdown"] - 1e-12
+    assert "n_unresolved" in c["unresolved_sensitivity"]
+    r = c["reserved_session_sensitivity"]
+    assert "n_exposed" in r and "not unseen" in r["note"].replace("NOT", "not")
+    assert len(r["excluding_exposed"]["criteria"]) == 10
+    assert s["equivalence_assertions"]["coverage"]["rejection_then_advance"]["checked"] > 0
+    assert "BOTH" in s["missed_opportunity_scope"]
+
+
+def test_unresolved_conservative_sensitivity():
+    pr = HD.load_protocol()
+    df = _trades([1.0] * 160)
+    df["instrument"] = ["SPY" if i < 80 else "QQQ" for i in range(160)]
+    df["year"] = [2016 + (i % 6) for i in range(160)]
+    df["trade_id"] = [f"t{i}" for i in range(160)]
+    df["horizon"] = "intraday"
+    df["exit_reason"] = "target"
+    df["R_alloc_stress_conservative"] = None
+    df.loc[0, ["unresolved", "exit_reason", "R_alloc_stress", "R_alloc_stress_conservative"]] = \
+        [True, "unresolved_deadline_beyond_available_sessions", None, -40.0]
+    eq = {"allocated": {"chrono_minute_close_drawdown": 0.0}}
+    base = HE.criteria(pr, df, eq)
+    u = HE.unresolved_sensitivity(pr, df, eq, base)
+    assert u["n_unresolved"] == 1 and u["material"] and "C7_max_drawdown" in u["pass_fail_changes"]
