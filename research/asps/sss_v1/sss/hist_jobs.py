@@ -426,6 +426,7 @@ def run_job(store, name, dev=None):
         _, r = HE._job(job)
     finally:
         HE.uninstall_equivalence()
+        uninstall_wrappers()                          # the process state is restored even when run in-process
     sinks = list(WRAP["sinks"])
     if len(sinks) != 2 * len(syms) or any(s.iterated != 1 for s in sinks) or r["events"] != []:
         raise AssertionError("event sinks were not collected exactly once by book.run")

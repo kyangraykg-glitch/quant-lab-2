@@ -301,8 +301,11 @@ def test_large_files_as_parts_and_completion_seals(ref, tmp_path, monkeypatch):
     HJ.log_attempt(s, "execution_started", source="synthetic")
     man = HJ.load_manifest(s)
     monkeypatch.setattr(HJ, "PART_BYTES", 64 * 1024)
+    from sss import engine as EN, references as RF
+    orig = (EN.Engine.__init__, RF.Inventory.zones)
     for name in man["jobs"]:
-        rec = HJ.run_job(s, name)
+        HJ.run_job(s, name)
+        assert (EN.Engine.__init__, RF.Inventory.zones) == orig     # in-process jobs leave no wrapper behind
         if name != man["jobs"][-1]:                    # the last one: published, completion never logged
             HJ.log_attempt(s, "job_completed", job=name,
                            job_json_sha256=HJ.sha256_file(HJ.job_dir(s, name) / "job.json"))

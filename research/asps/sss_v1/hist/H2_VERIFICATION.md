@@ -151,7 +151,10 @@ The final code is covered by the 40-session check and the test suite.
   - manifest serialization had to match `provenance.json`;
   - `job.json` was not sealed by the attempt log;
   - `sync` would have committed the 1 GB `runs/` copies twice;
-  - lock directories were left untracked.
+  - lock directories were left untracked;
+  - `run_job` left its wrappers installed after the job, which was harmless in a job subprocess but caught
+    when 3 scenario tests failed after an in-process test; the wrappers are now removed in `finally`, and the
+    test asserts the restoration.
 
 ## 9. Remaining limitations
 
