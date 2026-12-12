@@ -1,0 +1,18 @@
+................................................................         [100%]
+=============================== warnings summary ===============================
+research/asps/continuation_a/test_strategy_a.py::test_report_and_random_benchmark_run_on_synthetic
+research/asps/mpo/test_mpo.py::test_report_and_random_benchmark_run_on_synthetic
+research/asps/mpo/test_mpo.py::test_report_and_random_benchmark_run_on_synthetic
+  /home/user/quant-lab-2/research/asps/source/lab5/stats_a2.py:32: RuntimeWarning: invalid value encountered in divide
+    t = (mb - m) / seb
+
+research/asps/continuation_a/test_strategy_a.py::test_report_and_random_benchmark_run_on_synthetic
+  /home/user/quant-lab-2/research/asps/continuation_a/run_a.py:65: RuntimeWarning: divide by zero encountered in scalar divide
+    "profit_factor": float(wins.sum() / -losses.sum()), "net_R": float(x.net.sum()), "gross_R": float(x.R.sum()),
+
+research/asps/mpo/test_mpo.py::test_report_and_random_benchmark_run_on_synthetic
+  /home/user/quant-lab-2/research/asps/mpo/run_mpo.py:79: RuntimeWarning: divide by zero encountered in scalar divide
+    "stressed_expectancy_R": float(x.net.mean()), "profit_factor": float(wins.sum() / -losses.sum()),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+64 passed, 5 warnings in 3.90s

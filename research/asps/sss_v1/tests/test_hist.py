@@ -23,15 +23,20 @@ ASPS = I.ASPS
 
 
 # ------------------------------------------------------------------ authorization and guard
-def test_protocol_and_config_not_authorized():
-    """Execution is suspended (2026-12-12): the flag is false and the guard refuses, while the owner's
-    2026-12-11 authorization record is preserved as history together with the suspension record."""
+def test_protocol_authorization_record():
+    """H3 (2026-12-12): the owner's conditional authorization is recorded with the H2 and final
+    infrastructure commits; the 2026-12-11 authorization and the suspension are preserved as history. The
+    guard accepts only the recorded identity; the frozen C2 configuration itself is unchanged."""
     pr = HD.load_protocol()
-    assert pr["historical_evaluation_authorized"] is False
-    assert pr["authorization"]["by"] == "Kyan Gray" and pr["authorization"]["date"] == "2026-12-11"
-    assert pr["authorization_suspension"]["suspended"] is True
+    assert pr["historical_evaluation_authorized"] is True
+    a = pr["authorization"]
+    assert a["by"] == "Kyan Gray" and a["date"] == "2026-12-12"
+    assert a["h2_commit"] == "745d0ec" and a["final_infrastructure_commit"] == "942d9e6"
+    assert pr["authorization_previous"]["by"] == "Kyan Gray" and pr["authorization_previous"]["date"] == "2026-12-11"
+    assert pr["authorization_suspension"]["suspended"] is True and pr["authorization_suspension"]["superseded_by"]
+    assert HD.guard("Kyan Gray")["authorization"]["date"] == "2026-12-12"
     with pytest.raises(HD.NotAuthorized):
-        HD.guard("Kyan Gray")
+        HD.guard("Someone Else")
     assert I.load_config()["historical_evaluation_authorized"] is False
 
 
@@ -53,9 +58,9 @@ def test_historical_cli_refused_before_touching_data(tmp_path):
     with pytest.raises(HD.SafeguardError, match="job-isolated"):        # H2: in-memory path is synthetic-only
         HE.main(["--historical", str(tmp_path / "out"), "--dev", str(dev), "--authorized-by", "x"])
     from sss import hist_jobs as HJ
-    with pytest.raises(HD.NotAuthorized):
+    with pytest.raises(HD.NotAuthorized):                               # identity must match the record
         HJ.main(["run", str(tmp_path / "store"), str(tmp_path / "out"), "--historical", "--dev", str(dev),
-                 "--authorized-by", "Kyan Gray"])
+                 "--authorized-by", "Someone Else"])
     assert not (tmp_path / "out").exists() and not (tmp_path / "store").exists()
 
 

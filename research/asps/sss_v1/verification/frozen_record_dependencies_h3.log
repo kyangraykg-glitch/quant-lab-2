@@ -1,0 +1,14 @@
+{
+ "frozen_record": {
+  "record": "FROZEN_H0_SHA256SUMS",
+  "files_verified": 26,
+  "record_sha256": "ef7941885bee8ed8e070bf1c8dcf88715ee858738e39138bf130d00e7b5df81d",
+  "config_sha256": "9839e552a21540670bf6a7610ba51572747226281dda8ed5a2f2c818b79c9ec7",
+  "config_equals_c2": true
+ },
+ "dependencies": {
+  "files_verified": 47,
+  "identical_to_approved_commit": "f7e822df1fe026d4ca3399b8161c269a0a016415",
+  "record_sha256": "735ff800c61419ea07eefc88f5fad44d457087d227698aa348dadb9231da14fe"
+ }
+}

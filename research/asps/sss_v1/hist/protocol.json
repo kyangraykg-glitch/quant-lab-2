@@ -1,8 +1,26 @@
 {
  "name": "sss_c2_historical_evaluation_protocol_h0",
- "status": "authorization suspended by the owner on 2026-12-12 after four infrastructure-failed attempts; no historical SSS result exists; a new execution requires a new written authorization",
- "historical_evaluation_authorized": false,
+ "status": "authorized by the owner on 2026-12-12 (conditional authorization; the H3 operational corrections are complete at 942d9e6): one complete historical evaluation of the 16 predefined jobs with the job-isolated runner; no historical SSS result exists before this execution",
+ "historical_evaluation_authorized": true,
  "authorization": {
+  "by": "Kyan Gray",
+  "date": "2026-12-12",
+  "statement": "I, Kyan Gray, authorize one complete historical evaluation of the frozen SSS C2 strategy using the H2 infrastructure at commit 745d0ec, subject to successful completion of the limited operational corrections above. Record this authorization and the final infrastructure commit, regenerate the appropriate frozen checksums and complete all required integrity checks before execution. If any correction requires changing trading behavior, evaluation methodology or performance criteria, stop for review. This authorization does not permit those changes. Otherwise, proceed directly with the 16 predefined historical evaluation jobs using only the authorized 2016–2021 development data. Infrastructure recovery continues the same authorized evaluation. Preserve completed jobs and do not recompute them. Do not inspect intermediate performance results. If a job repeatedly fails when running alone, stop and report the specific bottleneck rather than repeatedly relaunching it. Return all final results regardless of performance, together with the complete evidence package, resource measurements and documented limitations. Do not optimize the strategy, access restricted datasets or begin another strategy iteration. Stop after the completed historical evaluation for ChatGPT’s independent performance review.",
+  "source": "owner message in the Claude Code session ('SSS H2 — Final review and conditional historical authorization'), received after the H2 commit 745d0ec",
+  "scope": "one complete historical evaluation: the 16 predefined jobs (hist/protocol.json runs), SPY/QQQ primary and IWM secondary, authorized 2016-2021 development data only",
+  "conditions": [
+   "six limited operational corrections completed before execution (PROTOCOL.md section 16)",
+   "no change to trading behaviour, evaluation methodology or performance criteria",
+   "recovery from infrastructure failure continues the same evaluation; completed jobs preserved and never recomputed",
+   "no intermediate performance inspection",
+   "a job that repeatedly fails when running alone stops the execution with a report",
+   "all results returned regardless of performance; stop for independent performance review"
+  ],
+  "h2_commit": "745d0ec",
+  "final_infrastructure_commit": "942d9e6",
+  "final_infrastructure_verification": "verification/*_h3.log: SSS suite 159 passed (normal and SSS_VERIFY_FAST=1), C2 reproduction 497/497, regression 64, revised breakout 133, synthetic determinism, frozen record and dependencies verified"
+ },
+ "authorization_previous": {
   "by": "Kyan Gray",
   "date": "2026-12-11",
   "statement": "I, Kyan Gray, authorize the predefined SSS C2 historical evaluation under the H0 protocol at commit f7e822d, subject to ChatGPT's final integrity requirements. Complete the integrity checks, record my authorization, commit the frozen evaluation package and execute the 16 predefined runs once. Do not change the strategy, optimize parameters, alter performance criteria or access restricted data. Return all results regardless of performance. Stop after completing the evaluation and evidence package for ChatGPT's independent review.",
@@ -19,7 +37,8 @@
   "reason": "computational infrastructure: attempts 1-2 lost a worker to the container memory limit (multiprocessing Pool.map cannot recover a lost task), attempt 3 was lost to a container restart, attempt 4 was terminated at the owner's request; no attempt wrote any result",
   "attempt_records": "hist/attempts/ (see hist/attempts/ATTEMPTS.md)",
   "previous_frozen_record_sha256": "ec705f2d31643a83071f02194214424a28b93f86abf4036986b28126e2eb00e0",
-  "effect": "historical_evaluation_authorized is false, so hist_data.guard refuses any historical execution; the authorization record above is kept as history and does not authorize a further execution"
+  "effect": "historical_evaluation_authorized is false, so hist_data.guard refuses any historical execution; the authorization record above is kept as history and does not authorize a further execution",
+  "superseded_by": "authorization of 2026-12-12 (conditional, H3), recorded above; this suspension record is kept as history"
  },
  "authorization_required_fields": [
   "by",

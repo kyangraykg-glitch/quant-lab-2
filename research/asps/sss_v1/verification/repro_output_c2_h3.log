@@ -1,0 +1,3 @@
+# H3: regenerate C2 synthetic evidence; compare to output_c2/SHA256SUMS (ledgers)
+run-exit=0
+    497 OK

@@ -1,0 +1,5 @@
+# H3: hist_eval --synthetic (40, twice) and hist_jobs run --synthetic 40 (one worker); every file compared
+exit_in_memory=0,0 exit_job_isolated=0
+second in-memory run byte-identical: True
+job-isolated run byte-identical to in-memory: True
+files_ok=197
