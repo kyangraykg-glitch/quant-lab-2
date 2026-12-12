@@ -1,0 +1,16 @@
+{
+ "IWM|1": {
+  "branch2_wait": 1440,
+  "branch3_wait": 0,
+  "branch4_wait": 1098,
+  "branch4_block": 0,
+  "branch2_resolved_same_bar_entry": 1279
+ },
+ "IWM|-1": {
+  "branch2_wait": 1090,
+  "branch3_wait": 0,
+  "branch4_wait": 1077,
+  "branch4_block": 0,
+  "branch2_resolved_same_bar_entry": 624
+ }
+}
