@@ -1,0 +1,30 @@
+{
+ "SPY|1": {
+  "branch2_wait": 0,
+  "branch3_wait": 0,
+  "branch4_wait": 0,
+  "branch4_block": 0,
+  "branch2_resolved_same_bar_entry": 0
+ },
+ "SPY|-1": {
+  "branch2_wait": 0,
+  "branch3_wait": 0,
+  "branch4_wait": 0,
+  "branch4_block": 0,
+  "branch2_resolved_same_bar_entry": 0
+ },
+ "QQQ|1": {
+  "branch2_wait": 0,
+  "branch3_wait": 0,
+  "branch4_wait": 0,
+  "branch4_block": 0,
+  "branch2_resolved_same_bar_entry": 0
+ },
+ "QQQ|-1": {
+  "branch2_wait": 0,
+  "branch3_wait": 0,
+  "branch4_wait": 0,
+  "branch4_block": 0,
+  "branch2_resolved_same_bar_entry": 0
+ }
+}
