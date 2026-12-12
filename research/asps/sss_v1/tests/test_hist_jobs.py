@@ -256,7 +256,7 @@ def test_recovery_after_killed_orchestrator_and_interrupted_writes(ref, tmp_path
     assert r.returncode == 0, r.stderr[-3000:]
     ev = _events(s)
     assert ev.count("discarded_unpublished_tmp") >= 1 and ev.count("resumed") == 1
-    assert ev.count("job_completed") >= 16 and ev[-1] == "aggregated"
+    assert ev.count("job_completed") + ev.count("job_completed_recovered") == 16 and ev[-1] == "aggregated"
     assert _tree(out) == _tree(ref / "out")
     for n in done_before:                              # completed jobs were not recomputed
         assert sum(1 for x in (s / "ATTEMPTS.jsonl").read_text().splitlines()
@@ -289,3 +289,43 @@ def test_second_orchestrator_refused(ref, tmp_path):
         assert r.returncode != 0 and "another orchestrator" in r.stderr
     finally:
         os.close(fd)
+
+
+def test_large_files_as_parts_and_completion_seals(ref, tmp_path, monkeypatch):
+    """Ledgers above PART_BYTES are stored as byte parts and reassembled exactly at aggregation; a job
+    published before its completion was logged is recorded on resume; a job.json rewritten consistently with
+    its files (or a recomputed job) no longer matches its single completion record and aggregation refuses."""
+    s = tmp_path / "store"
+    (s / "jobs").mkdir(parents=True)
+    shutil.copyfile(ref / "store" / "MANIFEST.json", s / "MANIFEST.json")
+    HJ.log_attempt(s, "execution_started", source="synthetic")
+    man = HJ.load_manifest(s)
+    monkeypatch.setattr(HJ, "PART_BYTES", 64 * 1024)
+    for name in man["jobs"]:
+        rec = HJ.run_job(s, name)
+        if name != man["jobs"][-1]:                    # the last one: published, completion never logged
+            HJ.log_attempt(s, "job_completed", job=name,
+                           job_json_sha256=HJ.sha256_file(HJ.job_dir(s, name) / "job.json"))
+    jd = HJ.job_dir(s, man["jobs"][0])
+    parts = json.loads((jd / "job.json").read_text())["parts"]
+    assert "ledgers/events.csv.gz" in parts and len(parts["ledgers/events.csv.gz"]["parts"]) > 1
+    assert not (jd / "ledgers" / "events.csv.gz").exists()
+    with pytest.raises(HJ.StoreError, match="completion record"):
+        HJ.aggregate_store(s, tmp_path / "o0", charts=False)
+    HJ.orchestrate(s, tmp_path / "out", charts=False)
+    ev = _events(s)
+    assert ev.count("job_completed_recovered") == 1 and ev[-1] == "aggregated"
+    assert _tree(tmp_path / "out") == _tree(ref / "out")
+    # the uncommitted out/runs copies (parts included) are rebuilt exactly from the store
+    shutil.rmtree(tmp_path / "out" / "runs")
+    assert HJ.rebuild_runs(s, tmp_path / "out") == sum(1 for f in _tree(ref / "out") if f.startswith("runs/"))
+    assert _tree(tmp_path / "out") == _tree(ref / "out")
+    # a consistent rewrite of one job's files and job.json is refused
+    t = HJ.job_dir(s, man["jobs"][1])
+    jj = json.loads((t / "job.json").read_text())
+    f = t / "aggregate_input.pkl"
+    f.write_bytes(f.read_bytes() + b"\0")
+    jj["files"]["aggregate_input.pkl"] = HJ.sha256_file(f)
+    (t / "job.json").write_text(json.dumps(jj, indent=1, sort_keys=True))
+    with pytest.raises(HJ.StoreError, match="completion record"):
+        HJ.aggregate_store(s, tmp_path / "o1", charts=False)

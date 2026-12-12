@@ -372,5 +372,24 @@
   "missed_opportunity_scope": "baseline-only and capacity-displaced opportunity diagnostics only see opportunities that at least one interpretation acted on; opportunities missed by BOTH interpretations (never recognised, or rejected by shared structural/economic rules) are not captured",
   "credential_free": "the runner refuses to start if any credential-like environment variable is present (only the count is reported); executed under env -i; no market-data API or network path",
   "execution_audit": "independent per-trade re-check of latency, fill session, cap, cost identities, exit-price rules, stop-first and trade-through paths, entry-minute target credit, deadlines, masked-session entries and positive risk"
+ },
+ "execution_h2": {
+  "note": "H2 computational remediation (after four infrastructure-failed attempts); execution and storage only, no trading rule, configuration, data boundary, reserved-session policy, execution assumption, criterion, job or primary result changed",
+  "runner": "python -m sss.hist_jobs (run / resume / status / sync / rebuild-runs); sss.hist_eval --historical refuses; the in-memory runner is synthetic-only and byte-identical to the job-isolated output",
+  "jobs": "the 16 predefined jobs in HE.jobs order, fixed in MANIFEST.json with protocol, frozen-record, dependency-record and code fingerprints; each job runs in its own process on its group's instruments only",
+  "events": "every engine event kept in original order (repeated failed_crossing included), spilled to disk in 100,000-row chunks and streamed into byte-identical ledgers; each sink must be read exactly once",
+  "zone_cache": "inventory zone cache keeps only the current bar; a request for an earlier bar aborts the job (never recomputed, so lineage logging cannot repeat)",
+  "checkpoints": "job-level: written under jobs/<id>.tmp with a per-job lock, fsynced, published by atomic rename; completed jobs are never recomputed; unpublished .tmp discarded on resume only when unlocked (logged)",
+  "sealing": "hash-chained append-only ATTEMPTS.jsonl without performance values; one completion record per job sealing its job.json sha256; aggregation once, after all 16 jobs verify; no intermediate performance inspection",
+  "recovery": "resume after an infrastructure failure continues the same authorized evaluation when strategy, inputs, manifest and criteria are unchanged; job processes die with the orchestrator; a second orchestrator is refused; a failed job is retried once alone, a second failure stops the execution",
+  "scheduling": {
+   "max_concurrent": 3,
+   "mem_budget_gb": 13.0,
+   "job_estimate_gb": 6.0,
+   "admission": "(running + 1) x max(estimate, observed peaks) <= budget",
+   "preemption": "newest job killed and requeued when the jobs' total RSS exceeds the budget"
+  },
+  "durable_storage": "hist_jobs sync commits MANIFEST.json, ATTEMPTS.jsonl, logs and every published job directory to the development branch (files above 45 MiB as verified byte parts) and, after aggregation, the evidence package except runs/ (byte copies of the job ledgers, restored by hist_jobs rebuild-runs and verified against SHA256SUMS) and any other file above 45 MiB; locks and .tmp never committed; no market data, no results in commit messages",
+  "verification": "hist/H2_VERIFICATION.md"
  }
 }

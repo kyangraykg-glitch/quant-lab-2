@@ -274,6 +274,29 @@ def verify_attempts(store):
     return len(lines)
 
 
+COMPLETION_EVENTS = ("job_completed", "job_completed_recovered")
+
+
+def completion_records(store):
+    """{job: [job.json sha256, ...]} from the attempt log's completion records."""
+    out = {}
+    p = Path(store) / "ATTEMPTS.jsonl"
+    for ln in (p.read_text().splitlines() if p.exists() else []):
+        r = json.loads(ln)
+        if r["event"] in COMPLETION_EVENTS:
+            out.setdefault(r["job"], []).append(r["job_json_sha256"])
+    return out
+
+
+def verify_completions(store, man):
+    """Every manifest job has exactly one completion record, and it seals the job.json that is present now."""
+    recs = completion_records(store)
+    for name in man["jobs"]:
+        h = sha256_file(job_dir(store, name) / "job.json")
+        if recs.get(name) != [h]:
+            raise StoreError(f"{name}: job.json does not match a single completion record in ATTEMPTS.jsonl")
+
+
 def load_manifest(store):
     p = Path(store) / "MANIFEST.json"
     if not p.exists():
@@ -441,6 +464,7 @@ def aggregate_store(store, out, dev=None, charts=True):
     if done != set(man["jobs"]) or len(man["jobs"]) != len(set(man["jobs"])):
         raise StoreError(f"aggregation requires all {len(man['jobs'])} manifest jobs; missing "
                          f"{sorted(set(man['jobs']) - done)}")
+    verify_completions(store, man)
     if out.exists():
         raise StoreError(f"evaluation output {out} already exists")
     if man["source"] == "historical":
@@ -545,6 +569,11 @@ def orchestrate(store, out, dev=None, max_concurrent=3, mem_budget_gb=13.0, job_
         os.close(fd)
         shutil.rmtree(store / "jobs" / t)
         log_attempt(store, "discarded_unpublished_tmp", job_dir=t)
+    recs = completion_records(store)
+    for name in man["jobs"]:          # published before its completion was logged (orchestrator killed between)
+        if name in done and name not in recs:
+            log_attempt(store, "job_completed_recovered", job=name,
+                        job_json_sha256=sha256_file(job_dir(store, name) / "job.json"))
     pending = [n for n in man["jobs"] if n not in done]
     budget_kb, est_kb = mem_budget_gb * 2**20, job_estimate_gb * 2**20
     running, fails, seq = {}, {}, 0
@@ -653,20 +682,23 @@ def status(store):
 
 def sync(store, out=None, push=False):  # pragma: no cover - git side effect, used by the operator
     """Durable storage: commit the manifest, the attempt log, the job logs and every completed (sealed) job
-    directory, never `.tmp` directories. With `out` (after aggregation) also the evaluation output, except
-    files above PART_BYTES: those are listed in `<out>/../.gitignore` and are reconstructed byte for byte from
-    the committed job-store parts (their sha256 is in <out>/SHA256SUMS). Run from the operator's shell (git
-    identity and network), never from the credential-free runner; commit messages carry no results."""
+    directory, never `.tmp` directories. With `out` (after aggregation) also the evaluation output except
+    `<out>/runs/` (byte copies of the committed job ledgers: `rebuild-runs` restores them, verified against
+    <out>/SHA256SUMS) and any other file above PART_BYTES; both are listed in `<out>/../.gitignore`. Run from
+    the operator's shell (git identity and network), never from the credential-free runner; commit messages
+    carry no results."""
     store = Path(store).resolve()
     man = load_manifest(store)
     done, _ = store_state(store, man)
-    paths = [store / "MANIFEST.json", store / "ATTEMPTS.jsonl"] + \
+    (store / ".gitignore").write_text("/locks/\n/aggregate.tmp/\n/jobs/*.tmp/\n")   # operational, never committed
+    paths = [store / ".gitignore", store / "MANIFEST.json", store / "ATTEMPTS.jsonl"] + \
             ([store / "logs"] if (store / "logs").exists() else []) + \
             [job_dir(store, n) for n in man["jobs"] if n in done]
     if out is not None and Path(out).exists():
         out = Path(out).resolve()
-        big = sorted(p.relative_to(out.parent).as_posix() for p in out.rglob("*")
-                     if p.is_file() and p.stat().st_size > PART_BYTES)
+        big = [f"{out.name}/runs"] + sorted(
+            p.relative_to(out.parent).as_posix() for p in out.rglob("*")
+            if p.is_file() and p.stat().st_size > PART_BYTES and "runs" not in p.relative_to(out).parts[:1])
         gi = out.parent / ".gitignore"
         have = gi.read_text().splitlines() if gi.exists() else []
         gi.write_text("\n".join(have + [f"/{b}" for b in big if f"/{b}" not in have]) + "\n")
@@ -688,6 +720,38 @@ def sync(store, out=None, push=False):  # pragma: no cover - git side effect, us
                 break
             time.sleep(2 ** (i + 1))
     return {"completed": len(done), "committed": r.returncode == 0, "pushed": pushed}
+
+
+def rebuild_runs(store, out):
+    """Restore <out>/runs/ (not committed: identical to the job ledgers) from a verified job store, and check
+    every restored file against <out>/SHA256SUMS. Needs no market data."""
+    store, out = Path(store), Path(out)
+    man = load_manifest(store)
+    verify_attempts(store)
+    done, _ = store_state(store, man)
+    if done != set(man["jobs"]):
+        raise StoreError("rebuild-runs requires every manifest job")
+    verify_completions(store, man)
+    sums = {f: h for h, f in (ln.split(maxsplit=1) for ln in (out / "SHA256SUMS").read_text().splitlines()
+                              if ln.strip())}
+    n = 0
+    for name in man["jobs"]:
+        jd = job_dir(store, name)
+        rec = json.loads((jd / "job.json").read_text())
+        dst = out / "runs" / name
+        for rel in rec["files"]:
+            if rel.startswith("ledgers/") and ".part" not in rel:
+                (dst / rel[8:]).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(jd / rel, dst / rel[8:])
+        for rel, info in rec["parts"].items():
+            if rel.startswith("ledgers/"):
+                join_file(jd, rel, info, dst / rel[8:])
+    for f, h in sums.items():
+        if f.startswith("runs/"):
+            if sha256_file(out / f) != h:
+                raise StoreError(f"rebuilt {f} does not match {out}/SHA256SUMS")
+            n += 1
+    return n
 
 
 # ====================================================================== CLI
@@ -719,6 +783,9 @@ def main(argv=None):
     g.add_argument("--no-charts", action="store_true")
     s = sp.add_parser("status")
     s.add_argument("store")
+    b = sp.add_parser("rebuild-runs")
+    b.add_argument("store")
+    b.add_argument("out")
     y = sp.add_parser("sync")
     y.add_argument("store")
     y.add_argument("--out")
@@ -732,6 +799,9 @@ def main(argv=None):
         return 0
     if a.cmd == "status":
         print(json.dumps(status(a.store), indent=1))
+        return 0
+    if a.cmd == "rebuild-runs":
+        print(json.dumps({"runs_files_verified": rebuild_runs(a.store, a.out)}))
         return 0
     if a.cmd == "sync":
         print(json.dumps(sync(a.store, a.out, a.push)))

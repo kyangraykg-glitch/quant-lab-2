@@ -460,8 +460,8 @@ $PY -m sss.hist_eval --synthetic /tmp/h0_syn --sessions 40
 # frozen record check
 $PY -c "from sss import hist_data as HD; print(HD.verify_frozen_record())"
 
-# historical (REFUSED until authorized: protocol.json + authorization record + re-frozen record + --authorized-by)
-$PY -m sss.hist_eval --historical OUT --dev DEV_DIR --authorized-by NAME --workers 4
+# historical: superseded by the job-isolated runner of section 15 (sss.hist_eval --historical now refuses)
+# $PY -m sss.hist_eval --historical OUT --dev DEV_DIR --authorized-by NAME --workers 4
 ```
 
 ---
@@ -502,3 +502,105 @@ Masked orders are confirmed to lie in masked sessions.
 **Equivalence-assertion limitation.** Sampling checks a deterministic subset of calls. Unchecked calls rely
 on the synthetic evidence: byte-identical `output_c2`, the git side-by-side test, and the full suite with
 `SSS_VERIFY_FAST=1`. The order of memo-state updates is not itself re-checked; only outputs are.
+
+---
+
+## 15. H2 job-isolated execution (computational remediation after attempts 1–4)
+
+Four historical attempts failed for infrastructure reasons and produced no result (`hist/attempts/`). H2
+changes only how the 16 predefined jobs are executed and stored. The strategy, its configuration, the data
+boundaries, reserved-session policy, execution assumptions, criteria, the 16 jobs and the primary result
+are unchanged. No file the engine imports for trading (`engine.py`, `plan.py`, `references.py`, `book.py`,
+`execution.py`, `perception.py`, `structure.py`, `types.py`) changed. The changed files are `hist_eval.py`
+(runner refactor), `hist_data.py` (resume dirty-tree rule) and `hist_jobs.py` (new).
+
+**Jobs.** `hist_jobs run` writes `MANIFEST.json` with the 16 jobs in the frozen `HE.jobs` order, the groups,
+parameters, the equivalence sampling and the fingerprints:
+
+- the protocol sha;
+- the frozen record sha;
+- the dependency record sha;
+- the sha of every `sss/*.py` file and the configuration.
+
+Each job runs in its own process (`python -m sss.hist_jobs job STORE NAME`), loads only its group's
+instruments, and runs the frozen `_job` unchanged with the H1 sampled equivalence assertions installed.
+
+**Bounded memory, behaviour preserved.**
+
+- *Events.* Every engine event is kept, in the same order. Events go to on-disk spill chunks of 100,000 rows
+  instead of a Python list. This includes the `failed_crossing` events that repeat on every bar for a failed
+  breakout lineage. The engine only appends to its event list; events never feed back into trading.
+  - Each spill sink records how often it is read. The job aborts unless each sink is read exactly once, by
+    the ledger writer, and nothing else iterated it.
+- *Ledger writer.* The ledger writer streams the events in 100,000-row chunks. Columns, dtypes, JSON
+  encoding, gzip header and the `authorization_events` counts are byte-identical to the frozen writer.
+- *Zone cache.* The inventory zone cache keeps only the current bar's entries. All callers ask for the
+  current bar (`engine.py:320,490`, `plan.py:63`).
+  - A request for an earlier bar raises `EvictedZoneAccess` and aborts the job; it is never recomputed. A
+    recomputation would repeat the lineage-logging side effect.
+
+**Checkpoints and sealing.**
+
+- *Publication.* A job writes into `jobs/<id>.tmp` under an exclusive per-job lock. Its ledgers, the
+  aggregation input and `job.json` are fsynced first. The job is then published by an atomic rename to
+  `jobs/<id>`.
+- *`job.json` contents.* It separates `deterministic` content from `operational` content:
+  - deterministic: the file list, each file's sha256, the byte parts and the counts;
+  - operational: seconds, peak RSS and pid.
+- *Completed jobs.* A completed job is never recomputed. A changed strategy, input, protocol, manifest or
+  criterion refuses to run against the store.
+- *Unpublished `.tmp` directories.* These are discarded on resume only when their job lock is free, and the
+  discard is logged.
+- *Attempt log.* `ATTEMPTS.jsonl` is hash-chained and append-only. It records job starts, completions,
+  failures, preemptions, discards and aggregation. It never records performance values.
+- *Completion seal.* The orchestrator logs each completion with the sha256 of the published `job.json`.
+  A job published before its completion was logged (orchestrator killed in between) is recorded on resume
+  as `job_completed_recovered`. Aggregation requires exactly one completion record per job, matching the
+  `job.json` present. A rewritten or recomputed job therefore refuses, even if it is internally consistent.
+- *Aggregation.* Aggregation refuses unless the manifest, the attempt chain and all 16 published jobs verify.
+  Any of the following refuses: a missing job, an extra job, a duplicated job, an altered file or an
+  unlisted file.
+- *Sealing.* Completed jobs remain sealed until the single final aggregation. The operator tools (`status`,
+  `sync`) report counts only.
+
+**Recovery.** After an infrastructure failure (killed job, killed orchestrator, container restart),
+`hist_jobs resume` continues the same authorized evaluation, provided the manifest fingerprints are
+unchanged.
+
+- Recovery reruns only unpublished jobs. Completed jobs are not rerun.
+- Job processes die with the orchestrator (`PR_SET_PDEATHSIG`). A second orchestrator on the same store is
+  refused.
+- A job that fails is retried alone once; a second failure stops the run. Every attempt is logged.
+
+**Scheduling.** At most `--max-concurrent` jobs (default 3) run at a time.
+
+- *Admission.* A new job starts only while (running + 1) × estimate ≤ `--mem-budget-gb` (default 13). The
+  estimate is the maximum of `--job-estimate-gb` and the peaks observed so far.
+- *Preemption.* If the jobs' total RSS exceeds the budget, the newest job is killed and requeued; this does
+  not count as a failure.
+
+**Durable storage.** The container is temporary. `hist_jobs sync STORE [--out OUT] --push` commits, on the
+development branch:
+
+- `MANIFEST.json`, `ATTEMPTS.jsonl` and the logs;
+- every published job directory, with files over 45 MiB stored as verified 45 MiB byte parts;
+- with `--out`, the final evidence package except `runs/` and any other file over 45 MiB. These are
+  gitignored. `runs/` holds byte copies of the committed job ledgers, and `hist_jobs rebuild-runs STORE OUT`
+  restores it without market data, verifying every file against the output's `SHA256SUMS`. Operational
+  directories (`locks/`, `.tmp`) are never committed.
+
+Commits contain no performance values in their messages. Market data is never committed.
+
+**Commands (historical execution remains REFUSED until a new written authorization).**
+
+```
+$PY -m sss.hist_jobs run STORE OUT --synthetic 40                    # synthetic, job-isolated
+$PY -m sss.hist_jobs run STORE OUT --historical --dev DEV_DIR --authorized-by NAME
+$PY -m sss.hist_jobs resume STORE OUT [--historical --dev DEV_DIR --authorized-by NAME]
+$PY -m sss.hist_jobs status STORE
+$PY -m sss.hist_jobs sync STORE [--out OUT] --push
+$PY -m sss.hist_jobs rebuild-runs STORE OUT                          # restore OUT/runs from the committed store
+```
+
+`sss.hist_eval --historical` refuses and points to `hist_jobs`. The in-memory runner remains for synthetic
+use and reproduces the job-isolated output byte for byte. Verification is in `hist/H2_VERIFICATION.md`.

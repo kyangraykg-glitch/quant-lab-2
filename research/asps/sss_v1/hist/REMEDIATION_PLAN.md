@@ -1,5 +1,11 @@
 # SSS C2 historical evaluation — computational remediation plan (for review; not implemented)
 
+> **H2 status note (2026-12-12, added; the plan below is preserved as reviewed).** The owner approved the
+> direction with requirements. It is now implemented as H2: job isolation, atomic job checkpoints with sealed
+> completion records, streaming events, guarded zone eviction, memory-aware scheduling and durable storage.
+> Intra-job checkpointing was not implemented, as justified in `hist/H2_VERIFICATION.md` §2. Evidence:
+> `hist/H2_VERIFICATION.md`. Historical execution remains suspended.
+
 Status: proposal only. Nothing below has been implemented. The strategy, configuration
 (`config/sss_v1.json`, sha256 `9839e552…c9ec7`), data boundaries, reserved-session policy, the 16 runs and
 the ten criteria are unchanged and out of scope. The execution authorization is suspended
