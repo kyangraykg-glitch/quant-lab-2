@@ -52,7 +52,7 @@ def _events(store):
 def ref(tmp_path_factory):
     """One uninterrupted job-isolated run (store + output) and the in-memory run_pipeline output."""
     base = tmp_path_factory.mktemp("h2")
-    r = _cli("run", base / "store", base / "out", "--synthetic", N, "--no-charts", "--max-concurrent", 3)
+    r = _cli("run", base / "store", base / "out", "--synthetic", N, "--no-charts", "--max-concurrent", 2)
     assert r.returncode == 0, r.stderr[-3000:]
     from sss import hist_data as HD
     pr = HD.load_protocol()
@@ -252,7 +252,7 @@ def test_recovery_after_killed_orchestrator_and_interrupted_writes(ref, tmp_path
     junk.mkdir(exist_ok=True)
     (junk / "partial.csv.gz").write_bytes(b"\x1f\x8b partial")
     (s / "aggregate.tmp").mkdir(exist_ok=True)
-    r = _cli("resume", s, out, "--no-charts", "--max-concurrent", 3)
+    r = _cli("resume", s, out, "--no-charts", "--max-concurrent", 2)
     assert r.returncode == 0, r.stderr[-3000:]
     ev = _events(s)
     assert ev.count("discarded_unpublished_tmp") >= 1 and ev.count("resumed") == 1
@@ -321,7 +321,8 @@ def test_large_files_as_parts_and_completion_seals(ref, tmp_path, monkeypatch):
     assert _tree(tmp_path / "out") == _tree(ref / "out")
     # the uncommitted out/runs copies (parts included) are rebuilt exactly from the store
     shutil.rmtree(tmp_path / "out" / "runs")
-    assert HJ.rebuild_runs(s, tmp_path / "out") == sum(1 for f in _tree(ref / "out") if f.startswith("runs/"))
+    assert HJ.rebuild_output(s, tmp_path / "out")["runs_files"] == \
+        sum(1 for f in _tree(ref / "out") if f.startswith("runs/"))
     assert _tree(tmp_path / "out") == _tree(ref / "out")
     # a consistent rewrite of one job's files and job.json is refused
     t = HJ.job_dir(s, man["jobs"][1])
@@ -332,3 +333,147 @@ def test_large_files_as_parts_and_completion_seals(ref, tmp_path, monkeypatch):
     (t / "job.json").write_text(json.dumps(jj, indent=1, sort_keys=True))
     with pytest.raises(HJ.StoreError, match="completion record"):
         HJ.aggregate_store(s, tmp_path / "o1", charts=False)
+
+
+# ------------------------------------------------------------------ H3 operational corrections (targeted)
+def test_job_processes_run_with_fixed_hash_seed(tmp_path):
+    """Correction 1: `-E` made the child ignore PYTHONHASHSEED. Job/aggregation processes now run with the
+    seed in effect (identical string hashes across processes) and refuse to run without it."""
+    cmd, env = HJ._job_command(["selfcheck"])
+    assert "-E" not in cmd and env["PYTHONHASHSEED"] == "0" and set(env) == {"PATH", "HOME", "PYTHONHASHSEED"}
+    runs = [json.loads(subprocess.run(cmd, cwd=PKG, env=env, capture_output=True, text=True, check=True).stdout)
+            for _ in range(3)]
+    assert runs[0] == runs[1] == runs[2]
+    assert runs[0]["hash_randomization"] == 0 and runs[0]["pythonhashseed"] == "0"
+    old = [json.loads(subprocess.run([sys.executable, "-E", "-s", "-m", "sss.hist_jobs", "selfcheck"], cwd=PKG,
+                                     env=env, capture_output=True, text=True, check=True).stdout) for _ in range(2)]
+    assert old[0]["hash_randomization"] == 1                  # the defect: the seed was not in effect
+    no_seed = {k: v for k, v in env.items() if k != "PYTHONHASHSEED"}
+    for args in (["job", str(tmp_path / "s"), "primary/contextual/setup"], ["aggregate", str(tmp_path / "s"),
+                                                                            str(tmp_path / "o")]):
+        r = subprocess.run([sys.executable, "-s", "-m", "sss.hist_jobs", *args], cwd=PKG, env=no_seed,
+                           capture_output=True, text=True)
+        assert r.returncode != 0 and "PYTHONHASHSEED=0" in r.stderr
+
+
+def test_admission_requires_measured_headroom_and_respects_failures():
+    """Correction 2: one job first; a second only after a measured completion, within the projected budget,
+    never beside a retried job, never above the limit."""
+    G = 2**20
+    st = {"peak_kb": 0, "container_peak_kb": 0, "measured_jobs": 0, "fails": {}, "limit": 2}
+    one = {"a": {"rss": 3 * G, "peak": 3 * G}}
+    assert HJ.admit({}, "b", st, 12 * G, 13 * G, 6 * G)                 # the first job always starts
+    assert not HJ.admit(one, "b", st, 4 * G, 13 * G, 6 * G)             # nothing measured yet
+    st.update(peak_kb=4 * G, measured_jobs=1)
+    assert HJ.admit(one, "b", st, 4 * G, 13 * G, 6 * G)                 # 4 - 3 + 4 + 4 = 9 <= 13
+    assert not HJ.admit(one, "b", st, 9 * G, 13 * G, 6 * G)             # 9 - 3 + 4 + 4 = 14 > 13
+    assert not HJ.admit(one, "b", {**st, "fails": {"b": 1}}, 4 * G, 13 * G, 6 * G)
+    assert not HJ.admit(one, "b", {**st, "fails": {"a": 1}}, 4 * G, 13 * G, 6 * G)
+    assert not HJ.admit(one, "b", {**st, "limit": 1}, 4 * G, 13 * G, 6 * G)
+
+
+def test_preemption_lowers_concurrency_once_and_state_survives_resume(ref, tmp_path):
+    """Correction 3: a memory preemption lowers the limit permanently (no preemption loop); peaks, failure
+    counts and the limit are restored from the attempt log on resume; repeated failures stay stopped."""
+    s, out = tmp_path / "store", tmp_path / "out"
+    r = _cli("run", s, tmp_path / "unused", "--synthetic", N, "--no-charts", "--max-concurrent", 1)
+    # (the CLI run above aggregates too; reuse only its manifest for a fresh store driven in-process)
+    s2 = tmp_path / "store2"
+    (s2 / "jobs").mkdir(parents=True)
+    shutil.copyfile(s / "MANIFEST.json", s2 / "MANIFEST.json")
+    HJ.log_attempt(s2, "execution_started", source="synthetic")
+    G = 2**20
+
+    def reader():                                         # the container is "over budget" while 2 jobs run
+        ev = _events(s2)
+        running = ev.count("job_started") - ev.count("job_completed") - ev.count("job_preempted_memory")
+        return 20 * G if running >= 2 else 1 * G
+    HJ.orchestrate(s2, out, max_concurrent=2, mem_budget_gb=13, charts=False, mem_reader=reader)
+    ev = _events(s2)
+    assert ev.count("job_preempted_memory") == 1 and ev.count("concurrency_reduced") == 1
+    assert ev.count("job_completed") == 16 and ev[-1] == "aggregated"
+    assert _tree(out) == _tree(ref / "out")
+    st = HJ.scheduler_state(s2, 2)
+    assert st["limit"] == 1 and st["measured_jobs"] == 16 and st["peak_kb"] > 0
+    # repeated failures recorded in the log keep the execution stopped across resumes
+    s3 = _copy(ref, tmp_path / "c3")
+    last = HJ.load_manifest(s3)["jobs"][-1]
+    shutil.rmtree(HJ.job_dir(s3, last))
+    for k in (1, 2):
+        HJ.log_attempt(s3, "job_failed", job=last, exit_code=-9, peak_rss_kb=1, failures=k)
+    assert HJ.scheduler_state(s3, 2)["fails"] == {last: 2}
+    with pytest.raises(HJ.StoreError, match="report the bottleneck"):
+        HJ.orchestrate(s3, tmp_path / "o3", charts=False)
+
+
+def test_sync_pushes_verified_checkpoints_and_package_is_reconstructable(ref, tmp_path, monkeypatch):
+    """Corrections 4 and 5: a checkpoint counts only when the remote reports the commit; everything kept out of
+    git (runs/ copies, part-stored files) is rebuilt from a clone of the remote alone, byte for byte."""
+    def git(*a, cwd=None):
+        return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, check=True)
+    remote, wt = tmp_path / "remote.git", tmp_path / "wt"
+    git("init", "-q", "--bare", str(remote))
+    git("init", "-q", "-b", "h3test", str(wt))
+    git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "init", cwd=wt)
+    git("remote", "add", "origin", str(remote), cwd=wt)
+    shutil.copytree(ref / "store", wt / "run" / "store")
+    shutil.copytree(ref / "out", wt / "run" / "out")
+    monkeypatch.setattr(HJ, "PART_BYTES", 4096)          # force part-stored evidence files
+    res = HJ.sync(wt / "run" / "store", wt / "run" / "out", push=True)
+    assert res["pushed_verified"] and res["out_parts"] > 0 and res["sealed_files_verified"] > 16
+    assert git("status", "--porcelain", cwd=wt).stdout == ""
+    clone = tmp_path / "clone"
+    git("clone", "-q", "-b", "h3test", str(remote), str(clone))
+    assert not (clone / "run" / "out" / "runs").exists()
+    got = HJ.rebuild_output(clone / "run" / "store", clone / "run" / "out")
+    assert got["verified"] == len((ref / "out" / "SHA256SUMS").read_text().splitlines())
+    assert _tree(clone / "run" / "out") == _tree(ref / "out")
+    # an unconfirmed push is an error, never a silent success
+    git("remote", "set-url", "origin", str(tmp_path / "missing.git"), cwd=wt)
+    monkeypatch.setattr(HJ.time, "sleep", lambda x: None)
+    with pytest.raises(HJ.StoreError, match="not confirmed"):
+        HJ.sync(wt / "run" / "store", push=True)
+
+
+def test_historical_code_path_with_substituted_data_layer(ref, tmp_path, monkeypatch):
+    """The historical branches of job, context and aggregation (never run on synthetic stores) exercised with
+    the data layer replaced by the synthetic fixtures: identical run ledgers; input and provenance checks
+    (numpy scalars in the provenance compare as the manifest encoded them) refuse changed inputs."""
+    from sss import hist_data as HD, inherited as I
+    markets, sess, reserved, cfg = HE.synthetic_markets(N)
+    dev = tmp_path / "dev"
+    root = dev / "data/cache/lab5"
+    root.mkdir(parents=True)
+    files = {}
+    for sym in markets:
+        (root / f"{sym}_fixture.bin").write_bytes(sym.encode() * 100)
+        files[f"{sym}_fixture.bin"] = HJ.sha256_file(root / f"{sym}_fixture.bin")
+    dprov = {sym: {"rows": np.int64(1000 + i), "complete": np.bool_(True), "ratio": np.float64(0.5),
+                   "first": pd.Timestamp("2016-01-04 14:30", tz="UTC")} for i, sym in enumerate(markets)}
+    pr = HD.load_protocol()
+    monkeypatch.setattr(HD, "guard", lambda by, hist=None: pr)
+    monkeypatch.setattr(HD, "credential_free", lambda: {})
+    monkeypatch.setattr(HD, "data_files", lambda sym: [f"{sym}_fixture.bin"])
+    monkeypatch.setattr(HD, "sessions", lambda: sess)
+    monkeypatch.setattr(HD, "reserved_sessions", lambda d: reserved)
+    monkeypatch.setattr(HD, "build_markets", lambda d, syms, se, c: ({x: markets[x] for x in syms},
+                                                                     {x: dprov[x] for x in syms}))
+    monkeypatch.setattr(I, "load_config", lambda: cfg)
+    groups = {g: [x for x in syms if x in markets] for g, syms in pr["runs"]["groups"].items()}
+    s = tmp_path / "store"
+    man = HJ.start(s, tmp_path / "out", "historical", groups, {},
+                   {"authorized_by": "fixture", "data": dprov, "input_sha256": files}, pr)
+    for name in man["jobs"]:
+        HJ.run_job(s, name, dev)
+        HJ.log_attempt(s, "job_completed", job=name,
+                       job_json_sha256=HJ.sha256_file(HJ.job_dir(s, name) / "job.json"))
+    HJ.aggregate_store(s, tmp_path / "out", dev, charts=False)
+    runs = lambda d: {k: v for k, v in _tree(d).items() if k.startswith("runs/")}     # noqa: E731
+    assert runs(tmp_path / "out") == runs(ref / "out") and len(runs(ref / "out")) == 144
+    monkeypatch.setattr(HD, "build_markets", lambda d, syms, se, c: (
+        {x: markets[x] for x in syms}, {x: {**dprov[x], "rows": np.int64(1)} for x in syms}))
+    with pytest.raises(HJ.StoreError, match="provenance differs"):
+        HJ.context(man, ["SPY"], dev)
+    (root / "SPY_fixture.bin").write_bytes(b"changed")
+    with pytest.raises(HJ.StoreError, match="checksum differs"):
+        HJ.historical_job_checks(man, dev, ["SPY"])

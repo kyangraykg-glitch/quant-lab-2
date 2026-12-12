@@ -585,8 +585,8 @@ development branch:
 - `MANIFEST.json`, `ATTEMPTS.jsonl` and the logs;
 - every published job directory, with files over 45 MiB stored as verified 45 MiB byte parts;
 - with `--out`, the final evidence package except `runs/` and any other file over 45 MiB. These are
-  gitignored. `runs/` holds byte copies of the committed job ledgers, and `hist_jobs rebuild-runs STORE OUT`
-  restores it without market data, verifying every file against the output's `SHA256SUMS`. Operational
+  gitignored. `runs/` holds byte copies of the committed job ledgers, and `hist_jobs rebuild-output STORE OUT`
+  restores it without market data, verifying every file against the output's `SHA256SUMS` (section 16). Operational
   directories (`locks/`, `.tmp`) are never committed.
 
 Commits contain no performance values in their messages. Market data is never committed.
@@ -599,8 +599,45 @@ $PY -m sss.hist_jobs run STORE OUT --historical --dev DEV_DIR --authorized-by NA
 $PY -m sss.hist_jobs resume STORE OUT [--historical --dev DEV_DIR --authorized-by NAME]
 $PY -m sss.hist_jobs status STORE
 $PY -m sss.hist_jobs sync STORE [--out OUT] --push
-$PY -m sss.hist_jobs rebuild-runs STORE OUT                          # restore OUT/runs from the committed store
+$PY -m sss.hist_jobs rebuild-output STORE OUT                        # restore what git omits, verify all
 ```
 
 `sss.hist_eval --historical` refuses and points to `hist_jobs`. The in-memory runner remains for synthetic
 use and reproduces the job-isolated output byte for byte. Verification is in `hist/H2_VERIFICATION.md`.
+
+---
+
+## 16. H3 operational corrections (after the independent review of H2 at 745d0ec)
+
+The reviewer accepted H2 and required six limited operational corrections before historical execution. They
+change process handling, scheduling and storage only. No trading behaviour, configuration, execution
+assumption, data boundary, reserved-session policy, job, primary result or criterion changed.
+
+| # | Requirement | Implementation | Test |
+|---|---|---|---|
+| 1 | Deterministic hash seed | `-E` made job and aggregation processes ignore `PYTHONHASHSEED`. They now start with `-s` only, in an environment built from scratch (PATH, HOME, `PYTHONHASHSEED=0`). `job` and `aggregate` refuse unless the seed is in effect (`require_fixed_hash_seed`). | `test_job_processes_run_with_fixed_hash_seed` |
+| 2 | One worker first; container memory | Default `--max-concurrent 1` (at most 2). Memory is the whole VM (`MemTotal - MemAvailable`), sampled every poll and logged every 30 s to `logs/memory.tsv`. A second job starts only after a job has completed in this store (real peak measured) and when the projection fits the budget: current container use, minus running RSS, plus each running job at max(its peak, the estimate), plus the new job at the estimate. | `test_admission_requires_measured_headroom_and_respects_failures` |
+| 3 | No preemption loop; state preserved | A preemption (container above budget with 2 jobs) requeues the newest job and lowers the concurrency limit permanently (`concurrency_reduced`). The measured peaks, failure counts per job and the limit are rebuilt from the attempt log on every resume. A job that has failed twice keeps the execution stopped across resumes; the bottleneck is reported, and the job is not relaunched. | `test_preemption_lowers_concurrency_once_and_state_survives_resume` |
+| 4 | Verified remote checkpoints | `sync --push` raises unless every sealed job file is tracked and identical to HEAD, the committed attempt log is an intact prefix of the live log, and `git ls-remote origin` reports exactly the checkpoint commit. Completion seals and the attempt history are committed with every checkpoint. | `test_sync_pushes_verified_checkpoints_and_package_is_reconstructable` |
+| 5 | Excluded evidence reconstructable | `runs/` (byte copies of the committed job ledgers) is not committed. Every other output file over 45 MiB is committed as verified byte parts under `<out>.parts/` with `INDEX.json`. `rebuild-output` restores both from a clone of the remote alone and verifies every file in `<out>/SHA256SUMS`. | same test (rebuilt from a clone of a bare remote) |
+| 6 | Requirements still satisfied | Targeted tests above. The historical branches of job, context and aggregation run end to end with the data layer replaced by the synthetic fixtures. The SSS suite, the C2 reproduction, the frozen-record, dependency and `verify_frozen` checks run once (`verification/*_h3.log`). The full-scale synthetic evaluation is not repeated. | `test_historical_code_path_with_substituted_data_layer` |
+
+**Found during the corrections (fixed).** `context()` compared the rebuilt market provenance with the
+manifest copy through `json.dumps(default=str)`. The manifest is written with `HE._json`, which encodes numpy
+integers as numbers; `default=str` turns them into strings. So every historical job would have refused at
+start. The comparison now uses the manifest's own encoder (`same_provenance`). `run --historical` also
+continues in a fresh `resume` process after the preflight, so the orchestrator, resident for the whole
+execution, does not keep the memory of the preflight market build.
+
+**Execution settings for the authorized run.** Start with one worker:
+
+```
+cd research/asps/sss_v1
+env -i PATH=$PATH HOME=$HOME python -m sss.hist_jobs run hist/c2_run/store hist/c2_run/out --historical --dev ../dev --authorized-by "Kyan Gray" --max-concurrent 2 --mem-budget-gb 13
+```
+
+This starts one job. A second job is admitted only on measured headroom.
+
+- **Resume after an infrastructure failure:** run the same command with `resume` (without `--historical`).
+- **Checkpoints:** the operator runs `python -m sss.hist_jobs sync hist/c2_run/store --push` after each
+  completed job; the final sync adds `--out hist/c2_run/out`.

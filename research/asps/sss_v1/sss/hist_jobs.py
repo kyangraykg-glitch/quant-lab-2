@@ -24,10 +24,11 @@ exactly the manifest jobs are present, each once, with verified artifact checksu
 orchestrator log operational facts only (IDs, durations, memory, exit codes, checksums), never performance.
 
     python -m sss.hist_jobs run STORE OUT (--synthetic N | --historical --dev DIR --authorized-by NAME)
-                                          [--max-concurrent 3] [--mem-budget-gb 13] [--job-estimate-gb 6]
+                                          [--max-concurrent 1|2] [--mem-budget-gb 13] [--job-estimate-gb 6]
     python -m sss.hist_jobs resume STORE OUT [--dev DIR --authorized-by NAME] [...]
     python -m sss.hist_jobs status STORE              # operational status only
-    python -m sss.hist_jobs sync STORE [--push]       # commit completed (sealed) jobs to git
+    python -m sss.hist_jobs sync STORE [--out OUT] [--push]   # commit sealed jobs; with --push verify the remote
+    python -m sss.hist_jobs rebuild-output STORE OUT  # restore the parts of OUT kept out of git, verify all
 """
 from __future__ import annotations
 
@@ -363,12 +364,19 @@ def context(man, syms, dev=None):
     sess = HD.sessions()                                               # pragma: no cover
     reserved = HD.reserved_sessions(dev)                               # pragma: no cover
     markets, dprov = HD.build_markets(dev, list(syms), sess, cfg)      # pragma: no cover
-    for s in syms:                                                     # pragma: no cover
-        if json.loads(json.dumps(dprov[s], default=str)) != json.loads(json.dumps(
-                man["provenance"]["data"][s], default=str)):
+    for s in syms:
+        if not same_provenance(dprov[s], man["provenance"]["data"][s]):
             raise StoreError(f"{s}: rebuilt market provenance differs from the manifest")
     allowed, rsid = HE.prepare(markets, sess, reserved, cfg)           # pragma: no cover
     return markets, allowed, rsid, cfg                                 # pragma: no cover
+
+
+def same_provenance(rebuilt, recorded):
+    """Compare a rebuilt provenance record with the manifest copy, encoded exactly as the manifest was written
+    (HE._json: numpy scalars as numbers, everything else unknown as str)."""
+    from . import hist_eval as HE
+    norm = lambda x: json.loads(json.dumps(x, default=HE._json))          # noqa: E731
+    return norm(rebuilt) == norm(recorded)
 
 
 def historical_job_checks(man, dev, syms):  # pragma: no cover - authorized historical runs only
@@ -524,9 +532,23 @@ def _die_with_parent():
     ctypes.CDLL("libc.so.6", use_errno=True).prctl(1, signal.SIGKILL)
 
 
+def _job_command(args):
+    """Command and environment of a job / aggregation process. The environment is built from scratch (PATH,
+    HOME, PYTHONHASHSEED=0 only), so no inherited PYTHON* variable can reach the child. `-E` is deliberately
+    NOT used: it would also discard PYTHONHASHSEED and leave string hashing randomized."""
+    return [sys.executable, "-s", "-W", "ignore", "-m", "sss.hist_jobs", *args], _child_env()
+
+
+def require_fixed_hash_seed():
+    """Job and aggregation processes refuse to run unless PYTHONHASHSEED=0 is in effect."""
+    if os.environ.get("PYTHONHASHSEED") != "0" or sys.flags.hash_randomization:
+        raise StoreError("job and aggregation processes require PYTHONHASHSEED=0 in effect "
+                         f"(hash_randomization={sys.flags.hash_randomization})")
+
+
 def _spawn(args, err):
-    return subprocess.Popen([sys.executable, "-E", "-s", "-W", "ignore", "-m", "sss.hist_jobs", *args],
-                            cwd=str(PKG), env=_child_env(), stdin=subprocess.DEVNULL,
+    cmd, env = _job_command(args)
+    return subprocess.Popen(cmd, cwd=str(PKG), env=env, stdin=subprocess.DEVNULL,
                             stdout=subprocess.DEVNULL, stderr=err, preexec_fn=_die_with_parent)
 
 
@@ -546,15 +568,66 @@ def _job_lock_path(store, name):
     return Path(store) / "locks" / f"{safe(name)}.lock"
 
 
-def orchestrate(store, out, dev=None, max_concurrent=3, mem_budget_gb=13.0, job_estimate_gb=6.0,
-                max_failures=2, charts=True):
+def container_used_kb():
+    """Memory in use in the whole container/VM (MemTotal - MemAvailable): every process, the orchestrator
+    and unreclaimable cache included, not just job RSS."""
+    m = {}
+    for ln in Path("/proc/meminfo").read_text().splitlines():
+        k, v = ln.split(":", 1)
+        m[k] = int(v.split()[0])
+    return m["MemTotal"] - m["MemAvailable"]
+
+
+def scheduler_state(store, max_concurrent):
+    """Scheduling state preserved across resumes, rebuilt from the (hash-chained) attempt log:
+    measured peaks (job RSS and container), failure counts per job, and the concurrency limit, which only
+    ever decreases (each memory preemption lowers it permanently, so preemption cannot loop)."""
+    st = {"peak_kb": 0, "container_peak_kb": 0, "measured_jobs": 0, "fails": {}, "limit": max_concurrent}
+    p = Path(store) / "ATTEMPTS.jsonl"
+    for ln in (p.read_text().splitlines() if p.exists() else []):
+        r = json.loads(ln)
+        e = r["event"]
+        if e in ("job_completed", "job_failed", "job_preempted_memory"):
+            st["peak_kb"] = max(st["peak_kb"], int(r.get("peak_rss_kb") or 0))
+            st["container_peak_kb"] = max(st["container_peak_kb"], int(r.get("container_peak_kb") or 0))
+        if e == "job_completed":
+            st["measured_jobs"] += 1
+        if e == "job_failed":
+            st["fails"][r["job"]] = st["fails"].get(r["job"], 0) + 1
+        if e == "concurrency_reduced":
+            st["limit"] = min(st["limit"], int(r["limit"]))
+    st["limit"] = max(1, min(st["limit"], max_concurrent))
+    return st
+
+
+def admit(running, pending_name, st, used_kb, budget_kb, est_floor_kb):
+    """May one more job start now? The first job always may. A further job only when (a) at least one job has
+    completed in this store, so its real peak is measured, (b) neither it nor a running job has failed before
+    (retries run alone), and (c) the projection fits: current container use, minus the running jobs' current
+    RSS, plus each running job at max(its peak, the measured estimate), plus the new job at the estimate."""
+    if not running:
+        return True
+    if len(running) >= st["limit"] or st["measured_jobs"] == 0:
+        return False
+    if st["fails"].get(pending_name) or any(st["fails"].get(n) for n in running):
+        return False
+    est = max(st["peak_kb"], est_floor_kb if st["peak_kb"] == 0 else 0)
+    cur = sum(r["rss"] for r in running.values())
+    proj = used_kb - cur + sum(max(r["peak"], est) for r in running.values()) + est
+    return proj <= budget_kb
+
+
+def orchestrate(store, out, dev=None, max_concurrent=1, mem_budget_gb=13.0, job_estimate_gb=6.0,
+                max_failures=2, charts=True, mem_reader=None):
     """Run every pending manifest job in its own process, memory-aware, then aggregate once.
-    Admission: the first job always starts; another starts only if (running + 1) x estimate <= budget, where
-    the estimate is the largest of `job_estimate_gb` and every peak observed so far (measured, not assumed).
-    Safety valve: if the running jobs together exceed the budget, the most recently started one is terminated
-    and requeued (deterministic, so nothing is lost; logged). A failed job is retried once, alone; a second
-    failure stops the execution (no silent omission)."""
+    Starts with one job; a second (up to `max_concurrent`) only when `admit` allows it on measured data.
+    Container memory (not just job RSS) is sampled every poll and logged to logs/memory.tsv every 30 s.
+    Safety valve: if the container exceeds the budget with more than one job running, the most recently
+    started job is terminated and requeued, and the concurrency limit is lowered permanently (logged), so the
+    same pairing cannot recur. A failed job is retried once, alone; a second failure stops the execution with
+    a report. Peaks, failure counts and the limit survive resumes (scheduler_state)."""
     store, out = Path(store), Path(out)
+    mem_reader = mem_reader or container_used_kb
     man = load_manifest(store)
     check_manifest_current(man)
     verify_attempts(store)
@@ -576,77 +649,104 @@ def orchestrate(store, out, dev=None, max_concurrent=3, mem_budget_gb=13.0, job_
             log_attempt(store, "job_completed_recovered", job=name,
                         job_json_sha256=sha256_file(job_dir(store, name) / "job.json"))
     pending = [n for n in man["jobs"] if n not in done]
-    budget_kb, est_kb = mem_budget_gb * 2**20, job_estimate_gb * 2**20
-    running, fails, seq = {}, {}, 0
+    st = scheduler_state(store, max_concurrent)
+    stopped = [n for n in pending if st["fails"].get(n, 0) >= max_failures]
+    if stopped:
+        raise StoreError(f"{stopped} already failed {max_failures} times (see ATTEMPTS.jsonl); execution stays "
+                         "stopped: report the bottleneck instead of relaunching")
+    budget_kb, floor_kb = int(mem_budget_gb * 2**20), int(job_estimate_gb * 2**20)
+    running, seq = {}, 0
     extra = ["--dev", str(dev)] if dev else []
     (store / "logs").mkdir(exist_ok=True)
+    memlog = open(store / "logs" / "memory.tsv", "a")
     log_attempt(store, "orchestrator_started", completed=len(done), pending=len(pending),
-                max_concurrent=max_concurrent, mem_budget_gb=mem_budget_gb, job_estimate_gb=job_estimate_gb)
-    while pending or running:
-        while pending and len(running) < max_concurrent:
-            name = pending[0]
-            if running and (fails.get(name) or any(fails.get(n) for n in running)):
-                break                                   # a retried job runs alone
-            if running and (len(running) + 1) * est_kb > budget_kb:
-                break
-            pending.pop(0)
-            err = open(store / "logs" / f"{safe(name)}.stderr", "ab")
-            p = _spawn(["job", str(store), name, *extra], err)
-            running[name] = {"p": p, "peak": 0, "seq": seq, "err": err}
-            seq += 1
-            log_attempt(store, "job_started", job=name, pid=p.pid)
-        time.sleep(POLL_S)
-        tot = 0
-        for r in running.values():
-            rss = _rss_kb(r["p"].pid)
-            r["peak"] = max(r["peak"], rss)
-            tot += rss
-            est_kb = max(est_kb, r["peak"])
-        if tot > budget_kb and len(running) > 1:
-            name = max(running, key=lambda n: running[n]["seq"])
-            r = running.pop(name)
-            r["p"].kill()
-            r["p"].wait()
-            r["err"].close()
-            shutil.rmtree(store / "jobs" / (safe(name) + ".tmp"), ignore_errors=True)
-            log_attempt(store, "job_preempted_memory", job=name, total_rss_kb=tot)
-            pending.insert(0, name)
-            continue
-        for name in list(running):
-            r = running[name]
-            rc = r["p"].poll()
-            if rc is None:
+                max_concurrent=max_concurrent, limit=st["limit"], mem_budget_gb=mem_budget_gb,
+                job_estimate_gb=job_estimate_gb, restored_peak_rss_kb=st["peak_kb"],
+                restored_failures=st["fails"], container_used_kb=mem_reader())
+    last_sample = 0.0
+    try:
+        while pending or running:
+            used = mem_reader()
+            while pending and admit(running, pending[0], st, used, budget_kb, floor_kb):
+                name = pending.pop(0)
+                err = open(store / "logs" / f"{safe(name)}.stderr", "ab")
+                p = _spawn(["job", str(store), name, *extra], err)
+                running[name] = {"p": p, "peak": 0, "rss": 0, "cpeak": 0, "seq": seq, "err": err}
+                seq += 1
+                log_attempt(store, "job_started", job=name, pid=p.pid, running=len(running),
+                            container_used_kb=used)
+                used = mem_reader()
+            time.sleep(POLL_S)
+            used = mem_reader()
+            for r in running.values():
+                r["rss"] = _rss_kb(r["p"].pid)
+                r["peak"] = max(r["peak"], r["rss"])
+                r["cpeak"] = max(r["cpeak"], used)
+            if time.time() - last_sample >= 30:
+                last_sample = time.time()
+                memlog.write("\t".join([time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), str(used)] +
+                                        [f"{n}={r['rss']}" for n, r in running.items()]) + "\n")
+                memlog.flush()
+            if used > budget_kb and len(running) > 1:
+                name = max(running, key=lambda n: running[n]["seq"])
+                r = running.pop(name)
+                r["p"].kill()
+                r["p"].wait()
+                r["err"].close()
+                shutil.rmtree(store / "jobs" / (safe(name) + ".tmp"), ignore_errors=True)
+                log_attempt(store, "job_preempted_memory", job=name, container_used_kb=used,
+                            peak_rss_kb=r["peak"], container_peak_kb=r["cpeak"])
+                st["peak_kb"] = max(st["peak_kb"], r["peak"])
+                st["limit"] = max(1, len(running))
+                log_attempt(store, "concurrency_reduced", limit=st["limit"], reason="container memory above budget")
+                pending.insert(0, name)
                 continue
-            r["err"].close()
-            del running[name]
-            if rc == 0 and verify_job(store, name) is not None:
-                jr = json.loads((job_dir(store, name) / "job.json").read_text())
-                est_kb = max(est_kb, jr["operational"]["peak_rss_kb"])
-                log_attempt(store, "job_completed", job=name, seconds=jr["operational"]["seconds"],
-                            peak_rss_kb=jr["operational"]["peak_rss_kb"],
-                            job_json_sha256=sha256_file(job_dir(store, name) / "job.json"))
-                continue
-            fails[name] = fails.get(name, 0) + 1
-            shutil.rmtree(store / "jobs" / (safe(name) + ".tmp"), ignore_errors=True)
-            log_attempt(store, "job_failed", job=name, exit_code=rc, peak_rss_kb=r["peak"], failures=fails[name],
-                        stderr_tail=_scrub((store / "logs" / f"{safe(name)}.stderr").read_text(errors="replace")[-4000:]))
-            if fails[name] >= max_failures:
-                for o in running.values():
-                    o["p"].terminate()
-                    o["p"].wait()
-                log_attempt(store, "execution_stopped", reason=f"{name} failed {fails[name]} times")
-                raise StoreError(f"{name} failed {fails[name]} times; execution stopped (see ATTEMPTS.jsonl)")
-            pending.insert(0, name)
+            for name in list(running):
+                r = running[name]
+                rc = r["p"].poll()
+                if rc is None:
+                    continue
+                r["err"].close()
+                del running[name]
+                if rc == 0 and verify_job(store, name) is not None:
+                    jr = json.loads((job_dir(store, name) / "job.json").read_text())
+                    pk = max(jr["operational"]["peak_rss_kb"], r["peak"])
+                    st["peak_kb"] = max(st["peak_kb"], pk)
+                    st["measured_jobs"] += 1
+                    log_attempt(store, "job_completed", job=name, seconds=jr["operational"]["seconds"],
+                                peak_rss_kb=pk, container_peak_kb=r["cpeak"],
+                                job_json_sha256=sha256_file(job_dir(store, name) / "job.json"))
+                    continue
+                st["fails"][name] = st["fails"].get(name, 0) + 1
+                shutil.rmtree(store / "jobs" / (safe(name) + ".tmp"), ignore_errors=True)
+                log_attempt(store, "job_failed", job=name, exit_code=rc, peak_rss_kb=r["peak"],
+                            container_peak_kb=r["cpeak"], failures=st["fails"][name], ran_alone=not running,
+                            stderr_tail=_scrub((store / "logs" / f"{safe(name)}.stderr")
+                                               .read_text(errors="replace")[-4000:]))
+                if st["fails"][name] >= max_failures:
+                    for o in running.values():
+                        o["p"].terminate()
+                        o["p"].wait()
+                    log_attempt(store, "execution_stopped", reason=f"{name} failed {st['fails'][name]} times")
+                    raise StoreError(f"{name} failed {st['fails'][name]} times; execution stopped "
+                                     "(see ATTEMPTS.jsonl)")
+                pending.insert(0, name)
+    finally:
+        memlog.close()
     log_attempt(store, "all_jobs_complete", jobs=len(man["jobs"]))
     with open(store / "logs" / "aggregate.stderr", "ab") as err:
         p = _spawn(["aggregate", str(store), str(out), *extra] + ([] if charts else ["--no-charts"]), err)
-        rc = p.wait()
+        cpeak = 0
+        while p.poll() is None:
+            time.sleep(POLL_S)
+            cpeak = max(cpeak, mem_reader())
+        rc = p.returncode
     if rc != 0:
-        log_attempt(store, "aggregation_failed", exit_code=rc,
+        log_attempt(store, "aggregation_failed", exit_code=rc, container_peak_kb=cpeak,
                     stderr_tail=_scrub((store / "logs" / "aggregate.stderr").read_text(errors="replace")[-4000:]))
         raise StoreError("aggregation failed (see ATTEMPTS.jsonl)")
     sums = sha256_file(out / "SHA256SUMS")
-    log_attempt(store, "aggregated", output=str(out), sha256sums_sha256=sums)
+    log_attempt(store, "aggregated", output=str(out), sha256sums_sha256=sums, container_peak_kb=cpeak)
     return sums
 
 
@@ -681,61 +781,116 @@ def status(store):
             "unpublished_tmp": tmps, "attempt_log_lines": verify_attempts(store)}
 
 
-def sync(store, out=None, push=False):  # pragma: no cover - git side effect, used by the operator
-    """Durable storage: commit the manifest, the attempt log, the job logs and every completed (sealed) job
-    directory, never `.tmp` directories. With `out` (after aggregation) also the evaluation output except
-    `<out>/runs/` (byte copies of the committed job ledgers: `rebuild-runs` restores them, verified against
-    <out>/SHA256SUMS) and any other file above PART_BYTES; both are listed in `<out>/../.gitignore`. Run from
-    the operator's shell (git identity and network), never from the credential-free runner; commit messages
-    carry no results."""
+def _git(root, *a, check=True):
+    return subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True, check=check)
+
+
+def split_out_large(out):
+    """Evidence-package files above PART_BYTES outside runs/: verified byte parts under `<out>.parts/` with
+    INDEX.json (the originals stay in place and are gitignored). Returns (parts dir or None, index)."""
+    out = Path(out)
+    pdir = out.parent / f"{out.name}.parts"
+    index = {}
+    for p in sorted(out.rglob("*")):
+        rel = p.relative_to(out)
+        if not p.is_file() or p.stat().st_size <= PART_BYTES or rel.parts[0] == "runs":
+            continue
+        info = {"sha256": sha256_file(p), "bytes": p.stat().st_size, "parts": []}
+        (pdir / rel.parent).mkdir(parents=True, exist_ok=True)
+        with open(p, "rb") as f:
+            i = 0
+            while True:
+                b = f.read(PART_BYTES)
+                if not b:
+                    break
+                q = pdir / rel.parent / f"{rel.name}.part{i:03d}"
+                q.write_bytes(b)
+                info["parts"].append(q.name)
+                i += 1
+        index[rel.as_posix()] = info
+    if index:
+        (pdir / "INDEX.json").write_text(json.dumps(index, indent=1, sort_keys=True))
+    return (pdir if index else None), index
+
+
+def sync(store, out=None, push=False):
+    """Durable storage (operator shell: git identity and network; never the credential-free runner).
+    Commits the manifest, the attempt log, the logs and every completed (sealed) job directory, never locks
+    or `.tmp`. With `out` (after aggregation) also the evidence package, except `runs/` (byte copies of the
+    committed job ledgers) and files above PART_BYTES, which are committed as verified parts under
+    `<out>.parts/`; `rebuild-output` restores both and checks the whole package against <out>/SHA256SUMS.
+    Verification: every sealed job file must be tracked and identical to HEAD, the committed attempt log must
+    be an intact prefix of the live one, and with `push` the remote branch must report exactly this commit;
+    otherwise StoreError. Commit messages carry counts only, never results."""
     store = Path(store).resolve()
     man = load_manifest(store)
+    verify_attempts(store)
     done, _ = store_state(store, man)
     (store / ".gitignore").write_text("/locks/\n/aggregate.tmp/\n/jobs/*.tmp/\n")   # operational, never committed
+    jobs = [job_dir(store, n) for n in man["jobs"] if n in done]
     paths = [store / ".gitignore", store / "MANIFEST.json", store / "ATTEMPTS.jsonl"] + \
-            ([store / "logs"] if (store / "logs").exists() else []) + \
-            [job_dir(store, n) for n in man["jobs"] if n in done]
+            ([store / "logs"] if (store / "logs").exists() else []) + jobs
+    parts_index = {}
     if out is not None and Path(out).exists():
         out = Path(out).resolve()
-        big = [f"{out.name}/runs"] + sorted(
-            p.relative_to(out.parent).as_posix() for p in out.rglob("*")
-            if p.is_file() and p.stat().st_size > PART_BYTES and "runs" not in p.relative_to(out).parts[:1])
+        pdir, parts_index = split_out_large(out)
         gi = out.parent / ".gitignore"
         have = gi.read_text().splitlines() if gi.exists() else []
-        gi.write_text("\n".join(have + [f"/{b}" for b in big if f"/{b}" not in have]) + "\n")
-        paths += [gi, out]
-    root = subprocess.run(["git", "-C", str(store), "rev-parse", "--show-toplevel"], capture_output=True,
-                          text=True, check=True).stdout.strip()
-    subprocess.run(["git", "-C", root, "add", "--", *map(str, paths)], check=True)
+        want = [f"/{out.name}/runs/"] + [f"/{out.name}/{r}" for r in sorted(parts_index)]
+        gi.write_text("\n".join(have + [w for w in want if w not in have]) + "\n")
+        paths += [gi, out] + ([pdir] if pdir else [])
+    root = Path(_git(store, "rev-parse", "--show-toplevel").stdout.strip())
+    _git(root, "add", "--", *map(str, paths))
     msg = (f"SSS C2 job store checkpoint: {len(done)}/{len(man['jobs'])} jobs complete"
            f"{' and aggregated output' if out is not None else ''} (sealed; no results in this message)\n\n"
            f"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
            f"Claude-Session: https://claude.ai/code/session_01RiXNTGWaHHa4tq1wQmEaVR")
-    r = subprocess.run(["git", "-C", root, "-c", "user.name=Claude", "-c", "user.email=noreply@anthropic.com",
-                        "commit", "-q", "-m", msg], capture_output=True, text=True)
-    pushed = False
-    if push and r.returncode == 0:
+    c = _git(root, "-c", "user.name=Claude", "-c", "user.email=noreply@anthropic.com", "commit", "-q", "-m", msg,
+             check=False)
+    head = _git(root, "rev-parse", "HEAD").stdout.strip()
+    # verification of the local checkpoint
+    rel = lambda q: Path(q).resolve().relative_to(root).as_posix()            # noqa: E731
+    expected = [rel(store / "MANIFEST.json")]
+    for d in jobs:
+        rec = json.loads((d / "job.json").read_text())
+        expected += [rel(d / "job.json")] + [rel(d / f) for f in rec["files"]]
+    tracked = set(_git(root, "ls-files", "--", *map(str, paths)).stdout.splitlines())
+    missing = [e for e in expected if e not in tracked]
+    changed = _git(root, "diff", "--name-only", "HEAD", "--", *[str(store / "MANIFEST.json")] +
+                   [str(d) for d in jobs]).stdout.split()
+    committed_log = _git(root, "show", f"HEAD:{rel(store / 'ATTEMPTS.jsonl')}").stdout
+    if missing or changed or not (store / "ATTEMPTS.jsonl").read_text().startswith(committed_log):
+        raise StoreError(f"checkpoint {head} incomplete: untracked {missing[:5]}, differing {changed[:5]}, or the "
+                         "committed attempt log is not a prefix of the live one")
+    res = {"completed": len(done), "committed_now": c.returncode == 0, "commit": head,
+           "sealed_files_verified": len(expected), "out_parts": len(parts_index)}
+    if push:
+        branch = _git(root, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+        remote = None
         for i in range(4):
-            if subprocess.run(["git", "-C", root, "push", "-q"]).returncode == 0:
-                pushed = True
+            _git(root, "push", "-q", "-u", "origin", f"HEAD:refs/heads/{branch}", check=False)
+            ls = _git(root, "ls-remote", "origin", f"refs/heads/{branch}", check=False).stdout.split()
+            remote = ls[0] if ls else None
+            if remote == head:
                 break
             time.sleep(2 ** (i + 1))
-    return {"completed": len(done), "committed": r.returncode == 0, "pushed": pushed}
+        res.update(branch=branch, remote_commit=remote, pushed_verified=remote == head)
+        if remote != head:
+            raise StoreError(f"checkpoint {head} not confirmed on origin/{branch} (remote reports {remote})")
+    return res
 
 
-def rebuild_runs(store, out):
-    """Restore <out>/runs/ (not committed: identical to the job ledgers) from a verified job store, and check
-    every restored file against <out>/SHA256SUMS. Needs no market data."""
+def rebuild_output(store, out):
+    """Restore what `sync` leaves out of git: <out>/runs/ from the verified job store and every part-stored
+    file from <out>.parts/, then verify EVERY file listed in <out>/SHA256SUMS. Needs no market data."""
     store, out = Path(store), Path(out)
     man = load_manifest(store)
     verify_attempts(store)
     done, _ = store_state(store, man)
     if done != set(man["jobs"]):
-        raise StoreError("rebuild-runs requires every manifest job")
+        raise StoreError("rebuild-output requires every manifest job")
     verify_completions(store, man)
-    sums = {f: h for h, f in (ln.split(maxsplit=1) for ln in (out / "SHA256SUMS").read_text().splitlines()
-                              if ln.strip())}
-    n = 0
+    n_runs = 0
     for name in man["jobs"]:
         jd = job_dir(store, name)
         rec = json.loads((jd / "job.json").read_text())
@@ -744,15 +899,20 @@ def rebuild_runs(store, out):
             if rel.startswith("ledgers/") and ".part" not in rel:
                 (dst / rel[8:]).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(jd / rel, dst / rel[8:])
+                n_runs += 1
         for rel, info in rec["parts"].items():
             if rel.startswith("ledgers/"):
                 join_file(jd, rel, info, dst / rel[8:])
-    for f, h in sums.items():
-        if f.startswith("runs/"):
-            if sha256_file(out / f) != h:
-                raise StoreError(f"rebuilt {f} does not match {out}/SHA256SUMS")
-            n += 1
-    return n
+                n_runs += 1
+    pdir = out.parent / f"{out.name}.parts"
+    index = json.loads((pdir / "INDEX.json").read_text()) if (pdir / "INDEX.json").exists() else {}
+    for rel, info in index.items():
+        join_file(pdir, rel, info, out / rel)
+    sums = [ln.split(maxsplit=1) for ln in (out / "SHA256SUMS").read_text().splitlines() if ln.strip()]
+    bad = [f for h, f in sums if not (out / f).is_file() or sha256_file(out / f) != h]
+    if bad:
+        raise StoreError(f"rebuilt evidence package differs from SHA256SUMS: {bad[:5]}")
+    return {"runs_files": n_runs, "part_files": len(index), "verified": len(sums)}
 
 
 # ====================================================================== CLI
@@ -769,10 +929,11 @@ def main(argv=None):
             m.add_argument("--historical", action="store_true")
         a.add_argument("--dev")
         a.add_argument("--authorized-by")
-        a.add_argument("--max-concurrent", type=int, default=3)
+        a.add_argument("--max-concurrent", type=int, default=1, choices=(1, 2))
         a.add_argument("--mem-budget-gb", type=float, default=13.0)
         a.add_argument("--job-estimate-gb", type=float, default=6.0)
         a.add_argument("--no-charts", action="store_true")
+    sp.add_parser("selfcheck")
     j = sp.add_parser("job")
     j.add_argument("store")
     j.add_argument("name")
@@ -784,7 +945,7 @@ def main(argv=None):
     g.add_argument("--no-charts", action="store_true")
     s = sp.add_parser("status")
     s.add_argument("store")
-    b = sp.add_parser("rebuild-runs")
+    b = sp.add_parser("rebuild-output")
     b.add_argument("store")
     b.add_argument("out")
     y = sp.add_parser("sync")
@@ -792,17 +953,23 @@ def main(argv=None):
     y.add_argument("--out")
     y.add_argument("--push", action="store_true")
     a = ap.parse_args(argv)
+    if a.cmd == "selfcheck":
+        print(json.dumps({"pythonhashseed": os.environ.get("PYTHONHASHSEED"),
+                          "hash_randomization": sys.flags.hash_randomization, "hash": hash("sss-c2-h3")}))
+        return 0
     if a.cmd == "job":
+        require_fixed_hash_seed()
         run_job(a.store, a.name, a.dev)
         return 0
     if a.cmd == "aggregate":
+        require_fixed_hash_seed()
         aggregate_store(a.store, a.out, a.dev, charts=not a.no_charts)
         return 0
     if a.cmd == "status":
         print(json.dumps(status(a.store), indent=1))
         return 0
-    if a.cmd == "rebuild-runs":
-        print(json.dumps({"runs_files_verified": rebuild_runs(a.store, a.out)}))
+    if a.cmd == "rebuild-output":
+        print(json.dumps(rebuild_output(a.store, a.out)))
         return 0
     if a.cmd == "sync":
         print(json.dumps(sync(a.store, a.out, a.push)))
@@ -821,6 +988,14 @@ def main(argv=None):
         prov = historical_preflight(a.dev, a.out, a.authorized_by, a.store)
         groups = {g: list(syms) for g, syms in protocol["runs"]["groups"].items()}
         start(a.store, a.out, "historical", groups, {}, prov, protocol)
+        # the preflight built every market once (provenance); continue in a fresh process so the orchestrator,
+        # resident for the whole execution, does not keep that memory: the same evaluation, resumed at once
+        os.chdir(PKG)
+        os.execv(sys.executable, [sys.executable, "-s", "-W", "ignore", "-m", "sss.hist_jobs", "resume",
+                                  str(Path(a.store).resolve()), str(Path(a.out).resolve()), "--dev", str(Path(a.dev).resolve()),
+                                  "--authorized-by", a.authorized_by, "--max-concurrent", str(a.max_concurrent),
+                                  "--mem-budget-gb", str(a.mem_budget_gb), "--job-estimate-gb",
+                                  str(a.job_estimate_gb)] + (["--no-charts"] if a.no_charts else []))
     else:
         man = load_manifest(a.store)
         check_manifest_current(man)
