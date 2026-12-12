@@ -121,11 +121,11 @@ The final code is covered by the 40-session check and the test suite.
 
 | Run | Result |
 |---|---|
-| SSS suite (`pytest tests`) | see `verification/sss_tests_h2.log` |
-| SSS suite with `SSS_VERIFY_FAST=1` | see `verification/sss_tests_h2_verify_fast.log` |
-| Synthetic runner determinism and job/in-memory identity | `verification/hist_eval_synthetic_h2.log` |
+| SSS suite (`pytest tests`) | **[verified]** 154 passed (`verification/sss_tests_h2.log`) |
+| SSS suite with `SSS_VERIFY_FAST=1` | **[verified]** 154 passed (`verification/sss_tests_h2_verify_fast.log`) |
+| Synthetic runner determinism and job/in-memory identity | **[verified]** both byte-identical, 197 files OK (`verification/hist_eval_synthetic_h2.log`) |
 | Revised-breakout regression 64, revised-breakout suite 133, C2 reproduction 497/497 | `verification/*_h2.log` (strategy files unchanged since) |
-| `verify_frozen.py` | `verification/verify_frozen_h2.log` (FAIL only on the by-design isolation check, as before) |
+| `verify_frozen.py` | **[verified]** every manifest mismatch=0; RESULT FAIL only on the by-design isolation check, as at H1 (`verification/verify_frozen_h2.log`) |
 | `verify_frozen_record`, `verify_dependencies` | 26 files verified, configuration equals C2; 47 dependency files identical to f7e822d |
 
 ## 8. Self-review

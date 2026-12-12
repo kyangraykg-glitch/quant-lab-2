@@ -1,0 +1,5 @@
+# python -m sss.hist_eval --synthetic DIR --sessions 40 (twice) and python -m sss.hist_jobs run STORE OUT --synthetic 40; SHA256SUMS and every file compared
+exit_in_memory=0,0 exit_job_isolated=0
+second in-memory run byte-identical: True
+job-isolated run byte-identical to in-memory: True
+files_ok=197
