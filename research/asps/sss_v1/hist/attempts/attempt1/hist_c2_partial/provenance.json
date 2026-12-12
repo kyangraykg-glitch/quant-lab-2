@@ -1,0 +1,288 @@
+{
+ "authorized_by": "Kyan Gray",
+ "authorization": {
+  "by": "Kyan Gray",
+  "date": "2026-12-11",
+  "statement": "I, Kyan Gray, authorize the predefined SSS C2 historical evaluation under the H0 protocol at commit f7e822d, subject to ChatGPT's final integrity requirements. Complete the integrity checks, record my authorization, commit the frozen evaluation package and execute the 16 predefined runs once. Do not change the strategy, optimize parameters, alter performance criteria or access restricted data. Return all results regardless of performance. Stop after completing the evaluation and evidence package for ChatGPT's independent review.",
+  "source": "owner message in the Claude Code session, received after the H1 integrity commit 023dd03",
+  "scope": "one execution of the 16 predefined runs (hist/protocol.json runs), SPY/QQQ primary and IWM secondary 2016-2021 development data",
+  "integrity_commit": "023dd03"
+ },
+ "implementation_commit": "d2683019c9a02e2682f71aebc5622c682158d59b",
+ "frozen_candidate_commit": "3a21ff9b514577790608d3777816246c427ee2c7",
+ "frozen_record": {
+  "record": "FROZEN_H0_SHA256SUMS",
+  "files_verified": 25,
+  "record_sha256": "ec705f2d31643a83071f02194214424a28b93f86abf4036986b28126e2eb00e0",
+  "config_sha256": "9839e552a21540670bf6a7610ba51572747226281dda8ed5a2f2c818b79c9ec7",
+  "config_equals_c2": true
+ },
+ "dependencies": {
+  "files_verified": 47,
+  "identical_to_approved_commit": "f7e822df1fe026d4ca3399b8161c269a0a016415",
+  "packages": {
+   "python": "3.12.3",
+   "numpy": "2.3.5",
+   "pandas": "2.2.3",
+   "matplotlib": "3.11.2",
+   "exchange_calendars": "4.13.4",
+   "numba": "0.68.1",
+   "yaml": "6.0.4"
+  },
+  "record_sha256": "735ff800c61419ea07eefc88f5fad44d457087d227698aa348dadb9231da14fe"
+ },
+ "reserved_list": {
+  "sha256": "441175a1c531dee50a2e64e7d5936ab458d872e132ad4c57811075ca7f682d30",
+  "pinned": "441175a1c531dee50a2e64e7d5936ab458d872e132ad4c57811075ca7f682d30",
+  "established_records": {
+   "research/asps/dev/SHA256SUMS": "441175a1c531dee50a2e64e7d5936ab458d872e132ad4c57811075ca7f682d30",
+   "research/asps/SHA256SUMS": "441175a1c531dee50a2e64e7d5936ab458d872e132ad4c57811075ca7f682d30"
+  },
+  "identical": true,
+  "sessions_listed": 260
+ },
+ "credential_free": {
+  "credential_like_variables": 0,
+  "network_code_paths": "none (local files only)"
+ },
+ "benchmarks_verified": {
+  "capped_entry": "ee0b24bf446372ec4d5388c8dbfbd2ca0f5b47a5130f427ecd7d6d951ba883e3",
+  "revised_breakout_rev4": "51a29fd32e3c846afca7a58cf4b024149df6ba5461561396b3620beb998f36da"
+ },
+ "preflight": {
+  "instruments": [
+   "SPY",
+   "QQQ",
+   "IWM"
+  ],
+  "years": [
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021
+  ],
+  "files_verified": 18,
+  "file_set_exact": true,
+  "reserved_sessions_masked_by": "playbook_review.load (S.allowed_mask)",
+  "cache_fresh": true,
+  "loader_scope": "playbook_review.load requires exactly 2016-2021 per instrument"
+ },
+ "input_sha256": {
+  "IWM_sip_split_1m_2016.csv.gz": "9f486a59684028dc1899cc1c511d189aa0ef7129f510935f57666dfd13addc70",
+  "IWM_sip_split_1m_2017.csv.gz": "5950ea5f54ee731950fa4ff1e22795fe3a92d7a4fbea4c2e5c8aae54f4699192",
+  "IWM_sip_split_1m_2018.csv.gz": "a5a39f3d6c2e660f6bc659a9bb8a0d9bade2c9d77f15acec8f487813c1ca592d",
+  "IWM_sip_split_1m_2019.csv.gz": "3996fe2cd4890c8313a1e06dc69d8136e17126c21a0ac45e5dee6c4583d264ea",
+  "IWM_sip_split_1m_2020.csv.gz": "a221e66ad5bb881beddd2a4eb947a37389f11df930e0086066636946f6c9626b",
+  "IWM_sip_split_1m_2021.csv.gz": "3ffbe75de766fdd7b695f9f3571d27b5094d073d1e693cb253b8cae2b19835f4",
+  "QQQ_sip_split_1m_2016.csv.gz": "5e1c858b14c91162c75bdc5410d4f17c565eff5daf0d843190db668b4595ee62",
+  "QQQ_sip_split_1m_2017.csv.gz": "be75de27cb812e51270df08b6978fff527f811c8d5d1cd79d669a498a1aed66d",
+  "QQQ_sip_split_1m_2018.csv.gz": "e5e3f2de856c684de50a89c0c58dc1290db5343aaa3093a416d3b6b1f4feb351",
+  "QQQ_sip_split_1m_2019.csv.gz": "d258c0b0fbd050d01474781c43bb26891b6872353fffd5c6ae417c842358b6c2",
+  "QQQ_sip_split_1m_2020.csv.gz": "c7d4d113b791e244550f84c37059bd82c6c34a33faf6a220041f03dac0f1a728",
+  "QQQ_sip_split_1m_2021.csv.gz": "beb3f5c703f1e9d6f83d9566523023383eb8f3ffbc6839de141464ee333b4917",
+  "SPY_sip_split_1m_2016.csv.gz": "6d3aef040f5dcd27a5c10ea4e9a61e94dd993a6005038cb81ceda2b80e787157",
+  "SPY_sip_split_1m_2017.csv.gz": "6dd5cecc4e7c7f63cd6cb291e58648edef89d189dd1107b3762261074ca7e5ae",
+  "SPY_sip_split_1m_2018.csv.gz": "0d8d26342e15ea1dff1212e1a60197e2bc9cfd26fb905341b3b88d49d3be6684",
+  "SPY_sip_split_1m_2019.csv.gz": "a96b92fa5b09cb00952a35ead95c0c06f72c4463e367ccbf2670013002931dc9",
+  "SPY_sip_split_1m_2020.csv.gz": "9312145fa22f87e1359e824b808333c8d0ab1702f74dca1fe01fb87c3c2f43c0",
+  "SPY_sip_split_1m_2021.csv.gz": "63aeda59a88e332889c28cb072a272da5c3e5b45232402f34e470162ad5fd0c8"
+ },
+ "date_bounds_utc": [
+  "2016-01-01 00:00:00+00:00",
+  "2022-01-01 00:00:00+00:00"
+ ],
+ "output": "/home/user/quant-lab-2/research/asps/sss_v1/evidence/hist_c2",
+ "data": {
+  "SPY": {
+   "rows_read": 1161781,
+   "duplicates_dropped": 0,
+   "coverage": {
+    "minutes_raw": 1161781,
+    "minutes_rth": 587060,
+    "first_minute": "2016-01-04 09:00:00+00:00",
+    "last_minute": "2021-12-31 20:59:00+00:00",
+    "sessions": 1511,
+    "sessions_without_minutes": 0,
+    "early_close_sessions": 12,
+    "rth_minutes_expected": 587130,
+    "rth_minutes_missing": 70,
+    "sessions_missing_gt_5pct": 0,
+    "tf_5m": {
+     "bars": 117417,
+     "low_coverage": 6,
+     "short_final_bars": 0,
+     "gap_before": 5
+    },
+    "tf_15m": {
+     "bars": 39142,
+     "low_coverage": 5,
+     "short_final_bars": 0,
+     "gap_before": 0
+    },
+    "tf_1h": {
+     "bars": 10541,
+     "low_coverage": 0,
+     "short_final_bars": 1511,
+     "gap_before": 0
+    },
+    "tf_4h": {
+     "bars": 3010,
+     "low_coverage": 0,
+     "short_final_bars": 1511,
+     "gap_before": 0
+    }
+   },
+   "causal_checks": {
+    "5m_start_before_end": true,
+    "5m_end_increasing": true,
+    "5m_within_bounds": true,
+    "15m_start_before_end": true,
+    "15m_end_increasing": true,
+    "15m_within_bounds": true,
+    "1h_start_before_end": true,
+    "1h_end_increasing": true,
+    "1h_within_bounds": true,
+    "4h_start_before_end": true,
+    "4h_end_increasing": true,
+    "4h_within_bounds": true,
+    "swings_1h_available_after_extreme": true,
+    "swings_4h_available_after_extreme": true,
+    "swings_5m_available_after_extreme": true,
+    "swings_15m_available_after_extreme": true,
+    "minutes_increasing": true,
+    "minutes_within_bounds": true,
+    "failures": []
+   }
+  },
+  "QQQ": {
+   "rows_read": 1050860,
+   "duplicates_dropped": 0,
+   "coverage": {
+    "minutes_raw": 1050860,
+    "minutes_rth": 587015,
+    "first_minute": "2016-01-04 09:00:00+00:00",
+    "last_minute": "2021-12-31 20:59:00+00:00",
+    "sessions": 1511,
+    "sessions_without_minutes": 0,
+    "early_close_sessions": 12,
+    "rth_minutes_expected": 587130,
+    "rth_minutes_missing": 115,
+    "sessions_missing_gt_5pct": 1,
+    "tf_5m": {
+     "bars": 117409,
+     "low_coverage": 7,
+     "short_final_bars": 0,
+     "gap_before": 6
+    },
+    "tf_15m": {
+     "bars": 39140,
+     "low_coverage": 6,
+     "short_final_bars": 0,
+     "gap_before": 1
+    },
+    "tf_1h": {
+     "bars": 10541,
+     "low_coverage": 1,
+     "short_final_bars": 1511,
+     "gap_before": 0
+    },
+    "tf_4h": {
+     "bars": 3010,
+     "low_coverage": 0,
+     "short_final_bars": 1511,
+     "gap_before": 0
+    }
+   },
+   "causal_checks": {
+    "5m_start_before_end": true,
+    "5m_end_increasing": true,
+    "5m_within_bounds": true,
+    "15m_start_before_end": true,
+    "15m_end_increasing": true,
+    "15m_within_bounds": true,
+    "1h_start_before_end": true,
+    "1h_end_increasing": true,
+    "1h_within_bounds": true,
+    "4h_start_before_end": true,
+    "4h_end_increasing": true,
+    "4h_within_bounds": true,
+    "swings_1h_available_after_extreme": true,
+    "swings_4h_available_after_extreme": true,
+    "swings_5m_available_after_extreme": true,
+    "swings_15m_available_after_extreme": true,
+    "minutes_increasing": true,
+    "minutes_within_bounds": true,
+    "failures": []
+   }
+  },
+  "IWM": {
+   "rows_read": 862905,
+   "duplicates_dropped": 0,
+   "coverage": {
+    "minutes_raw": 862905,
+    "minutes_rth": 587060,
+    "first_minute": "2016-01-04 09:00:00+00:00",
+    "last_minute": "2021-12-31 20:59:00+00:00",
+    "sessions": 1511,
+    "sessions_without_minutes": 0,
+    "early_close_sessions": 12,
+    "rth_minutes_expected": 587130,
+    "rth_minutes_missing": 70,
+    "sessions_missing_gt_5pct": 0,
+    "tf_5m": {
+     "bars": 117417,
+     "low_coverage": 6,
+     "short_final_bars": 0,
+     "gap_before": 5
+    },
+    "tf_15m": {
+     "bars": 39142,
+     "low_coverage": 5,
+     "short_final_bars": 0,
+     "gap_before": 0
+    },
+    "tf_1h": {
+     "bars": 10541,
+     "low_coverage": 0,
+     "short_final_bars": 1511,
+     "gap_before": 0
+    },
+    "tf_4h": {
+     "bars": 3010,
+     "low_coverage": 0,
+     "short_final_bars": 1511,
+     "gap_before": 0
+    }
+   },
+   "causal_checks": {
+    "5m_start_before_end": true,
+    "5m_end_increasing": true,
+    "5m_within_bounds": true,
+    "15m_start_before_end": true,
+    "15m_end_increasing": true,
+    "15m_within_bounds": true,
+    "1h_start_before_end": true,
+    "1h_end_increasing": true,
+    "1h_within_bounds": true,
+    "4h_start_before_end": true,
+    "4h_end_increasing": true,
+    "4h_within_bounds": true,
+    "swings_1h_available_after_extreme": true,
+    "swings_4h_available_after_extreme": true,
+    "swings_5m_available_after_extreme": true,
+    "swings_15m_available_after_extreme": true,
+    "minutes_increasing": true,
+    "minutes_within_bounds": true,
+    "failures": []
+   }
+  }
+ },
+ "reserved_sessions_in_period": 260,
+ "entry_sessions_allowed": {
+  "SPY": 1248,
+  "QQQ": 1248,
+  "IWM": 1248
+ }
+}

@@ -1,7 +1,7 @@
 {
  "name": "sss_c2_historical_evaluation_protocol_h0",
- "status": "authorized; frozen before any historical SSS result exists; executed once after this commit",
- "historical_evaluation_authorized": true,
+ "status": "authorization suspended by the owner on 2026-12-12 after four infrastructure-failed attempts; no historical SSS result exists; a new execution requires a new written authorization",
+ "historical_evaluation_authorized": false,
  "authorization": {
   "by": "Kyan Gray",
   "date": "2026-12-11",
@@ -9,6 +9,17 @@
   "source": "owner message in the Claude Code session, received after the H1 integrity commit 023dd03",
   "scope": "one execution of the 16 predefined runs (hist/protocol.json runs), SPY/QQQ primary and IWM secondary 2016-2021 development data",
   "integrity_commit": "023dd03"
+ },
+ "authorization_suspension": {
+  "suspended": true,
+  "by": "Kyan Gray",
+  "date": "2026-12-12",
+  "statement": "Suspend the existing execution authorization. Do not launch a fifth attempt.",
+  "source": "owner message in the Claude Code session after attempt 4 was started",
+  "reason": "computational infrastructure: attempts 1-2 lost a worker to the container memory limit (multiprocessing Pool.map cannot recover a lost task), attempt 3 was lost to a container restart, attempt 4 was terminated at the owner's request; no attempt wrote any result",
+  "attempt_records": "hist/attempts/ (see hist/attempts/ATTEMPTS.md)",
+  "previous_frozen_record_sha256": "ec705f2d31643a83071f02194214424a28b93f86abf4036986b28126e2eb00e0",
+  "effect": "historical_evaluation_authorized is false, so hist_data.guard refuses any historical execution; the authorization record above is kept as history and does not authorize a further execution"
  },
  "authorization_required_fields": [
   "by",

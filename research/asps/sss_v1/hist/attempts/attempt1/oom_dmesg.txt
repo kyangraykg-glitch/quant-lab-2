@@ -1,0 +1,5 @@
+[ 8615.855938] python invoked oom-killer: gfp_mask=0x100cca(GFP_HIGHUSER_MOVABLE), order=0, oom_score_adj=0
+[ 8615.856022]  oom_kill_process.cold+0x8/0x94
+[ 8615.856127] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[ 8615.856140] oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=/,mems_allowed=0,oom_memcg=/process_api/01a266ce-0932-7749-a634-d71830e584d7/claude-code-bash,task_memcg=/process_api/01a266ce-0932-7749-a634-d71830e584d7/claude-code-bash,task=python,pid=1985,uid=0
+[ 8615.856150] Memory cgroup out of memory: Killed process 1985 (python) total-vm:4695436kB, anon-rss:3898416kB, file-rss:1976kB, shmem-rss:0kB, UID:0 pgtables:8012kB oom_score_adj:0

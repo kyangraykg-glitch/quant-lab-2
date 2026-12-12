@@ -1,0 +1,78 @@
+{
+ "authorized_by": "Kyan Gray",
+ "authorization": {
+  "by": "Kyan Gray",
+  "date": "2026-12-11",
+  "statement": "I, Kyan Gray, authorize the predefined SSS C2 historical evaluation under the H0 protocol at commit f7e822d, subject to ChatGPT's final integrity requirements. Complete the integrity checks, record my authorization, commit the frozen evaluation package and execute the 16 predefined runs once. Do not change the strategy, optimize parameters, alter performance criteria or access restricted data. Return all results regardless of performance. Stop after completing the evaluation and evidence package for ChatGPT's independent review.",
+  "source": "owner message in the Claude Code session, received after the H1 integrity commit 023dd03",
+  "scope": "one execution of the 16 predefined runs (hist/protocol.json runs), SPY/QQQ primary and IWM secondary 2016-2021 development data",
+  "integrity_commit": "023dd03"
+ },
+ "implementation_commit": "d2683019c9a02e2682f71aebc5622c682158d59b",
+ "frozen_candidate_commit": "3a21ff9b514577790608d3777816246c427ee2c7",
+ "frozen_record": {
+  "record": "FROZEN_H0_SHA256SUMS",
+  "files_verified": 25,
+  "record_sha256": "ec705f2d31643a83071f02194214424a28b93f86abf4036986b28126e2eb00e0",
+  "config_sha256": "9839e552a21540670bf6a7610ba51572747226281dda8ed5a2f2c818b79c9ec7",
+  "config_equals_c2": true
+ },
+ "dependencies": {
+  "files_verified": 47,
+  "identical_to_approved_commit": "f7e822df1fe026d4ca3399b8161c269a0a016415",
+  "packages": {
+   "python": "3.12.3",
+   "numpy": "2.3.5",
+   "pandas": "2.2.3",
+   "matplotlib": "3.11.2",
+   "exchange_calendars": "4.13.4",
+   "numba": "0.68.1",
+   "yaml": "6.0.4"
+  },
+  "record_sha256": "735ff800c61419ea07eefc88f5fad44d457087d227698aa348dadb9231da14fe"
+ },
+ "reserved_list": {
+  "sha256": "441175a1c531dee50a2e64e7d5936ab458d872e132ad4c57811075ca7f682d30",
+  "pinned": "441175a1c531dee50a2e64e7d5936ab458d872e132ad4c57811075ca7f682d30",
+  "established_records": {
+   "research/asps/dev/SHA256SUMS": "441175a1c531dee50a2e64e7d5936ab458d872e132ad4c57811075ca7f682d30",
+   "research/asps/SHA256SUMS": "441175a1c531dee50a2e64e7d5936ab458d872e132ad4c57811075ca7f682d30"
+  },
+  "identical": true,
+  "sessions_listed": 260
+ },
+ "credential_free": {
+  "credential_like_variables": 0,
+  "network_code_paths": "none (local files only)"
+ },
+ "benchmarks_verified": {
+  "capped_entry": "ee0b24bf446372ec4d5388c8dbfbd2ca0f5b47a5130f427ecd7d6d951ba883e3",
+  "revised_breakout_rev4": "51a29fd32e3c846afca7a58cf4b024149df6ba5461561396b3620beb998f36da"
+ },
+ "preflight": {
+  "instruments": [
+   "SPY",
+   "QQQ",
+   "IWM"
+  ],
+  "years": [
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021
+  ],
+  "files_verified": 18,
+  "file_set_exact": true,
+  "reserved_sessions_masked_by": "playbook_review.load (S.allowed_mask)",
+  "cache_fresh": true,
+  "loader_scope": "playbook_review.load requires exactly 2016-2021 per instrument"
+ },
+ "date_bounds_utc": [
+  "2016-01-01 00:00:00+00:00",
+  "2022-01-01 00:00:00+00:00"
+ ],
+ "output": "/home/user/quant-lab-2/research/asps/sss_v1/evidence/hist_c2",
+ "input_files": 18
+}

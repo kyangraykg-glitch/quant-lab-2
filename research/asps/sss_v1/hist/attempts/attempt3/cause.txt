@@ -1,0 +1,1 @@
+container restart observed at 2026-12-12T01:29Z (uptime 0 min); last memory sample 01:28:45 5345220 kB RSS; no OOM; process lost with the container

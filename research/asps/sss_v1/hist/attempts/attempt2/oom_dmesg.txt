@@ -1,0 +1,2 @@
+[ 8615.856150] Memory cgroup out of memory: Killed process 1985 (python) total-vm:4695436kB, anon-rss:3898416kB, file-rss:1976kB, shmem-rss:0kB, UID:0 pgtables:8012kB oom_score_adj:0
+[13878.665964] Memory cgroup out of memory: Killed process 2458 (python) total-vm:8699576kB, anon-rss:7680140kB, file-rss:2020kB, shmem-rss:0kB, UID:0 pgtables:15492kB oom_score_adj:0
