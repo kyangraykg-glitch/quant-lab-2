@@ -1,0 +1,220 @@
+{
+ "stage": "development-stage minimum credibility; not validation and not a live authorization",
+ "applies_to": {
+  "book": "portfolio",
+  "group": "primary",
+  "interpretation": "contextual",
+  "management": "M1",
+  "metric": "R_alloc_stress",
+  "normalization": "allocated risk D = worst_risk_D (planned at decision)",
+  "costs": "stress: round trip $0.04/share + $0.02 entry slippage (in fill) + $0.02 market-exit slippage (in exit price)"
+ },
+ "criteria": [
+  {
+   "id": "C1_min_trades",
+   "rule": "primary portfolio trades >= 150",
+   "threshold": 150,
+   "value": 815,
+   "pass": true
+  },
+  {
+   "id": "C2_min_trades_SPY",
+   "rule": "SPY trades >= 30",
+   "threshold": 30,
+   "value": 429,
+   "pass": true
+  },
+  {
+   "id": "C3_min_trades_QQQ",
+   "rule": "QQQ trades >= 30",
+   "threshold": 30,
+   "value": 386,
+   "pass": true
+  },
+  {
+   "id": "C4_stressed_expectancy_positive",
+   "rule": "mean R_alloc_stress > 0",
+   "threshold": 0.0,
+   "value": -0.12875768541332117,
+   "pass": false
+  },
+  {
+   "id": "C5_bootstrap_lower_bound_positive",
+   "rule": "95% week-block CI lower bound of mean R_alloc_stress > 0",
+   "threshold": 0.0,
+   "value": -0.18074561987197868,
+   "pass": false
+  },
+  {
+   "id": "C6_profit_factor",
+   "rule": "profit factor (R_alloc_stress) >= 1.20",
+   "threshold": 1.2,
+   "value": 0.6759615047627716,
+   "pass": false
+  },
+  {
+   "id": "C7_max_drawdown",
+   "rule": "chronological marked drawdown (allocated stressed R) <= 15",
+   "threshold": 15.0,
+   "value": 107.00111134727281,
+   "pass": false
+  },
+  {
+   "id": "C8_profitable_years",
+   "rule": ">= 4 of 6 calendar years (fill year) with total R_alloc_stress > 0",
+   "threshold": 4,
+   "value": 0,
+   "pass": false
+  },
+  {
+   "id": "C9_SPY_positive",
+   "rule": "SPY mean R_alloc_stress > 0",
+   "threshold": 0.0,
+   "value": -0.14846821469473495,
+   "pass": false
+  },
+  {
+   "id": "C10_QQQ_positive",
+   "rule": "QQQ mean R_alloc_stress > 0",
+   "threshold": 0.0,
+   "value": -0.10685142359537686,
+   "pass": false
+  }
+ ],
+ "all_pass": false,
+ "aspirational": {
+  "win_rate": {
+   "value": 0.32515337423312884,
+   "target": 0.65,
+   "met": false
+  },
+  "expectancy_R": {
+   "value": -0.12875768541332117,
+   "target": 0.3,
+   "met": false
+  },
+  "profit_factor": {
+   "value": 0.6759615047627716,
+   "target": 1.75,
+   "met": false
+  },
+  "max_drawdown_R": {
+   "value": 107.00111134727281,
+   "target_below": 15.0,
+   "met": false
+  },
+  "consistency": {
+   "profitable_years": {
+    "2016": -26.185671003815838,
+    "2017": -30.612248485277807,
+    "2018": -5.045817323598139,
+    "2019": -20.78208407741632,
+    "2020": -1.9646885364914843,
+    "2021": -20.347004185257173
+   },
+   "SPY": -0.14846821469473495,
+   "QQQ": -0.10685142359537686
+  }
+ },
+ "note": "each criterion reported separately; thresholds frozen in protocol.json before results",
+ "intraminute_drawdown_sensitivity": {
+  "primary_chrono_minute_close_drawdown": 107.00111134727281,
+  "approx_adverse_intraminute_drawdown": 107.05925088215655,
+  "C7_would_pass_on_adverse": false,
+  "note": "sensitivity only; C7 is evaluated on the primary minute-close measure"
+ },
+ "unresolved_sensitivity": {
+  "n_unresolved": 0,
+  "rows": [],
+  "note": "no unresolved trades: the credibility assessment is unaffected"
+ },
+ "reserved_session_sensitivity": {
+  "n_exposed": 3,
+  "exposed_stats": {
+   "n": 3,
+   "excluded_missing": 0,
+   "win_rate": 0.6666666666666666,
+   "expectancy_R": 0.028435160973227475,
+   "total_R": 0.08530548291968243,
+   "profit_factor": 1.1603816145684844,
+   "avg_win_R": 0.3085980717559651,
+   "avg_loss_R": -0.5318906605922478,
+   "realized_drawdown_R": 0.5318906605922478,
+   "max_losing_streak": 1
+  },
+  "excluding_exposed": {
+   "stats": {
+    "n": 812,
+    "excluded_missing": 0,
+    "win_rate": 0.32389162561576357,
+    "expectancy_R": -0.12933844716105475,
+    "total_R": -105.02281909477645,
+    "profit_factor": 0.6751645672826625,
+    "avg_win_R": 0.8299925039675371,
+    "avg_loss_R": -0.5889086477927845,
+    "realized_drawdown_R": 106.5625939194352,
+    "max_losing_streak": 14
+   },
+   "equity": {
+    "realized_drawdown": 106.5625939194352,
+    "chrono_minute_close_drawdown": 107.0864168301925,
+    "approx_adverse_intraminute_drawdown": 107.14455636507624,
+    "final": -105.02281909477654
+   },
+   "criteria": [
+    {
+     "id": "C1_min_trades",
+     "value": 812,
+     "pass": true
+    },
+    {
+     "id": "C2_min_trades_SPY",
+     "value": 427,
+     "pass": true
+    },
+    {
+     "id": "C3_min_trades_QQQ",
+     "value": 385,
+     "pass": true
+    },
+    {
+     "id": "C4_stressed_expectancy_positive",
+     "value": -0.12933844716105475,
+     "pass": false
+    },
+    {
+     "id": "C5_bootstrap_lower_bound_positive",
+     "value": -0.181273603171888,
+     "pass": false
+    },
+    {
+     "id": "C6_profit_factor",
+     "value": 0.6751645672826625,
+     "pass": false
+    },
+    {
+     "id": "C7_max_drawdown",
+     "value": 107.0864168301925,
+     "pass": false
+    },
+    {
+     "id": "C8_profitable_years",
+     "value": 0,
+     "pass": false
+    },
+    {
+     "id": "C9_SPY_positive",
+     "value": -0.14882186968554978,
+     "pass": false
+    },
+    {
+     "id": "C10_QQQ_positive",
+     "value": -0.10772956036116024,
+     "pass": false
+    }
+   ],
+   "pass_fail_changes": []
+  },
+  "note": "reserved sessions are masked for entries only; their prices were visible to the owner (ledger 2026-12-09) and remain structural context, so they are NOT unseen validation data"
+ }
+}
