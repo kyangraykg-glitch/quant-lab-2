@@ -651,24 +651,43 @@ def status(store):
             "unpublished_tmp": tmps, "attempt_log_lines": verify_attempts(store)}
 
 
-def sync(store, push=False):  # pragma: no cover - git side effect, used by the operator
-    """Commit the completed (sealed) job directories, the manifest and the attempt log; never .tmp dirs.
-    Run from the operator's shell (git identity and network), not from the credential-free runner."""
+def sync(store, out=None, push=False):  # pragma: no cover - git side effect, used by the operator
+    """Durable storage: commit the manifest, the attempt log, the job logs and every completed (sealed) job
+    directory, never `.tmp` directories. With `out` (after aggregation) also the evaluation output, except
+    files above PART_BYTES: those are listed in `<out>/../.gitignore` and are reconstructed byte for byte from
+    the committed job-store parts (their sha256 is in <out>/SHA256SUMS). Run from the operator's shell (git
+    identity and network), never from the credential-free runner; commit messages carry no results."""
     store = Path(store).resolve()
     man = load_manifest(store)
     done, _ = store_state(store, man)
-    paths = ["MANIFEST.json", "ATTEMPTS.jsonl", "logs"] + [f"jobs/{safe(n)}" for n in man["jobs"] if n in done]
+    paths = [store / "MANIFEST.json", store / "ATTEMPTS.jsonl"] + \
+            ([store / "logs"] if (store / "logs").exists() else []) + \
+            [job_dir(store, n) for n in man["jobs"] if n in done]
+    if out is not None and Path(out).exists():
+        out = Path(out).resolve()
+        big = sorted(p.relative_to(out.parent).as_posix() for p in out.rglob("*")
+                     if p.is_file() and p.stat().st_size > PART_BYTES)
+        gi = out.parent / ".gitignore"
+        have = gi.read_text().splitlines() if gi.exists() else []
+        gi.write_text("\n".join(have + [f"/{b}" for b in big if f"/{b}" not in have]) + "\n")
+        paths += [gi, out]
     root = subprocess.run(["git", "-C", str(store), "rev-parse", "--show-toplevel"], capture_output=True,
                           text=True, check=True).stdout.strip()
-    subprocess.run(["git", "-C", root, "add", "--", *[str(store / p) for p in paths]], check=True)
-    msg = (f"SSS C2 job store checkpoint: {len(done)}/{len(man['jobs'])} jobs complete (sealed; operational "
-           f"record only)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+    subprocess.run(["git", "-C", root, "add", "--", *map(str, paths)], check=True)
+    msg = (f"SSS C2 job store checkpoint: {len(done)}/{len(man['jobs'])} jobs complete"
+           f"{' and aggregated output' if out is not None else ''} (sealed; no results in this message)\n\n"
+           f"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
            f"Claude-Session: https://claude.ai/code/session_01RiXNTGWaHHa4tq1wQmEaVR")
     r = subprocess.run(["git", "-C", root, "-c", "user.name=Claude", "-c", "user.email=noreply@anthropic.com",
                         "commit", "-q", "-m", msg], capture_output=True, text=True)
+    pushed = False
     if push and r.returncode == 0:
-        subprocess.run(["git", "-C", root, "push", "-q"], check=True)
-    return {"completed": len(done), "committed": r.returncode == 0}
+        for i in range(4):
+            if subprocess.run(["git", "-C", root, "push", "-q"]).returncode == 0:
+                pushed = True
+                break
+            time.sleep(2 ** (i + 1))
+    return {"completed": len(done), "committed": r.returncode == 0, "pushed": pushed}
 
 
 # ====================================================================== CLI
@@ -702,6 +721,7 @@ def main(argv=None):
     s.add_argument("store")
     y = sp.add_parser("sync")
     y.add_argument("store")
+    y.add_argument("--out")
     y.add_argument("--push", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "job":
@@ -714,7 +734,7 @@ def main(argv=None):
         print(json.dumps(status(a.store), indent=1))
         return 0
     if a.cmd == "sync":
-        print(json.dumps(sync(a.store, a.push)))
+        print(json.dumps(sync(a.store, a.out, a.push)))
         return 0
     protocol = HD.load_protocol()
     kw = dict(dev=a.dev, max_concurrent=a.max_concurrent, mem_budget_gb=a.mem_budget_gb,
