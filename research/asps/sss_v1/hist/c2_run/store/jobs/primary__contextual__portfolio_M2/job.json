@@ -1,0 +1,58 @@
+{
+ "deterministic": {
+  "decisions": 257258,
+  "events": 6504382,
+  "orders": 3340,
+  "trades": 817,
+  "zone_calls": 584934,
+  "zone_evicted_entries": 109884
+ },
+ "files": {
+  "aggregate_input.pkl": "56a969ce14a9d281aa2a5d4cfcf029fb3252b5729cda2ff1535485ecb78ac0f4",
+  "ledgers/authorization_history.csv.gz": "460487669edc63ddf6eb5a0c2b2eede75b2c09740ba59aeb4012c76b85421d51",
+  "ledgers/cancellations.csv.gz": "1349595144c8ee3f9eff2649b00cc81167d8abd7cf86f9bc02ab07d79e44a52c",
+  "ledgers/decisions.csv.gz.part000": "2ebb0943039d591a9506f011f789b78f5c42594afc50d87b75786ea18551ab63",
+  "ledgers/decisions.csv.gz.part001": "bd307d034c76373db8ca9040449d1a621afec494343812a90332ee36e2b43f82",
+  "ledgers/events.csv.gz.part000": "319a652edd82abe10b335305a413a3240ad8cdea3003b63ca7ae7f9e06b6fdb1",
+  "ledgers/events.csv.gz.part001": "453243b86d8359730d7a45fbad426ca89cab1c1c43e82682132cd5316a16a0f4",
+  "ledgers/opportunities.csv.gz": "227520907d1e2a2abf4c4f92f1ce7b4cadea899effed3934a69de9aed2fdf4a7",
+  "ledgers/orders.csv.gz": "1499d1591f2d8ee7318699f74c10cf235e5555612b08ee8f0448abd8af31ce81",
+  "ledgers/reach.json": "8deac702deb851fd6bcb8e9fa2f96cd91cb707efe820d272c5e909913ff41d8b",
+  "ledgers/rejections.csv.gz.part000": "feb8a8de4f9796342b5c1799d0a13aef0d2339653e51dc0bd7935d357f438b5c",
+  "ledgers/rejections.csv.gz.part001": "8393b3c483f657cc4370e6146a0a361d573c784bc2ef5339f95b787dfc751dcb",
+  "ledgers/trades.csv.gz": "9379b96647b37d186ee120453d12720faafcdae775c5fe46db473f68e764260b"
+ },
+ "job": "primary/contextual/portfolio_M2",
+ "manifest_sha256": "dc497b8464fe5af7848432c4095358a2fb23089794e829132acc95a1ae392a24",
+ "operational": {
+  "peak_rss_kb": 3125456,
+  "pid": 8042,
+  "seconds": 5915.0
+ },
+ "parts": {
+  "ledgers/decisions.csv.gz": {
+   "bytes": 50005452,
+   "parts": [
+    "decisions.csv.gz.part000",
+    "decisions.csv.gz.part001"
+   ],
+   "sha256": "f58d3126a25bc2caa13c819441098faa21c9e8028ea3d41ee9d4de9c9d7b6290"
+  },
+  "ledgers/events.csv.gz": {
+   "bytes": 63958242,
+   "parts": [
+    "events.csv.gz.part000",
+    "events.csv.gz.part001"
+   ],
+   "sha256": "b24a2164948d1f302e25297033c7ff3cfa70069e31f1f31f1552145ba879989e"
+  },
+  "ledgers/rejections.csv.gz": {
+   "bytes": 48177872,
+   "parts": [
+    "rejections.csv.gz.part000",
+    "rejections.csv.gz.part001"
+   ],
+   "sha256": "73f20272d8ad59768f5dd34f3eb51fbd5874965a90438330712256f4c71cf436"
+  }
+ }
+}
