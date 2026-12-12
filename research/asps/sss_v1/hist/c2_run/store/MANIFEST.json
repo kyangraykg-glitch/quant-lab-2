@@ -1,0 +1,364 @@
+{
+ "name": "sss_c2_h2_job_manifest",
+ "source": "historical",
+ "params": {},
+ "groups": {
+  "primary": [
+   "SPY",
+   "QQQ"
+  ],
+  "secondary": [
+   "IWM"
+  ]
+ },
+ "jobs": [
+  "primary/contextual/setup",
+  "primary/contextual/portfolio_M0",
+  "primary/contextual/portfolio_M1",
+  "primary/contextual/portfolio_M2",
+  "primary/structural_baseline/setup",
+  "primary/structural_baseline/portfolio_M0",
+  "primary/structural_baseline/portfolio_M1",
+  "primary/structural_baseline/portfolio_M2",
+  "secondary/contextual/setup",
+  "secondary/contextual/portfolio_M0",
+  "secondary/contextual/portfolio_M1",
+  "secondary/contextual/portfolio_M2",
+  "secondary/structural_baseline/setup",
+  "secondary/structural_baseline/portfolio_M0",
+  "secondary/structural_baseline/portfolio_M1",
+  "secondary/structural_baseline/portfolio_M2"
+ ],
+ "fingerprints": {
+  "protocol_sha256": "935e5c5a5f330e6113816c78e9cd25534017f967a1bb37edf37d1334c3fb7cf7",
+  "frozen_record_sha256": "d1f3d3f68b63cbc76842131951c3717f923543ed6e0f316c115fff68003c5566",
+  "dependency_record_sha256": "735ff800c61419ea07eefc88f5fad44d457087d227698aa348dadb9231da14fe",
+  "code_sha256": {
+   "sss/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "sss/attribution.py": "ca235a802ff4f3c08a206f57b602b7b8103d9f54ca9c79894c70bd24ffa570c2",
+   "sss/book.py": "6f1e23e03914f607568d64c98b1883c0630ca7db7afe15c45365eac53a38784c",
+   "sss/charts.py": "183354a34def39c135ee4efd20b16ec22501c0e442a8ecd4bab85171f9a49664",
+   "sss/engine.py": "35a7a3526f4a1e21937fed8a5e2d932e78b9ff681f1c38fbb77c97b819455387",
+   "sss/execution.py": "235791cc88979440a78a67c2a01de6ff1a92853e452fa6fd308060f0411e9971",
+   "sss/hist_data.py": "ae9c34cde7dcf749ab337df7a66d294db9107530bcd35d605a19f26ba38c0e7b",
+   "sss/hist_eval.py": "1e3f5fde79961d1cf2747525ba4f5b144ff3661dfa623d2686f13c26bd0b159a",
+   "sss/hist_jobs.py": "19d969e42c255938280ceacb0f1208540b3e952ab7d403ffc3523dcf3337c175",
+   "sss/inherited.py": "a90562b64ae27b6f115e139a55aa93eaf7335767d2624eb460cc17b74d0b2b0a",
+   "sss/packet.py": "e7488ee3bf0623ac1298ae916ad197604b10c460a353bced566ab74bdf8cea23",
+   "sss/perception.py": "b140ed0c5954d2169cf0a04ff377aa5ed865ee47570510759fee69c6518de334",
+   "sss/plan.py": "968d13bbfc938e497c65c09afe7499e3f2a78592a04d004ff1da12669be6a79f",
+   "sss/references.py": "2e9527e4b248089573896ff1106eaffd6f4fa0372897afcdc35126167dce813e",
+   "sss/review_metrics.py": "7913b15e474d9160da68d072c404ba97f228140964c75251a76f15062c7f7234",
+   "sss/run.py": "c735367af22501c9f9511d37d7e4d16f6f04cbee0b6119c853e85b879651e0f7",
+   "sss/scenarios.py": "4285ebb1219e5a67981a6a261b7d0a26a3c82ba3e59f0ace01ec1f7389eb835f",
+   "sss/structure.py": "d6f3e97741ff5c176ee6137400fe03275fd86bf6a408680c4e8c8e6794be1813",
+   "sss/synthetic.py": "ae1f1a95f418dfc895a3cc21fe2cb54794cb2f5549d52d9b160347d735e7d840",
+   "sss/types.py": "3280d22cdc79569154db7d997ef01efad7876253e145101308da4d1eded0ae4e",
+   "config/sss_v1.json": "9839e552a21540670bf6a7610ba51572747226281dda8ed5a2f2c818b79c9ec7"
+  }
+ },
+ "equivalence_sampling_every": {
+  "rejection_then_advance": 200,
+  "warning_episode": 5,
+  "barriers_swings": 20,
+  "avail_j": 500
+ },
+ "provenance": {
+  "authorized_by": "Kyan Gray",
+  "authorization": {
+   "by": "Kyan Gray",
+   "date": "2026-12-12",
+   "statement": "I, Kyan Gray, authorize one complete historical evaluation of the frozen SSS C2 strategy using the H2 infrastructure at commit 745d0ec, subject to successful completion of the limited operational corrections above. Record this authorization and the final infrastructure commit, regenerate the appropriate frozen checksums and complete all required integrity checks before execution. If any correction requires changing trading behavior, evaluation methodology or performance criteria, stop for review. This authorization does not permit those changes. Otherwise, proceed directly with the 16 predefined historical evaluation jobs using only the authorized 2016\u20132021 development data. Infrastructure recovery continues the same authorized evaluation. Preserve completed jobs and do not recompute them. Do not inspect intermediate performance results. If a job repeatedly fails when running alone, stop and report the specific bottleneck rather than repeatedly relaunching it. Return all final results regardless of performance, together with the complete evidence package, resource measurements and documented limitations. Do not optimize the strategy, access restricted datasets or begin another strategy iteration. Stop after the completed historical evaluation for ChatGPT\u2019s independent performance review.",
+   "source": "owner message in the Claude Code session ('SSS H2 \u2014 Final review and conditional historical authorization'), received after the H2 commit 745d0ec",
+   "scope": "one complete historical evaluation: the 16 predefined jobs (hist/protocol.json runs), SPY/QQQ primary and IWM secondary, authorized 2016-2021 development data only",
+   "conditions": [
+    "six limited operational corrections completed before execution (PROTOCOL.md section 16)",
+    "no change to trading behaviour, evaluation methodology or performance criteria",
+    "recovery from infrastructure failure continues the same evaluation; completed jobs preserved and never recomputed",
+    "no intermediate performance inspection",
+    "a job that repeatedly fails when running alone stops the execution with a report",
+    "all results returned regardless of performance; stop for independent performance review"
+   ],
+   "h2_commit": "745d0ec",
+   "final_infrastructure_commit": "942d9e6",
+   "final_infrastructure_verification": "verification/*_h3.log: SSS suite 159 passed (normal and SSS_VERIFY_FAST=1), C2 reproduction 497/497, regression 64, revised breakout 133, synthetic determinism, frozen record and dependencies verified"
+  },
+  "implementation_commit": "26507e01f851c0958af337ae227c11458a6b4c94",
+  "frozen_candidate_commit": "3a21ff9b514577790608d3777816246c427ee2c7",
+  "frozen_record": {
+   "record": "FROZEN_H0_SHA256SUMS",
+   "files_verified": 26,
+   "record_sha256": "d1f3d3f68b63cbc76842131951c3717f923543ed6e0f316c115fff68003c5566",
+   "config_sha256": "9839e552a21540670bf6a7610ba51572747226281dda8ed5a2f2c818b79c9ec7",
+   "config_equals_c2": true
+  },
+  "dependencies": {
+   "files_verified": 47,
+   "identical_to_approved_commit": "f7e822df1fe026d4ca3399b8161c269a0a016415",
+   "packages": {
+    "python": "3.12.3",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "matplotlib": "3.11.2",
+    "exchange_calendars": "4.13.4",
+    "numba": "0.68.1",
+    "yaml": "6.0.4"
+   },
+   "record_sha256": "735ff800c61419ea07eefc88f5fad44d457087d227698aa348dadb9231da14fe"
+  },
+  "reserved_list": {
+   "sha256": "441175a1c531dee50a2e64e7d5936ab458d872e132ad4c57811075ca7f682d30",
+   "pinned": "441175a1c531dee50a2e64e7d5936ab458d872e132ad4c57811075ca7f682d30",
+   "established_records": {
+    "research/asps/dev/SHA256SUMS": "441175a1c531dee50a2e64e7d5936ab458d872e132ad4c57811075ca7f682d30",
+    "research/asps/SHA256SUMS": "441175a1c531dee50a2e64e7d5936ab458d872e132ad4c57811075ca7f682d30"
+   },
+   "identical": true,
+   "sessions_listed": 260
+  },
+  "credential_free": {
+   "credential_like_variables": 0,
+   "network_code_paths": "none (local files only)"
+  },
+  "benchmarks_verified": {
+   "capped_entry": "ee0b24bf446372ec4d5388c8dbfbd2ca0f5b47a5130f427ecd7d6d951ba883e3",
+   "revised_breakout_rev4": "51a29fd32e3c846afca7a58cf4b024149df6ba5461561396b3620beb998f36da"
+  },
+  "preflight": {
+   "instruments": [
+    "SPY",
+    "QQQ",
+    "IWM"
+   ],
+   "years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "files_verified": 18,
+   "file_set_exact": true,
+   "reserved_sessions_masked_by": "playbook_review.load (S.allowed_mask)",
+   "cache_fresh": true,
+   "loader_scope": "playbook_review.load requires exactly 2016-2021 per instrument"
+  },
+  "input_sha256": {
+   "IWM_sip_split_1m_2016.csv.gz": "9f486a59684028dc1899cc1c511d189aa0ef7129f510935f57666dfd13addc70",
+   "IWM_sip_split_1m_2017.csv.gz": "5950ea5f54ee731950fa4ff1e22795fe3a92d7a4fbea4c2e5c8aae54f4699192",
+   "IWM_sip_split_1m_2018.csv.gz": "a5a39f3d6c2e660f6bc659a9bb8a0d9bade2c9d77f15acec8f487813c1ca592d",
+   "IWM_sip_split_1m_2019.csv.gz": "3996fe2cd4890c8313a1e06dc69d8136e17126c21a0ac45e5dee6c4583d264ea",
+   "IWM_sip_split_1m_2020.csv.gz": "a221e66ad5bb881beddd2a4eb947a37389f11df930e0086066636946f6c9626b",
+   "IWM_sip_split_1m_2021.csv.gz": "3ffbe75de766fdd7b695f9f3571d27b5094d073d1e693cb253b8cae2b19835f4",
+   "QQQ_sip_split_1m_2016.csv.gz": "5e1c858b14c91162c75bdc5410d4f17c565eff5daf0d843190db668b4595ee62",
+   "QQQ_sip_split_1m_2017.csv.gz": "be75de27cb812e51270df08b6978fff527f811c8d5d1cd79d669a498a1aed66d",
+   "QQQ_sip_split_1m_2018.csv.gz": "e5e3f2de856c684de50a89c0c58dc1290db5343aaa3093a416d3b6b1f4feb351",
+   "QQQ_sip_split_1m_2019.csv.gz": "d258c0b0fbd050d01474781c43bb26891b6872353fffd5c6ae417c842358b6c2",
+   "QQQ_sip_split_1m_2020.csv.gz": "c7d4d113b791e244550f84c37059bd82c6c34a33faf6a220041f03dac0f1a728",
+   "QQQ_sip_split_1m_2021.csv.gz": "beb3f5c703f1e9d6f83d9566523023383eb8f3ffbc6839de141464ee333b4917",
+   "SPY_sip_split_1m_2016.csv.gz": "6d3aef040f5dcd27a5c10ea4e9a61e94dd993a6005038cb81ceda2b80e787157",
+   "SPY_sip_split_1m_2017.csv.gz": "6dd5cecc4e7c7f63cd6cb291e58648edef89d189dd1107b3762261074ca7e5ae",
+   "SPY_sip_split_1m_2018.csv.gz": "0d8d26342e15ea1dff1212e1a60197e2bc9cfd26fb905341b3b88d49d3be6684",
+   "SPY_sip_split_1m_2019.csv.gz": "a96b92fa5b09cb00952a35ead95c0c06f72c4463e367ccbf2670013002931dc9",
+   "SPY_sip_split_1m_2020.csv.gz": "9312145fa22f87e1359e824b808333c8d0ab1702f74dca1fe01fb87c3c2f43c0",
+   "SPY_sip_split_1m_2021.csv.gz": "63aeda59a88e332889c28cb072a272da5c3e5b45232402f34e470162ad5fd0c8"
+  },
+  "date_bounds_utc": [
+   "2016-01-01 00:00:00+00:00",
+   "2022-01-01 00:00:00+00:00"
+  ],
+  "output": "hist/c2_run/out",
+  "data": {
+   "SPY": {
+    "rows_read": 1161781,
+    "duplicates_dropped": 0,
+    "coverage": {
+     "minutes_raw": 1161781,
+     "minutes_rth": 587060,
+     "first_minute": "2016-01-04 09:00:00+00:00",
+     "last_minute": "2021-12-31 20:59:00+00:00",
+     "sessions": 1511,
+     "sessions_without_minutes": 0,
+     "early_close_sessions": 12,
+     "rth_minutes_expected": 587130,
+     "rth_minutes_missing": 70,
+     "sessions_missing_gt_5pct": 0,
+     "tf_5m": {
+      "bars": 117417,
+      "low_coverage": 6,
+      "short_final_bars": 0,
+      "gap_before": 5
+     },
+     "tf_15m": {
+      "bars": 39142,
+      "low_coverage": 5,
+      "short_final_bars": 0,
+      "gap_before": 0
+     },
+     "tf_1h": {
+      "bars": 10541,
+      "low_coverage": 0,
+      "short_final_bars": 1511,
+      "gap_before": 0
+     },
+     "tf_4h": {
+      "bars": 3010,
+      "low_coverage": 0,
+      "short_final_bars": 1511,
+      "gap_before": 0
+     }
+    },
+    "causal_checks": {
+     "5m_start_before_end": true,
+     "5m_end_increasing": true,
+     "5m_within_bounds": true,
+     "15m_start_before_end": true,
+     "15m_end_increasing": true,
+     "15m_within_bounds": true,
+     "1h_start_before_end": true,
+     "1h_end_increasing": true,
+     "1h_within_bounds": true,
+     "4h_start_before_end": true,
+     "4h_end_increasing": true,
+     "4h_within_bounds": true,
+     "swings_1h_available_after_extreme": true,
+     "swings_4h_available_after_extreme": true,
+     "swings_5m_available_after_extreme": true,
+     "swings_15m_available_after_extreme": true,
+     "minutes_increasing": true,
+     "minutes_within_bounds": true,
+     "failures": []
+    }
+   },
+   "QQQ": {
+    "rows_read": 1050860,
+    "duplicates_dropped": 0,
+    "coverage": {
+     "minutes_raw": 1050860,
+     "minutes_rth": 587015,
+     "first_minute": "2016-01-04 09:00:00+00:00",
+     "last_minute": "2021-12-31 20:59:00+00:00",
+     "sessions": 1511,
+     "sessions_without_minutes": 0,
+     "early_close_sessions": 12,
+     "rth_minutes_expected": 587130,
+     "rth_minutes_missing": 115,
+     "sessions_missing_gt_5pct": 1,
+     "tf_5m": {
+      "bars": 117409,
+      "low_coverage": 7,
+      "short_final_bars": 0,
+      "gap_before": 6
+     },
+     "tf_15m": {
+      "bars": 39140,
+      "low_coverage": 6,
+      "short_final_bars": 0,
+      "gap_before": 1
+     },
+     "tf_1h": {
+      "bars": 10541,
+      "low_coverage": 1,
+      "short_final_bars": 1511,
+      "gap_before": 0
+     },
+     "tf_4h": {
+      "bars": 3010,
+      "low_coverage": 0,
+      "short_final_bars": 1511,
+      "gap_before": 0
+     }
+    },
+    "causal_checks": {
+     "5m_start_before_end": true,
+     "5m_end_increasing": true,
+     "5m_within_bounds": true,
+     "15m_start_before_end": true,
+     "15m_end_increasing": true,
+     "15m_within_bounds": true,
+     "1h_start_before_end": true,
+     "1h_end_increasing": true,
+     "1h_within_bounds": true,
+     "4h_start_before_end": true,
+     "4h_end_increasing": true,
+     "4h_within_bounds": true,
+     "swings_1h_available_after_extreme": true,
+     "swings_4h_available_after_extreme": true,
+     "swings_5m_available_after_extreme": true,
+     "swings_15m_available_after_extreme": true,
+     "minutes_increasing": true,
+     "minutes_within_bounds": true,
+     "failures": []
+    }
+   },
+   "IWM": {
+    "rows_read": 862905,
+    "duplicates_dropped": 0,
+    "coverage": {
+     "minutes_raw": 862905,
+     "minutes_rth": 587060,
+     "first_minute": "2016-01-04 09:00:00+00:00",
+     "last_minute": "2021-12-31 20:59:00+00:00",
+     "sessions": 1511,
+     "sessions_without_minutes": 0,
+     "early_close_sessions": 12,
+     "rth_minutes_expected": 587130,
+     "rth_minutes_missing": 70,
+     "sessions_missing_gt_5pct": 0,
+     "tf_5m": {
+      "bars": 117417,
+      "low_coverage": 6,
+      "short_final_bars": 0,
+      "gap_before": 5
+     },
+     "tf_15m": {
+      "bars": 39142,
+      "low_coverage": 5,
+      "short_final_bars": 0,
+      "gap_before": 0
+     },
+     "tf_1h": {
+      "bars": 10541,
+      "low_coverage": 0,
+      "short_final_bars": 1511,
+      "gap_before": 0
+     },
+     "tf_4h": {
+      "bars": 3010,
+      "low_coverage": 0,
+      "short_final_bars": 1511,
+      "gap_before": 0
+     }
+    },
+    "causal_checks": {
+     "5m_start_before_end": true,
+     "5m_end_increasing": true,
+     "5m_within_bounds": true,
+     "15m_start_before_end": true,
+     "15m_end_increasing": true,
+     "15m_within_bounds": true,
+     "1h_start_before_end": true,
+     "1h_end_increasing": true,
+     "1h_within_bounds": true,
+     "4h_start_before_end": true,
+     "4h_end_increasing": true,
+     "4h_within_bounds": true,
+     "swings_1h_available_after_extreme": true,
+     "swings_4h_available_after_extreme": true,
+     "swings_5m_available_after_extreme": true,
+     "swings_15m_available_after_extreme": true,
+     "minutes_increasing": true,
+     "minutes_within_bounds": true,
+     "failures": []
+    }
+   }
+  },
+  "reserved_sessions_in_period": 260,
+  "entry_sessions_allowed": {
+   "SPY": 1248,
+   "QQQ": 1248,
+   "IWM": 1248
+  }
+ }
+}

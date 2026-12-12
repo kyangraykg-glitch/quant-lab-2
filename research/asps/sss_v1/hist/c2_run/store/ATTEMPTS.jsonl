@@ -1,0 +1,4 @@
+{"event": "execution_started", "jobs": 16, "manifest_sha256": "dc497b8464fe5af7848432c4095358a2fb23089794e829132acc95a1ae392a24", "prev_sha256": null, "seq": 0, "source": "historical", "time_utc": "2026-12-12T14:15:33Z"}
+{"event": "resumed", "prev_sha256": "ce4b58424e25012230b3c6874eee5c0ffde63907a5cde12e6a1f112d7b91fb30", "seq": 1, "time_utc": "2026-12-12T14:15:35Z"}
+{"completed": 0, "container_used_kb": 558600, "event": "orchestrator_started", "job_estimate_gb": 6.0, "limit": 2, "max_concurrent": 2, "mem_budget_gb": 13.0, "pending": 16, "prev_sha256": "91ddf0eef50958cc9f97fbaac0e5571bbc0025d9f962421c92f42b1c084e876c", "restored_failures": {}, "restored_peak_rss_kb": 0, "seq": 2, "time_utc": "2026-12-12T14:15:35Z"}
+{"container_used_kb": 558600, "event": "job_started", "job": "primary/contextual/setup", "pid": 4745, "prev_sha256": "272c073d3e8f7cae34d82272f7ad18a3e27f4a94f7bde669b1823b05849869ed", "running": 1, "seq": 3, "time_utc": "2026-12-12T14:15:35Z"}
