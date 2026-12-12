@@ -180,8 +180,8 @@ Based on synthetic scaling and the attempt traces; to be confirmed by the full-s
 |---|---|
 | Peak memory per job, with sinks and eviction | about 1–3 GB (engine and lineage state, decisions, 1-minute arrays); without them, more than 8 GB on real data |
 | Concurrent jobs | 3, within about 15 GB with margin |
-| CPU per job (real data, current code) | at least 1–2 hours on one core (the first run had not finished in 64 minutes); synthetic 6-year figure in §5 |
-| Total wall time, 16 jobs at 3-way concurrency | about 6–12 hours without the §2.4.3 accelerations; to be measured |
+| CPU per job (real data, current code) | synthetic 6-year job 31 min; real data at least about 2× (first real job unfinished at 64 min), so roughly 1–3 h on one core (§5) |
+| Total wall time, 16 jobs at 3-way concurrency | about 6–16 h (16–48 core-hours) without the §2.4.3 accelerations; confirmed by V8 |
 | Disk | events ledger likely hundreds of MB to a few GB compressed across 16 runs; well within 59 GB free |
 | Paid infrastructure | none |
 
@@ -234,6 +234,23 @@ weaker, because the files are lost if the container is replaced, so it needs the
 
 ## 5. Full-scale synthetic measurement (≈6 years, one job)
 
-Pending at the time of writing: a single portfolio_M1 job on SPY+QQQ synthetic worlds of 1512 sessions,
-which uses no market data. This section is updated with its run time, peak RSS and event count when it
-finishes.
+Single portfolio_M1 job, contextual interpretation, SPY+QQQ synthetic worlds of 1512 sessions (39,168
+15-minute bars per instrument), current frozen code, one core, no market data:
+
+| Run time | Peak RSS | Events | Decisions | Orders | Trades | Zone-cache entries |
+|---|---|---|---|---|---|---|
+| 1,870 s (31 min) | 3.47 GB | 3,296,760 | 128,175 | 1,402 | 207 | 58,402 |
+
+From 320 to 1512 sessions (×4.7), run time grows ×26.7 (exponent ≈2.1), events ×9.2 (≈1.4) and decisions
+×5.4. Real data is heavier than the synthetic world. In attempts 3 and 4 the first real job had not
+finished after 64 minutes and was already at 5.35 GB, so a real job is at least about 2× the synthetic
+cost: roughly 1–3 hours and 6–12 GB peak in the current form. With 16 such jobs held together in one
+process, as the frozen runner does, an out-of-memory failure is certain.
+
+Implications for §3:
+- The total is roughly 16–48 core-hours of CPU, which is about 6–16 hours of wall time at 3-way
+  concurrency.
+- Bounding memory (§2.3) is the precondition for any parallelism.
+- At 1–3 hours per job, job-level checkpointing loses at most the jobs in flight on a restart.
+- Intra-job checkpoints (§2.2, optional) become worthwhile if a container restart every few hours is
+  typical.
