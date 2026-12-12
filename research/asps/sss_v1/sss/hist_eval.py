@@ -1,7 +1,7 @@
 """SSS C2 historical evaluation runner (protocol hist/protocol.json, PROTOCOL.md). NOT EXECUTED on market data.
 
     python -m sss.hist_eval --synthetic OUT                 # verification on synthetic fixtures (no market data)
-    python -m sss.hist_eval --historical OUT --dev DIR --authorized-by NAME [--workers 4]
+    python -m sss.hist_jobs run STORE OUT --historical --dev DIR --authorized-by NAME   # job-isolated (H2)
 
 --historical is refused (hist_data.guard) while hist/protocol.json carries historical_evaluation_authorized
 false, and every safeguard of hist_data.preflight runs before any market data file is opened.
@@ -832,50 +832,154 @@ def _json(x):
 AUTH_EVENTS = ("authorization", "window", "renew", "execution_not_filled", "warning_episode")
 
 
-def run_pipeline(markets, allowed, reserved_sid, cfg, protocol, out, source, provenance=None, benchmarks=None,
-                 workers=1, groups=None, charts=True):
+def _ledger_layout(rows):
+    """Columns and dtypes that pd.DataFrame(list(rows)) would give (pass 1 of the streaming writer): columns in
+    first-appearance order; per column, the dtype pandas infers for a one-column frame holding one exemplar
+    value of every Python type seen, plus a missing cell if any row lacks the key. Also whether any value is a
+    dict/list/tuple (the _write JSON rule)."""
+    cols, ex, js, cnt = {}, {}, {}, {}
+    n = 0
+    for r in rows:
+        n += 1
+        for k, v in r.items():
+            if k not in cols:
+                cols[k] = len(cols)
+                ex[k] = {}
+                js[k] = False
+                cnt[k] = 0
+            cnt[k] += 1
+            ex[k].setdefault(type(v), v)
+            if isinstance(v, (dict, list, tuple)):
+                js[k] = True
+    dtypes = {}
+    for k in cols:
+        probe = [{k: v} for v in ex[k].values()] + ([{}] if cnt[k] < n else [])
+        dtypes[k] = pd.DataFrame(probe).dtypes[k]
+    return n, list(cols), dtypes, js
+
+
+def _frame(chunk, cols, dtypes, js):
+    df = pd.DataFrame(chunk, columns=cols)
+    for c in cols:
+        if df[c].dtype != dtypes[c]:
+            df[c] = df[c].astype(dtypes[c])
+        if js[c]:
+            df[c] = df[c].map(lambda v: json.dumps(v, default=str) if isinstance(v, (dict, list, tuple)) else v)
+    return df
+
+
+def write_events(chunks, path, auth_path, chunk_rows=100_000):
+    """Streaming, bounded-memory equivalent of the frozen
+        ev = pd.DataFrame(events); _write(ev, events.csv.gz)
+        _write(ev[ev.kind.astype(str).str.contains(AUTH)] if len(ev) else ev, authorization_history.csv.gz)
+        rec["authorization_events"] = ev.loc[mask, "kind"].value_counts().to_dict() if len(ev) else {}
+    `chunks()` returns a fresh iterator over lists of event rows in the original order (two passes). The bytes
+    written are identical to the frozen writer's (same columns, dtypes, CSV text and gzip stream; verified)."""
+    n, cols, dtypes, js = _ledger_layout(r for c in chunks() for r in c)
+    if n == 0:
+        _write([], path)
+        _write([], auth_path)
+        return {}
+    pat = "|".join(AUTH_EVENTS)
+    kinds = []
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.GzipFile(path, "wb", mtime=0) as f, gzip.GzipFile(auth_path, "wb", mtime=0) as fa:
+        first = True
+        buf = []
+
+        def flush(rows, first):
+            df = _frame(rows, cols, dtypes, js)
+            f.write(df.to_csv(index=False, header=first).encode())
+            m = df["kind"].astype(str).str.contains(pat)
+            sub = df[m]
+            fa.write(sub.to_csv(index=False, header=first).encode())
+            kinds.extend(sub["kind"].tolist())
+
+        for c in chunks():
+            buf.extend(c)
+            while len(buf) >= chunk_rows:
+                flush(buf[:chunk_rows], first)
+                first = False
+                buf = buf[chunk_rows:]
+        if buf or first:
+            flush(buf, first)
+    return pd.Series(kinds, dtype=dtypes["kind"]).value_counts().to_dict() if kinds else {}
+
+
+def write_run(name, r, d):
+    """Per-run ledgers and the run's count record (before the equity statistics), as written by the frozen
+    run_pipeline loop. `r["events"]` is either a list (in-memory path) or an object with `chunks()` (the
+    job-isolated path, events spilled to disk). Returns (rec, trades DataFrame, orders DataFrame)."""
+    dec = pd.DataFrame(r["decisions"])
+    orders = pd.DataFrame(r["orders"])
+    trades = pd.DataFrame(r["trades"])
+    _write(dec, d / "decisions.csv.gz")
+    _write(orders, d / "orders.csv.gz")
+    _write(trades, d / "trades.csv.gz")
+    evs = r["events"]
+    if hasattr(evs, "chunks"):
+        chunks = evs.chunks
+    else:
+        def chunks():
+            return iter([evs])
+    auth = write_events(chunks, d / "events.csv.gz", d / "authorization_history.csv.gz")
+    _write(r["lineages"], d / "opportunities.csv.gz")
+    _write(dec[dec["action"] != "enter"] if len(dec) else dec, d / "rejections.csv.gz")
+    _write(orders[orders["state"].astype(str).str.startswith("cancelled")] if len(orders) else orders,
+           d / "cancellations.csv.gz")
+    (d / "reach.json").write_text(json.dumps(r["reach"], indent=1, default=_json))
+    rec = {"decision_actions": dec["action"].value_counts().to_dict() if len(dec) else {},
+           "wait_branches": dec.loc[dec["action"] == "wait", "branch"].value_counts().to_dict() if len(dec) else {},
+           "wait_reasons_top": dec.loc[dec["action"] == "wait", "reason"].value_counts().head(25).to_dict() if len(dec) else {},
+           "order_states": orders["state"].value_counts().to_dict() if len(orders) else {},
+           "authorization_events": auth,
+           "lineage_states": pd.DataFrame(r["lineages"])["state"].value_counts().to_dict() if r["lineages"] else {},
+           "duplicates_equivalent_open_position": int((orders["state"] == "equivalent_open_position").sum()) if len(orders) else 0,
+           "by_management": {}}
+    return rec, trades, orders
+
+
+def start_output(out, protocol, provenance=None):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    groups = groups or {g: [s for s in syms if s in markets] for g, syms in protocol["runs"]["groups"].items()}
-    groups = {g: v for g, v in groups.items() if v}
     (out / "protocol.json").write_text(json.dumps(protocol, indent=1))
     if provenance is not None:
         (out / "provenance.json").write_text(json.dumps(provenance, indent=1, default=_json))
+    return out
+
+
+def run_pipeline(markets, allowed, reserved_sid, cfg, protocol, out, source, provenance=None, benchmarks=None,
+                 workers=1, groups=None, charts=True):
+    """In-memory path (tests and small synthetic runs): every run in this process, then the shared writer and
+    aggregation. The historical evaluation uses the job-isolated path (sss.hist_jobs), which calls the same
+    write_run and aggregate."""
+    groups = groups or {g: [s for s in syms if s in markets] for g, syms in protocol["runs"]["groups"].items()}
+    groups = {g: v for g, v in groups.items() if v}
+    out = start_output(out, protocol, provenance)
     runs = execute(markets, allowed, reserved_sid, cfg, protocol, groups, workers)
+    items = []
+    for name, r in runs.items():
+        rec, trades, orders = write_run(name, r, out / "runs" / name)
+        items.append((name, rec, trades, orders, r.get("equivalence")))
+    return aggregate(items, markets, allowed, reserved_sid, cfg, protocol, out, source, groups, benchmarks, charts)
+
+
+def aggregate(items, markets, allowed, reserved_sid, cfg, protocol, out, source, groups, benchmarks=None,
+              charts=True):
+    """Statistics, comparisons, criteria, audit, chart sample, summary, report and checksums from the per-run
+    records `items` = [(name, rec, trades, orders, equivalence)] in job order (frozen run_pipeline logic)."""
+    out = Path(out)
     boot = protocol["reporting"]["bootstrap"]
     summary = {"source": source, "protocol_sha256": hashlib.sha256((out / "protocol.json").read_bytes()).hexdigest(),
                "frozen_candidate": protocol["frozen_candidate"]["commit"], "groups": groups, "runs": {}}
     tdf, curves = {}, {}
-    for name, r in runs.items():
-        d = out / "runs" / name
-        dec = pd.DataFrame(r["decisions"])
-        orders = pd.DataFrame(r["orders"])
-        ev = pd.DataFrame(r["events"])
-        trades = pd.DataFrame(r["trades"])
+    runs = {}
+    for name, rec, trades, orders, eqv_counts in items:
+        runs[name] = {"equivalence": eqv_counts}
         tdf[name] = trades
         tdf["orders:" + name] = orders
-        _write(dec, d / "decisions.csv.gz")
-        _write(orders, d / "orders.csv.gz")
-        _write(trades, d / "trades.csv.gz")
-        _write(ev, d / "events.csv.gz")
-        _write(r["lineages"], d / "opportunities.csv.gz")
-        _write(dec[dec["action"] != "enter"] if len(dec) else dec, d / "rejections.csv.gz")
-        _write(orders[orders["state"].astype(str).str.startswith("cancelled")] if len(orders) else orders,
-               d / "cancellations.csv.gz")
-        _write(ev[ev["kind"].astype(str).str.contains("|".join(AUTH_EVENTS))] if len(ev) else ev,
-               d / "authorization_history.csv.gz")
-        (d / "reach.json").write_text(json.dumps(r["reach"], indent=1, default=_json))
         g, interp, bk = name.split("/")
         mg_list = MGMTS if bk == "setup" else (bk.split("_")[1],)
-        rec = {"decision_actions": dec["action"].value_counts().to_dict() if len(dec) else {},
-               "wait_branches": dec.loc[dec["action"] == "wait", "branch"].value_counts().to_dict() if len(dec) else {},
-               "wait_reasons_top": dec.loc[dec["action"] == "wait", "reason"].value_counts().head(25).to_dict() if len(dec) else {},
-               "order_states": orders["state"].value_counts().to_dict() if len(orders) else {},
-               "authorization_events": ev.loc[ev["kind"].astype(str).str.contains("|".join(AUTH_EVENTS)), "kind"]
-               .value_counts().to_dict() if len(ev) else {},
-               "lineage_states": pd.DataFrame(r["lineages"])["state"].value_counts().to_dict() if r["lineages"] else {},
-               "duplicates_equivalent_open_position": int((orders["state"] == "equivalent_open_position").sum()) if len(orders) else 0,
-               "by_management": {}}
         for mg in mg_list:
             t = trades[trades["management"] == mg] if len(trades) else trades
             eqv, curve = equity(t, markets, cfg)
@@ -1087,18 +1191,8 @@ def main(argv=None):
                                  "sessions": len(sess), "reserved_fixture_sessions": [str(x.date()) for x in reserved]},
                      benchmarks=bench, workers=min(a.workers, 1), charts=not a.no_charts)
         return 0
-    prov = HD.preflight(a.dev, a.historical, a.authorized_by)          # pragma: no cover - authorized runs only
-    cfg = I.load_config()                                              # pragma: no cover
-    sess = HD.sessions()                                               # pragma: no cover
-    reserved = HD.reserved_sessions(a.dev)                             # pragma: no cover
-    markets, dprov = HD.build_markets(a.dev, HD.SYMS, sess, cfg)       # pragma: no cover
-    prov["data"] = dprov                                               # pragma: no cover
-    prov["reserved_sessions_in_period"] = int(pd.DatetimeIndex(sess.index).isin(reserved).sum())  # pragma: no cover
-    allowed, rsid = prepare(markets, sess, reserved, cfg)              # pragma: no cover
-    prov["entry_sessions_allowed"] = {k: int(v.sum()) for k, v in allowed.items()}   # pragma: no cover
-    run_pipeline(markets, allowed, rsid, cfg, protocol, a.historical, "historical", provenance=prov,
-                 benchmarks=HD.load_benchmarks(protocol), workers=a.workers, charts=not a.no_charts)  # pragma: no cover
-    return 0
+    raise HD.SafeguardError("historical execution runs job-isolated: python -m sss.hist_jobs run STORE OUT "
+                            "--historical --dev DIR --authorized-by NAME (H2); this in-memory path is synthetic-only")
 
 
 if __name__ == "__main__":

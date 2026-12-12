@@ -262,8 +262,10 @@ def check_scope_path(p):
         raise SafeguardError(f"refused path outside the authorized scope: {p}")
 
 
-def preflight(dev, out, authorized_by, hist=None):
-    """All safeguards, before any market data is opened. Returns the provenance record."""
+def preflight(dev, out, authorized_by, hist=None, resume_store=None):
+    """All safeguards, before any market data is opened. Returns the provenance record.
+    `resume_store` (H2 job-isolated execution): the job store of this execution; working-tree changes inside
+    it (completed jobs not yet committed, the attempt log) are expected and are not counted as dirty."""
     pr = guard(authorized_by, hist)
     if not dev or not out:
         raise SafeguardError("--historical OUT and --dev DIR are both required")
@@ -279,6 +281,13 @@ def preflight(dev, out, authorized_by, hist=None):
     except BenchmarkError as ex:
         raise SafeguardError(str(ex))
     head, dirty = git_state()
+    if resume_store is not None:
+        root = Path(subprocess.run(["git", "-C", str(PKG), "rev-parse", "--show-toplevel"], capture_output=True,
+                                   text=True, check=True).stdout.strip()).resolve()
+        rel = Path(resume_store).resolve().relative_to(root).as_posix().rstrip("/") + "/"
+        st = subprocess.run(["git", "-C", str(root), "status", "--porcelain", "--untracked-files=all"],
+                            capture_output=True, text=True, check=True).stdout
+        dirty = [ln for ln in st.splitlines() if ln.strip() and not ln[3:].strip('"').startswith(rel)]
     if dirty:
         raise SafeguardError(f"working tree not clean: {dirty[:5]}")
     import assembly_check as AC                          # established preflight, reused unchanged
