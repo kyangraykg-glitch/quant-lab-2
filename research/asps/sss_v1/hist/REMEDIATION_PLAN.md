@@ -29,7 +29,7 @@ Synthetic, SPY+QQQ, portfolio_M1, contextual:
 | 80 | 4.6 | 303 | 30,906 | 4,875 | 2,941 |
 | 160 | 17.6 | 430 | 122,378 | 11,508 | 6,072 |
 | 320 | 70.0 | 697 | 359,551 | 23,601 | — |
-| 1512 (≈6 years) | see §5 | see §5 | see §5 | see §5 | — |
+| 1512 (≈6 years) | 1,870 | 3,472 | 3,296,760 | 128,175 | 58,402 |
 
 - **Events (`Engine.events`): about 78% of events are `failed_crossing`.** For a consumed breakout lineage
   whose boundary is lost, `_update_end` emits `failed_crossing` on every later bar that closes below the
