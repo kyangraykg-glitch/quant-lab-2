@@ -1,0 +1,30 @@
+{
+ "deterministic": {
+  "decisions": 74496,
+  "events": 2950061,
+  "orders": 1059,
+  "trades": 219,
+  "zone_calls": 193666,
+  "zone_evicted_entries": 56464
+ },
+ "files": {
+  "aggregate_input.pkl": "1e96de285eb64cbad5718407ac155b1d6294f2677d1254c0dda8121396529fc1",
+  "ledgers/authorization_history.csv.gz": "3f5b0c36986a9484beabbb13ba29cce68ce3e1c4e9f422936dc7ede9a170d46b",
+  "ledgers/cancellations.csv.gz": "f7342dcd70dd885dc326877b1900c72baa4f327134b2f718a1f285cfa807d87c",
+  "ledgers/decisions.csv.gz": "350e97abc599ef517e685a2066a0dd4e10ec5be837b0b931c18d7165fada8694",
+  "ledgers/events.csv.gz": "2285fb59703265a6430c327c3ab459cc32c9c0061a512710270e26de0a11c4e0",
+  "ledgers/opportunities.csv.gz": "947f9eaad1a271e67a180ce69ee6f9756f767295d9738ec193eb5fb0f07de129",
+  "ledgers/orders.csv.gz": "be02424ef5b83337db094e96e85f8cf2e2ed91a395400f132f984f2f1d1869e3",
+  "ledgers/reach.json": "92145256788ddf5bba5c32a8aeee6a6327d90a46233bd5eec39e25371ab873b6",
+  "ledgers/rejections.csv.gz": "b05f102824fa52992791eb00300e88dce7a78a13b90b23f44a0da82cd8ed2747",
+  "ledgers/trades.csv.gz": "e3bc5e3a0f0018cdafde87934e3480b8b3e68f74a036852decc9773bddf385d0"
+ },
+ "job": "secondary/contextual/portfolio_M1",
+ "manifest_sha256": "dc497b8464fe5af7848432c4095358a2fb23089794e829132acc95a1ae392a24",
+ "operational": {
+  "peak_rss_kb": 1610868,
+  "pid": 12189,
+  "seconds": 1349.4
+ },
+ "parts": {}
+}
