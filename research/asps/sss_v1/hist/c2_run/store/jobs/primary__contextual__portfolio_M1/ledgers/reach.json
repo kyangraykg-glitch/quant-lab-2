@@ -1,0 +1,30 @@
+{
+ "SPY|1": {
+  "branch2_wait": 1138,
+  "branch3_wait": 0,
+  "branch4_wait": 827,
+  "branch4_block": 0,
+  "branch2_resolved_same_bar_entry": 2232
+ },
+ "SPY|-1": {
+  "branch2_wait": 801,
+  "branch3_wait": 0,
+  "branch4_wait": 731,
+  "branch4_block": 0,
+  "branch2_resolved_same_bar_entry": 508
+ },
+ "QQQ|1": {
+  "branch2_wait": 1237,
+  "branch3_wait": 0,
+  "branch4_wait": 852,
+  "branch4_block": 0,
+  "branch2_resolved_same_bar_entry": 2071
+ },
+ "QQQ|-1": {
+  "branch2_wait": 880,
+  "branch3_wait": 0,
+  "branch4_wait": 849,
+  "branch4_block": 0,
+  "branch2_resolved_same_bar_entry": 446
+ }
+}
