@@ -1,0 +1,57 @@
+{
+ "name": "B1 V3 Configuration N",
+ "change": "setup A immediate rows: reject only if close - stop < max(0.4*ATR_q, $0.20) (the close - stop <= ATR_q clause removed)",
+ "entries": "b1v2.intents_a",
+ "plan": "natrisk.configuration_n()",
+ "management": "rev.managed('R3')",
+ "base": "b1v2.intents_a x R3 (evidence/c1/BASE_*)",
+ "benchmarks": [
+  "evidence/revisions/R1_*",
+  "evidence/revisions/R0_*"
+ ],
+ "setup_criteria": [
+  "class in {supported, directionally supported}",
+  "realized max DD not deeper",
+  "positive years not fewer",
+  "profitable % not lower",
+  "stressed expectancy not lower",
+  "N-only (new+moved) stressed net R > 0"
+ ],
+ "portfolio_no_material_deterioration": [
+  "delta net R >= 0",
+  "realized max DD deeper by <= 1.0 R",
+  "positive years not fewer",
+  "profitable % lower by <= 1.0 pt"
+ ],
+ "tiers": {
+  "A_promotion": "all 10 criteria",
+  "B_statistically_supported": "setup weekly_diff class == supported",
+  "C_hypothesis": {
+   "directionally_useful": "setup class in {supported, directionally supported} and N-only net R > 0",
+   "rejected": "setup delta <= 0 and N-only net R <= 0",
+   "inconclusive": "otherwise"
+  },
+  "D_quality": {
+   "comparable_or_better": "N-only exp >= BASE exp",
+   "positive_lower_quality": "0 < N-only exp < BASE exp",
+   "low_quality": "N-only exp <= 0 (cost-dominated if N-only gross exp > 0)"
+  }
+ },
+ "friction_bands_stress_cost_over_planned_risk": [
+  "<0.05",
+  "0.05-<0.10",
+  ">=0.10"
+ ],
+ "bootstrap": {
+  "unit": "week",
+  "n": 2000,
+  "seed": 7
+ },
+ "files": {
+  "N_SPEC.md": "6d057aca7ef9ec5d32457f3d73dffff663a3fa74c23a297b57661fc28b55b809",
+  "natrisk.py": "907dd5d79e85b4f5c79dfc003a19c122b6018adda63958c940e6e71f2c0bb390",
+  "test_natrisk.py": "695f7fe8ca88d9577d1deefb6b6b94c7affea785e028eb3d348f8d9b6316e42a",
+  "rev.py": "5d4b7f0e856a822826e9b1a0aa5c3edd1682262a8803fc360544ec69dd0f47e5",
+  "rev2.py": "f9ffc0d68157e96ede27120326e6a03d92e80db3c542791f3aea67c7ade28cbf"
+ }
+}
