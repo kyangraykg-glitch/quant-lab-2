@@ -1,0 +1,54 @@
+{
+ "directive": "B1 V3 - Corrective Review Decisions and Evaluation Authorization",
+ "review_commit": "b67d487",
+ "entries": {
+  "removed": [
+   "1H structure AND EMA rejection (E1)",
+   "15m EMA5>EMA9 (E2)",
+   "EMA warm-up (E3)",
+   "EMA20 displacement (E4)",
+   "EMA-classifier consolidation (E5)"
+  ],
+  "kept": "recognition, extension, candle acceptance, capped plan (natural minimum, 2.5 ATR cap, room rule), original stop"
+ },
+ "targets": "TP1 anchor+rho; TP2 nearest significant near edge > TP1; TP3 nearest significant near edge > far edge of TP2 area; zones[jd]",
+ "allocation": {
+  "3": [
+   0.3333333333333333,
+   0.3333333333333333,
+   0.3333333333333333
+  ],
+  "2": [
+   0.5,
+   0.5
+  ],
+  "1": [
+   1.0
+  ]
+ },
+ "stop_hierarchy": [
+  "15m: latest confirmed intact 2-bar fractal low with extreme >= breakout bar",
+  "5m: sss tracker bullish protected low on the breakout-expansion 5m segment",
+  "else close remaining at next open - 0.02"
+ ],
+ "validity": [
+  "strictly tighter than current stop",
+  "strictly below the target-minute low",
+  "protected net R > 0 after TP1; > previous protected after TP2"
+ ],
+ "buffer": "0.05*ATR15 at decision",
+ "activation": "minute after the target fill",
+ "holding_sessions": 3,
+ "arms": [
+  "R0",
+  "R1",
+  "R2",
+  "R3",
+  "N0",
+  "N1",
+  "NM",
+  "COMBO"
+ ],
+ "selection": "class >= directionally supported AND realized DD not deeper AND positive years not fewer AND profitable-trade % not lower; R2 vs R1, then R3 vs R2 (setup); entries N1 vs A0-R1 (setup); COMBO portfolio vs A0+R0",
+ "no_promotion": true
+}

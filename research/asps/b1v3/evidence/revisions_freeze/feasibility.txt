@@ -1,0 +1,11 @@
+Phase 2 MT trades reaching TP1: 86; with at least TP2: 64; with TP3: 47; TP1 and TP2 filled in the same minute: 7
+== R2: runner trades 64: {'15m': 30, '5m': 18, 'close': 16}
+   reasons when closed: {'15m:none|5m:none': 11, '15m:protection|5m:none': 2, '15m:none|5m:protection': 1, '15m:none|5m:not_below_price': 1, '15m:protection|5m:protection': 1}
+   protected net R after TP1 (kept runners): quartiles [0.165, 0.299, 0.406]
+   new stop vs fill (R) median -0.30; room below the TP1-minute low (ATR) median 1.75
+   by source: {'15m': 1.96, '5m': 1.35, 'close': nan} (median room, ATR)
+== R3: runner trades 64: {'close': 28, '15m': 22, '5m': 14}
+   reasons when closed: {'15m:none|5m:none': 11, '15m:protection|5m:protection': 7, '15m:none|5m:protection': 5, '15m:protection|5m:none': 3, '15m:none|5m:not_below_price': 1, '15m:not_tighter|5m:protection': 1}
+   protected net R after TP1 (kept runners): quartiles [0.132, 0.269, 0.326]
+   new stop vs fill (R) median -0.08; room below the TP1-minute low (ATR) median 1.68
+   by source: {'15m': 1.87, '5m': 1.19, 'close': nan} (median room, ATR)
