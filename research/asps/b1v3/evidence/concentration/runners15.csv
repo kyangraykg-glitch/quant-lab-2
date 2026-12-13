@@ -1,0 +1,16 @@
+instrument,opp,year,st1h,st4h,st15,breakout_type,polarity,cohort_internal,cohort_fresh,vol_tercile,gross_R,net_R,post_tp1_overnight_incremental_R,tp2,tp3,hold_min
+QQQ,A+1:1021:104.80,2016,bullish,neutral,unavailable,horizontal,H,False,True,high ATR/price,0.3172625874291237,0.22570505885719985,-0.657692092037771,False,False,2817.0
+SPY,A+1:13308:278.11,2018,bullish,bullish,aligned,horizontal,H,True,False,low ATR/price,2.094703660113985,2.011861911536636,0.673089207190935,True,False,3032.0
+SPY,A+1:14140:269.72,2018,neutral,neutral,established,horizontal,HL,True,False,high ATR/price,1.231990462742114,1.2028053868208546,0.12160448300524797,True,True,1319.0
+SPY,A+1:15341:268.02,2018,bullish,bearish,established,horizontal,H,True,True,mid,2.5481179103170195,2.5023342498108976,1.924821393778187,True,False,3069.0
+QQQ,A+1:18518:169.96,2018,bearish,bearish,transition,horizontal,H,True,False,high ATR/price,0.7930299142340359,0.7578565240834568,-0.21152894780616335,True,False,1334.0
+QQQ,A+1:18620:172.55,2018,bullish,bearish,aligned,horizontal,HL,True,True,high ATR/price,0.3759004594939879,0.3390386043621609,-0.8620842351995729,False,False,1690.0
+SPY,A+1:20121:271.22,2019,bullish,neutral,weakening,horizontal,H,False,True,low ATR/price,1.666788693426959,1.576005394203526,1.884214695066988,False,False,1154.0
+QQQ,A+1:21096:178.99,2019,bearish,neutral,weakening,horizontal,H,True,False,mid,2.913126533517724,2.8452372387760296,0.41865065090711834,True,True,5992.0
+QQQ,A+1:22876:189.77,2019,neutral,bullish,aligned,horizontal,H,True,False,mid,1.560402248866276,1.4882181859887067,0.6015338573130787,True,True,1334.0
+SPY,A+1:26038:320.67,2019,neutral,neutral,transition,trendline,trendline,True,False,low ATR/price,3.53275146678332,3.445478043278765,2.170926409675817,True,False,2582.0
+QQQ,A+1:31116:282.88,2020,neutral,bullish,aligned,horizontal,H,True,True,high ATR/price,4.470666214190019,4.435554478284588,3.1015366716464645,True,False,6114.0
+QQQ,A+1:31586:285.30,2020,bearish,neutral,aligned,horizontal,H,True,True,high ATR/price,2.9396248899865225,2.9210637631735623,0.23974788800074787,False,False,3204.0
+QQQ,A+1:36646:366.90,2021,neutral,neutral,transition,horizontal,HL,True,False,mid,0.3722905843726823,0.32308142516503885,-0.9267724984106617,True,False,1169.0
+QQQ,A+1:37780:369.91,2021,bearish,neutral,established,horizontal,H,True,True,mid,2.631025130085571,2.5846851274619955,0.7839183777154972,True,True,1313.0
+SPY,A+1:37804:448.92,2021,bullish,bullish,established,horizontal,HL,True,True,low ATR/price,2.4643737042803804,2.424078859064372,0.7177519304101593,False,False,3204.0

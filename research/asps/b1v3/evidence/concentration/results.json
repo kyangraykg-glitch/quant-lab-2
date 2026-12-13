@@ -1,0 +1,1884 @@
+{
+ "concentration": {
+  "setup": {
+   "bearish 1H structure": {
+    "incl": {
+     "n": 44,
+     "gross_R": 18.66,
+     "net_R": 15.61,
+     "exp_net": 0.355,
+     "profitable_pct": 0.659
+    },
+    "excl_runners": {
+     "n": 40,
+     "gross_R": 9.39,
+     "net_R": 6.51,
+     "exp_net": 0.163,
+     "profitable_pct": 0.625
+    },
+    "complement_incl": {
+     "n": 109,
+     "gross_R": 5.71,
+     "net_R": -0.96,
+     "exp_net": -0.009,
+     "profitable_pct": 0.532
+    },
+    "complement_excl_runners": {
+     "n": 98,
+     "gross_R": -14.93,
+     "net_R": -20.94,
+     "exp_net": -0.214,
+     "profitable_pct": 0.48
+    },
+    "runners_in_cohort": 4,
+    "share_of_cohort_net_from_runners": 0.58,
+    "exp_gap_vs_complement_incl": 0.364,
+    "exp_gap_vs_complement_excl": 0.376,
+    "exp_gap_excl_ci95": [
+     -0.039,
+     0.805
+    ]
+   },
+   "internal breakout (>2 ATR below 30-session high)": {
+    "incl": {
+     "n": 107,
+     "gross_R": 21.82,
+     "net_R": 15.4,
+     "exp_net": 0.144,
+     "profitable_pct": 0.57
+    },
+    "excl_runners": {
+     "n": 94,
+     "gross_R": -6.11,
+     "net_R": -11.88,
+     "exp_net": -0.126,
+     "profitable_pct": 0.511
+    },
+    "complement_incl": {
+     "n": 46,
+     "gross_R": 2.55,
+     "net_R": -0.75,
+     "exp_net": -0.016,
+     "profitable_pct": 0.565
+    },
+    "complement_excl_runners": {
+     "n": 44,
+     "gross_R": 0.57,
+     "net_R": -2.56,
+     "exp_net": -0.058,
+     "profitable_pct": 0.545
+    },
+    "runners_in_cohort": 13,
+    "share_of_cohort_net_from_runners": 1.77,
+    "exp_gap_vs_complement_incl": 0.16,
+    "exp_gap_vs_complement_excl": -0.068,
+    "exp_gap_excl_ci95": [
+     -0.452,
+     0.302
+    ]
+   },
+   "fresh area (no close above it in prior 5 sessions)": {
+    "incl": {
+     "n": 75,
+     "gross_R": 17.65,
+     "net_R": 12.67,
+     "exp_net": 0.169,
+     "profitable_pct": 0.6
+    },
+    "excl_runners": {
+     "n": 67,
+     "gross_R": 0.24,
+     "net_R": -4.34,
+     "exp_net": -0.065,
+     "profitable_pct": 0.552
+    },
+    "complement_incl": {
+     "n": 78,
+     "gross_R": 6.72,
+     "net_R": 1.98,
+     "exp_net": 0.025,
+     "profitable_pct": 0.538
+    },
+    "complement_excl_runners": {
+     "n": 71,
+     "gross_R": -5.78,
+     "net_R": -10.1,
+     "exp_net": -0.142,
+     "profitable_pct": 0.493
+    },
+    "runners_in_cohort": 8,
+    "share_of_cohort_net_from_runners": 1.34,
+    "exp_gap_vs_complement_incl": 0.144,
+    "exp_gap_vs_complement_excl": 0.077,
+    "exp_gap_excl_ci95": [
+     -0.307,
+     0.44
+    ]
+   },
+   "previously violated area": {
+    "incl": {
+     "n": 78,
+     "gross_R": 6.72,
+     "net_R": 1.98,
+     "exp_net": 0.025,
+     "profitable_pct": 0.538
+    },
+    "excl_runners": {
+     "n": 71,
+     "gross_R": -5.78,
+     "net_R": -10.1,
+     "exp_net": -0.142,
+     "profitable_pct": 0.493
+    },
+    "complement_incl": {
+     "n": 75,
+     "gross_R": 17.65,
+     "net_R": 12.67,
+     "exp_net": 0.169,
+     "profitable_pct": 0.6
+    },
+    "complement_excl_runners": {
+     "n": 67,
+     "gross_R": 0.24,
+     "net_R": -4.34,
+     "exp_net": -0.065,
+     "profitable_pct": 0.552
+    },
+    "runners_in_cohort": 7,
+    "share_of_cohort_net_from_runners": 6.1,
+    "exp_gap_vs_complement_incl": -0.144,
+    "exp_gap_vs_complement_excl": -0.077,
+    "exp_gap_excl_ci95": [
+     -0.426,
+     0.275
+    ]
+   },
+   "breakout type": {
+    "horizontal": {
+     "incl": {
+      "n": 145,
+      "gross_R": 23.75,
+      "net_R": 14.7,
+      "exp_net": 0.101,
+      "profitable_pct": 0.579
+     },
+     "excl_runners": {
+      "n": 131,
+      "gross_R": -2.63,
+      "net_R": -10.94,
+      "exp_net": -0.083,
+      "profitable_pct": 0.534
+     },
+     "runners": 14
+    },
+    "trendline": {
+     "incl": {
+      "n": 8,
+      "gross_R": 0.62,
+      "net_R": -0.05,
+      "exp_net": -0.006,
+      "profitable_pct": 0.375
+     },
+     "excl_runners": {
+      "n": 7,
+      "gross_R": -2.91,
+      "net_R": -3.5,
+      "exp_net": -0.499,
+      "profitable_pct": 0.286
+     },
+     "runners": 1
+    }
+   },
+   "instrument": {
+    "QQQ": {
+     "incl": {
+      "n": 74,
+      "gross_R": 10.35,
+      "net_R": 5.3,
+      "exp_net": 0.072,
+      "profitable_pct": 0.568
+     },
+     "excl_runners": {
+      "n": 65,
+      "gross_R": -6.02,
+      "net_R": -10.62,
+      "exp_net": -0.163,
+      "profitable_pct": 0.508
+     },
+     "runners": 9
+    },
+    "SPY": {
+     "incl": {
+      "n": 79,
+      "gross_R": 14.02,
+      "net_R": 9.35,
+      "exp_net": 0.118,
+      "profitable_pct": 0.57
+     },
+     "excl_runners": {
+      "n": 73,
+      "gross_R": 0.48,
+      "net_R": -3.82,
+      "exp_net": -0.052,
+      "profitable_pct": 0.534
+     },
+     "runners": 6
+    }
+   },
+   "year": {
+    "2016": {
+     "incl": {
+      "n": 29,
+      "gross_R": -10.75,
+      "net_R": -13.45,
+      "exp_net": -0.464,
+      "profitable_pct": 0.345
+     },
+     "excl_runners": {
+      "n": 28,
+      "gross_R": -11.06,
+      "net_R": -13.68,
+      "exp_net": -0.489,
+      "profitable_pct": 0.321
+     },
+     "runners": 1
+    },
+    "2017": {
+     "incl": {
+      "n": 12,
+      "gross_R": 0.76,
+      "net_R": -0.57,
+      "exp_net": -0.047,
+      "profitable_pct": 0.583
+     },
+     "excl_runners": {
+      "n": 12,
+      "gross_R": 0.76,
+      "net_R": -0.57,
+      "exp_net": -0.047,
+      "profitable_pct": 0.583
+     },
+     "runners": 0
+    },
+    "2018": {
+     "incl": {
+      "n": 29,
+      "gross_R": 1.77,
+      "net_R": -0.15,
+      "exp_net": -0.005,
+      "profitable_pct": 0.552
+     },
+     "excl_runners": {
+      "n": 24,
+      "gross_R": -5.28,
+      "net_R": -6.96,
+      "exp_net": -0.29,
+      "profitable_pct": 0.458
+     },
+     "runners": 5
+    },
+    "2019": {
+     "incl": {
+      "n": 25,
+      "gross_R": 12.27,
+      "net_R": 10.66,
+      "exp_net": 0.426,
+      "profitable_pct": 0.64
+     },
+     "excl_runners": {
+      "n": 21,
+      "gross_R": 2.6,
+      "net_R": 1.31,
+      "exp_net": 0.062,
+      "profitable_pct": 0.571
+     },
+     "runners": 4
+    },
+    "2020": {
+     "incl": {
+      "n": 21,
+      "gross_R": 12.14,
+      "net_R": 11.42,
+      "exp_net": 0.544,
+      "profitable_pct": 0.714
+     },
+     "excl_runners": {
+      "n": 19,
+      "gross_R": 4.73,
+      "net_R": 4.07,
+      "exp_net": 0.214,
+      "profitable_pct": 0.684
+     },
+     "runners": 2
+    },
+    "2021": {
+     "incl": {
+      "n": 37,
+      "gross_R": 8.18,
+      "net_R": 6.74,
+      "exp_net": 0.182,
+      "profitable_pct": 0.622
+     },
+     "excl_runners": {
+      "n": 34,
+      "gross_R": 2.71,
+      "net_R": 1.41,
+      "exp_net": 0.041,
+      "profitable_pct": 0.588
+     },
+     "runners": 3
+    }
+   },
+   "1H structure": {
+    "bearish": {
+     "incl": {
+      "n": 44,
+      "gross_R": 18.66,
+      "net_R": 15.61,
+      "exp_net": 0.355,
+      "profitable_pct": 0.659
+     },
+     "excl_runners": {
+      "n": 40,
+      "gross_R": 9.39,
+      "net_R": 6.51,
+      "exp_net": 0.163,
+      "profitable_pct": 0.625
+     },
+     "runners": 4
+    },
+    "bullish": {
+     "incl": {
+      "n": 47,
+      "gross_R": 2.06,
+      "net_R": -0.85,
+      "exp_net": -0.018,
+      "profitable_pct": 0.532
+     },
+     "excl_runners": {
+      "n": 41,
+      "gross_R": -7.4,
+      "net_R": -9.93,
+      "exp_net": -0.242,
+      "profitable_pct": 0.463
+     },
+     "runners": 6
+    },
+    "neutral": {
+     "incl": {
+      "n": 62,
+      "gross_R": 3.65,
+      "net_R": -0.11,
+      "exp_net": -0.002,
+      "profitable_pct": 0.532
+     },
+     "excl_runners": {
+      "n": 57,
+      "gross_R": -7.52,
+      "net_R": -11.01,
+      "exp_net": -0.193,
+      "profitable_pct": 0.491
+     },
+     "runners": 5
+    }
+   },
+   "4H structure": {
+    "bearish": {
+     "incl": {
+      "n": 47,
+      "gross_R": 1.09,
+      "net_R": -1.24,
+      "exp_net": -0.026,
+      "profitable_pct": 0.553
+     },
+     "excl_runners": {
+      "n": 44,
+      "gross_R": -2.63,
+      "net_R": -4.84,
+      "exp_net": -0.11,
+      "profitable_pct": 0.523
+     },
+     "runners": 3
+    },
+    "bullish": {
+     "incl": {
+      "n": 44,
+      "gross_R": 7.28,
+      "net_R": 4.44,
+      "exp_net": 0.101,
+      "profitable_pct": 0.568
+     },
+     "excl_runners": {
+      "n": 40,
+      "gross_R": -3.31,
+      "net_R": -5.92,
+      "exp_net": -0.148,
+      "profitable_pct": 0.525
+     },
+     "runners": 4
+    },
+    "neutral": {
+     "incl": {
+      "n": 62,
+      "gross_R": 16.0,
+      "net_R": 11.45,
+      "exp_net": 0.185,
+      "profitable_pct": 0.581
+     },
+     "excl_runners": {
+      "n": 54,
+      "gross_R": 0.4,
+      "net_R": -3.68,
+      "exp_net": -0.068,
+      "profitable_pct": 0.519
+     },
+     "runners": 8
+    }
+   },
+   "15m EMA classifier": {
+    "aligned": {
+     "incl": {
+      "n": 31,
+      "gross_R": 13.59,
+      "net_R": 11.91,
+      "exp_net": 0.384,
+      "profitable_pct": 0.613
+     },
+     "excl_runners": {
+      "n": 26,
+      "gross_R": 2.15,
+      "net_R": 0.71,
+      "exp_net": 0.027,
+      "profitable_pct": 0.538
+     },
+     "runners": 5
+    },
+    "established": {
+     "incl": {
+      "n": 45,
+      "gross_R": 10.93,
+      "net_R": 8.36,
+      "exp_net": 0.186,
+      "profitable_pct": 0.622
+     },
+     "excl_runners": {
+      "n": 41,
+      "gross_R": 2.05,
+      "net_R": -0.36,
+      "exp_net": -0.009,
+      "profitable_pct": 0.585
+     },
+     "runners": 4
+    },
+    "transition": {
+     "incl": {
+      "n": 14,
+      "gross_R": 5.93,
+      "net_R": 5.29,
+      "exp_net": 0.378,
+      "profitable_pct": 0.714
+     },
+     "excl_runners": {
+      "n": 11,
+      "gross_R": 1.23,
+      "net_R": 0.76,
+      "exp_net": 0.069,
+      "profitable_pct": 0.636
+     },
+     "runners": 3
+    },
+    "unavailable": {
+     "incl": {
+      "n": 29,
+      "gross_R": -10.75,
+      "net_R": -13.45,
+      "exp_net": -0.464,
+      "profitable_pct": 0.345
+     },
+     "excl_runners": {
+      "n": 28,
+      "gross_R": -11.06,
+      "net_R": -13.68,
+      "exp_net": -0.489,
+      "profitable_pct": 0.321
+     },
+     "runners": 1
+    },
+    "unclassified": {
+     "incl": {
+      "n": 2,
+      "gross_R": 1.58,
+      "net_R": 1.5,
+      "exp_net": 0.749,
+      "profitable_pct": 1.0
+     },
+     "excl_runners": {
+      "n": 2,
+      "gross_R": 1.58,
+      "net_R": 1.5,
+      "exp_net": 0.749,
+      "profitable_pct": 1.0
+     },
+     "runners": 0
+    },
+    "weakening": {
+     "incl": {
+      "n": 32,
+      "gross_R": 3.1,
+      "net_R": 1.06,
+      "exp_net": 0.033,
+      "profitable_pct": 0.562
+     },
+     "excl_runners": {
+      "n": 30,
+      "gross_R": -1.48,
+      "net_R": -3.36,
+      "exp_net": -0.112,
+      "profitable_pct": 0.533
+     },
+     "runners": 2
+    }
+   },
+   "volatility (ATR/price tercile)": {
+    "high ATR/price": {
+     "incl": {
+      "n": 51,
+      "gross_R": 12.19,
+      "net_R": 10.09,
+      "exp_net": 0.198,
+      "profitable_pct": 0.588
+     },
+     "excl_runners": {
+      "n": 45,
+      "gross_R": 2.06,
+      "net_R": 0.21,
+      "exp_net": 0.005,
+      "profitable_pct": 0.533
+     },
+     "runners": 6
+    },
+    "low ATR/price": {
+     "incl": {
+      "n": 51,
+      "gross_R": -0.58,
+      "net_R": -5.0,
+      "exp_net": -0.098,
+      "profitable_pct": 0.471
+     },
+     "excl_runners": {
+      "n": 47,
+      "gross_R": -10.34,
+      "net_R": -14.45,
+      "exp_net": -0.308,
+      "profitable_pct": 0.426
+     },
+     "runners": 4
+    },
+    "mid": {
+     "incl": {
+      "n": 51,
+      "gross_R": 12.77,
+      "net_R": 9.55,
+      "exp_net": 0.187,
+      "profitable_pct": 0.647
+     },
+     "excl_runners": {
+      "n": 46,
+      "gross_R": 2.74,
+      "net_R": -0.19,
+      "exp_net": -0.004,
+      "profitable_pct": 0.609
+     },
+     "runners": 5
+    }
+   }
+  },
+  "portfolio": {
+   "bearish 1H structure": {
+    "incl": {
+     "n": 40,
+     "gross_R": 18.2,
+     "net_R": 15.61,
+     "exp_net": 0.39,
+     "profitable_pct": 0.675
+    },
+    "excl_runners": {
+     "n": 36,
+     "gross_R": 8.92,
+     "net_R": 6.51,
+     "exp_net": 0.181,
+     "profitable_pct": 0.639
+    },
+    "complement_incl": {
+     "n": 106,
+     "gross_R": 6.95,
+     "net_R": 0.48,
+     "exp_net": 0.005,
+     "profitable_pct": 0.538
+    },
+    "complement_excl_runners": {
+     "n": 95,
+     "gross_R": -13.68,
+     "net_R": -19.49,
+     "exp_net": -0.205,
+     "profitable_pct": 0.484
+    },
+    "runners_in_cohort": 4,
+    "share_of_cohort_net_from_runners": 0.58,
+    "exp_gap_vs_complement_incl": 0.386,
+    "exp_gap_vs_complement_excl": 0.386,
+    "exp_gap_excl_ci95": [
+     -0.037,
+     0.81
+    ]
+   },
+   "internal breakout (>2 ATR below 30-session high)": {
+    "incl": {
+     "n": 101,
+     "gross_R": 23.58,
+     "net_R": 17.74,
+     "exp_net": 0.176,
+     "profitable_pct": 0.584
+    },
+    "excl_runners": {
+     "n": 88,
+     "gross_R": -4.35,
+     "net_R": -9.54,
+     "exp_net": -0.108,
+     "profitable_pct": 0.523
+    },
+    "complement_incl": {
+     "n": 45,
+     "gross_R": 1.58,
+     "net_R": -1.65,
+     "exp_net": -0.037,
+     "profitable_pct": 0.556
+    },
+    "complement_excl_runners": {
+     "n": 43,
+     "gross_R": -0.41,
+     "net_R": -3.45,
+     "exp_net": -0.08,
+     "profitable_pct": 0.535
+    },
+    "runners_in_cohort": 13,
+    "share_of_cohort_net_from_runners": 1.54,
+    "exp_gap_vs_complement_incl": 0.212,
+    "exp_gap_vs_complement_excl": -0.028,
+    "exp_gap_excl_ci95": [
+     -0.415,
+     0.352
+    ]
+   },
+   "fresh area (no close above it in prior 5 sessions)": {
+    "incl": {
+     "n": 71,
+     "gross_R": 20.09,
+     "net_R": 15.59,
+     "exp_net": 0.22,
+     "profitable_pct": 0.62
+    },
+    "excl_runners": {
+     "n": 63,
+     "gross_R": 2.68,
+     "net_R": -1.42,
+     "exp_net": -0.022,
+     "profitable_pct": 0.571
+    },
+    "complement_incl": {
+     "n": 75,
+     "gross_R": 5.06,
+     "net_R": 0.5,
+     "exp_net": 0.007,
+     "profitable_pct": 0.533
+    },
+    "complement_excl_runners": {
+     "n": 68,
+     "gross_R": -7.44,
+     "net_R": -11.57,
+     "exp_net": -0.17,
+     "profitable_pct": 0.485
+    },
+    "runners_in_cohort": 8,
+    "share_of_cohort_net_from_runners": 1.09,
+    "exp_gap_vs_complement_incl": 0.213,
+    "exp_gap_vs_complement_excl": 0.148,
+    "exp_gap_excl_ci95": [
+     -0.239,
+     0.505
+    ]
+   },
+   "previously violated area": {
+    "incl": {
+     "n": 75,
+     "gross_R": 5.06,
+     "net_R": 0.5,
+     "exp_net": 0.007,
+     "profitable_pct": 0.533
+    },
+    "excl_runners": {
+     "n": 68,
+     "gross_R": -7.44,
+     "net_R": -11.57,
+     "exp_net": -0.17,
+     "profitable_pct": 0.485
+    },
+    "complement_incl": {
+     "n": 71,
+     "gross_R": 20.09,
+     "net_R": 15.59,
+     "exp_net": 0.22,
+     "profitable_pct": 0.62
+    },
+    "complement_excl_runners": {
+     "n": 63,
+     "gross_R": 2.68,
+     "net_R": -1.42,
+     "exp_net": -0.022,
+     "profitable_pct": 0.571
+    },
+    "runners_in_cohort": 7,
+    "share_of_cohort_net_from_runners": 23.95,
+    "exp_gap_vs_complement_incl": -0.213,
+    "exp_gap_vs_complement_excl": -0.148,
+    "exp_gap_excl_ci95": [
+     -0.531,
+     0.23
+    ]
+   },
+   "breakout type": {
+    "horizontal": {
+     "incl": {
+      "n": 138,
+      "gross_R": 24.53,
+      "net_R": 16.15,
+      "exp_net": 0.117,
+      "profitable_pct": 0.587
+     },
+     "excl_runners": {
+      "n": 124,
+      "gross_R": -1.85,
+      "net_R": -9.49,
+      "exp_net": -0.077,
+      "profitable_pct": 0.54
+     },
+     "runners": 14
+    },
+    "trendline": {
+     "incl": {
+      "n": 8,
+      "gross_R": 0.62,
+      "net_R": -0.05,
+      "exp_net": -0.006,
+      "profitable_pct": 0.375
+     },
+     "excl_runners": {
+      "n": 7,
+      "gross_R": -2.91,
+      "net_R": -3.5,
+      "exp_net": -0.499,
+      "profitable_pct": 0.286
+     },
+     "runners": 1
+    }
+   },
+   "instrument": {
+    "QQQ": {
+     "incl": {
+      "n": 70,
+      "gross_R": 12.16,
+      "net_R": 7.6,
+      "exp_net": 0.109,
+      "profitable_pct": 0.586
+     },
+     "excl_runners": {
+      "n": 61,
+      "gross_R": -4.21,
+      "net_R": -8.32,
+      "exp_net": -0.136,
+      "profitable_pct": 0.525
+     },
+     "runners": 9
+    },
+    "SPY": {
+     "incl": {
+      "n": 76,
+      "gross_R": 12.99,
+      "net_R": 8.5,
+      "exp_net": 0.112,
+      "profitable_pct": 0.566
+     },
+     "excl_runners": {
+      "n": 70,
+      "gross_R": -0.55,
+      "net_R": -4.67,
+      "exp_net": -0.067,
+      "profitable_pct": 0.529
+     },
+     "runners": 6
+    }
+   },
+   "year": {
+    "2016": {
+     "incl": {
+      "n": 28,
+      "gross_R": -9.61,
+      "net_R": -12.18,
+      "exp_net": -0.435,
+      "profitable_pct": 0.357
+     },
+     "excl_runners": {
+      "n": 27,
+      "gross_R": -9.93,
+      "net_R": -12.4,
+      "exp_net": -0.459,
+      "profitable_pct": 0.333
+     },
+     "runners": 1
+    },
+    "2017": {
+     "incl": {
+      "n": 11,
+      "gross_R": 1.85,
+      "net_R": 0.69,
+      "exp_net": 0.063,
+      "profitable_pct": 0.636
+     },
+     "excl_runners": {
+      "n": 11,
+      "gross_R": 1.85,
+      "net_R": 0.69,
+      "exp_net": 0.063,
+      "profitable_pct": 0.636
+     },
+     "runners": 0
+    },
+    "2018": {
+     "incl": {
+      "n": 28,
+      "gross_R": 2.96,
+      "net_R": 1.13,
+      "exp_net": 0.04,
+      "profitable_pct": 0.571
+     },
+     "excl_runners": {
+      "n": 23,
+      "gross_R": -4.09,
+      "net_R": -5.69,
+      "exp_net": -0.247,
+      "profitable_pct": 0.478
+     },
+     "runners": 5
+    },
+    "2019": {
+     "incl": {
+      "n": 23,
+      "gross_R": 9.58,
+      "net_R": 8.13,
+      "exp_net": 0.353,
+      "profitable_pct": 0.609
+     },
+     "excl_runners": {
+      "n": 19,
+      "gross_R": -0.09,
+      "net_R": -1.23,
+      "exp_net": -0.065,
+      "profitable_pct": 0.526
+     },
+     "runners": 4
+    },
+    "2020": {
+     "incl": {
+      "n": 20,
+      "gross_R": 11.17,
+      "net_R": 10.53,
+      "exp_net": 0.527,
+      "profitable_pct": 0.7
+     },
+     "excl_runners": {
+      "n": 18,
+      "gross_R": 3.75,
+      "net_R": 3.18,
+      "exp_net": 0.176,
+      "profitable_pct": 0.667
+     },
+     "runners": 2
+    },
+    "2021": {
+     "incl": {
+      "n": 36,
+      "gross_R": 9.21,
+      "net_R": 7.8,
+      "exp_net": 0.217,
+      "profitable_pct": 0.639
+     },
+     "excl_runners": {
+      "n": 33,
+      "gross_R": 3.74,
+      "net_R": 2.47,
+      "exp_net": 0.075,
+      "profitable_pct": 0.606
+     },
+     "runners": 3
+    }
+   },
+   "1H structure": {
+    "bearish": {
+     "incl": {
+      "n": 40,
+      "gross_R": 18.2,
+      "net_R": 15.61,
+      "exp_net": 0.39,
+      "profitable_pct": 0.675
+     },
+     "excl_runners": {
+      "n": 36,
+      "gross_R": 8.92,
+      "net_R": 6.51,
+      "exp_net": 0.181,
+      "profitable_pct": 0.639
+     },
+     "runners": 4
+    },
+    "bullish": {
+     "incl": {
+      "n": 46,
+      "gross_R": 3.25,
+      "net_R": 0.43,
+      "exp_net": 0.009,
+      "profitable_pct": 0.543
+     },
+     "excl_runners": {
+      "n": 40,
+      "gross_R": -6.21,
+      "net_R": -8.65,
+      "exp_net": -0.216,
+      "profitable_pct": 0.475
+     },
+     "runners": 6
+    },
+    "neutral": {
+     "incl": {
+      "n": 60,
+      "gross_R": 3.7,
+      "net_R": 0.05,
+      "exp_net": 0.001,
+      "profitable_pct": 0.533
+     },
+     "excl_runners": {
+      "n": 55,
+      "gross_R": -7.47,
+      "net_R": -10.84,
+      "exp_net": -0.197,
+      "profitable_pct": 0.491
+     },
+     "runners": 5
+    }
+   },
+   "4H structure": {
+    "bearish": {
+     "incl": {
+      "n": 45,
+      "gross_R": 1.14,
+      "net_R": -1.07,
+      "exp_net": -0.024,
+      "profitable_pct": 0.556
+     },
+     "excl_runners": {
+      "n": 42,
+      "gross_R": -2.58,
+      "net_R": -4.67,
+      "exp_net": -0.111,
+      "profitable_pct": 0.524
+     },
+     "runners": 3
+    },
+    "bullish": {
+     "incl": {
+      "n": 42,
+      "gross_R": 6.86,
+      "net_R": 4.2,
+      "exp_net": 0.1,
+      "profitable_pct": 0.571
+     },
+     "excl_runners": {
+      "n": 38,
+      "gross_R": -3.73,
+      "net_R": -6.16,
+      "exp_net": -0.162,
+      "profitable_pct": 0.526
+     },
+     "runners": 4
+    },
+    "neutral": {
+     "incl": {
+      "n": 59,
+      "gross_R": 17.15,
+      "net_R": 12.96,
+      "exp_net": 0.22,
+      "profitable_pct": 0.593
+     },
+     "excl_runners": {
+      "n": 51,
+      "gross_R": 1.55,
+      "net_R": -2.16,
+      "exp_net": -0.042,
+      "profitable_pct": 0.529
+     },
+     "runners": 8
+    }
+   },
+   "15m EMA classifier": {
+    "aligned": {
+     "incl": {
+      "n": 30,
+      "gross_R": 11.98,
+      "net_R": 10.39,
+      "exp_net": 0.346,
+      "profitable_pct": 0.6
+     },
+     "excl_runners": {
+      "n": 25,
+      "gross_R": 0.54,
+      "net_R": -0.8,
+      "exp_net": -0.032,
+      "profitable_pct": 0.52
+     },
+     "runners": 5
+    },
+    "established": {
+     "incl": {
+      "n": 41,
+      "gross_R": 11.15,
+      "net_R": 8.98,
+      "exp_net": 0.219,
+      "profitable_pct": 0.634
+     },
+     "excl_runners": {
+      "n": 37,
+      "gross_R": 2.28,
+      "net_R": 0.27,
+      "exp_net": 0.007,
+      "profitable_pct": 0.595
+     },
+     "runners": 4
+    },
+    "transition": {
+     "incl": {
+      "n": 14,
+      "gross_R": 5.93,
+      "net_R": 5.29,
+      "exp_net": 0.378,
+      "profitable_pct": 0.714
+     },
+     "excl_runners": {
+      "n": 11,
+      "gross_R": 1.23,
+      "net_R": 0.76,
+      "exp_net": 0.069,
+      "profitable_pct": 0.636
+     },
+     "runners": 3
+    },
+    "unavailable": {
+     "incl": {
+      "n": 28,
+      "gross_R": -9.61,
+      "net_R": -12.18,
+      "exp_net": -0.435,
+      "profitable_pct": 0.357
+     },
+     "excl_runners": {
+      "n": 27,
+      "gross_R": -9.93,
+      "net_R": -12.4,
+      "exp_net": -0.459,
+      "profitable_pct": 0.333
+     },
+     "runners": 1
+    },
+    "unclassified": {
+     "incl": {
+      "n": 2,
+      "gross_R": 1.58,
+      "net_R": 1.5,
+      "exp_net": 0.749,
+      "profitable_pct": 1.0
+     },
+     "excl_runners": {
+      "n": 2,
+      "gross_R": 1.58,
+      "net_R": 1.5,
+      "exp_net": 0.749,
+      "profitable_pct": 1.0
+     },
+     "runners": 0
+    },
+    "weakening": {
+     "incl": {
+      "n": 31,
+      "gross_R": 4.13,
+      "net_R": 2.12,
+      "exp_net": 0.068,
+      "profitable_pct": 0.581
+     },
+     "excl_runners": {
+      "n": 29,
+      "gross_R": -0.45,
+      "net_R": -2.3,
+      "exp_net": -0.079,
+      "profitable_pct": 0.552
+     },
+     "runners": 2
+    }
+   },
+   "volatility (ATR/price tercile)": {
+    "high ATR/price": {
+     "incl": {
+      "n": 49,
+      "gross_R": 12.14,
+      "net_R": 10.14,
+      "exp_net": 0.207,
+      "profitable_pct": 0.592
+     },
+     "excl_runners": {
+      "n": 43,
+      "gross_R": 2.01,
+      "net_R": 0.25,
+      "exp_net": 0.006,
+      "profitable_pct": 0.535
+     },
+     "runners": 6
+    },
+    "low ATR/price": {
+     "incl": {
+      "n": 48,
+      "gross_R": -2.09,
+      "net_R": -6.14,
+      "exp_net": -0.128,
+      "profitable_pct": 0.458
+     },
+     "excl_runners": {
+      "n": 44,
+      "gross_R": -11.85,
+      "net_R": -15.6,
+      "exp_net": -0.355,
+      "profitable_pct": 0.409
+     },
+     "runners": 4
+    },
+    "mid": {
+     "incl": {
+      "n": 49,
+      "gross_R": 15.1,
+      "net_R": 12.11,
+      "exp_net": 0.247,
+      "profitable_pct": 0.673
+     },
+     "excl_runners": {
+      "n": 44,
+      "gross_R": 5.07,
+      "net_R": 2.36,
+      "exp_net": 0.054,
+      "profitable_pct": 0.636
+     },
+     "runners": 5
+    }
+   }
+  }
+ },
+ "independence": {
+  "pairwise_overlap": {
+   "cohort_bearish_1h": {
+    "cohort_bearish_1h": 44,
+    "cohort_internal": 34,
+    "cohort_fresh": 26,
+    "runner15": 4
+   },
+   "cohort_internal": {
+    "cohort_bearish_1h": 34,
+    "cohort_internal": 107,
+    "cohort_fresh": 38,
+    "runner15": 13
+   },
+   "cohort_fresh": {
+    "cohort_bearish_1h": 26,
+    "cohort_internal": 38,
+    "cohort_fresh": 75,
+    "runner15": 8
+   },
+   "runner15": {
+    "cohort_bearish_1h": 4,
+    "cohort_internal": 13,
+    "cohort_fresh": 8,
+    "runner15": 15
+   }
+  },
+  "phi": {
+   "cohort_bearish_1h~cohort_internal": 0.102,
+   "cohort_bearish_1h~cohort_fresh": 0.128,
+   "cohort_bearish_1h~runner15": -0.015,
+   "cohort_internal~cohort_fresh": -0.412,
+   "cohort_internal~runner15": 0.12,
+   "cohort_fresh~runner15": 0.028
+  }
+ },
+ "categories": {
+  "setup": {
+   "1 pre-TP1 failure, same session": {
+    "n": 45,
+    "gross_R": -45.834,
+    "base_net_R": -47.485,
+    "net_R": -49.136,
+    "exp_gross": -1.0185,
+    "exp_base": -1.0552,
+    "exp_net": -1.0919,
+    "profitable_pct": 0.0,
+    "pf_net": 0.0,
+    "avg_win": null,
+    "avg_loss": -1.092,
+    "tp1_pct": 0.0,
+    "mfe_median": 0.216,
+    "mae_median": 1.074,
+    "never_025R_pct": 0.6,
+    "never_05R_pct": 0.822,
+    "initial_stops": 45,
+    "initial_stop_pct": 1.0,
+    "structural_failures": 37,
+    "ordinary_corrections": 8,
+    "ordinary_then_tp1_price": 5,
+    "hold_min_median": 76.0,
+    "overnight_incremental_R": -0.501,
+    "post_tp1_overnight_incremental_R": 0.0,
+    "adverse_gap_R": 0.036,
+    "stress_cost_R": 3.302,
+    "base_cost_R": 1.651,
+    "stress_cost_frac_median": 0.0652,
+    "trigger_close_above_edge_median": 1.019,
+    "fill_above_edge_median": 1.023,
+    "breakout_close_above_edge_median": 0.514,
+    "planned_risk_atr_median": 1.383,
+    "actual_over_planned_median": 0.988,
+    "net_R_actual_risk": -50.112
+   },
+   "2 pre-TP1, held overnight, no TP1": {
+    "n": 22,
+    "gross_R": -28.403,
+    "base_net_R": -29.131,
+    "net_R": -29.86,
+    "exp_gross": -1.291,
+    "exp_base": -1.3241,
+    "exp_net": -1.3573,
+    "profitable_pct": 0.045,
+    "pf_net": 0.001,
+    "avg_win": 0.041,
+    "avg_loss": -1.424,
+    "tp1_pct": 0.0,
+    "mfe_median": 0.474,
+    "mae_median": 1.156,
+    "never_025R_pct": 0.136,
+    "never_05R_pct": 0.5,
+    "initial_stops": 21,
+    "initial_stop_pct": 0.955,
+    "structural_failures": 11,
+    "ordinary_corrections": 10,
+    "ordinary_then_tp1_price": 7,
+    "hold_min_median": 1367.5,
+    "overnight_incremental_R": -27.6,
+    "post_tp1_overnight_incremental_R": 0.0,
+    "adverse_gap_R": 6.683,
+    "stress_cost_R": 1.458,
+    "base_cost_R": 0.729,
+    "stress_cost_frac_median": 0.0562,
+    "trigger_close_above_edge_median": 1.274,
+    "fill_above_edge_median": 1.201,
+    "breakout_close_above_edge_median": 0.69,
+    "planned_risk_atr_median": 1.624,
+    "actual_over_planned_median": 1.0,
+    "net_R_actual_risk": -29.866
+   },
+   "3 TP1 only (single target, no runner)": {
+    "n": 22,
+    "gross_R": 22.261,
+    "base_net_R": 21.592,
+    "net_R": 20.923,
+    "exp_gross": 1.0119,
+    "exp_base": 0.9814,
+    "exp_net": 0.951,
+    "profitable_pct": 1.0,
+    "pf_net": null,
+    "avg_win": 0.951,
+    "avg_loss": null,
+    "tp1_pct": 1.0,
+    "mfe_median": 0.993,
+    "mae_median": 0.304,
+    "never_025R_pct": 0.0,
+    "never_05R_pct": 0.0,
+    "initial_stops": 0,
+    "initial_stop_pct": 0.0,
+    "structural_failures": 0,
+    "ordinary_corrections": 0,
+    "ordinary_then_tp1_price": 0,
+    "hold_min_median": 183.5,
+    "overnight_incremental_R": 6.714,
+    "post_tp1_overnight_incremental_R": 0.43,
+    "adverse_gap_R": 0.0,
+    "stress_cost_R": 1.338,
+    "base_cost_R": 0.669,
+    "stress_cost_frac_median": 0.0539,
+    "trigger_close_above_edge_median": 1.316,
+    "fill_above_edge_median": 1.317,
+    "breakout_close_above_edge_median": 0.764,
+    "planned_risk_atr_median": 1.68,
+    "actual_over_planned_median": 1.007,
+    "net_R_actual_risk": 21.459
+   },
+   "4 TP1, remainder closed: no valid structural stop": {
+    "n": 22,
+    "gross_R": 20.81,
+    "base_net_R": 20.134,
+    "net_R": 19.459,
+    "exp_gross": 0.9459,
+    "exp_base": 0.9152,
+    "exp_net": 0.8845,
+    "profitable_pct": 1.0,
+    "pf_net": null,
+    "avg_win": 0.885,
+    "avg_loss": null,
+    "tp1_pct": 1.0,
+    "mfe_median": 0.966,
+    "mae_median": 0.517,
+    "never_025R_pct": 0.0,
+    "never_05R_pct": 0.0,
+    "initial_stops": 0,
+    "initial_stop_pct": 0.0,
+    "structural_failures": 0,
+    "ordinary_corrections": 0,
+    "ordinary_then_tp1_price": 0,
+    "hold_min_median": 72.0,
+    "overnight_incremental_R": 6.098,
+    "post_tp1_overnight_incremental_R": 0.0,
+    "adverse_gap_R": 0.0,
+    "stress_cost_R": 1.35,
+    "base_cost_R": 0.675,
+    "stress_cost_frac_median": 0.0521,
+    "trigger_close_above_edge_median": 0.881,
+    "fill_above_edge_median": 1.031,
+    "breakout_close_above_edge_median": 0.428,
+    "planned_risk_atr_median": 1.225,
+    "actual_over_planned_median": 1.034,
+    "net_R_actual_risk": 18.995
+   },
+   "5 TP1, runner closed in the TP1 session": {
+    "n": 27,
+    "gross_R": 25.626,
+    "base_net_R": 24.903,
+    "net_R": 24.181,
+    "exp_gross": 0.9491,
+    "exp_base": 0.9223,
+    "exp_net": 0.8956,
+    "profitable_pct": 1.0,
+    "pf_net": null,
+    "avg_win": 0.896,
+    "avg_loss": null,
+    "tp1_pct": 1.0,
+    "mfe_median": 0.996,
+    "mae_median": 0.399,
+    "never_025R_pct": 0.0,
+    "never_05R_pct": 0.0,
+    "initial_stops": 0,
+    "initial_stop_pct": 0.0,
+    "structural_failures": 0,
+    "ordinary_corrections": 0,
+    "ordinary_then_tp1_price": 0,
+    "hold_min_median": 1380.0,
+    "overnight_incremental_R": 17.608,
+    "post_tp1_overnight_incremental_R": -0.166,
+    "adverse_gap_R": 0.0,
+    "stress_cost_R": 1.445,
+    "base_cost_R": 0.722,
+    "stress_cost_frac_median": 0.0531,
+    "trigger_close_above_edge_median": 1.132,
+    "fill_above_edge_median": 1.184,
+    "breakout_close_above_edge_median": 0.712,
+    "planned_risk_atr_median": 1.498,
+    "actual_over_planned_median": 1.004,
+    "net_R_actual_risk": 24.983
+   },
+   "6 TP1, runner held overnight after TP1": {
+    "n": 15,
+    "gross_R": 29.912,
+    "base_net_R": 29.498,
+    "net_R": 29.083,
+    "exp_gross": 1.9941,
+    "exp_base": 1.9665,
+    "exp_net": 1.9389,
+    "profitable_pct": 1.0,
+    "pf_net": null,
+    "avg_win": 1.939,
+    "avg_loss": null,
+    "tp1_pct": 1.0,
+    "mfe_median": 0.987,
+    "mae_median": 0.334,
+    "never_025R_pct": 0.0,
+    "never_05R_pct": 0.0,
+    "initial_stops": 0,
+    "initial_stop_pct": 0.0,
+    "structural_failures": 0,
+    "ordinary_corrections": 0,
+    "ordinary_then_tp1_price": 0,
+    "hold_min_median": 2582.0,
+    "overnight_incremental_R": 15.742,
+    "post_tp1_overnight_incremental_R": 9.98,
+    "adverse_gap_R": 0.799,
+    "stress_cost_R": 0.829,
+    "base_cost_R": 0.415,
+    "stress_cost_frac_median": 0.0463,
+    "trigger_close_above_edge_median": 1.089,
+    "fill_above_edge_median": 1.134,
+    "breakout_close_above_edge_median": 0.586,
+    "planned_risk_atr_median": 1.408,
+    "actual_over_planned_median": 1.013,
+    "net_R_actual_risk": 29.323
+   },
+   "7 other (fill beyond stop)": {
+    "n": 0
+   },
+   "_reconciliation": {
+    "total_net_R": 14.65,
+    "runners_net_R": 29.083,
+    "rest_net_R": -14.433,
+    "rest_by_category": {
+     "1 pre-TP1 failure, same session": -49.136,
+     "2 pre-TP1, held overnight, no TP1": -29.86,
+     "3 TP1 only (single target, no runner)": 20.923,
+     "4 TP1, remainder closed: no valid structural stop": 19.459,
+     "5 TP1, runner closed in the TP1 session": 24.181,
+     "7 other (fill beyond stop)": 0.0
+    },
+    "rest_check": true
+   },
+   "_events": {
+    "held overnight before TP1": {
+     "n": 56,
+     "net_R": 10.21,
+     "by_category": {
+      "2 pre-TP1, held overnight, no TP1": 22,
+      "5 TP1, runner closed in the TP1 session": 19,
+      "3 TP1 only (single target, no runner)": 7,
+      "4 TP1, remainder closed: no valid structural stop": 5,
+      "6 TP1, runner held overnight after TP1": 3
+     }
+    },
+    "held overnight at any point": {
+     "n": 68,
+     "net_R": 31.1,
+     "by_category": {
+      "2 pre-TP1, held overnight, no TP1": 22,
+      "5 TP1, runner closed in the TP1 session": 19,
+      "6 TP1, runner held overnight after TP1": 15,
+      "3 TP1 only (single target, no runner)": 7,
+      "4 TP1, remainder closed: no valid structural stop": 5
+     }
+    },
+    "adverse stop gap": {
+     "n": 15,
+     "net_R": -21.47,
+     "by_category": {
+      "2 pre-TP1, held overnight, no TP1": 11,
+      "1 pre-TP1 failure, same session": 3,
+      "6 TP1, runner held overnight after TP1": 1
+     }
+    },
+    "scheduled (3-session) exit portion": {
+     "n": 6,
+     "net_R": 13.14,
+     "by_category": {
+      "6 TP1, runner held overnight after TP1": 4,
+      "5 TP1, runner closed in the TP1 session": 1,
+      "2 pre-TP1, held overnight, no TP1": 1
+     }
+    },
+    "TP2 reached": {
+     "n": 24,
+     "net_R": 42.11,
+     "by_category": {
+      "5 TP1, runner closed in the TP1 session": 14,
+      "6 TP1, runner held overnight after TP1": 10
+     }
+    },
+    "TP3 reached": {
+     "n": 11,
+     "net_R": 17.89,
+     "by_category": {
+      "5 TP1, runner closed in the TP1 session": 7,
+      "6 TP1, runner held overnight after TP1": 4
+     }
+    },
+    "runner stopped, TP later traded (premature)": {
+     "n": 23,
+     "net_R": -18.75,
+     "by_category": {
+      "1 pre-TP1 failure, same session": 15,
+      "2 pre-TP1, held overnight, no TP1": 4,
+      "5 TP1, runner closed in the TP1 session": 4
+     }
+    },
+    "initial stop: structural failure": {
+     "n": 48,
+     "net_R": -58.06,
+     "by_category": {
+      "1 pre-TP1 failure, same session": 37,
+      "2 pre-TP1, held overnight, no TP1": 11
+     }
+    },
+    "initial stop: ordinary correction": {
+     "n": 18,
+     "net_R": -20.98,
+     "by_category": {
+      "2 pre-TP1, held overnight, no TP1": 10,
+      "1 pre-TP1 failure, same session": 8
+     }
+    }
+   }
+  },
+  "portfolio": {
+   "1 pre-TP1 failure, same session": {
+    "n": 42,
+    "gross_R": -42.474,
+    "base_net_R": -43.997,
+    "net_R": -45.521,
+    "exp_gross": -1.0113,
+    "exp_base": -1.0476,
+    "exp_net": -1.0838,
+    "profitable_pct": 0.0,
+    "pf_net": 0.0,
+    "avg_win": null,
+    "avg_loss": -1.084,
+    "tp1_pct": 0.0,
+    "mfe_median": 0.231,
+    "mae_median": 1.044,
+    "never_025R_pct": 0.571,
+    "never_05R_pct": 0.81,
+    "initial_stops": 42,
+    "initial_stop_pct": 1.0,
+    "structural_failures": 35,
+    "ordinary_corrections": 7,
+    "ordinary_then_tp1_price": 5,
+    "hold_min_median": 72.5,
+    "overnight_incremental_R": -0.174,
+    "post_tp1_overnight_incremental_R": 0.0,
+    "adverse_gap_R": 0.036,
+    "stress_cost_R": 3.047,
+    "base_cost_R": 1.523,
+    "stress_cost_frac_median": 0.0644,
+    "trigger_close_above_edge_median": 1.034,
+    "fill_above_edge_median": 1.021,
+    "breakout_close_above_edge_median": 0.514,
+    "planned_risk_atr_median": 1.402,
+    "actual_over_planned_median": 0.985,
+    "net_R_actual_risk": -46.761
+   },
+   "2 pre-TP1, held overnight, no TP1": {
+    "n": 21,
+    "gross_R": -27.317,
+    "base_net_R": -27.959,
+    "net_R": -28.602,
+    "exp_gross": -1.3008,
+    "exp_base": -1.3314,
+    "exp_net": -1.362,
+    "profitable_pct": 0.048,
+    "pf_net": 0.001,
+    "avg_win": 0.041,
+    "avg_loss": -1.432,
+    "tp1_pct": 0.0,
+    "mfe_median": 0.439,
+    "mae_median": 1.153,
+    "never_025R_pct": 0.143,
+    "never_05R_pct": 0.524,
+    "initial_stops": 20,
+    "initial_stop_pct": 0.952,
+    "structural_failures": 11,
+    "ordinary_corrections": 9,
+    "ordinary_then_tp1_price": 6,
+    "hold_min_median": 1371.0,
+    "overnight_incremental_R": -26.535,
+    "post_tp1_overnight_incremental_R": 0.0,
+    "adverse_gap_R": 6.683,
+    "stress_cost_R": 1.286,
+    "base_cost_R": 0.643,
+    "stress_cost_frac_median": 0.0532,
+    "trigger_close_above_edge_median": 1.283,
+    "fill_above_edge_median": 1.218,
+    "breakout_close_above_edge_median": 0.762,
+    "planned_risk_atr_median": 1.638,
+    "actual_over_planned_median": 1.0,
+    "net_R_actual_risk": -28.608
+   },
+   "3 TP1 only (single target, no runner)": {
+    "n": 21,
+    "gross_R": 21.283,
+    "base_net_R": 20.657,
+    "net_R": 20.031,
+    "exp_gross": 1.0135,
+    "exp_base": 0.9837,
+    "exp_net": 0.9539,
+    "profitable_pct": 1.0,
+    "pf_net": null,
+    "avg_win": 0.954,
+    "avg_loss": null,
+    "tp1_pct": 1.0,
+    "mfe_median": 1.0,
+    "mae_median": 0.34,
+    "never_025R_pct": 0.0,
+    "never_05R_pct": 0.0,
+    "initial_stops": 0,
+    "initial_stop_pct": 0.0,
+    "structural_failures": 0,
+    "ordinary_corrections": 0,
+    "ordinary_then_tp1_price": 0,
+    "hold_min_median": 144.0,
+    "overnight_incremental_R": 6.714,
+    "post_tp1_overnight_incremental_R": 0.43,
+    "adverse_gap_R": 0.0,
+    "stress_cost_R": 1.251,
+    "base_cost_R": 0.626,
+    "stress_cost_frac_median": 0.0483,
+    "trigger_close_above_edge_median": 1.354,
+    "fill_above_edge_median": 1.329,
+    "breakout_close_above_edge_median": 0.775,
+    "planned_risk_atr_median": 1.723,
+    "actual_over_planned_median": 1.0,
+    "net_R_actual_risk": 20.587
+   },
+   "4 TP1, remainder closed: no valid structural stop": {
+    "n": 21,
+    "gross_R": 19.733,
+    "base_net_R": 19.087,
+    "net_R": 18.44,
+    "exp_gross": 0.9397,
+    "exp_base": 0.9089,
+    "exp_net": 0.8781,
+    "profitable_pct": 1.0,
+    "pf_net": null,
+    "avg_win": 0.878,
+    "avg_loss": null,
+    "tp1_pct": 1.0,
+    "mfe_median": 0.963,
+    "mae_median": 0.525,
+    "never_025R_pct": 0.0,
+    "never_05R_pct": 0.0,
+    "initial_stops": 0,
+    "initial_stop_pct": 0.0,
+    "structural_failures": 0,
+    "ordinary_corrections": 0,
+    "ordinary_then_tp1_price": 0,
+    "hold_min_median": 79.0,
+    "overnight_incremental_R": 6.098,
+    "post_tp1_overnight_incremental_R": 0.0,
+    "adverse_gap_R": 0.0,
+    "stress_cost_R": 1.293,
+    "base_cost_R": 0.646,
+    "stress_cost_frac_median": 0.05,
+    "trigger_close_above_edge_median": 0.901,
+    "fill_above_edge_median": 1.033,
+    "breakout_close_above_edge_median": 0.429,
+    "planned_risk_atr_median": 1.254,
+    "actual_over_planned_median": 1.037,
+    "net_R_actual_risk": 17.889
+   },
+   "5 TP1, runner closed in the TP1 session": {
+    "n": 26,
+    "gross_R": 24.014,
+    "base_net_R": 23.34,
+    "net_R": 22.665,
+    "exp_gross": 0.9236,
+    "exp_base": 0.8977,
+    "exp_net": 0.8717,
+    "profitable_pct": 1.0,
+    "pf_net": null,
+    "avg_win": 0.872,
+    "avg_loss": null,
+    "tp1_pct": 1.0,
+    "mfe_median": 0.991,
+    "mae_median": 0.397,
+    "never_025R_pct": 0.0,
+    "never_05R_pct": 0.0,
+    "initial_stops": 0,
+    "initial_stop_pct": 0.0,
+    "structural_failures": 0,
+    "ordinary_corrections": 0,
+    "ordinary_then_tp1_price": 0,
+    "hold_min_median": 1392.0,
+    "overnight_incremental_R": 16.764,
+    "post_tp1_overnight_incremental_R": -0.166,
+    "adverse_gap_R": 0.0,
+    "stress_cost_R": 1.349,
+    "base_cost_R": 0.674,
+    "stress_cost_frac_median": 0.0511,
+    "trigger_close_above_edge_median": 1.152,
+    "fill_above_edge_median": 1.194,
+    "breakout_close_above_edge_median": 0.728,
+    "planned_risk_atr_median": 1.49,
+    "actual_over_planned_median": 1.009,
+    "net_R_actual_risk": 23.307
+   },
+   "6 TP1, runner held overnight after TP1": {
+    "n": 15,
+    "gross_R": 29.912,
+    "base_net_R": 29.498,
+    "net_R": 29.083,
+    "exp_gross": 1.9941,
+    "exp_base": 1.9665,
+    "exp_net": 1.9389,
+    "profitable_pct": 1.0,
+    "pf_net": null,
+    "avg_win": 1.939,
+    "avg_loss": null,
+    "tp1_pct": 1.0,
+    "mfe_median": 0.987,
+    "mae_median": 0.334,
+    "never_025R_pct": 0.0,
+    "never_05R_pct": 0.0,
+    "initial_stops": 0,
+    "initial_stop_pct": 0.0,
+    "structural_failures": 0,
+    "ordinary_corrections": 0,
+    "ordinary_then_tp1_price": 0,
+    "hold_min_median": 2582.0,
+    "overnight_incremental_R": 15.742,
+    "post_tp1_overnight_incremental_R": 9.98,
+    "adverse_gap_R": 0.799,
+    "stress_cost_R": 0.829,
+    "base_cost_R": 0.415,
+    "stress_cost_frac_median": 0.0463,
+    "trigger_close_above_edge_median": 1.089,
+    "fill_above_edge_median": 1.134,
+    "breakout_close_above_edge_median": 0.586,
+    "planned_risk_atr_median": 1.408,
+    "actual_over_planned_median": 1.013,
+    "net_R_actual_risk": 29.323
+   },
+   "7 other (fill beyond stop)": {
+    "n": 0
+   },
+   "_reconciliation": {
+    "total_net_R": 16.097,
+    "runners_net_R": 29.083,
+    "rest_net_R": -12.986,
+    "rest_by_category": {
+     "1 pre-TP1 failure, same session": -45.521,
+     "2 pre-TP1, held overnight, no TP1": -28.602,
+     "3 TP1 only (single target, no runner)": 20.031,
+     "4 TP1, remainder closed: no valid structural stop": 18.44,
+     "5 TP1, runner closed in the TP1 session": 22.665,
+     "7 other (fill beyond stop)": 0.0
+    },
+    "rest_check": true
+   },
+   "_events": {
+    "held overnight before TP1": {
+     "n": 54,
+     "net_R": 9.95,
+     "by_category": {
+      "2 pre-TP1, held overnight, no TP1": 21,
+      "5 TP1, runner closed in the TP1 session": 18,
+      "3 TP1 only (single target, no runner)": 7,
+      "4 TP1, remainder closed: no valid structural stop": 5,
+      "6 TP1, runner held overnight after TP1": 3
+     }
+    },
+    "held overnight at any point": {
+     "n": 66,
+     "net_R": 30.84,
+     "by_category": {
+      "2 pre-TP1, held overnight, no TP1": 21,
+      "5 TP1, runner closed in the TP1 session": 18,
+      "6 TP1, runner held overnight after TP1": 15,
+      "3 TP1 only (single target, no runner)": 7,
+      "4 TP1, remainder closed: no valid structural stop": 5
+     }
+    },
+    "adverse stop gap": {
+     "n": 15,
+     "net_R": -21.47,
+     "by_category": {
+      "2 pre-TP1, held overnight, no TP1": 11,
+      "1 pre-TP1 failure, same session": 3,
+      "6 TP1, runner held overnight after TP1": 1
+     }
+    },
+    "scheduled (3-session) exit portion": {
+     "n": 6,
+     "net_R": 13.14,
+     "by_category": {
+      "6 TP1, runner held overnight after TP1": 4,
+      "5 TP1, runner closed in the TP1 session": 1,
+      "2 pre-TP1, held overnight, no TP1": 1
+     }
+    },
+    "TP2 reached": {
+     "n": 23,
+     "net_R": 40.6,
+     "by_category": {
+      "5 TP1, runner closed in the TP1 session": 13,
+      "6 TP1, runner held overnight after TP1": 10
+     }
+    },
+    "TP3 reached": {
+     "n": 10,
+     "net_R": 16.37,
+     "by_category": {
+      "5 TP1, runner closed in the TP1 session": 6,
+      "6 TP1, runner held overnight after TP1": 4
+     }
+    },
+    "runner stopped, TP later traded (premature)": {
+     "n": 22,
+     "net_R": -17.69,
+     "by_category": {
+      "1 pre-TP1 failure, same session": 14,
+      "2 pre-TP1, held overnight, no TP1": 4,
+      "5 TP1, runner closed in the TP1 session": 4
+     }
+    },
+    "initial stop: structural failure": {
+     "n": 46,
+     "net_R": -55.72,
+     "by_category": {
+      "1 pre-TP1 failure, same session": 35,
+      "2 pre-TP1, held overnight, no TP1": 11
+     }
+    },
+    "initial stop: ordinary correction": {
+     "n": 16,
+     "net_R": -18.44,
+     "by_category": {
+      "2 pre-TP1, held overnight, no TP1": 9,
+      "1 pre-TP1 failure, same session": 7
+     }
+    }
+   }
+  }
+ },
+ "reserved_session_exits": {
+  "setup": [
+   {
+    "instrument": "SPY",
+    "opp": "A+1:17272:286.94",
+    "session": "2018-08-24 00:00:00",
+    "category": "3 TP1 only (single target, no runner)",
+    "net_R": 0.9660234885881431
+   }
+  ],
+  "portfolio": [
+   {
+    "instrument": "SPY",
+    "opp": "A+1:17272:286.94",
+    "session": "2018-08-24 00:00:00",
+    "category": "3 TP1 only (single target, no runner)",
+    "net_R": 0.9660234885881431
+   }
+  ]
+ }
+}
