@@ -86,3 +86,40 @@ def test_s1_never_tighter():
                  {"instrument": "X", "opp": "A+1:1:100.00", "I": 98.5}], P)
     assert out[0]["I"] == 99.0 and out[0]["I0"] == 99.5
     assert out[1]["I"] == 98.5
+
+
+# ---------------------------------------------------------------- focused cycle: A1 and the B1 tracker trigger
+import focused as FO
+import cont
+
+
+def test_a1_requires_upper_half_close():
+    c, f, m = world(five([101.5, 101.6, 101.7]))
+    f["H5"][6], f["L5"][6] = 102.0, 101.0          # close 101.5 at exactly mid -> not > 0.5
+    f["H5"][7], f["L5"][7] = 101.7, 100.0          # close 101.6 in upper half
+    b, q, why = FO.a1_decide(c, f, 1, 101.0, m)
+    assert why is None and b == 7
+    f["H5"][7], f["L5"][7] = 104.0, 100.0          # 101.6 lower half (0.40)
+    f["H5"][8], f["L5"][8] = 105.0, 100.0          # 101.7 lower half (0.34)
+    assert FO.a1_decide(c, f, 1, 101.0, m)[2] == "confirmation candle not in upper half"
+
+
+def _five(h, l, c):
+    n = len(c)
+    return {"end5": (np.arange(n) + 1) * M5, "H5": np.asarray(h, float), "L5": np.asarray(l, float),
+            "C5": np.asarray(c, float), "hi5": None}
+
+
+def test_b1_tracker_close_through_controlling_lower_high():
+    from lab5.structure.common import fractal_idx
+    # impulse high 110 (bar 2); swing low 104 (bar 5); lower high 107 (bar 8); close-confirmed lower low
+    # below 104 at bar 11 -> protected high = 107; wick above 107 at bar 14, close above at bar 16.
+    h = [105, 108, 110, 108, 106, 105, 105.5, 106, 107, 106, 105, 103.5, 103, 103.6, 107.4, 106, 107.6, 107.8]
+    l = [103, 106, 108, 106, 104.5, 104, 104.2, 105, 106, 105, 103.6, 102.5, 102, 102.5, 103.5, 104, 105, 106]
+    c = [104, 107, 109, 106.5, 105, 104.5, 105, 105.8, 106.5, 105.2, 103.8, 102.9, 102.5, 103.4, 106.9, 105, 107.5, 107]
+    f = _five(h, l, c)
+    hi, lo = fractal_idx(pd.DataFrame({"high": f["H5"], "low": f["L5"]}), 2)
+    f["hi5"] = np.sort(hi)
+    T5, sw = cont.segment_tracker(f, np.sort(lo), 0, len(c) - 1)
+    inv = [(t["i"], sw[t["ref"]].price) for t in T5.transitions if t["kind"] == "protection_invalidated" and t["d"] == -1]
+    assert inv and inv[0] == (16, 107.0)          # the wick at bar 14 (high 107.4, close 106.9) is not a trigger

@@ -1,0 +1,19 @@
+instrument,opp,decision_et,B0_net_R,B0_T,phase1_class,controlling_lower_high_at_decision,lower_high_inside_correction,close_above_it_at_decision,B1_traded,B1_delay_5m_bars,B1_entry_minus_B0_R,B1_why,B1_net_R
+QQQ,B+1:1832,2016-04-15 10:35,-1.255,110.84,premature_entry,111.065,True,False,False,,,,
+SPY,B+1:3533,2016-07-19 10:15,-1.249,215.955,ordinary_penetration,216.59,True,False,False,,,,
+QQQ,B+1:7577,2017-03-02 12:00,-1.233,131.0125,genuine_invalidation,131.64,False,False,True,31.0,-0.116,stop,-1.139
+SPY,B+1:7573,2017-03-02 14:35,-0.982,238.9699,genuine_invalidation,,,,True,-1.0,-0.036,stop,-1.223
+QQQ,B+1:8475,2017-04-20 13:50,-1.322,132.78,premature_entry,132.78,True,True,True,0.0,0.0,stop,-1.322
+QQQ,B+1:8618,2017-04-28 11:00,-1.105,136.01,premature_entry,,,,False,,,,
+SPY,B+1:11546,2017-10-09 11:20,-1.209,254.3,premature_entry,254.3,True,True,True,0.0,0.0,stop,-1.209
+QQQ,B+1:12819,2017-12-19 11:20,-1.199,157.75,premature_entry,158.155,True,False,False,,,,
+QQQ,B+1:15644,2018-05-25 11:40,-1.044,170.22,genuine_invalidation,,,,False,,,,
+SPY,B+1:17759,2018-09-21 11:50,-0.935,292.745,genuine_invalidation,293.06,True,False,False,,,,
+QQQ,B+1:20841,2019-03-15 13:45,-1.247,178.79,premature_entry,,,,False,,,,
+SPY,B+1:21405,2019-04-16 11:15,-1.091,290.43,premature_entry,290.82,True,False,False,,,,
+SPY,B+1:22528,2019-06-18 12:45,-0.882,292.64,premature_entry,,,,False,,,,
+QQQ,B+1:26436,2020-01-24 11:05,-1.112,225.02,genuine_invalidation,,,,False,,,,
+QQQ,B+1:26818,2020-02-14 14:35,-1.302,234.11,premature_entry,234.21,True,False,False,,,,
+QQQ,B+1:30405,2020-08-31 14:55,-1.124,296.27,premature_entry,,,,False,,,,
+SPY,B+1:31252,2020-10-16 13:20,-1.005,349.29,genuine_invalidation,349.29,True,True,True,0.0,0.0,stop,-1.005
+SPY,B+1:32332,2020-12-16 11:35,-1.082,370.1982,premature_entry,,,,False,,,,
