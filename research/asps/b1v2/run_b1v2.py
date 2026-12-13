@@ -41,6 +41,12 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def content_sha(path):
+    import gzip
+    raw = Path(path).read_bytes()
+    return hashlib.sha256(gzip.decompress(raw) if str(path).endswith(".gz") else raw).hexdigest()
+
+
 def git(*args):
     return subprocess.run(["git", *args], cwd=ASPS, capture_output=True, text=True, check=True).stdout.strip()
 
@@ -324,8 +330,9 @@ def run(root):
                 raise SystemExit(f"job {tag} {cfg}_{book} failed: {se[-2000:]}")
     det = {}
     for cfg, book in JOBS:
-        a = json.loads((root / "primary" / f"{cfg}_{book}" / "job.json").read_text())["outputs"]
-        b = json.loads((root / "rerun" / f"{cfg}_{book}" / "job.json").read_text())["outputs"]
+        # content hashes: gzip headers carry a write timestamp, so compressed bytes differ between identical runs
+        a = {f: content_sha(root / "primary" / f"{cfg}_{book}" / f) for f in json.loads((root / "primary" / f"{cfg}_{book}" / "job.json").read_text())["outputs"]}
+        b = {f: content_sha(root / "rerun" / f"{cfg}_{book}" / f) for f in json.loads((root / "rerun" / f"{cfg}_{book}" / "job.json").read_text())["outputs"]}
         det[f"{cfg}_{book}"] = a == b
     att.log(event="determinism", result=det)
     (root / "determinism.json").write_text(json.dumps(det, indent=1) + "\n")
