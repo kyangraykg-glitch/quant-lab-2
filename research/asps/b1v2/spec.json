@@ -1,0 +1,110 @@
+{
+ "name": "Revised B1 V2",
+ "registered": "2026-12-13, before any Setup B decision, Setup B outcome or new historical result was computed",
+ "authorization": "Owner instruction 'Revised B1 V2 - Implementation and Historical Evaluation Authorization' (2026-12-13): one evaluation of exactly three configurations; no sweeps, variants, optimization, restricted data or live trading",
+ "data": {
+  "instruments": ["SPY", "QQQ"],
+  "years": [2016, 2021],
+  "files": "research/asps/dev/data/cache/lab5/{SPY,QQQ}_sip_split_1m_{2016..2021}.csv.gz, verified against adaptive_playbook_v1/data_verification/REDOWNLOAD_GZ_SHA256SUMS",
+  "reserved_sessions": "research/asps/dev/replay_reserved_sessions_2016_2021.csv (no decision or entry in a reserved session; positions may be managed there)",
+  "adapter": "reconcile.prepare semantics (strategy_v2.allowed_mask over 2016-2021, reserved sessions, final 3 sessions excluded); 5m bars from the same lab5.data.build_bars call",
+  "excluded": ["IWM", "GLD/TLT/XLE", "2022-2024 reference", "2025-2026 holdout", "sealed chart-review material", "prospective material"]
+ },
+ "execution_contract": {
+  "source": "execution_foundation/contract.json + execution_foundation/model.py (frozen) + capped_entry/capped.py (frozen)",
+  "contract_values": {"entry_latency_minutes": 1, "entry_limit_tolerance_per_share": 0.02, "entry_slippage_per_share": 0.02,
+                      "market_exit_slippage_per_share": 0.02, "target_trade_through_per_share": 0.01,
+                      "base_round_trip_per_share": 0.02, "stress_round_trip_per_share": 0.04},
+  "plan": "model.price_plan unchanged: limit anchor = close + 0.02; stop = I - 0.05*ATR15; rho = anchor - stop; reject if close - stop <= ATR15 or < max(0.4*ATR15, 0.20); reject if rho > 2.5*ATR15; reject if a significant (strength >= 2) zone edge above close is less than rho above the anchor; target = anchor + rho (+1R)",
+  "cap": "capped.capped_plan: order limit = close + 0.25*rho; cancel if arrival open + 0.02 > cap; fill = arrival open + 0.02",
+  "exit": "model.evaluate_exit unchanged: stop, conservative target (+0.01 trade-through, gap targets capped at target), adverse stop gaps at the open, 15m EMA opposing-alignment exit at the next open after latency, scheduled exit 5 minutes before the 3rd session close (swing horizon 3 sessions); no break-even, no trailing",
+  "lifecycle_and_arbitration": "model.replay semantics: one filled entry per opportunity; rearm needs T or I to move > 0.1*ATR15 from every consumed (T, I); one submission per instrument per 15-minute window (submission_duplicate); portfolio book 1 position per instrument and 2 in total, first come in time order; intents sorted by (t, family priority [B, A, C, D], instrument, opportunity)",
+  "decision_window_et": ["09:45", "15:30"],
+  "no_decision_on_last_15m_bar_of_session": true
+ },
+ "setup_A": {
+  "name": "Immediate structural breakout (original B1, corrected capped-entry contract)",
+  "definition": "Exactly the frozen model.confirmed() intents with fam == 'A' and setup_note == 'immediate' (engine_v2.fam_a immediate rows under engine_v3 changes displacement + structural_stop + exit_opposing_only, master A1 + A2, corrected terminal lifecycle), planned by capped.capped_plan, executed by the frozen replay",
+  "thresholds_verified_against_source": {
+   "context_reject": "1h structure bearish AND 1h EMA alignment -1 rejects (rules_v2 families.A.reject)",
+   "break_buffer_atr": 0.15, "significant_zone_strength": 2, "zone_merge_atr": 0.25, "zones_keep_per_side": 6,
+   "trendline": {"min_spacing_1h_bars": 3, "max_projection_1h_bars": 35, "min_distance_from_swing_atr": 0.25},
+   "window_bars": 16, "duplicate_level_bars": 26, "duplicate_level_atr": 0.25,
+   "immediate_T": "break bar high", "immediate_I": "broken edge - 0.25*ATR15",
+   "invalidated": "15m close back through the edge by 0.15*ATR15",
+   "trigger": "15m close > T, 15m EMA5 > EMA9 and EMA warm, close - T <= 0.5*ATR15 (max_extension_atr)",
+   "displacement": {"min_e20_atr": 0.5, "st15_not": "consolidation"},
+   "A2_break_bar": {"min_body": 0.3, "close_loc_gt": 0.5},
+   "A1_confirmation_bar": {"close_loc_gt": 0.5},
+   "risk": {"stop_buffer_atr": 0.05, "natural_risk_gt_atr": 1.0, "floor_atr": 0.4, "floor_usd": 0.20, "swing_cap_atr": 2.5},
+   "target_R": 1.0, "rearm_change_atr": 0.1, "max_entries_per_opportunity": 1, "swing_sessions": 3,
+   "cap_R": 0.25
+  }
+ },
+ "setup_B": {
+  "name": "Redesigned bullish trend continuation (4H/1H context, 15m charting, 5m entry)",
+  "direction": "long only",
+  "htf_context_at_decision": {"bar": "latest completed 15m bar q at the decision time",
+                              "1h_trend": "st1h[q] == 'bullish' and al1h[q] != -1",
+                              "4h_context": "st4h[q] != 'bearish'",
+                              "not_required": ["fresh higher-timeframe breakout", "retest", "EMA crossover"]},
+  "identification": {
+   "leg_extreme": "confirmed 15m 2-bar fractal high at bar i0 (engine_v2 X['frac'][1]), confirmed at c0 = i0 + 2, with H[i0] == max(H[i0-26 .. i0]) (P0)",
+   "lookback_bars": 26,
+   "impulse_origin": "bar o = argmin(L[i0-26 .. i0]) (first occurrence); O_low = L[o]; requires o < i0",
+   "structural_advancement": "P0 > price of the latest 15m fractal high confirmed at or before bar o; no such fractal = not identified",
+   "context_at_c0": "st1h[c0] == 'bullish' and al1h[c0] != -1",
+   "period": "allowed mask true at c0 (opportunities identified in a reserved or out-of-period session are skipped, as model.confirmed)",
+   "identity": "B+1:<i0> per instrument",
+   "supersede": "an identified opportunity ends ('superseded') when a newer identified opportunity on the same instrument is confirmed (its c0 close)"
+  },
+  "lifecycle": {
+   "decision_times": "completed 5m bars with end tau, t15[c0] <= tau <= t15[i0 + 30]",
+   "window_bars": 30,
+   "completed": "a completed 15m bar j >= c0 closes above P0: decisions with tau >= t15[j] are blocked",
+   "invalidated_15m": "st1h[j] != 'bullish' at a completed 15m bar j >= c0: decisions with tau >= t15[j] are blocked",
+   "invalidated_price": "a completed 5m bar after the P0 5m bar has low <= O_low (full impulse retracement) or low <= lo1h[q] (last 1h swing low known at its time): that bar and all later decisions are blocked",
+   "no_depth_limits": "the original 0.75-6 ATR correction depth restriction is NOT applied; depth, duration and momentum are recorded"
+  },
+  "correction": {
+   "p_bar": "the last 5m bar inside 15m bar i0 whose high equals P0",
+   "extreme": "cl(tau) = lowest low of the completed 5m bars after p_bar through tau; ext_b = the latest 5m bar printing that low"
+  },
+  "recovery_reference": {
+   "candidates": "confirmed 5m 2-bar fractal highs v (lab5 fractal_idx S0 rule on 5m bars; confirmed at v + 2 <= b) with p_bar < v < ext_b and H5[v] < P0",
+   "meaningful": "H5[v] - cl(tau) >= 0.5 * ATR15[q]",
+   "selection": "the latest qualifying candidate (largest v); none = no reference yet",
+   "T": "H5[v]"
+  },
+  "trigger": {
+   "rule": "completed 5m bar b with C5[b] > T and C5[b-1] <= T (a fresh break of the reference)",
+   "extension": "C5[b] - T <= 0.5 * ATR15[q] (B1 max_extension_atr); otherwise no decision (the opportunity continues)",
+   "I": "cl(tau)",
+   "not_required": ["5m or 15m EMA momentum", "EMA20 displacement", "candle body or close-location confirmation", "complete 15m recovery", "additive grading"]
+  },
+  "qualification": "model.price_plan (as Setup A) with close = C5[b], atr = ATR15[q], I = cl, zones at q; plus: reject if P0 > close and P0 - (close + 0.02) < rho ('previous impulse high inside planned 1R')",
+  "cap_and_execution": "identical to Setup A (capped contract, frozen exit)",
+  "decision_eligibility": "tau in 09:45-15:30 ET; the 15m bar containing b is not the session's last 15m bar; allowed mask true for that 15m bar",
+  "intent_fields": {"j": "q", "jd": "q (zones and terminal state at the latest completed 15m bar)", "arm_atr": "ATR15[q]", "fam": "B (frozen priority position)"}
+ },
+ "configurations": {
+  "A": "Setup A intents only",
+  "B": "Setup B intents only",
+  "C": "Setup A and Setup B intents merged into one replay (frozen arbitration: time order, priority B before A at identical decision times, 15-minute per-instrument submission window and capacity shared across pathways)"
+ },
+ "books": {"setup": "model.replay portfolio=False (no capacity; per-instrument duplicate window and one fill per opportunity retained)",
+           "portfolio": "model.replay portfolio=True (1 per instrument, 2 total)"},
+ "assessment": {
+  "per_configuration_gates_portfolio_stress": {"source": "capped_entry/freeze.json promotion gate set, drawdown gates replaced by reporting",
+                                               "min_trades": 100, "min_per_instrument": 25, "positive_expectancy": ["SPY", "QQQ", "pooled"],
+                                               "min_pf": 1.20, "min_positive_years": 4, "lower_week_block_ci95_expectancy_gt": 0},
+  "incremental_value": {"delta": "stressed net R of configuration C portfolio minus configuration A portfolio",
+                        "ci": "week-block bootstrap 95% CI of delta (weekly net R differences, 2000 resamples, seed 7)",
+                        "classes": {"demonstrated": "delta > 0 and CI lower bound > 0", "positive_not_demonstrated": "delta > 0 and CI lower bound <= 0", "not_positive": "delta <= 0"}},
+  "breakout_degradation": {"measure": "Setup A pathway stressed net R and trade count inside C portfolio vs standalone A portfolio",
+                           "material_if": "breakout-pathway stressed net R in C is lower than in A by more than max(2.0 R, 25% of |A net R|), or breakout-pathway fills in C are fewer than 90% of those in A"},
+  "promotion": "none: no configuration is promoted by this evaluation; more trades alone never favour C"
+ },
+ "statistics": {"bootstrap": "strategy_v2.metrics week-block bootstrap (2000 resamples) for expectancy and win rate", "seed_incremental": 7},
+ "diagnostics_only": ["entry price sacrifice (fill - close, fill - anchor, in $ and R)", "realized reward/risk (target - fill)/(fill - stop)", "MFE/MAE", "overnight gap contribution", "Setup B correction/impulse/reference/EMA features", "counterfactual outcomes of rejected or cancelled first decisions"]
+}
