@@ -1,0 +1,294 @@
+{
+ "prepare_identical": {
+  "SPY": {
+   "context": true,
+   "zones": true,
+   "frac_tl_x5": true,
+   "minutes": true,
+   "opportunities": true,
+   "mask": true
+  },
+  "QQQ": {
+   "context": true,
+   "zones": true,
+   "frac_tl_x5": true,
+   "minutes": true,
+   "opportunities": true,
+   "mask": true
+  }
+ },
+ "reserved_identical": true,
+ "frozen_capped_setup_reproduces_saved": {
+  "trades_bytes": true,
+  "orders_bytes": true,
+  "trades": 387
+ },
+ "frozen_capped_portfolio_reproduces_saved": {
+  "trades_bytes": true,
+  "orders_bytes": true,
+  "trades": 338
+ },
+ "setup_a_intents": 749,
+ "replay_identity_setup": {
+  "trades": true,
+  "orders": true,
+  "trades_n": 153
+ },
+ "vs_saved_immediate_setup": {
+  "unattributed_differences": 0,
+  "a_only_trades": 153,
+  "saved_immediate_trades": 149,
+  "matched_keys": 146,
+  "matched_identical": 146,
+  "matched_differing": [],
+  "differences": [
+   {
+    "side": "only_in_A_only_book",
+    "key": [
+     "QQQ",
+     "A+1:13809:159.09",
+     1518549300000000000
+    ],
+    "saved_state": "submission_duplicate",
+    "other_family_submission_in_window": 1,
+    "other_family_position_open": 0,
+    "same_opp_non_immediate_earlier": 0
+   },
+   {
+    "side": "only_in_A_only_book",
+    "key": [
+     "QQQ",
+     "A+1:19772:161.77",
+     1547571600000000000
+    ],
+    "saved_state": "submission_duplicate",
+    "other_family_submission_in_window": 1,
+    "other_family_position_open": 1,
+    "same_opp_non_immediate_earlier": 0
+   },
+   {
+    "side": "only_in_A_only_book",
+    "key": [
+     "QQQ",
+     "A+1:1993:108.74",
+     1461350700000000000
+    ],
+    "saved_state": "submission_duplicate",
+    "other_family_submission_in_window": 1,
+    "other_family_position_open": 0,
+    "same_opp_non_immediate_earlier": 0
+   },
+   {
+    "side": "only_in_A_only_book",
+    "key": [
+     "QQQ",
+     "A+1:37802:374.04",
+     1634653800000000000
+    ],
+    "saved_state": "submission_duplicate",
+    "other_family_submission_in_window": 1,
+    "other_family_position_open": 0,
+    "same_opp_non_immediate_earlier": 0
+   },
+   {
+    "side": "only_in_A_only_book",
+    "key": [
+     "QQQ",
+     "A+1:5776:117.15",
+     1479400200000000000
+    ],
+    "saved_state": "submission_duplicate",
+    "other_family_submission_in_window": 1,
+    "other_family_position_open": 0,
+    "same_opp_non_immediate_earlier": 0
+   },
+   {
+    "side": "only_in_A_only_book",
+    "key": [
+     "SPY",
+     "A+1:22778:294.58",
+     1562009400000000000
+    ],
+    "saved_state": "submission_duplicate",
+    "other_family_submission_in_window": 1,
+    "other_family_position_open": 0,
+    "same_opp_non_immediate_earlier": 0
+   },
+   {
+    "side": "only_in_A_only_book",
+    "key": [
+     "SPY",
+     "A+1:32890:381.49",
+     1611157500000000000
+    ],
+    "saved_state": "submission_duplicate",
+    "other_family_submission_in_window": 1,
+    "other_family_position_open": 0,
+    "same_opp_non_immediate_earlier": 0
+   },
+   {
+    "side": "only_in_saved_book",
+    "key": [
+     "QQQ",
+     "A+1:13809:159.09",
+     1518552000000000000
+    ],
+    "a_only_state": "opportunity_already_filled"
+   },
+   {
+    "side": "only_in_saved_book",
+    "key": [
+     "QQQ",
+     "A+1:1993:108.74",
+     1461351600000000000
+    ],
+    "a_only_state": "opportunity_already_filled"
+   },
+   {
+    "side": "only_in_saved_book",
+    "key": [
+     "SPY",
+     "A+1:32890:381.49",
+     1611159300000000000
+    ],
+    "a_only_state": "opportunity_already_filled"
+   }
+  ]
+ },
+ "replay_identity_portfolio": {
+  "trades": true,
+  "orders": true,
+  "trades_n": 146
+ },
+ "vs_saved_immediate_portfolio": {
+  "unattributed_differences": 0,
+  "a_only_trades": 146,
+  "saved_immediate_trades": 136,
+  "matched_keys": 136,
+  "matched_identical": 136,
+  "matched_differing": [],
+  "differences": [
+   {
+    "side": "only_in_A_only_book",
+    "key": [
+     "QQQ",
+     "A+1:13809:159.09",
+     1518549300000000000
+    ],
+    "saved_state": "submission_duplicate",
+    "other_family_submission_in_window": 1,
+    "other_family_position_open": 0,
+    "same_opp_non_immediate_earlier": 0
+   },
+   {
+    "side": "only_in_A_only_book",
+    "key": [
+     "QQQ",
+     "A+1:13995:166.75",
+     1519415100000000000
+    ],
+    "saved_state": "submission_capacity_blocked",
+    "other_family_submission_in_window": 0,
+    "other_family_position_open": 1,
+    "same_opp_non_immediate_earlier": 0
+   },
+   {
+    "side": "only_in_A_only_book",
+    "key": [
+     "QQQ",
+     "A+1:19772:161.77",
+     1547571600000000000
+    ],
+    "saved_state": "submission_capacity_blocked",
+    "other_family_submission_in_window": 0,
+    "other_family_position_open": 1,
+    "same_opp_non_immediate_earlier": 0
+   },
+   {
+    "side": "only_in_A_only_book",
+    "key": [
+     "QQQ",
+     "A+1:1993:108.74",
+     1461350700000000000
+    ],
+    "saved_state": "submission_duplicate",
+    "other_family_submission_in_window": 1,
+    "other_family_position_open": 0,
+    "same_opp_non_immediate_earlier": 0
+   },
+   {
+    "side": "only_in_A_only_book",
+    "key": [
+     "QQQ",
+     "A+1:28736:233.60",
+     1591031700000000000
+    ],
+    "saved_state": "submission_capacity_blocked",
+    "other_family_submission_in_window": 0,
+    "other_family_position_open": 1,
+    "same_opp_non_immediate_earlier": 0
+   },
+   {
+    "side": "only_in_A_only_book",
+    "key": [
+     "QQQ",
+     "A+1:37802:374.04",
+     1634653800000000000
+    ],
+    "saved_state": "submission_duplicate",
+    "other_family_submission_in_window": 1,
+    "other_family_position_open": 0,
+    "same_opp_non_immediate_earlier": 0
+   },
+   {
+    "side": "only_in_A_only_book",
+    "key": [
+     "QQQ",
+     "A+1:5776:117.15",
+     1479400200000000000
+    ],
+    "saved_state": "submission_duplicate",
+    "other_family_submission_in_window": 1,
+    "other_family_position_open": 0,
+    "same_opp_non_immediate_earlier": 0
+   },
+   {
+    "side": "only_in_A_only_book",
+    "key": [
+     "SPY",
+     "A+1:22778:294.58",
+     1562009400000000000
+    ],
+    "saved_state": "submission_duplicate",
+    "other_family_submission_in_window": 1,
+    "other_family_position_open": 0,
+    "same_opp_non_immediate_earlier": 0
+   },
+   {
+    "side": "only_in_A_only_book",
+    "key": [
+     "SPY",
+     "A+1:32890:381.49",
+     1611157500000000000
+    ],
+    "saved_state": "submission_duplicate",
+    "other_family_submission_in_window": 1,
+    "other_family_position_open": 0,
+    "same_opp_non_immediate_earlier": 0
+   },
+   {
+    "side": "only_in_A_only_book",
+    "key": [
+     "SPY",
+     "A+1:33156:381.93",
+     1612371600000000000
+    ],
+    "saved_state": "submission_capacity_blocked",
+    "other_family_submission_in_window": 0,
+    "other_family_position_open": 1,
+    "same_opp_non_immediate_earlier": 0
+   }
+  ]
+ },
+ "all_identity_checks_pass": true
+}
