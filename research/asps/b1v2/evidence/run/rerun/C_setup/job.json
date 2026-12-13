@@ -1,0 +1,36 @@
+{
+ "book": "setup",
+ "config": "C",
+ "engine_sha256": "d8c76de59b5aaf607d8eb42c3516066f12e5b0564e287fe09b97d1c2bb7f3de5",
+ "head": "b59b5f7d23db1cce87796c3369f41075449f42ee",
+ "integrity": {
+  "checks_passed": true,
+  "mixed_replay_identical_to_frozen_engine": true
+ },
+ "intents": 1385,
+ "outputs": {
+  "b_crossings.csv.gz": "306ffe72e8a0f29073748fc68376a5d3d10ebe479caf9e3817eed943527cdd0b",
+  "b_opportunities.csv.gz": "0ae45abdf295b27d88296f857167619a301865f9e2ed0d9097a3760ec7bc348c",
+  "counterfactual.csv.gz": "927e044d47f5b2a7a8c0078476c2a359a7ac5ee309d934451b0b9264085889d9",
+  "metrics.json": "19842ad298d7df46e2538def6b7bc0f30cf8d031137a107e46e868029d7c3f06",
+  "orders.csv.gz": "de83e2ca5fcdbb6ae8fe070addd566db29630402da19264fcbd7b301f9fe1ede",
+  "trades.csv.gz": "61ff408d6788e6848b1adb705e592dce2b60a4bb94c13fe22390e18e130c3752"
+ },
+ "preflight": {
+  "data_files": true,
+  "data_sha256": true,
+  "head": "b59b5f7d23db1cce87796c3369f41075449f42ee",
+  "no_credentials_in_env": true,
+  "ok": true,
+  "reserved_sha256": true,
+  "spec": {
+   "FROZEN_SPEC.md": true,
+   "spec.json": true
+  },
+  "tracked_clean": true
+ },
+ "runner_sha256": "b91530023577cd1be05d3c04254f5ea4376d0fbb5cc7ba408fe007a111242ac4",
+ "seconds": 16.9,
+ "spec_sha256": "a121e019948a7c141fdfb2aafb55536e067981440c4fc3e3329deea31974f1b5",
+ "trades": 193
+}

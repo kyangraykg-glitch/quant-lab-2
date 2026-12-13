@@ -1,0 +1,94 @@
+{
+ "base": {
+  "avg_loss_R": -0.975,
+  "avg_target_R": 1.0,
+  "avg_win_R": 0.935,
+  "ess_weeks": 181.0,
+  "expectancy_R": 0.0243,
+  "expectancy_ci95": [
+   -0.1219,
+   0.1622
+  ],
+  "friction_R": 6.780843531078695,
+  "gross_R": 11.470966797031268,
+  "longest_losing_streak": 12,
+  "marked_RTH_close": {
+   "duration_end": "2021-12-28T14:30:00+00:00",
+   "duration_peak": "2016-04-06T17:46:00+00:00",
+   "duration_recovered": false,
+   "max_R": 23.51993295768564,
+   "underwater_days": 2091.863888888889,
+   "worst_peak": "2016-04-06T17:46:00+00:00",
+   "worst_trough": "2019-06-05T14:52:00+00:00"
+  },
+  "max_drawdown_R": 22.36,
+  "months_positive_share": 0.492,
+  "n": 193,
+  "net_R_exact": 4.690123265952575,
+  "profit_factor": 1.052,
+  "realized": {
+   "duration_end": "2021-12-28T14:30:00+00:00",
+   "duration_peak": "2016-03-01T19:59:00+00:00",
+   "duration_recovered": true,
+   "max_R": 22.363746686314755,
+   "underwater_days": 2127.771527777778,
+   "worst_peak": "2016-03-01T19:59:00+00:00",
+   "worst_trough": "2019-04-16T17:55:00+00:00"
+  },
+  "total_R": 4.69,
+  "trades_per_month": 2.68,
+  "weeks": 129,
+  "win_loss_ratio": 0.958,
+  "win_rate": 0.5233,
+  "win_rate_ci95": [
+   0.4495,
+   0.5958
+  ]
+ },
+ "stress": {
+  "avg_loss_R": -1.004,
+  "avg_target_R": 1.0,
+  "avg_win_R": 0.912,
+  "ess_weeks": 180.1,
+  "expectancy_R": -0.0108,
+  "expectancy_ci95": [
+   -0.1592,
+   0.1273
+  ],
+  "friction_R": 13.56168706215739,
+  "gross_R": 11.470966797031268,
+  "longest_losing_streak": 12,
+  "marked_RTH_close": {
+   "duration_end": "2021-12-28T14:30:00+00:00",
+   "duration_peak": "2016-04-06T17:46:00+00:00",
+   "duration_recovered": false,
+   "max_R": 27.927908604010547,
+   "underwater_days": 2091.863888888889,
+   "worst_peak": "2016-04-06T17:46:00+00:00",
+   "worst_trough": "2019-06-05T14:52:00+00:00"
+  },
+  "max_drawdown_R": 26.8,
+  "months_positive_share": 0.46,
+  "n": 193,
+  "net_R_exact": -2.0907202651261194,
+  "profit_factor": 0.978,
+  "realized": {
+   "duration_end": "2021-12-28T14:30:00+00:00",
+   "duration_peak": "2016-03-01T19:59:00+00:00",
+   "duration_recovered": false,
+   "max_R": 26.804783186394314,
+   "underwater_days": 2127.771527777778,
+   "worst_peak": "2016-03-01T19:59:00+00:00",
+   "worst_trough": "2019-04-16T17:55:00+00:00"
+  },
+  "total_R": -2.09,
+  "trades_per_month": 2.68,
+  "weeks": 129,
+  "win_loss_ratio": 0.909,
+  "win_rate": 0.5181,
+  "win_rate_ci95": [
+   0.4451,
+   0.5899
+  ]
+ }
+}

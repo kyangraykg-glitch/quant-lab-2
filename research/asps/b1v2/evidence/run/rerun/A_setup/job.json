@@ -1,0 +1,33 @@
+{
+ "book": "setup",
+ "config": "A",
+ "engine_sha256": "d8c76de59b5aaf607d8eb42c3516066f12e5b0564e287fe09b97d1c2bb7f3de5",
+ "head": "b59b5f7d23db1cce87796c3369f41075449f42ee",
+ "integrity": {
+  "checks_passed": true
+ },
+ "intents": 749,
+ "outputs": {
+  "counterfactual.csv.gz": "77f6536bba5b0521620e20775cf453511e677e94155b4a9d90578eedb167bd4c",
+  "metrics.json": "ec809652ede8f23e115c7ea3a1ce2249c0cdc5ade1eeb391d3fc138de2aa482f",
+  "orders.csv.gz": "904bce0ddaaf93db02ed4c5ff34a372d0c4233e8b17c1796479d5ed258a05618",
+  "trades.csv.gz": "392bc5f69f19763a94dae9f9a3a99a3a892355f69b4a1d13d646c28949b5e949"
+ },
+ "preflight": {
+  "data_files": true,
+  "data_sha256": true,
+  "head": "b59b5f7d23db1cce87796c3369f41075449f42ee",
+  "no_credentials_in_env": true,
+  "ok": true,
+  "reserved_sha256": true,
+  "spec": {
+   "FROZEN_SPEC.md": true,
+   "spec.json": true
+  },
+  "tracked_clean": true
+ },
+ "runner_sha256": "b91530023577cd1be05d3c04254f5ea4376d0fbb5cc7ba408fe007a111242ac4",
+ "seconds": 16.3,
+ "spec_sha256": "a121e019948a7c141fdfb2aafb55536e067981440c4fc3e3329deea31974f1b5",
+ "trades": 153
+}

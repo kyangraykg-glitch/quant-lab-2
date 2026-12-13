@@ -156,7 +156,7 @@ def bucket(tr, col, edges=None, q=3):
     x = tr[[col, "net_R", "gross_R", "mfe_R"]].dropna()
     if not len(x):
         return {}
-    if x[col].dtype == bool or x[col].nunique() <= 4:
+    if x[col].dtype == bool or x[col].dtype == object or x[col].nunique() <= 4:
         groups = x.groupby(x[col].astype(str))
     else:
         cut = pd.qcut(x[col], q, duplicates="drop") if edges is None else pd.cut(x[col], edges)
