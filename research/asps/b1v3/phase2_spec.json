@@ -1,0 +1,72 @@
+{
+ "directive": "B1 V3 - Breakout-Only Strategy and Phase 2 Authorization",
+ "foundation_commit": "7c91b95",
+ "active_setups": [
+  "A"
+ ],
+ "continuation": "disabled in the active strategy; code and evidence preserved",
+ "entries": {
+  "primary": "A0 (b1v2.intents_a, capped plan with room rule)",
+  "secondary": "A2 (room rejection removed)"
+ },
+ "factors": {
+  "management": {
+   "ema": "frozen al15 15m exit",
+   "h1": "Stage 1 M2 signal: bullish 1H protection invalidated (sss.structure.track, B1 1H bars and frozen major swings)"
+  },
+  "profit_capture": {
+   "full": "100% at TP1 = anchor + rho",
+   "partial": "50% TP1, 50% runner to TP2 (same stop, signal, deadline); single target if no TP2"
+  },
+  "holding_sessions": [
+   3,
+   4
+  ]
+ },
+ "tp2": "near edge of the nearest zone in X['zones'][jd] with strength >= 2 and near edge > TP1; else none",
+ "arms": {
+  "G0": [
+   "ema",
+   false,
+   3
+  ],
+  "M": [
+   "h1",
+   false,
+   3
+  ],
+  "T": [
+   "ema",
+   true,
+   3
+  ],
+  "H": [
+   "ema",
+   false,
+   4
+  ],
+  "MT": [
+   "h1",
+   true,
+   3
+  ],
+  "MH": [
+   "h1",
+   false,
+   4
+  ],
+  "TH": [
+   "ema",
+   true,
+   4
+  ],
+  "MTH": [
+   "h1",
+   true,
+   4
+  ]
+ },
+ "combination": "C* = factors with one-factor class >= directionally supported (setup book vs G0); portfolio C* vs A0 (primary), C* on A2 entries vs A2 (secondary); MTH portfolio descriptive",
+ "classes": "phase1.weekly_diff: supported = delta>0, CI low>0, exp>=base; directional = delta>0, exp>=base; else not supported (2000 resamples, seed 7)",
+ "no_promotion": true
+}
