@@ -1,0 +1,99 @@
+R3 setup re-run equals committed ledger: True
+
+== A. R3 runner review (setup book, A0 entries, 153 trades)
+trades with TP1 and >=2 targets: 64 | same-minute TP1+TP2: 7
+after TP1: {'closed': 24, '15m': 23, '5m': 12, 'none(same minute)': 5}
+closure reasons at TP1: {'both_none': 10, '15m:none+5m:protection': 5, '15m:protection+5m:protection': 4, '15m:none+5m:not_below_price': 1, '15m:not_tighter+5m:protection': 1, '15m:protection+5m:none': 3}
+n_targets=2: protection floor (min stop) vs fill, median R: -0.794; floor ATR below TP1-minute low, median: 2.70
+n_targets=3: protection floor (min stop) vs fill, median R: -0.412; floor ATR below TP1-minute low, median: 1.83
+kept: 15m ref ATR below TP1-min low median 1.92 (n=25), 5m ref 1.26 (n=23), 15m bars since breakout median 13.0
+closed: 15m ref ATR below TP1-min low median 2.20 (n=8), 5m ref 1.52 (n=11), 15m bars since breakout median 7.0
+runner portions by class:
+portion  class                     
+TP2      closed_neither                 2
+         closed_then_original_stop      5
+         closed_then_target            16
+         genuine_structural_failure    14
+         original_stop (before TP1)    46
+         scheduled_open                 4
+         target                        14
+         target_gap_capped             10
+TP3      closed_neither                 5
+         closed_then_original_stop      6
+         closed_then_target            12
+         genuine_structural_failure    10
+         original_stop (before TP1)    35
+         scheduled_open                 4
+         target                         4
+         target_gap_capped              7
+raised-stop exits: room at activation (ATR) median by class: {'genuine_structural_failure': 1.5} | minutes from activation to exit median: {'genuine_structural_failure': 103.5}
+quantity-weighted giveback (R): all trades median 0.989 sum 141.22 | TP1 trades median 0.234 sum 43.76
+realized R at TP1 (median by n): {1: nan, 2: 0.49, 3: 0.328} | remaining risk after TP1 median: 0.226 | after TP2: -0.131
+perturbation with 15m fractal and 5m swing regeneration: 40/40 TP1 stop events unchanged (both tiers)
+
+== B. Entries
+Config 1 (A0 minus EMA-classifier consolidation gate), outcome-blind decision counts:
+  opportunities with an intent: A0 479 | Config 1 513 | new opportunities 34 | A0 opportunities whose first intent moves earlier 4
+  new opportunities by year: {2017: 4, 2018: 6, 2019: 8, 2020: 4, 2021: 12} by instrument: {'SPY': 20, 'QQQ': 14}
+  previously observed (N1, R1 management) trades admitted ONLY by removing the consolidation gate: 7 net 2.17 profitable 4 -> not independent evidence
+  candle-accepted rows (EMA-free, A rows): 1097 | failing momentum/warm-up: 243 | failing displacement: 298 | consolidation state: 80 | failing displacement but passing momentum: 65 | failing momentum but passing displacement: 10
+  A0 (R3 path) MFE buckets (MFE capped at TP1 when the first exit is a target): {'<0.25': 30, '0.25-0.5': 18, '0.5-1': 64, '>=1': 41}
+  never reached +0.25R by year: {2016: 10, 2017: 1, 2018: 7, 2019: 3, 2021: 9} of {2016: 29, 2017: 12, 2018: 29, 2019: 25, 2020: 21, 2021: 37}
+  never reached +0.25R by instrument: {'QQQ': 13, 'SPY': 17}
+  A0 by st1h at the trigger bar:
+          n     net    tp1  lt025
+st1h                             
+bearish  44  15.614  0.659  0.159
+bullish  47  -0.849  0.532  0.191
+neutral  62  -0.115  0.516  0.226
+  A0 by st4h at the trigger bar:
+          n     net    tp1  lt025
+st4h                             
+bearish  47  -1.240  0.553  0.234
+bullish  44   4.444  0.568  0.136
+neutral  62  11.447  0.565  0.210
+  A0 by st15 at the trigger bar:
+               n     net    tp1  lt025
+st15                                  
+aligned       31  11.908  0.613  0.097
+established   45   8.356  0.622  0.178
+transition    14   5.286  0.643  0.143
+unavailable   29 -13.454  0.345  0.345
+unclassified   2   1.497  1.000  0.000
+weakening     32   1.057  0.562  0.219
+  A0 by fill time of day:
+         n     net    tp1
+tod                      
+<10:00   2  -2.346  0.000
+10-12   76  11.192  0.553
+12-14   49   4.336  0.592
+14-16   26   1.469  0.577
+  A0 by year x instrument net R:
+instrument   QQQ   SPY
+year                  
+2016       -5.86 -7.59
+2017       -2.25  1.68
+2018       -2.06  1.91
+2019        7.01  3.65
+2020        6.82  4.60
+2021        1.64  5.10
+  A0 by entry extension tercile (premature vs delayed):
+        n     net    tp1    med
+ext_q                          
+low    51   5.951  0.510  0.138
+mid    51  12.408  0.627  0.337
+high   51  -3.709  0.549  0.507
+  sessions with A0 trades on both SPY and QQQ: 7 trades 14 net 4.72
+
+raised-stop exits: 24 | 15m close below the reference in the stop's own bar: 10 | target reached later anyway: 4 | wick-only stop (no 15m close below in that bar) then target: 2
+closed runner portions: 46 | target later (before original stop): 28 | of those, path stayed above the protection floor until the target: 17 | non-target closures whose path breached the floor: 12
+closed portions by reason x path:
+                                                n  above_floor
+reason              class                                     
+both_none           closed_then_original_stop   4            0
+                    closed_then_target         12            8
+closed_at_TP2_event closed_neither              2            2
+                    closed_then_target          1            1
+structure_present   closed_neither              5            4
+                    closed_then_original_stop   7            0
+                    closed_then_target         15            8
