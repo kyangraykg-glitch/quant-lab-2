@@ -1,0 +1,126 @@
+== 1. Entry geometry: natural-risk minimum (close - (I - 0.05 ATR_q) > ATR_q) on immediate breakouts
+risk params: {'stop_buffer_atr': 0.05, 'stop_floor_atr': 0.4, 'stop_floor_usd': 0.2, 'stop_cap_atr': {'intraday': 1.5, 'swing': 2.5}} | break buffer 0.15 | max extension 0.5
+planned A0 decision rows: 451 | all immediate rows have I = edge - 0.25*ATR_k: True
+recomputed natural-minimum flag agrees with the engine reason on every row: True | engine natural rejections: 82 | recomputed: 82
+required trigger close above the broken edge (ATR_q) = 0.95 - 0.25*ATR_k/ATR_q: median 0.694 IQR [0.689, 0.699] | floor-only failures: 7
+trigger close above edge, passing vs failing natural (median ATR): {False: 1.309, True: 0.582}
+by area kind (rows, natural failures): {'trendline': {'size': 42, 'sum': 8}, 'zone': {'size': 409, 'sum': 74}}
+rows where the breakout-bar high T + max extension cannot reach the required close (structurally impossible on that row): 2 of 451
+natural-rejected rows that would ALSO fail cap or zone (independent formulas): 28 of 82 | cap: 0 zone: 28
+natural-only rejections (no other plan failure): 54 rows, 54 opportunities; by year {2016: 10, 2017: 7, 2018: 9, 2019: 10, 2020: 9, 2021: 9} | by area {'zone': 51, 'trendline': 3}
+  their planned risk: median 0.943 ATR, $ 0.411 | min 0.669 ATR | cost >= 10% of risk: 27 | below the $0.20/0.4 ATR floor: 14
+  their trigger close above edge: median 0.591 ATR; EMA20 distance median 1.996 ATR (displacement requires >= 0.5)
+opportunities reaching the plan: 451 | first row natural-rejected: 82 | of those never filled: 82
+filled trades delayed by >= 1 earlier natural rejection: 0 | median delay nan min | close above edge first vs at fill row (median ATR): nan -> nan
+  executed outcomes (A0 x R3, descriptive): delayed n 0 net 0.0 profitable nan | not delayed n 153 net 14.65 profitable 0.569
+overlap on 1097 candle-accepted rows (EMA-free intents): natural x displacement crosstab
+disp_fail  False  True 
+nat_fail               
+False        697    252
+True         102     46
+natural x momentum crosstab
+mom_fail  False  True 
+nat_fail              
+False       745    204
+True        109     39
+
+== 2. Structural recognition (A0 x R3 setup book, 153 trades; descriptive)
+by area:
+               n  net_R  profitable  mfe_lt_025
+area                                           
+trendline    8.0  -0.05       0.375         3.0
+zone       145.0  14.70       0.579        27.0
+by kinds:
+                            n  net_R  profitable  mfe_lt_025
+kinds                                                       
+PD+PW                     6.0   1.73       0.667         2.0
+PW                        6.0   4.41       0.833         1.0
+none                      8.0  -0.05       0.375         3.0
+swing_1h                 11.0   1.41       0.636         1.0
+swing_1h+PD              17.0   5.73       0.706         2.0
+swing_1h+PD+PW            2.0  -2.09       0.000         0.0
+swing_1h+PW              16.0   3.52       0.625         1.0
+swing_1h+swing_4h        43.0  -5.55       0.535        12.0
+swing_1h+swing_4h+PD      9.0  -2.29       0.444         3.0
+swing_1h+swing_4h+PD+PW   1.0  -1.08       0.000         0.0
+swing_1h+swing_4h+PW     15.0   4.40       0.533         3.0
+swing_4h                 18.0   2.93       0.556         2.0
+swing_4h+PD+PW            1.0   1.58       1.000         0.0
+by polarity:
+               n  net_R  profitable  mfe_lt_025
+polarity                                       
+H          102.0  13.04       0.559        15.0
+HL          28.0   3.37       0.679         7.0
+L           15.0  -1.71       0.533         5.0
+trendline    8.0  -0.05       0.375         3.0
+by violated_prior_5_sessions:
+                              n  net_R  profitable  mfe_lt_025
+violated_prior_5_sessions                                     
+False                      75.0  12.67       0.600        10.0
+True                       78.0   1.98       0.538        20.0
+by next significant area above the broken edge:
+                 n  net_R  profitable  mfe_lt_025
+overhead                                         
+<1 ATR        40.0   4.12       0.575         6.0
+1-2 ATR       12.0   3.47       0.583         2.0
+>2 ATR/none  101.0   7.06       0.564        22.0
+by position vs the 30-session 1h controlling swing high:
+                              n  net_R  profitable  mfe_lt_025
+ctrl                                                          
+at/above 30-session high   33.0  -0.60       0.576         4.0
+within 2 ATR below         13.0  -0.16       0.538         3.0
+>2 ATR below (internal)   107.0  15.40       0.570        23.0
+1h major swing confirmation delay (extreme -> confirmation, minutes): median 1118.0
+st1h cohort [setup]: {'bearish': {'size': 44, 'sum': 15.61}, 'bullish': {'size': 47, 'sum': -0.85}, 'neutral': {'size': 62, 'sum': -0.11}}
+st1h cohort [portfolio]: {'bearish': {'size': 40, 'sum': 15.61}, 'bullish': {'size': 46, 'sum': 0.43}, 'neutral': {'size': 60, 'sum': 0.05}}
+
+== 3. Trade decomposition (A0 x R3)
+[setup] n=153 gross +24.37R, base costs 4.86R, stressed costs 9.72R, net +14.65R | net on actual fill risk +14.78R
+  medians: breakout close above edge 0.589 ATR, trigger 1.107, fill 1.119; trigger-EMA20 2.479 ATR; breakout close -> fill 16 min
+  planned risk 1.468 ATR, actual 1.428 ATR (actual/planned median 1.000, min 0.729); fill->TP1 reward:risk median 1.000
+  overnight_pre_tp1: {False: {'size': 97, 'sum': 4.44}, True: {'size': 56, 'sum': 10.21}}
+  overnight_post_tp1: {False: {'size': 138, 'sum': -14.43}, True: {'size': 15, 'sum': 29.08}}
+  adverse gap loss beyond the stop: 7.52R over 15 trades
+  stressed cost as % of planned risk by year x instrument (mean):
+instrument    QQQ   SPY
+year                   
+2016        10.44  8.43
+2017        12.56  9.11
+2018         7.14  5.94
+2019         7.91  5.60
+2020         2.77  4.15
+2021         3.65  4.12
+[portfolio] n=146 gross +25.15R, base costs 4.53R, stressed costs 9.05R, net +16.10R | net on actual fill risk +15.74R
+  medians: breakout close above edge 0.606 ATR, trigger 1.122, fill 1.133; trigger-EMA20 2.473 ATR; breakout close -> fill 16 min
+  planned risk 1.484 ATR, actual 1.443 ATR (actual/planned median 1.000, min 0.729); fill->TP1 reward:risk median 1.000
+  overnight_pre_tp1: {False: {'size': 92, 'sum': 6.15}, True: {'size': 54, 'sum': 9.95}}
+  overnight_post_tp1: {False: {'size': 131, 'sum': -12.99}, True: {'size': 15, 'sum': 29.08}}
+  adverse gap loss beyond the stop: 7.52R over 15 trades
+  stressed cost as % of planned risk by year x instrument (mean):
+instrument    QQQ   SPY
+year                   
+2016        10.16  8.43
+2017        11.79  9.11
+2018         7.04  5.94
+2019         7.70  5.59
+2020         2.77  3.64
+2021         3.65  4.18
+fast-failing (MFE < 0.25R) vs others, decision-time medians:
+fast_fail                       False   True 
+breakout_close_above_edge_atr   0.603   0.542
+trigger_close_above_edge_atr    1.107   1.091
+fill_above_edge_atr             1.133   1.093
+trigger_minus_e20_atr           2.479   2.484
+min_breakout_close_to_fill     16.000  16.000
+planned_risk_atr                1.468   1.466
+initial-stop exits: 66 | broken boundary lost on a 15m close before the stop: 48 | stop hit while the boundary held on closes: 18 | of those, TP1 price reached later in the window: 12
+setup trades excluded from the portfolio by capacity: 7 net -1.45 by year {2016: -1.28, 2017: -1.26, 2018: -1.28, 2019: 2.53, 2020: 0.89, 2021: -1.06} | portfolio-only trades: 0
+
+== 4. Accounting and initialization
+SPY: data starts 2016-01-04; 15m EMA warm-up ends 2016-01-07; EMA-classifier first classified state 2016-12-29 (250-session trailing window, spec rule 10)
+  significant zones per 15m bar, mean by quarter (2016 vs later): {Period('2016Q1', 'Q-DEC'): 3.9, Period('2016Q2', 'Q-DEC'): 5.95, Period('2016Q3', 'Q-DEC'): 5.32, Period('2016Q4', 'Q-DEC'): 6.01, Period('2017Q1', 'Q-DEC'): 4.19, Period('2017Q2', 'Q-DEC'): 5.51} ... 2017+ mean 5.38
+QQQ: data starts 2016-01-04; 15m EMA warm-up ends 2016-01-07; EMA-classifier first classified state 2016-12-30 (250-session trailing window, spec rule 10)
+  significant zones per 15m bar, mean by quarter (2016 vs later): {Period('2016Q1', 'Q-DEC'): 4.19, Period('2016Q2', 'Q-DEC'): 7.08, Period('2016Q3', 'Q-DEC'): 5.02, Period('2016Q4', 'Q-DEC'): 5.35, Period('2017Q1', 'Q-DEC'): 3.69, Period('2017Q2', 'Q-DEC'): 4.21} ... 2017+ mean 5.12
+exits on reserved sessions (setup, portfolio): [('setup', 1), ('portfolio', 1)] | fills on reserved sessions: 0 (asserted in every run)
+planned-R vs actual-fill-R totals (setup): 14.65 vs 14.78 | sizing: one planned-risk unit per trade, planned risk = anchor limit (close + $0.02) - stop; actual risk = fill - stop (fill can be up to the cap close + 0.25 planned risk)
+decision-time snapshots: plan_for receives X['zones'][jd] (b1v2.replay line 280); targets_for uses the same zones[jd]

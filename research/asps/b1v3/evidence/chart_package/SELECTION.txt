@@ -1,0 +1,16 @@
+Categories (A0 x R3 setup ledger unless stated), in this order:
+ 1 successful        : TP1 reached and net R > 0
+ 2 fast_failure      : MFE < 0.25R and exit at the original stop (stop / stop_gap)
+ 3 ordinary_stop     : original-stop exit while the broken boundary held on 15m closes, TP1 price reached later in the window
+ 4 failure_2016      : 2016 trade with net R <= 0
+ 5 bearish_1h        : 1H structure bearish at the trigger bar (the +15.6R cohort)
+ 6 delayed_entry     : trigger 3 or more 15m bars after the breakout bar
+ 7 early_entry       : lowest tercile of fill distance above the broken boundary (ATR)
+ 8 natural_rejected  : A0 opportunity rejected only by the natural-risk minimum (no other plan failure); not executed
+ 9 ema_excluded_win  : opportunity excluded by A0's EMA gates, executed in the previous EMA-free arm (N1, R1 management)
+                       with net R > 0 (previously observed; R1 not R3 management)
+Within a category: candidates sorted by decision time; picks at indices round(linspace(0, n-1, 5)); a pick already used by an
+earlier category is replaced by the next unused candidate in time order (wrapping). Overlaps are reported for every pick.
+
+Category sizes: {"successful": 86, "fast_failure": 30, "ordinary_stop": 12, "failure_2016": 19, "bearish_1h": 44, "delayed_entry": 26, "early_entry": 51, "natural_rejected": 54, "ema_excluded_win": 64}
+Examples: 45; with more than one category: 27
