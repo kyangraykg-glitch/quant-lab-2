@@ -1,0 +1,6 @@
+secs 1
+intents B0 636 opps 329  B1 230 opps 201
+B0 intents with a correction protected high at b-1: 258 of 636 ; close above it: 142 ; T equals ph: 120
+opps both 172 only B0 159 only B1 30
+first-intent delay (5m bars) B1-B0: {'count': 172.0, 'mean': 4.51, 'std': 15.37, 'min': -40.0, '25%': 0.0, '50%': 0.0, '75%': 0.0, 'max': 78.0} same bar 121
+ref diff (B1 T - B0 T) median 0.0 same T 107

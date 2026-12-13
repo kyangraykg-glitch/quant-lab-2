@@ -1,0 +1,9 @@
+{"cycle": "B1 V3 focused entry improvement", "foundation": "2624d59", "frozen_before_outcomes": true,
+ "A1": "Phase1 E5 + 5m confirmation candle (C5-L5)/(H5-L5) > 0.5; fail -> next of 3 bars",
+ "A2": "intents_a with capped_plan(zones=empty): no significant-opposing-area-inside-1R rejection; all else unchanged",
+ "A12": "only if A1 and A2 each >= directionally supported vs A0 (portfolio)",
+ "B1": "decide_b lifecycle; trigger = 5m close strictly above sss.structure.track d=-1 protected high (5m bars from impulse origin, n=2 5m fractals), reference ext after impulse-high bar and price < P0; extension/context/masks unchanged; I = running correction low",
+ "B_management": "Stage 1 M1 (al15 := 0)",
+ "criteria": "Phase 1 section 4 (delta>0 & exp>=base: CI low>0 supported else directional; otherwise not supported)",
+ "bootstrap": {"resamples": 2000, "seed": 7, "unit": "entry week, union"},
+ "fixed_windows_min": [30, 60, 120]}
