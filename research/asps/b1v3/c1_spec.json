@@ -1,0 +1,34 @@
+{
+ "name": "B1 V3 Configuration 1",
+ "entries": "rev2.intents(keep_consolidation_gate=False)",
+ "management": "rev.managed('R3')",
+ "base": "b1v2.intents_a x R3",
+ "benchmarks": [
+  "evidence/revisions/R1_*",
+  "evidence/revisions/R0_*"
+ ],
+ "setup_criteria": [
+  "class in {supported, directionally supported}",
+  "realized max DD not deeper",
+  "positive years not fewer",
+  "profitable % not lower",
+  "C1-only (new+moved) net R > 0"
+ ],
+ "portfolio_no_material_deterioration": [
+  "delta net R >= 0",
+  "realized max DD deeper by <= 1.0 R",
+  "positive years not fewer",
+  "profitable % lower by <= 1.0 pt"
+ ],
+ "bootstrap": {
+  "unit": "week",
+  "n": 2000,
+  "seed": 7
+ },
+ "files": {
+  "C1_SPEC.md": "9e942784cb887d3455eb7e2010567836314af4c327b231e6398e2f3d655bb1cf",
+  "rev2.py": "f9ffc0d68157e96ede27120326e6a03d92e80db3c542791f3aea67c7ade28cbf",
+  "test_rev2.py": "9b681dd55a634477cdc0911372b82b900c3468f0355f9530ca151d8a28926253",
+  "rev.py": "5d4b7f0e856a822826e9b1a0aa5c3edd1682262a8803fc360544ec69dd0f47e5"
+ }
+}
