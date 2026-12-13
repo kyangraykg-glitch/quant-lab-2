@@ -1,0 +1,14 @@
+{
+ "phase": "B1 V3 Phase 1 (entries and stops)",
+ "frozen_before_outcomes": true,
+ "foundation": {"b1v2": "63d31a7", "stage1": "98190e8"},
+ "setup": "A long only; SPY/QQQ 2016-2021 development; reserved sessions masked",
+ "unchanged": ["model.evaluate_exit (incl. 15m EMA exit)", "+1R target = limit + risk", "3 sessions", "capped plan: natural risk > 1 ATR15, cap 2.5 ATR15, no significant opposing area inside 1R, cap = close + 0.25 rho", "portfolio 1/instrument 2 total", "15-minute submission rule", "stale arm", "costs base 0.02 stress 0.04"],
+ "E5": {"window": "the three 5m bars ending in (t15[k], t15[k+1]]", "trigger": "C5[b] > T = H[k]", "extension": "C5[b] - T <= 0.5*ATR15[c]", "momentum": "EMA5_15m[c] > EMA9_15m[c]", "displacement": "C5[b] - EMA20_15m[c] >= 0.5*ATR15[c] and st15[c] != consolidation", "c": "last completed 15m bar at the 5m close", "on_fail": "try next 5m bar; none of 3 = no entry", "preserved": "fam_a recognition, breakout candle body>=0.3 and close_loc>0.5, masks on k and k+1", "dropped": "15m trigger-candle upper-half close (incomplete at 5m)"},
+ "S1": {"reference": "I' = min(edge - 0.25*ATR15[k], L[k])", "stop": "I' - 0.05*ATR15 (frozen plan)", "never_tighter": true},
+ "arms": ["A0", "A0f", "E5", "S1", "E5S1", "S1T0 (diag)", "E5S1T0 (diag)"],
+ "primary": "portfolio stressed delta net R with week-block bootstrap of weekly-sum differences (union of entry weeks, 2000, seed 7)",
+ "supported": "delta>0 and CI low>0 and stressed expectancy/trade >= baseline",
+ "directionally_supported": "delta>0, CI includes 0, and stressed expectancy/trade >= baseline",
+ "not_supported": "otherwise"
+}

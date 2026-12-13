@@ -1,0 +1,72 @@
+{
+ "A_entry_timing": {
+  "first bar after breakout": {
+   "n": 101,
+   "win_rate": 0.564,
+   "net_R": 2.33,
+   "net_per_trade": 0.023
+  },
+  "later bars": {
+   "n": 52,
+   "win_rate": 0.538,
+   "net_R": -1.07,
+   "net_per_trade": -0.021
+  }
+ },
+ "A_recognition_outcome_blind": {
+  "immediate_breakouts_unmasked": 2565,
+  "accepted_break_candle": 2138,
+  "among_accepted": {
+   "mom15_at_k": 0.669,
+   "disp_at_k": 0.657,
+   "consolidation_at_k": 0.099,
+   "five_close_above_T_in_3": 0.528,
+   "five_ext_ok": 0.449,
+   "five_risk_gt_1atr": 0.37,
+   "prebreak_swing_exists": 0.824
+  },
+  "close_k_minus_stop_atr_quantiles": {
+   "0.1": 0.52,
+   "0.25": 0.613,
+   "0.5": 0.81,
+   "0.75": 1.133,
+   "0.9": 1.736
+  },
+  "prebreak_swing_below_stop_atr_quantiles": {
+   "0.1": 0.738,
+   "0.25": 1.22,
+   "0.5": 2.029,
+   "0.75": 3.235,
+   "0.9": 4.537
+  }
+ },
+ "stopouts": {
+  "A": {
+   "n": 62,
+   "classes": {
+    "genuine_invalidation": 25,
+    "stop_placement": 18,
+    "ordinary_penetration": 13,
+    "premature_entry": 6
+   },
+   "regained_target": 37,
+   "median_pre_stop_mfe_R": 0.278,
+   "median_minutes_to_stop": 127.5,
+   "median_stop_atr": 1.3639999999999999,
+   "deeper_ref_exists": 62
+  },
+  "B": {
+   "n": 18,
+   "classes": {
+    "premature_entry": 11,
+    "genuine_invalidation": 6,
+    "ordinary_penetration": 1
+   },
+   "regained_target": 12,
+   "median_pre_stop_mfe_R": 0.191,
+   "median_minutes_to_stop": 88.5,
+   "median_stop_atr": 1.3695,
+   "deeper_ref_exists": 0
+  }
+ }
+}
