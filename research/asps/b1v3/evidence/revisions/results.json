@@ -1,0 +1,2369 @@
+{
+ "spec_sha256": {
+  "REVISIONS_SPEC.md": "1383f57135d127ee5c909bfef855b70b2d99a822a66fd980621c4555185542d2",
+  "revisions_spec.json": "476ef91aa8895067551f615ba8516c9f1b8abb667da1de44e3fe079df7910d4e",
+  "rev.py": "5d4b7f0e856a822826e9b1a0aa5c3edd1682262a8803fc360544ec69dd0f47e5",
+  "rev_feasibility.py": "82aa6ffa5ab579789025570c06bf406d2605367c59a8a234ac16d2afa7c9f8b6",
+  "test_rev.py": "24dd5b148c235b3f8afc15ac0a51c5dc10c7af7859bc8c34640033d72510a0df",
+  "evidence/revisions_freeze/feasibility.txt": "5ce49fe26796fb359da5d58a15f1d92c30f9b72247913abb7b702db260b87252",
+  "evidence/revisions_freeze/feasibility.csv.gz": "02af4ff4a7a73260f221886ad051cb2611a98a6dd6039555902c09051b90b10c"
+ },
+ "checks": {
+  "ema_gated_intents_reproduce_A0": true,
+  "R0_reproduces_phase2_T": true,
+  "R1_reproduces_phase2_MT": true,
+  "R0_portfolio_reproduces_phase2_Cstar": true,
+  "ladder_entries_identical": true,
+  "stop_below_event_low": true,
+  "stop_tighter": true,
+  "protected_positive_tp1": true,
+  "protected_increases_tp2": true,
+  "portions_sum_to_one": true,
+  "reference_future_perturbation": {
+   "sampled": 40,
+   "unchanged": 40
+  }
+ },
+ "arms": {
+  "R0": {
+   "setup": {
+    "n": 153,
+    "win_rate": 0.49673202614379086,
+    "exp_gross": 0.10186476293972663,
+    "exp_base": 0.07009504438825362,
+    "exp_stress": 0.03832532583678065,
+    "pf_stress": 1.072,
+    "pf_base": 1.136,
+    "net_R_stress": 5.86377485302744,
+    "net_R_base": 10.724541791402803,
+    "net_R_gross": 15.585308729778173,
+    "avg_win": 1.1492357665564343,
+    "avg_loss": -1.0581577065618386,
+    "realized_rr_mean": 1.0110879049929138,
+    "breakeven_win_rate": 0.47936977228941097,
+    "ci95_stress": [
+     -0.1631,
+     0.2164
+    ],
+    "longest_losing_streak": 10,
+    "realized_dd": {
+     "max_R": 20.922902445826118,
+     "worst_peak": "2016-01-14T18:30:59.999999999+00:00",
+     "worst_trough": "2019-03-26T17:37:00+00:00",
+     "underwater_days": 1845.8361111111112,
+     "duration_peak": "2016-01-14T18:30:59.999999999+00:00",
+     "duration_end": "2021-02-02T14:35:00+00:00",
+     "duration_recovered": true
+    },
+    "marked_dd": {
+     "max_R": 22.81443111639342,
+     "worst_peak": "2016-01-14T20:16:00+00:00",
+     "worst_trough": "2019-03-29T16:14:00+00:00",
+     "underwater_days": 2105.7305555555554,
+     "duration_peak": "2016-01-14T20:16:00+00:00",
+     "duration_end": "2021-10-20T13:48:00+00:00",
+     "duration_recovered": true
+    },
+    "exits": {
+     "stop+stop": 33,
+     "target+target": 23,
+     "target": 17,
+     "stop": 16,
+     "target+ema_open": 10,
+     "stop_gap+stop_gap": 10,
+     "target_gap_capped+target_gap_capped": 7,
+     "target+stop": 7,
+     "target_gap_capped+target": 6,
+     "ema_open+ema_open": 5,
+     "target_gap_capped": 5,
+     "target+target_gap_capped": 4,
+     "stop_gap": 3,
+     "target_gap_capped+ema_open": 3,
+     "target+stop_gap": 2,
+     "target+scheduled_open": 1,
+     "ema_open": 1
+    },
+    "hold_min_median": 330.0,
+    "hold_min_mean": 1120.3986928104575,
+    "overnight_n": 76,
+    "same_session": {
+     "n": 77,
+     "net_R": -23.267533182820245
+    },
+    "overnight": {
+     "n": 76,
+     "net_R": 29.131308035847688
+    },
+    "gap_R": 35.83812402744614,
+    "mfe_median": 0.8860925957061313,
+    "mae_median": 0.8925755749904893,
+    "never_moved_0.25R": 30,
+    "by_year": {
+     "2016": -15.4247,
+     "2017": -0.9913,
+     "2018": 0.8941,
+     "2019": 6.8897,
+     "2020": 6.2106,
+     "2021": 8.2854
+    },
+    "by_instrument": {
+     "QQQ": {
+      "n": 74,
+      "net_R": 2.5735
+     },
+     "SPY": {
+      "n": 79,
+      "net_R": 3.2903
+     }
+    },
+    "target_attainment": 0.5555555555555556,
+    "friction_R_stress": 9.721533876750735,
+    "median_entry_above_T_atr": 0.33731183243672913,
+    "median_entry_above_T_R": 0.23964400275203948,
+    "median_entry_delay_min": 16.0,
+    "median_stop_atr": 1.4283060734810642,
+    "funnel": {
+     "terminal_signal_block": 974,
+     "qualification_rejected": 291,
+     "order_filled": 153,
+     "stale_arm_no_material_rearm": 139,
+     "opportunity_already_filled": 123,
+     "signal_outside_decision_window": 32,
+     "order_canceled": 7,
+     "submission_duplicate": 4
+    },
+    "reasons": {
+     "significant opposing area inside planned 1R": 111,
+     "limit risk exceeds swing cap": 98,
+     "decision risk at or under natural minimum": 82,
+     "opening_price_outside_limit": 7
+    },
+    "profitable_pct": 0.49673202614379086,
+    "tp1_attainment": 0.5555555555555556,
+    "tp2_attainment_of_tp2_trades": 0.36036036036036034,
+    "tp3_attainment_of_tp3_trades": null,
+    "targets_available": {
+     "1": 42,
+     "2": 111
+    },
+    "after_tp1": {
+     "15m": 0,
+     "5m": 0,
+     "closed": 0
+    },
+    "after_tp2": {
+     "15m": 0,
+     "5m": 0,
+     "closed": 0
+    },
+    "protected_tp1_R": {
+     "n": 0,
+     "median": null,
+     "sum": 0.0
+    },
+    "protected_tp2_R": {
+     "n": 0,
+     "median": null
+    },
+    "remaining_risk_after_tp1_median_R": null,
+    "tp1_then_net_loss": 9,
+    "tp1_then_net_loss_R": -3.6796805188041035,
+    "premature_runner_stops": 21,
+    "missed_targets_after_closure": 0,
+    "giveback_tp1_trades_R": {
+     "median": -0.04518754733399277,
+     "sum": -4.605399988789332
+    },
+    "avg_win_R": 1.1492357665564343,
+    "avg_loss_R": -1.0581577065618386,
+    "portion_exits": {
+     "target": 93,
+     "stop": 89,
+     "target_gap_capped": 32,
+     "stop_gap": 25,
+     "ema_open": 24,
+     "scheduled_open": 1
+    },
+    "years_positive": 4,
+    "trades_per_year": {
+     "2016": 29,
+     "2017": 12,
+     "2018": 29,
+     "2019": 25,
+     "2020": 21,
+     "2021": 37
+    }
+   },
+   "portfolio": {
+    "n": 145,
+    "win_rate": 0.503448275862069,
+    "exp_gross": 0.11729855517187278,
+    "exp_base": 0.08630385490628223,
+    "exp_stress": 0.055309154640691645,
+    "pf_stress": 1.106,
+    "pf_base": 1.171,
+    "net_R_stress": 8.019827422900288,
+    "net_R_base": 12.514058961410923,
+    "net_R_gross": 17.008290499921554,
+    "avg_win": 1.144645911690509,
+    "avg_loss": -1.049157279590373,
+    "realized_rr_mean": 1.0117588249502276,
+    "breakeven_win_rate": 0.47823673689607876,
+    "ci95_stress": [
+     -0.1451,
+     0.2351
+    ],
+    "longest_losing_streak": 9,
+    "realized_dd": {
+     "max_R": 16.604382948216113,
+     "worst_peak": "2016-03-02T19:16:00+00:00",
+     "worst_trough": "2019-03-26T17:37:00+00:00",
+     "underwater_days": 1797.8048611111112,
+     "duration_peak": "2016-03-02T19:16:00+00:00",
+     "duration_end": "2021-02-02T14:35:00+00:00",
+     "duration_recovered": true
+    },
+    "marked_dd": {
+     "max_R": 18.549533536960237,
+     "worst_peak": "2016-03-02T15:15:00+00:00",
+     "worst_trough": "2019-03-29T16:14:00+00:00",
+     "underwater_days": 1797.9694444444444,
+     "duration_peak": "2016-03-02T15:15:00+00:00",
+     "duration_end": "2021-02-02T14:31:00+00:00",
+     "duration_recovered": true
+    },
+    "exits": {
+     "stop+stop": 28,
+     "target+target": 22,
+     "stop": 16,
+     "target": 16,
+     "target+ema_open": 10,
+     "stop_gap+stop_gap": 10,
+     "target+stop": 7,
+     "target_gap_capped+target": 6,
+     "target_gap_capped+target_gap_capped": 6,
+     "ema_open+ema_open": 5,
+     "target_gap_capped": 5,
+     "target+target_gap_capped": 4,
+     "stop_gap": 3,
+     "target_gap_capped+ema_open": 3,
+     "target+stop_gap": 2,
+     "target+scheduled_open": 1,
+     "ema_open": 1
+    },
+    "hold_min_median": 1109.0,
+    "hold_min_mean": 1159.6965517241379,
+    "overnight_n": 74,
+    "same_session": {
+     "n": 71,
+     "net_R": -21.042455951941836
+    },
+    "overnight": {
+     "n": 74,
+     "net_R": 29.062283374842124
+    },
+    "gap_R": 33.588660719907374,
+    "mfe_median": 0.8935146781291267,
+    "mae_median": 0.8922065126649538,
+    "never_moved_0.25R": 26,
+    "by_year": {
+     "2016": -13.0807,
+     "2017": 0.2664,
+     "2018": 2.1706,
+     "2019": 3.9983,
+     "2020": 5.3193,
+     "2021": 9.346
+    },
+    "by_instrument": {
+     "QQQ": {
+      "n": 70,
+      "net_R": 5.0589
+     },
+     "SPY": {
+      "n": 75,
+      "net_R": 2.961
+     }
+    },
+    "target_attainment": 0.5655172413793104,
+    "friction_R_stress": 8.988463077021265,
+    "median_entry_above_T_atr": 0.34489197025311186,
+    "median_entry_above_T_R": 0.2394337390780515,
+    "median_entry_delay_min": 16.0,
+    "median_stop_atr": 1.4468312070881486,
+    "funnel": {
+     "terminal_signal_block": 974,
+     "qualification_rejected": 292,
+     "order_filled": 145,
+     "stale_arm_no_material_rearm": 143,
+     "opportunity_already_filled": 112,
+     "signal_outside_decision_window": 32,
+     "submission_capacity_blocked": 14,
+     "order_canceled": 7,
+     "submission_duplicate": 4
+    },
+    "reasons": {
+     "significant opposing area inside planned 1R": 111,
+     "limit risk exceeds swing cap": 98,
+     "decision risk at or under natural minimum": 83,
+     "opening_price_outside_limit": 7
+    },
+    "profitable_pct": 0.503448275862069,
+    "tp1_attainment": 0.5655172413793104,
+    "tp2_attainment_of_tp2_trades": 0.36538461538461536,
+    "tp3_attainment_of_tp3_trades": null,
+    "targets_available": {
+     "1": 41,
+     "2": 104
+    },
+    "after_tp1": {
+     "15m": 0,
+     "5m": 0,
+     "closed": 0
+    },
+    "after_tp2": {
+     "15m": 0,
+     "5m": 0,
+     "closed": 0
+    },
+    "protected_tp1_R": {
+     "n": 0,
+     "median": null,
+     "sum": 0.0
+    },
+    "protected_tp2_R": {
+     "n": 0,
+     "median": null
+    },
+    "remaining_risk_after_tp1_median_R": null,
+    "tp1_then_net_loss": 9,
+    "tp1_then_net_loss_R": -3.6796805188041035,
+    "premature_runner_stops": 19,
+    "missed_targets_after_closure": 0,
+    "giveback_tp1_trades_R": {
+     "median": -0.02795366754924916,
+     "sum": -3.7353455710289003
+    },
+    "avg_win_R": 1.144645911690509,
+    "avg_loss_R": -1.049157279590373,
+    "portion_exits": {
+     "target": 90,
+     "stop": 79,
+     "target_gap_capped": 30,
+     "stop_gap": 25,
+     "ema_open": 24,
+     "scheduled_open": 1
+    },
+    "years_positive": 5,
+    "trades_per_year": {
+     "2016": 27,
+     "2017": 11,
+     "2018": 28,
+     "2019": 23,
+     "2020": 20,
+     "2021": 36
+    }
+   }
+  },
+  "R1": {
+   "setup": {
+    "n": 153,
+    "win_rate": 0.48366013071895425,
+    "exp_gross": 0.11729041564192778,
+    "exp_base": 0.08552069709045478,
+    "exp_stress": 0.05375097853898179,
+    "pf_stress": 1.099,
+    "pf_base": 1.162,
+    "net_R_stress": 8.223899716464214,
+    "net_R_base": 13.08466665483958,
+    "net_R_gross": 17.94543359321495,
+    "avg_win": 1.2386595636704691,
+    "avg_loss": -1.056163392343677,
+    "realized_rr_mean": 1.0110879049929138,
+    "breakeven_win_rate": 0.46023741813099006,
+    "ci95_stress": [
+     -0.1571,
+     0.243
+    ],
+    "longest_losing_streak": 10,
+    "realized_dd": {
+     "max_R": 21.843007587934498,
+     "worst_peak": "2016-03-03T20:55:00+00:00",
+     "worst_trough": "2019-03-26T17:37:00+00:00",
+     "underwater_days": 1771.732638888889,
+     "duration_peak": "2016-03-03T20:55:00+00:00",
+     "duration_end": "2021-01-08T14:30:00+00:00",
+     "duration_recovered": true
+    },
+    "marked_dd": {
+     "max_R": 23.691590278374026,
+     "worst_peak": "2016-01-14T20:16:00+00:00",
+     "worst_trough": "2019-03-29T16:14:00+00:00",
+     "underwater_days": 1803.7770833333334,
+     "duration_peak": "2016-01-14T20:16:00+00:00",
+     "duration_end": "2020-12-22T14:55:00+00:00",
+     "duration_recovered": true
+    },
+    "exits": {
+     "stop+stop": 35,
+     "target+target": 25,
+     "target": 17,
+     "stop": 17,
+     "target+stop": 12,
+     "stop_gap+stop_gap": 11,
+     "target_gap_capped+target_gap_capped": 7,
+     "target_gap_capped+target": 6,
+     "target_gap_capped": 5,
+     "target+scheduled_open": 5,
+     "target+target_gap_capped": 4,
+     "stop_gap": 3,
+     "target+stop_gap": 2,
+     "target_gap_capped+scheduled_open": 2,
+     "scheduled_open+scheduled_open": 1,
+     "target_gap_capped+stop": 1
+    },
+    "hold_min_median": 1109.0,
+    "hold_min_mean": 1230.5882352941176,
+    "overnight_n": 78,
+    "same_session": {
+     "n": 75,
+     "net_R": -21.933877994915914
+    },
+    "overnight": {
+     "n": 78,
+     "net_R": 30.15777771138013
+    },
+    "gap_R": 36.6026112508779,
+    "mfe_median": 0.8935146781291267,
+    "mae_median": 0.9505750291312011,
+    "never_moved_0.25R": 30,
+    "by_year": {
+     "2016": -15.8549,
+     "2017": -0.9913,
+     "2018": 0.0045,
+     "2019": 8.8396,
+     "2020": 7.9502,
+     "2021": 8.2758
+    },
+    "by_instrument": {
+     "QQQ": {
+      "n": 74,
+      "net_R": 1.6498
+     },
+     "SPY": {
+      "n": 79,
+      "net_R": 6.5741
+     }
+    },
+    "target_attainment": 0.5620915032679739,
+    "friction_R_stress": 9.721533876750735,
+    "median_entry_above_T_atr": 0.33731183243672913,
+    "median_entry_above_T_R": 0.23964400275203948,
+    "median_entry_delay_min": 16.0,
+    "median_stop_atr": 1.4283060734810642,
+    "funnel": {
+     "terminal_signal_block": 974,
+     "qualification_rejected": 291,
+     "order_filled": 153,
+     "stale_arm_no_material_rearm": 139,
+     "opportunity_already_filled": 123,
+     "signal_outside_decision_window": 32,
+     "order_canceled": 7,
+     "submission_duplicate": 4
+    },
+    "reasons": {
+     "significant opposing area inside planned 1R": 111,
+     "limit risk exceeds swing cap": 98,
+     "decision risk at or under natural minimum": 82,
+     "opening_price_outside_limit": 7
+    },
+    "profitable_pct": 0.48366013071895425,
+    "tp1_attainment": 0.5620915032679739,
+    "tp2_attainment_of_tp2_trades": 0.3783783783783784,
+    "tp3_attainment_of_tp3_trades": null,
+    "targets_available": {
+     "1": 42,
+     "2": 111
+    },
+    "after_tp1": {
+     "15m": 0,
+     "5m": 0,
+     "closed": 0
+    },
+    "after_tp2": {
+     "15m": 0,
+     "5m": 0,
+     "closed": 0
+    },
+    "protected_tp1_R": {
+     "n": 0,
+     "median": null,
+     "sum": 0.0
+    },
+    "protected_tp2_R": {
+     "n": 0,
+     "median": null
+    },
+    "remaining_risk_after_tp1_median_R": null,
+    "tp1_then_net_loss": 13,
+    "tp1_then_net_loss_R": -4.399922432409875,
+    "premature_runner_stops": 21,
+    "missed_targets_after_closure": 0,
+    "giveback_tp1_trades_R": {
+     "median": -0.057747547246554565,
+     "sum": -7.213924955018453
+    },
+    "avg_win_R": 1.2386595636704691,
+    "avg_loss_R": -1.056163392343677,
+    "portion_exits": {
+     "stop": 100,
+     "target": 96,
+     "target_gap_capped": 32,
+     "stop_gap": 27,
+     "scheduled_open": 9
+    },
+    "years_positive": 4,
+    "trades_per_year": {
+     "2016": 29,
+     "2017": 12,
+     "2018": 29,
+     "2019": 25,
+     "2020": 21,
+     "2021": 37
+    }
+   },
+   "portfolio": {
+    "n": 145,
+    "win_rate": 0.4896551724137931,
+    "exp_gross": 0.1335752783679885,
+    "exp_base": 0.1025805781023979,
+    "exp_stress": 0.07158587783680737,
+    "pf_stress": 1.134,
+    "pf_base": 1.198,
+    "net_R_stress": 10.379952286337069,
+    "net_R_base": 14.874183824847696,
+    "net_R_gross": 19.36841536335833,
+    "avg_win": 1.2377188874187723,
+    "avg_loss": -1.0472714691945375,
+    "realized_rr_mean": 1.0117588249502276,
+    "breakeven_win_rate": 0.45832642845230515,
+    "ci95_stress": [
+     -0.1347,
+     0.2649
+    ],
+    "longest_losing_streak": 9,
+    "realized_dd": {
+     "max_R": 18.030887281628278,
+     "worst_peak": "2016-03-03T20:55:00+00:00",
+     "worst_trough": "2019-03-26T17:37:00+00:00",
+     "underwater_days": 1771.732638888889,
+     "duration_peak": "2016-03-03T20:55:00+00:00",
+     "duration_end": "2021-01-08T14:30:00+00:00",
+     "duration_recovered": true
+    },
+    "marked_dd": {
+     "max_R": 19.50800050251317,
+     "worst_peak": "2016-04-06T17:46:00+00:00",
+     "worst_trough": "2019-03-29T16:14:00+00:00",
+     "underwater_days": 1720.8763888888889,
+     "duration_peak": "2016-04-06T17:46:00+00:00",
+     "duration_end": "2020-12-22T14:48:00+00:00",
+     "duration_recovered": true
+    },
+    "exits": {
+     "stop+stop": 30,
+     "target+target": 24,
+     "stop": 17,
+     "target": 16,
+     "target+stop": 12,
+     "stop_gap+stop_gap": 11,
+     "target_gap_capped+target": 6,
+     "target_gap_capped+target_gap_capped": 6,
+     "target_gap_capped": 5,
+     "target+scheduled_open": 5,
+     "target+target_gap_capped": 4,
+     "stop_gap": 3,
+     "target+stop_gap": 2,
+     "target_gap_capped+scheduled_open": 2,
+     "scheduled_open+scheduled_open": 1,
+     "target_gap_capped+stop": 1
+    },
+    "hold_min_median": 1154.0,
+    "hold_min_mean": 1275.9655172413793,
+    "overnight_n": 76,
+    "same_session": {
+     "n": 69,
+     "net_R": -19.708800764037502
+    },
+    "overnight": {
+     "n": 76,
+     "net_R": 30.088753050374578
+    },
+    "gap_R": 34.353147943339124,
+    "mfe_median": 0.8990480012041844,
+    "mae_median": 0.9313220668764622,
+    "never_moved_0.25R": 26,
+    "by_year": {
+     "2016": -13.5109,
+     "2017": 0.2664,
+     "2018": 1.281,
+     "2019": 5.9482,
+     "2020": 7.0588,
+     "2021": 9.3364
+    },
+    "by_instrument": {
+     "QQQ": {
+      "n": 70,
+      "net_R": 4.1352
+     },
+     "SPY": {
+      "n": 75,
+      "net_R": 6.2448
+     }
+    },
+    "target_attainment": 0.5724137931034483,
+    "friction_R_stress": 8.988463077021265,
+    "median_entry_above_T_atr": 0.34489197025311186,
+    "median_entry_above_T_R": 0.2394337390780515,
+    "median_entry_delay_min": 16.0,
+    "median_stop_atr": 1.4468312070881486,
+    "funnel": {
+     "terminal_signal_block": 974,
+     "qualification_rejected": 292,
+     "order_filled": 145,
+     "stale_arm_no_material_rearm": 143,
+     "opportunity_already_filled": 112,
+     "signal_outside_decision_window": 32,
+     "submission_capacity_blocked": 14,
+     "order_canceled": 7,
+     "submission_duplicate": 4
+    },
+    "reasons": {
+     "significant opposing area inside planned 1R": 111,
+     "limit risk exceeds swing cap": 98,
+     "decision risk at or under natural minimum": 83,
+     "opening_price_outside_limit": 7
+    },
+    "profitable_pct": 0.4896551724137931,
+    "tp1_attainment": 0.5724137931034483,
+    "tp2_attainment_of_tp2_trades": 0.38461538461538464,
+    "tp3_attainment_of_tp3_trades": null,
+    "targets_available": {
+     "1": 41,
+     "2": 104
+    },
+    "after_tp1": {
+     "15m": 0,
+     "5m": 0,
+     "closed": 0
+    },
+    "after_tp2": {
+     "15m": 0,
+     "5m": 0,
+     "closed": 0
+    },
+    "protected_tp1_R": {
+     "n": 0,
+     "median": null,
+     "sum": 0.0
+    },
+    "protected_tp2_R": {
+     "n": 0,
+     "median": null
+    },
+    "remaining_risk_after_tp1_median_R": null,
+    "tp1_then_net_loss": 13,
+    "tp1_then_net_loss_R": -4.399922432409875,
+    "premature_runner_stops": 19,
+    "missed_targets_after_closure": 0,
+    "giveback_tp1_trades_R": {
+     "median": -0.046386114028547865,
+     "sum": -6.34387053725802
+    },
+    "avg_win_R": 1.2377188874187723,
+    "avg_loss_R": -1.0472714691945375,
+    "portion_exits": {
+     "target": 93,
+     "stop": 90,
+     "target_gap_capped": 30,
+     "stop_gap": 27,
+     "scheduled_open": 9
+    },
+    "years_positive": 5,
+    "trades_per_year": {
+     "2016": 27,
+     "2017": 11,
+     "2018": 28,
+     "2019": 23,
+     "2020": 20,
+     "2021": 36
+    }
+   }
+  },
+  "R2": {
+   "setup": {
+    "n": 153,
+    "win_rate": 0.5620915032679739,
+    "exp_gross": 0.12044996292027953,
+    "exp_base": 0.08868024436880652,
+    "exp_stress": 0.05691052581733358,
+    "pf_stress": 1.109,
+    "pf_base": 1.176,
+    "net_R_stress": 8.707310450052038,
+    "net_R_base": 13.568077388427398,
+    "net_R_gross": 18.428844326802768,
+    "avg_win": 1.025969003762416,
+    "avg_loss": -1.1869555802017275,
+    "realized_rr_mean": 1.0110879049929138,
+    "breakeven_win_rate": 0.5363741669295675,
+    "ci95_stress": [
+     -0.1409,
+     0.2434
+    ],
+    "longest_losing_streak": 10,
+    "realized_dd": {
+     "max_R": 22.57662926886939,
+     "worst_peak": "2016-03-03T16:28:00+00:00",
+     "worst_trough": "2019-03-26T17:37:00+00:00",
+     "underwater_days": 1771.9180555555556,
+     "duration_peak": "2016-03-03T16:28:00+00:00",
+     "duration_end": "2021-01-08T14:30:00+00:00",
+     "duration_recovered": true
+    },
+    "marked_dd": {
+     "max_R": 24.6530161603627,
+     "worst_peak": "2016-03-02T15:15:00+00:00",
+     "worst_trough": "2019-03-29T16:14:00+00:00",
+     "underwater_days": 1779.0215277777777,
+     "duration_peak": "2016-03-02T15:15:00+00:00",
+     "duration_end": "2021-01-14T15:46:00+00:00",
+     "duration_recovered": true
+    },
+    "exits": {
+     "stop+stop": 35,
+     "stop": 17,
+     "target": 17,
+     "target+stop": 16,
+     "target+runner_closed_no_valid_stop": 13,
+     "target+target": 13,
+     "stop_gap+stop_gap": 11,
+     "target_gap_capped+target_gap_capped": 7,
+     "target_gap_capped+target": 5,
+     "target_gap_capped": 5,
+     "target+target_gap_capped": 3,
+     "stop_gap": 3,
+     "target_gap_capped+scheduled_open": 2,
+     "target+scheduled_open": 2,
+     "target+stop_gap": 1,
+     "scheduled_open+scheduled_open": 1,
+     "target_gap_capped+runner_closed_no_valid_stop": 1,
+     "target_gap_capped+stop": 1
+    },
+    "hold_min_median": 253.0,
+    "hold_min_mean": 1041.4444444444443,
+    "overnight_n": 69,
+    "same_session": {
+     "n": 84,
+     "net_R": -17.329737271266563
+    },
+    "overnight": {
+     "n": 69,
+     "net_R": 26.0370477213186
+    },
+    "gap_R": 40.11167041642801,
+    "mfe_median": 0.8935146781291267,
+    "mae_median": 0.814671536900311,
+    "never_moved_0.25R": 30,
+    "by_year": {
+     "2016": -13.7325,
+     "2017": -1.9629,
+     "2018": 1.5493,
+     "2019": 7.6069,
+     "2020": 8.7171,
+     "2021": 6.5294
+    },
+    "by_instrument": {
+     "QQQ": {
+      "n": 74,
+      "net_R": 3.6233
+     },
+     "SPY": {
+      "n": 79,
+      "net_R": 5.084
+     }
+    },
+    "target_attainment": 0.5620915032679739,
+    "friction_R_stress": 9.721533876750735,
+    "median_entry_above_T_atr": 0.33731183243672913,
+    "median_entry_above_T_R": 0.23964400275203948,
+    "median_entry_delay_min": 16.0,
+    "median_stop_atr": 1.4283060734810642,
+    "funnel": {
+     "terminal_signal_block": 974,
+     "qualification_rejected": 291,
+     "order_filled": 153,
+     "stale_arm_no_material_rearm": 139,
+     "opportunity_already_filled": 123,
+     "signal_outside_decision_window": 32,
+     "order_canceled": 7,
+     "submission_duplicate": 4
+    },
+    "reasons": {
+     "significant opposing area inside planned 1R": 111,
+     "limit risk exceeds swing cap": 98,
+     "decision risk at or under natural minimum": 82,
+     "opening_price_outside_limit": 7
+    },
+    "profitable_pct": 0.5620915032679739,
+    "tp1_attainment": 0.5620915032679739,
+    "tp2_attainment_of_tp2_trades": 0.25225225225225223,
+    "tp3_attainment_of_tp3_trades": null,
+    "targets_available": {
+     "1": 42,
+     "2": 111
+    },
+    "after_tp1": {
+     "15m": 27,
+     "5m": 16,
+     "closed": 14
+    },
+    "after_tp2": {
+     "15m": 0,
+     "5m": 0,
+     "closed": 0
+    },
+    "protected_tp1_R": {
+     "n": 43,
+     "median": 0.3213156677174084,
+     "sum": 13.178451718095932
+    },
+    "protected_tp2_R": {
+     "n": 0,
+     "median": null
+    },
+    "remaining_risk_after_tp1_median_R": 0.19655736963955578,
+    "tp1_then_net_loss": 1,
+    "tp1_then_net_loss_R": -0.48903831077512655,
+    "premature_runner_stops": 25,
+    "missed_targets_after_closure": 10,
+    "giveback_tp1_trades_R": {
+     "median": 0.0,
+     "sum": -7.697335688606271
+    },
+    "avg_win_R": 1.025969003762416,
+    "avg_loss_R": -1.1869555802017275,
+    "portion_exits": {
+     "stop": 104,
+     "target": 83,
+     "target_gap_capped": 31,
+     "stop_gap": 26,
+     "runner_closed_no_valid_stop": 14,
+     "scheduled_open": 6
+    },
+    "years_positive": 4,
+    "trades_per_year": {
+     "2016": 29,
+     "2017": 12,
+     "2018": 29,
+     "2019": 25,
+     "2020": 21,
+     "2021": 37
+    }
+   },
+   "portfolio": {
+    "n": 146,
+    "win_rate": 0.5684931506849316,
+    "exp_gross": 0.13285433913570197,
+    "exp_base": 0.10184532916073558,
+    "exp_stress": 0.07083631918576921,
+    "pf_stress": 1.139,
+    "pf_base": 1.205,
+    "net_R_stress": 10.342102601122306,
+    "net_R_base": 14.869418057467394,
+    "net_R_gross": 19.39673351381249,
+    "avg_win": 1.02404186789822,
+    "avg_loss": -1.184974165625872,
+    "realized_rr_mean": 1.0121469962085536,
+    "breakeven_win_rate": 0.5364262403000565,
+    "ci95_stress": [
+     -0.1271,
+     0.2594
+    ],
+    "longest_losing_streak": 9,
+    "realized_dd": {
+     "max_R": 18.76450896256317,
+     "worst_peak": "2016-03-03T16:28:00+00:00",
+     "worst_trough": "2019-03-26T17:37:00+00:00",
+     "underwater_days": 1754.9347222222223,
+     "duration_peak": "2016-03-03T16:28:00+00:00",
+     "duration_end": "2020-12-22T14:54:00+00:00",
+     "duration_recovered": true
+    },
+    "marked_dd": {
+     "max_R": 20.84089585405648,
+     "worst_peak": "2016-03-02T15:15:00+00:00",
+     "worst_trough": "2019-03-29T16:14:00+00:00",
+     "underwater_days": 1778.0611111111111,
+     "duration_peak": "2016-03-02T15:15:00+00:00",
+     "duration_end": "2021-01-13T16:43:00+00:00",
+     "duration_recovered": true
+    },
+    "exits": {
+     "stop+stop": 31,
+     "stop": 17,
+     "target": 16,
+     "target+stop": 16,
+     "target+target": 13,
+     "target+runner_closed_no_valid_stop": 12,
+     "stop_gap+stop_gap": 11,
+     "target_gap_capped+target_gap_capped": 6,
+     "target_gap_capped+target": 5,
+     "target_gap_capped": 5,
+     "target+target_gap_capped": 3,
+     "stop_gap": 3,
+     "target_gap_capped+scheduled_open": 2,
+     "target+scheduled_open": 2,
+     "target+stop_gap": 1,
+     "scheduled_open+scheduled_open": 1,
+     "target_gap_capped+runner_closed_no_valid_stop": 1,
+     "target_gap_capped+stop": 1
+    },
+    "hold_min_median": 270.0,
+    "hold_min_mean": 1069.7671232876712,
+    "overnight_n": 67,
+    "same_session": {
+     "n": 79,
+     "net_R": -15.625920459190727
+    },
+    "overnight": {
+     "n": 67,
+     "net_R": 25.968023060313037
+    },
+    "gap_R": 37.86220710888924,
+    "mfe_median": 0.8962813396666556,
+    "mae_median": 0.8100992676193133,
+    "never_moved_0.25R": 27,
+    "by_year": {
+     "2016": -12.4547,
+     "2017": -0.7051,
+     "2018": 2.8259,
+     "2019": 5.2603,
+     "2020": 7.8257,
+     "2021": 7.5899
+    },
+    "by_instrument": {
+     "QQQ": {
+      "n": 70,
+      "net_R": 6.1086
+     },
+     "SPY": {
+      "n": 76,
+      "net_R": 4.2335
+     }
+    },
+    "target_attainment": 0.5684931506849316,
+    "friction_R_stress": 9.054630912690179,
+    "median_entry_above_T_atr": 0.34110190134492047,
+    "median_entry_above_T_R": 0.2394164764710825,
+    "median_entry_delay_min": 16.0,
+    "median_stop_atr": 1.4428566870993211,
+    "funnel": {
+     "terminal_signal_block": 974,
+     "qualification_rejected": 292,
+     "order_filled": 146,
+     "stale_arm_no_material_rearm": 143,
+     "opportunity_already_filled": 112,
+     "signal_outside_decision_window": 32,
+     "submission_capacity_blocked": 13,
+     "order_canceled": 7,
+     "submission_duplicate": 4
+    },
+    "reasons": {
+     "significant opposing area inside planned 1R": 111,
+     "limit risk exceeds swing cap": 98,
+     "decision risk at or under natural minimum": 83,
+     "opening_price_outside_limit": 7
+    },
+    "profitable_pct": 0.5684931506849316,
+    "tp1_attainment": 0.5684931506849316,
+    "tp2_attainment_of_tp2_trades": 0.2571428571428571,
+    "tp3_attainment_of_tp3_trades": null,
+    "targets_available": {
+     "1": 41,
+     "2": 105
+    },
+    "after_tp1": {
+     "15m": 27,
+     "5m": 16,
+     "closed": 13
+    },
+    "after_tp2": {
+     "15m": 0,
+     "5m": 0,
+     "closed": 0
+    },
+    "protected_tp1_R": {
+     "n": 43,
+     "median": 0.3213156677174084,
+     "sum": 13.178451718095934
+    },
+    "protected_tp2_R": {
+     "n": 0,
+     "median": null
+    },
+    "remaining_risk_after_tp1_median_R": 0.19103084453327154,
+    "tp1_then_net_loss": 1,
+    "tp1_then_net_loss_R": -0.48903831077512655,
+    "premature_runner_stops": 24,
+    "missed_targets_after_closure": 9,
+    "giveback_tp1_trades_R": {
+     "median": 0.0,
+     "sum": -7.3721886877121765
+    },
+    "avg_win_R": 1.02404186789822,
+    "avg_loss_R": -1.184974165625872,
+    "portion_exits": {
+     "stop": 96,
+     "target": 81,
+     "target_gap_capped": 29,
+     "stop_gap": 26,
+     "runner_closed_no_valid_stop": 13,
+     "scheduled_open": 6
+    },
+    "years_positive": 4,
+    "trades_per_year": {
+     "2016": 28,
+     "2017": 11,
+     "2018": 28,
+     "2019": 23,
+     "2020": 20,
+     "2021": 36
+    }
+   }
+  },
+  "R3": {
+   "setup": {
+    "n": 153,
+    "win_rate": 0.5686274509803921,
+    "exp_gross": 0.15929216785734288,
+    "exp_base": 0.12752244930586995,
+    "exp_stress": 0.09575273075439693,
+    "pf_stress": 1.185,
+    "pf_base": 1.254,
+    "net_R_stress": 14.65016780542273,
+    "net_R_base": 19.510934743798103,
+    "net_R_gross": 24.37170168217346,
+    "avg_win": 1.0768638318179746,
+    "avg_loss": -1.1975300842839551,
+    "realized_rr_mean": 1.0110879049929138,
+    "breakeven_win_rate": 0.526527122591145,
+    "ci95_stress": [
+     -0.1092,
+     0.2939
+    ],
+    "longest_losing_streak": 10,
+    "realized_dd": {
+     "max_R": 22.448495954537798,
+     "worst_peak": "2016-03-03T16:28:00+00:00",
+     "worst_trough": "2019-03-26T17:37:00+00:00",
+     "underwater_days": 1709.1854166666667,
+     "duration_peak": "2016-03-03T16:28:00+00:00",
+     "duration_end": "2020-11-06T20:55:00+00:00",
+     "duration_recovered": true
+    },
+    "marked_dd": {
+     "max_R": 24.524882846031097,
+     "worst_peak": "2016-03-02T15:15:00+00:00",
+     "worst_trough": "2019-03-29T16:14:00+00:00",
+     "underwater_days": 1684.93125,
+     "duration_peak": "2016-03-02T15:15:00+00:00",
+     "duration_end": "2020-10-12T13:36:00+00:00",
+     "duration_recovered": true
+    },
+    "exits": {
+     "stop+stop+stop": 26,
+     "target+runner_closed_no_valid_stop+runner_closed_no_valid_stop": 18,
+     "stop": 17,
+     "target": 17,
+     "stop_gap+stop_gap+stop_gap": 9,
+     "stop+stop": 9,
+     "target+stop+stop": 7,
+     "target+stop": 6,
+     "target_gap_capped+target_gap_capped+target_gap_capped": 5,
+     "target_gap_capped": 5,
+     "target+runner_closed_no_valid_stop": 3,
+     "stop_gap": 3,
+     "target+target": 2,
+     "target+target+target": 2,
+     "target_gap_capped+target": 2,
+     "target_gap_capped+target+runner_closed_no_valid_stop": 2,
+     "target+target+stop": 2,
+     "stop_gap+stop_gap": 2,
+     "target+target+target_gap_capped": 1,
+     "target+scheduled_open": 1,
+     "target_gap_capped+target_gap_capped+runner_closed_no_valid_stop": 1,
+     "target+target+runner_closed_no_valid_stop": 1,
+     "target_gap_capped+target_gap_capped+target": 1,
+     "target+target+scheduled_open": 1,
+     "target+target_gap_capped+target_gap_capped": 1,
+     "scheduled_open+scheduled_open+scheduled_open": 1,
+     "target+target_gap_capped+scheduled_open": 1,
+     "target_gap_capped+scheduled_open+scheduled_open": 1,
+     "target_gap_capped+runner_closed_no_valid_stop": 1,
+     "target+target+stop_gap": 1,
+     "target_gap_capped+runner_closed_no_valid_stop+runner_closed_no_valid_stop": 1,
+     "target+target_gap_capped+target": 1,
+     "target_gap_capped+scheduled_open": 1,
+     "target_gap_capped+stop": 1
+    },
+    "hold_min_median": 223.0,
+    "hold_min_mean": 1053.3660130718954,
+    "overnight_n": 68,
+    "same_session": {
+     "n": 85,
+     "net_R": -16.450735971201112
+    },
+    "overnight": {
+     "n": 68,
+     "net_R": 31.100903776623845
+    },
+    "gap_R": 39.62423073244566,
+    "mfe_median": 0.8935146781291267,
+    "mae_median": 0.760415667496805,
+    "never_moved_0.25R": 30,
+    "by_year": {
+     "2016": -13.4543,
+     "2017": -0.57,
+     "2018": -0.1483,
+     "2019": 10.6615,
+     "2020": 11.4239,
+     "2021": 6.7373
+    },
+    "by_instrument": {
+     "QQQ": {
+      "n": 74,
+      "net_R": 5.3029
+     },
+     "SPY": {
+      "n": 79,
+      "net_R": 9.3472
+     }
+    },
+    "target_attainment": 0.5620915032679739,
+    "friction_R_stress": 9.721533876750735,
+    "median_entry_above_T_atr": 0.33731183243672913,
+    "median_entry_above_T_R": 0.23964400275203948,
+    "median_entry_delay_min": 16.0,
+    "median_stop_atr": 1.4283060734810642,
+    "funnel": {
+     "terminal_signal_block": 974,
+     "qualification_rejected": 291,
+     "order_filled": 153,
+     "stale_arm_no_material_rearm": 139,
+     "opportunity_already_filled": 123,
+     "signal_outside_decision_window": 32,
+     "order_canceled": 7,
+     "submission_duplicate": 4
+    },
+    "reasons": {
+     "significant opposing area inside planned 1R": 111,
+     "limit risk exceeds swing cap": 98,
+     "decision risk at or under natural minimum": 82,
+     "opening_price_outside_limit": 7
+    },
+    "profitable_pct": 0.5686274509803921,
+    "tp1_attainment": 0.5620915032679739,
+    "tp2_attainment_of_tp2_trades": 0.21621621621621623,
+    "tp3_attainment_of_tp3_trades": 0.13253012048192772,
+    "targets_available": {
+     "1": 42,
+     "2": 28,
+     "3": 83
+    },
+    "after_tp1": {
+     "15m": 23,
+     "5m": 12,
+     "closed": 24
+    },
+    "after_tp2": {
+     "15m": 5,
+     "5m": 5,
+     "closed": 3
+    },
+    "protected_tp1_R": {
+     "n": 35,
+     "median": 0.2837089591599894,
+     "sum": 9.380611230449595
+    },
+    "protected_tp2_R": {
+     "n": 10,
+     "median": 1.0625535462353959
+    },
+    "remaining_risk_after_tp1_median_R": 0.2264861475377863,
+    "tp1_then_net_loss": 0,
+    "tp1_then_net_loss_R": 0.0,
+    "premature_runner_stops": 35,
+    "missed_targets_after_closure": 29,
+    "giveback_tp1_trades_R": {
+     "median": 0.0,
+     "sum": -13.640193043977398
+    },
+    "avg_win_R": 1.0768638318179746,
+    "avg_loss_R": -1.1975300842839551,
+    "portion_exits": {
+     "stop": 136,
+     "target": 83,
+     "runner_closed_no_valid_stop": 46,
+     "target_gap_capped": 38,
+     "stop_gap": 35,
+     "scheduled_open": 9
+    },
+    "years_positive": 3,
+    "trades_per_year": {
+     "2016": 29,
+     "2017": 12,
+     "2018": 29,
+     "2019": 25,
+     "2020": 21,
+     "2021": 37
+    }
+   },
+   "portfolio": {
+    "n": 146,
+    "win_rate": 0.5753424657534246,
+    "exp_gross": 0.17226936439247442,
+    "exp_base": 0.14126035441750803,
+    "exp_stress": 0.11025134444254163,
+    "pf_stress": 1.217,
+    "pf_base": 1.286,
+    "net_R_stress": 16.096696288611078,
+    "net_R_base": 20.624011744956174,
+    "net_R_gross": 25.151327201301264,
+    "avg_win": 1.0745360763365035,
+    "avg_loss": -1.1961989374783095,
+    "realized_rr_mean": 1.0121469962085536,
+    "breakeven_win_rate": 0.5267893127999584,
+    "ci95_stress": [
+     -0.0926,
+     0.3133
+    ],
+    "longest_losing_streak": 9,
+    "realized_dd": {
+     "max_R": 18.636375648231525,
+     "worst_peak": "2016-03-03T16:28:00+00:00",
+     "worst_trough": "2019-03-26T17:37:00+00:00",
+     "underwater_days": 1709.1854166666667,
+     "duration_peak": "2016-03-03T16:28:00+00:00",
+     "duration_end": "2020-11-06T20:55:00+00:00",
+     "duration_recovered": true
+    },
+    "marked_dd": {
+     "max_R": 20.712762539724828,
+     "worst_peak": "2016-03-02T15:15:00+00:00",
+     "worst_trough": "2019-03-29T16:14:00+00:00",
+     "underwater_days": 1684.9298611111112,
+     "duration_peak": "2016-03-02T15:15:00+00:00",
+     "duration_end": "2020-10-12T13:34:00+00:00",
+     "duration_recovered": true
+    },
+    "exits": {
+     "stop+stop+stop": 23,
+     "target+runner_closed_no_valid_stop+runner_closed_no_valid_stop": 17,
+     "stop": 17,
+     "target": 16,
+     "stop_gap+stop_gap+stop_gap": 9,
+     "stop+stop": 8,
+     "target+stop+stop": 7,
+     "target+stop": 6,
+     "target_gap_capped": 5,
+     "target_gap_capped+target_gap_capped+target_gap_capped": 4,
+     "target+runner_closed_no_valid_stop": 3,
+     "stop_gap": 3,
+     "target+target": 2,
+     "target+target+target": 2,
+     "target_gap_capped+target": 2,
+     "target_gap_capped+target+runner_closed_no_valid_stop": 2,
+     "target+target+stop": 2,
+     "stop_gap+stop_gap": 2,
+     "target+target+target_gap_capped": 1,
+     "target+scheduled_open": 1,
+     "target_gap_capped+target_gap_capped+runner_closed_no_valid_stop": 1,
+     "target+target+runner_closed_no_valid_stop": 1,
+     "target_gap_capped+target_gap_capped+target": 1,
+     "target+target+scheduled_open": 1,
+     "target+target_gap_capped+target_gap_capped": 1,
+     "scheduled_open+scheduled_open+scheduled_open": 1,
+     "target+target_gap_capped+scheduled_open": 1,
+     "target_gap_capped+scheduled_open+scheduled_open": 1,
+     "target_gap_capped+runner_closed_no_valid_stop": 1,
+     "target+target+stop_gap": 1,
+     "target_gap_capped+runner_closed_no_valid_stop+runner_closed_no_valid_stop": 1,
+     "target+target_gap_capped+target": 1,
+     "target_gap_capped+scheduled_open": 1,
+     "target_gap_capped+stop": 1
+    },
+    "hold_min_median": 232.0,
+    "hold_min_mean": 1082.2602739726028,
+    "overnight_n": 66,
+    "same_session": {
+     "n": 80,
+     "net_R": -14.746377556258416
+    },
+    "overnight": {
+     "n": 66,
+     "net_R": 30.843073844869497
+    },
+    "gap_R": 37.374767424906885,
+    "mfe_median": 0.8962813396666556,
+    "mae_median": 0.7507268461947165,
+    "never_moved_0.25R": 27,
+    "by_year": {
+     "2016": -12.1764,
+     "2017": 0.6878,
+     "2018": 1.1282,
+     "2019": 8.1267,
+     "2020": 10.5326,
+     "2021": 7.7978
+    },
+    "by_instrument": {
+     "QQQ": {
+      "n": 70,
+      "net_R": 7.5995
+     },
+     "SPY": {
+      "n": 76,
+      "net_R": 8.4972
+     }
+    },
+    "target_attainment": 0.5684931506849316,
+    "friction_R_stress": 9.054630912690179,
+    "median_entry_above_T_atr": 0.34110190134492047,
+    "median_entry_above_T_R": 0.2394164764710825,
+    "median_entry_delay_min": 16.0,
+    "median_stop_atr": 1.4428566870993211,
+    "funnel": {
+     "terminal_signal_block": 974,
+     "qualification_rejected": 292,
+     "order_filled": 146,
+     "stale_arm_no_material_rearm": 143,
+     "opportunity_already_filled": 112,
+     "signal_outside_decision_window": 32,
+     "submission_capacity_blocked": 13,
+     "order_canceled": 7,
+     "submission_duplicate": 4
+    },
+    "reasons": {
+     "significant opposing area inside planned 1R": 111,
+     "limit risk exceeds swing cap": 98,
+     "decision risk at or under natural minimum": 83,
+     "opening_price_outside_limit": 7
+    },
+    "profitable_pct": 0.5753424657534246,
+    "tp1_attainment": 0.5684931506849316,
+    "tp2_attainment_of_tp2_trades": 0.21904761904761905,
+    "tp3_attainment_of_tp3_trades": 0.1282051282051282,
+    "targets_available": {
+     "1": 41,
+     "2": 27,
+     "3": 78
+    },
+    "after_tp1": {
+     "15m": 23,
+     "5m": 12,
+     "closed": 23
+    },
+    "after_tp2": {
+     "15m": 5,
+     "5m": 5,
+     "closed": 3
+    },
+    "protected_tp1_R": {
+     "n": 35,
+     "median": 0.2837089591599894,
+     "sum": 9.380611230449595
+    },
+    "protected_tp2_R": {
+     "n": 10,
+     "median": 1.0625535462353959
+    },
+    "remaining_risk_after_tp1_median_R": 0.21653007311717354,
+    "tp1_then_net_loss": 0,
+    "tp1_then_net_loss_R": 0.0,
+    "premature_runner_stops": 34,
+    "missed_targets_after_closure": 27,
+    "giveback_tp1_trades_R": {
+     "median": 0.0,
+     "sum": -13.126782375201337
+    },
+    "avg_win_R": 1.0745360763365035,
+    "avg_loss_R": -1.1961989374783095,
+    "portion_exits": {
+     "stop": 125,
+     "target": 81,
+     "runner_closed_no_valid_stop": 44,
+     "stop_gap": 35,
+     "target_gap_capped": 35,
+     "scheduled_open": 9
+    },
+    "years_positive": 5,
+    "trades_per_year": {
+     "2016": 28,
+     "2017": 11,
+     "2018": 28,
+     "2019": 23,
+     "2020": 20,
+     "2021": 36
+    }
+   }
+  },
+  "N0": {
+   "setup": {
+    "n": 308,
+    "win_rate": 0.4675324675324675,
+    "exp_gross": 0.03828120124020077,
+    "exp_base": 0.00788488469199156,
+    "exp_stress": -0.02251143185621765,
+    "pf_stress": 0.948,
+    "pf_base": 1.019,
+    "net_R_stress": -6.933521011715037,
+    "net_R_base": 2.4285444851334006,
+    "net_R_gross": 11.790609981981838,
+    "avg_win": 0.8732769345515577,
+    "avg_loss": -0.8090573145557278,
+    "realized_rr_mean": 1.011369559780325,
+    "breakeven_win_rate": 0.48091353723854,
+    "ci95_stress": [
+     -0.1293,
+     0.0863
+    ],
+    "longest_losing_streak": 8,
+    "realized_dd": {
+     "max_R": 33.60486107731168,
+     "worst_peak": "2016-03-07T16:31:00+00:00",
+     "worst_trough": "2019-05-28T18:16:00+00:00",
+     "underwater_days": 2122.0520833333335,
+     "duration_peak": "2016-03-07T16:31:00+00:00",
+     "duration_end": "2021-12-28T17:46:00+00:00",
+     "duration_recovered": false
+    },
+    "marked_dd": {
+     "max_R": 35.128914202477596,
+     "worst_peak": "2016-01-14T20:16:00+00:00",
+     "worst_trough": "2019-06-05T14:52:00+00:00",
+     "underwater_days": 2174.8958333333335,
+     "duration_peak": "2016-01-14T20:16:00+00:00",
+     "duration_end": "2021-12-28T17:46:00+00:00",
+     "duration_recovered": false
+    },
+    "exits": {
+     "ema_open+ema_open": 103,
+     "stop+stop": 50,
+     "target+target": 38,
+     "stop": 19,
+     "target": 18,
+     "target+ema_open": 15,
+     "stop_gap+stop_gap": 12,
+     "target_gap_capped+target_gap_capped": 10,
+     "target+stop": 9,
+     "target_gap_capped+target": 7,
+     "target_gap_capped": 5,
+     "target+target_gap_capped": 5,
+     "ema_open": 5,
+     "target_gap_capped+ema_open": 4,
+     "stop_gap": 4,
+     "target+stop_gap": 3,
+     "target+scheduled_open": 1
+    },
+    "hold_min_median": 90.5,
+    "hold_min_mean": 700.0324675324675,
+    "overnight_n": 96,
+    "same_session": {
+     "n": 212,
+     "net_R": -37.35930152412542
+    },
+    "overnight": {
+     "n": 96,
+     "net_R": 30.42578051241039
+    },
+    "gap_R": 40.63462750786389,
+    "mfe_median": 0.524007013731095,
+    "mae_median": 0.5780257179203965,
+    "never_moved_0.25R": 95,
+    "by_year": {
+     "2016": -21.4109,
+     "2017": -3.8939,
+     "2018": -0.7264,
+     "2019": 5.635,
+     "2020": 8.1305,
+     "2021": 5.3321
+    },
+    "by_instrument": {
+     "QQQ": {
+      "n": 156,
+      "net_R": -10.571
+     },
+     "SPY": {
+      "n": 152,
+      "net_R": 3.6375
+     }
+    },
+    "target_attainment": 0.37337662337662336,
+    "friction_R_stress": 18.72413099369687,
+    "median_entry_above_T_atr": 0.31984856239939924,
+    "median_entry_above_T_R": 0.22792710132947291,
+    "median_entry_delay_min": 16.0,
+    "median_stop_atr": 1.4451661079785332,
+    "funnel": {
+     "terminal_signal_block": 1238,
+     "qualification_rejected": 591,
+     "order_filled": 308,
+     "stale_arm_no_material_rearm": 270,
+     "opportunity_already_filled": 212,
+     "signal_outside_decision_window": 58,
+     "submission_duplicate": 17,
+     "order_canceled": 10
+    },
+    "reasons": {
+     "significant opposing area inside planned 1R": 285,
+     "decision risk at or under natural minimum": 172,
+     "limit risk exceeds swing cap": 134,
+     "opening_price_outside_limit": 10
+    },
+    "profitable_pct": 0.4675324675324675,
+    "tp1_attainment": 0.37337662337662336,
+    "tp2_attainment_of_tp2_trades": 0.23346303501945526,
+    "tp3_attainment_of_tp3_trades": null,
+    "targets_available": {
+     "1": 51,
+     "2": 257
+    },
+    "after_tp1": {
+     "15m": 0,
+     "5m": 0,
+     "closed": 0
+    },
+    "after_tp2": {
+     "15m": 0,
+     "5m": 0,
+     "closed": 0
+    },
+    "protected_tp1_R": {
+     "n": 0,
+     "median": null,
+     "sum": 0.0
+    },
+    "protected_tp2_R": {
+     "n": 0,
+     "median": null
+    },
+    "remaining_risk_after_tp1_median_R": null,
+    "tp1_then_net_loss": 12,
+    "tp1_then_net_loss_R": -4.7455105087651726,
+    "premature_runner_stops": 34,
+    "missed_targets_after_closure": 0,
+    "giveback_tp1_trades_R": {
+     "median": -0.056772631162625986,
+     "sum": -3.976990210693468
+    },
+    "avg_win_R": 0.8732769345515577,
+    "avg_loss_R": -0.8090573145557278,
+    "portion_exits": {
+     "ema_open": 230,
+     "target": 134,
+     "stop": 128,
+     "target_gap_capped": 41,
+     "stop_gap": 31,
+     "scheduled_open": 1
+    },
+    "years_positive": 3,
+    "trades_per_year": {
+     "2016": 52,
+     "2017": 32,
+     "2018": 57,
+     "2019": 47,
+     "2020": 59,
+     "2021": 61
+    }
+   },
+   "portfolio": {
+    "n": 295,
+    "win_rate": 0.4745762711864407,
+    "exp_gross": 0.05406461863334633,
+    "exp_base": 0.024228760968568023,
+    "exp_stress": -0.005607096696210274,
+    "pf_stress": 0.987,
+    "pf_base": 1.061,
+    "net_R_stress": -1.6540935253820308,
+    "net_R_base": 7.147484485727567,
+    "net_R_gross": 15.949062496837167,
+    "avg_win": 0.8657404053316445,
+    "avg_loss": -0.7926306469149179,
+    "realized_rr_mean": 1.011202092108718,
+    "breakeven_win_rate": 0.4779573581202813,
+    "ci95_stress": [
+     -0.1138,
+     0.1016
+    ],
+    "longest_losing_streak": 7,
+    "realized_dd": {
+     "max_R": 26.3003682617909,
+     "worst_peak": "2016-03-07T16:31:00+00:00",
+     "worst_trough": "2019-05-28T18:16:00+00:00",
+     "underwater_days": 2122.0520833333335,
+     "duration_peak": "2016-03-07T16:31:00+00:00",
+     "duration_end": "2021-12-28T17:46:00+00:00",
+     "duration_recovered": false
+    },
+    "marked_dd": {
+     "max_R": 27.67415178844753,
+     "worst_peak": "2016-03-02T15:15:00+00:00",
+     "worst_trough": "2019-06-05T14:52:00+00:00",
+     "underwater_days": 2127.104861111111,
+     "duration_peak": "2016-03-02T15:15:00+00:00",
+     "duration_end": "2021-12-28T17:46:00+00:00",
+     "duration_recovered": false
+    },
+    "exits": {
+     "ema_open+ema_open": 101,
+     "stop+stop": 44,
+     "target+target": 37,
+     "stop": 18,
+     "target": 17,
+     "target+ema_open": 15,
+     "stop_gap+stop_gap": 12,
+     "target+stop": 9,
+     "target_gap_capped+target_gap_capped": 9,
+     "target_gap_capped+target": 7,
+     "target_gap_capped": 5,
+     "target+target_gap_capped": 5,
+     "ema_open": 5,
+     "target_gap_capped+ema_open": 4,
+     "target+stop_gap": 3,
+     "stop_gap": 3,
+     "target+scheduled_open": 1
+    },
+    "hold_min_median": 88.0,
+    "hold_min_mean": 710.7627118644068,
+    "overnight_n": 92,
+    "same_session": {
+     "n": 203,
+     "net_R": -34.41067111961747
+    },
+    "overnight": {
+     "n": 92,
+     "net_R": 32.75657759423544
+    },
+    "gap_R": 39.108452412025514,
+    "mfe_median": 0.532239042750785,
+    "mae_median": 0.5564569286278694,
+    "never_moved_0.25R": 88,
+    "by_year": {
+     "2016": -16.6671,
+     "2017": -2.6362,
+     "2018": 1.6427,
+     "2019": 2.7436,
+     "2020": 6.8702,
+     "2021": 6.3927
+    },
+    "by_instrument": {
+     "QQQ": {
+      "n": 147,
+      "net_R": -4.9623
+     },
+     "SPY": {
+      "n": 148,
+      "net_R": 3.3082
+     }
+    },
+    "target_attainment": 0.37966101694915255,
+    "friction_R_stress": 17.603156022219196,
+    "median_entry_above_T_atr": 0.32223949570322336,
+    "median_entry_above_T_R": 0.22568559397720891,
+    "median_entry_delay_min": 16.0,
+    "median_stop_atr": 1.455549691984366,
+    "funnel": {
+     "terminal_signal_block": 1238,
+     "qualification_rejected": 592,
+     "order_filled": 295,
+     "stale_arm_no_material_rearm": 274,
+     "opportunity_already_filled": 200,
+     "signal_outside_decision_window": 58,
+     "submission_capacity_blocked": 22,
+     "submission_duplicate": 16,
+     "order_canceled": 9
+    },
+    "reasons": {
+     "significant opposing area inside planned 1R": 285,
+     "decision risk at or under natural minimum": 173,
+     "limit risk exceeds swing cap": 134,
+     "opening_price_outside_limit": 9
+    },
+    "profitable_pct": 0.4745762711864407,
+    "tp1_attainment": 0.37966101694915255,
+    "tp2_attainment_of_tp2_trades": 0.23481781376518218,
+    "tp3_attainment_of_tp3_trades": null,
+    "targets_available": {
+     "1": 48,
+     "2": 247
+    },
+    "after_tp1": {
+     "15m": 0,
+     "5m": 0,
+     "closed": 0
+    },
+    "after_tp2": {
+     "15m": 0,
+     "5m": 0,
+     "closed": 0
+    },
+    "protected_tp1_R": {
+     "n": 0,
+     "median": null,
+     "sum": 0.0
+    },
+    "protected_tp2_R": {
+     "n": 0,
+     "median": null
+    },
+    "remaining_risk_after_tp1_median_R": null,
+    "tp1_then_net_loss": 12,
+    "tp1_then_net_loss_R": -4.7455105087651726,
+    "premature_runner_stops": 31,
+    "missed_targets_after_closure": 0,
+    "giveback_tp1_trades_R": {
+     "median": -0.05496762907193875,
+     "sum": -3.1069357929330357
+    },
+    "avg_win_R": 0.8657404053316445,
+    "avg_loss_R": -0.7926306469149179,
+    "portion_exits": {
+     "ema_open": 226,
+     "target": 131,
+     "stop": 115,
+     "target_gap_capped": 39,
+     "stop_gap": 30,
+     "scheduled_open": 1
+    },
+    "years_positive": 4,
+    "trades_per_year": {
+     "2016": 48,
+     "2017": 31,
+     "2018": 55,
+     "2019": 45,
+     "2020": 56,
+     "2021": 60
+    }
+   }
+  },
+  "N1": {
+   "setup": {
+    "n": 308,
+    "win_rate": 0.44805194805194803,
+    "exp_gross": 0.03549603371490254,
+    "exp_base": 0.005099717166693332,
+    "exp_stress": -0.025296599381515832,
+    "pf_stress": 0.957,
+    "pf_base": 1.009,
+    "net_R_stress": -7.791352609506877,
+    "net_R_base": 1.5707128873415463,
+    "net_R_gross": 10.932778384189984,
+    "avg_win": 1.248606729977662,
+    "avg_loss": -1.059406360861319,
+    "realized_rr_mean": 1.011369559780325,
+    "breakeven_win_rate": 0.45901228423111606,
+    "ci95_stress": [
+     -0.1709,
+     0.1296
+    ],
+    "longest_losing_streak": 8,
+    "realized_dd": {
+     "max_R": 42.390249896542514,
+     "worst_peak": "2016-03-03T20:55:00+00:00",
+     "worst_trough": "2019-03-26T17:37:00+00:00",
+     "underwater_days": 2125.9222222222224,
+     "duration_peak": "2016-03-03T20:55:00+00:00",
+     "duration_end": "2021-12-28T19:03:00+00:00",
+     "duration_recovered": false
+    },
+    "marked_dd": {
+     "max_R": 44.23518768373338,
+     "worst_peak": "2016-03-07T16:45:00+00:00",
+     "worst_trough": "2019-03-29T16:14:00+00:00",
+     "underwater_days": 2122.0958333333333,
+     "duration_peak": "2016-03-07T16:45:00+00:00",
+     "duration_end": "2021-12-28T19:03:00+00:00",
+     "duration_recovered": false
+    },
+    "exits": {
+     "stop+stop": 100,
+     "target+target": 61,
+     "target+stop": 23,
+     "stop": 22,
+     "target": 19,
+     "stop_gap+stop_gap": 19,
+     "target_gap_capped+target_gap_capped": 13,
+     "target+target_gap_capped": 11,
+     "target_gap_capped+target": 11,
+     "target+scheduled_open": 10,
+     "target_gap_capped": 5,
+     "stop_gap": 5,
+     "target+stop_gap": 4,
+     "target_gap_capped+stop": 2,
+     "target_gap_capped+scheduled_open": 2,
+     "scheduled_open+scheduled_open": 1
+    },
+    "hold_min_median": 273.5,
+    "hold_min_mean": 1149.0357142857142,
+    "overnight_n": 143,
+    "same_session": {
+     "n": 165,
+     "net_R": -54.301075942935235
+    },
+    "overnight": {
+     "n": 143,
+     "net_R": 46.50972333342836
+    },
+    "gap_R": 62.77597902880481,
+    "mfe_median": 0.8734992255812458,
+    "mae_median": 0.9811397531374377,
+    "never_moved_0.25R": 66,
+    "by_year": {
+     "2016": -22.6898,
+     "2017": -7.9959,
+     "2018": 0.1739,
+     "2019": 8.2465,
+     "2020": 12.0384,
+     "2021": 2.4356
+    },
+    "by_instrument": {
+     "QQQ": {
+      "n": 156,
+      "net_R": -26.4652
+     },
+     "SPY": {
+      "n": 152,
+      "net_R": 18.6738
+     }
+    },
+    "target_attainment": 0.5227272727272727,
+    "friction_R_stress": 18.72413099369687,
+    "median_entry_above_T_atr": 0.31984856239939924,
+    "median_entry_above_T_R": 0.22792710132947291,
+    "median_entry_delay_min": 16.0,
+    "median_stop_atr": 1.4451661079785332,
+    "funnel": {
+     "terminal_signal_block": 1238,
+     "qualification_rejected": 591,
+     "order_filled": 308,
+     "stale_arm_no_material_rearm": 270,
+     "opportunity_already_filled": 212,
+     "signal_outside_decision_window": 58,
+     "submission_duplicate": 17,
+     "order_canceled": 10
+    },
+    "reasons": {
+     "significant opposing area inside planned 1R": 285,
+     "decision risk at or under natural minimum": 172,
+     "limit risk exceeds swing cap": 134,
+     "opening_price_outside_limit": 10
+    },
+    "profitable_pct": 0.44805194805194803,
+    "tp1_attainment": 0.5227272727272727,
+    "tp2_attainment_of_tp2_trades": 0.3735408560311284,
+    "tp3_attainment_of_tp3_trades": null,
+    "targets_available": {
+     "1": 51,
+     "2": 257
+    },
+    "after_tp1": {
+     "15m": 0,
+     "5m": 0,
+     "closed": 0
+    },
+    "after_tp2": {
+     "15m": 0,
+     "5m": 0,
+     "closed": 0
+    },
+    "protected_tp1_R": {
+     "n": 0,
+     "median": null,
+     "sum": 0.0
+    },
+    "protected_tp2_R": {
+     "n": 0,
+     "median": null
+    },
+    "remaining_risk_after_tp1_median_R": null,
+    "tp1_then_net_loss": 24,
+    "tp1_then_net_loss_R": -6.89316804837471,
+    "premature_runner_stops": 66,
+    "missed_targets_after_closure": 0,
+    "giveback_tp1_trades_R": {
+     "median": -0.11546465173066989,
+     "sum": -15.244976954075785
+    },
+    "avg_win_R": 1.248606729977662,
+    "avg_loss_R": -1.059406360861319,
+    "portion_exits": {
+     "stop": 247,
+     "target": 200,
+     "target_gap_capped": 57,
+     "stop_gap": 47,
+     "scheduled_open": 14
+    },
+    "years_positive": 4,
+    "trades_per_year": {
+     "2016": 52,
+     "2017": 32,
+     "2018": 57,
+     "2019": 47,
+     "2020": 59,
+     "2021": 61
+    }
+   },
+   "portfolio": {
+    "n": 295,
+    "win_rate": 0.4542372881355932,
+    "exp_gross": 0.05237126850696352,
+    "exp_base": 0.02253541084218522,
+    "exp_stress": -0.007300446822593067,
+    "pf_stress": 0.987,
+    "pf_base": 1.04,
+    "net_R_stress": -2.1536318126649547,
+    "net_R_base": 6.6479461984446395,
+    "net_R_gross": 15.449524209554237,
+    "avg_win": 1.2496423009933315,
+    "avg_loss": -1.0534515537004432,
+    "realized_rr_mean": 1.011202092108718,
+    "breakeven_win_rate": 0.4574071315215735,
+    "ci95_stress": [
+     -0.1592,
+     0.1473
+    ],
+    "longest_losing_streak": 8,
+    "realized_dd": {
+     "max_R": 35.08575708102172,
+     "worst_peak": "2016-03-03T20:55:00+00:00",
+     "worst_trough": "2019-03-26T17:37:00+00:00",
+     "underwater_days": 2125.9222222222224,
+     "duration_peak": "2016-03-03T20:55:00+00:00",
+     "duration_end": "2021-12-28T19:03:00+00:00",
+     "duration_recovered": false
+    },
+    "marked_dd": {
+     "max_R": 36.9306948682126,
+     "worst_peak": "2016-03-07T16:45:00+00:00",
+     "worst_trough": "2019-03-29T16:14:00+00:00",
+     "underwater_days": 2122.0958333333333,
+     "duration_peak": "2016-03-07T16:45:00+00:00",
+     "duration_end": "2021-12-28T19:03:00+00:00",
+     "duration_recovered": false
+    },
+    "exits": {
+     "stop+stop": 93,
+     "target+target": 59,
+     "target+stop": 23,
+     "stop": 21,
+     "stop_gap+stop_gap": 19,
+     "target": 18,
+     "target_gap_capped+target_gap_capped": 12,
+     "target+target_gap_capped": 11,
+     "target_gap_capped+target": 11,
+     "target+scheduled_open": 10,
+     "target_gap_capped": 5,
+     "target+stop_gap": 4,
+     "stop_gap": 4,
+     "target_gap_capped+stop": 2,
+     "target_gap_capped+scheduled_open": 2,
+     "scheduled_open+scheduled_open": 1
+    },
+    "hold_min_median": 277.0,
+    "hold_min_mean": 1174.9457627118645,
+    "overnight_n": 138,
+    "same_session": {
+     "n": 157,
+     "net_R": -49.92125852898927
+    },
+    "overnight": {
+     "n": 138,
+     "net_R": 47.7676267163243
+    },
+    "gap_R": 60.03487419213405,
+    "mfe_median": 0.8759232961849085,
+    "mae_median": 0.966804517528195,
+    "never_moved_0.25R": 59,
+    "by_year": {
+     "2016": -17.9459,
+     "2017": -6.7382,
+     "2018": 2.5429,
+     "2019": 5.3551,
+     "2020": 11.1364,
+     "2021": 3.4961
+    },
+    "by_instrument": {
+     "QQQ": {
+      "n": 147,
+      "net_R": -20.4981
+     },
+     "SPY": {
+      "n": 148,
+      "net_R": 18.3445
+     }
+    },
+    "target_attainment": 0.5322033898305085,
+    "friction_R_stress": 17.603156022219196,
+    "median_entry_above_T_atr": 0.32223949570322336,
+    "median_entry_above_T_R": 0.22568559397720891,
+    "median_entry_delay_min": 16.0,
+    "median_stop_atr": 1.455549691984366,
+    "funnel": {
+     "terminal_signal_block": 1238,
+     "qualification_rejected": 592,
+     "order_filled": 295,
+     "stale_arm_no_material_rearm": 274,
+     "opportunity_already_filled": 200,
+     "signal_outside_decision_window": 58,
+     "submission_capacity_blocked": 22,
+     "submission_duplicate": 16,
+     "order_canceled": 9
+    },
+    "reasons": {
+     "significant opposing area inside planned 1R": 285,
+     "decision risk at or under natural minimum": 173,
+     "limit risk exceeds swing cap": 134,
+     "opening_price_outside_limit": 9
+    },
+    "profitable_pct": 0.4542372881355932,
+    "tp1_attainment": 0.5322033898305085,
+    "tp2_attainment_of_tp2_trades": 0.3765182186234818,
+    "tp3_attainment_of_tp3_trades": null,
+    "targets_available": {
+     "1": 48,
+     "2": 247
+    },
+    "after_tp1": {
+     "15m": 0,
+     "5m": 0,
+     "closed": 0
+    },
+    "after_tp2": {
+     "15m": 0,
+     "5m": 0,
+     "closed": 0
+    },
+    "protected_tp1_R": {
+     "n": 0,
+     "median": null,
+     "sum": 0.0
+    },
+    "protected_tp2_R": {
+     "n": 0,
+     "median": null
+    },
+    "remaining_risk_after_tp1_median_R": null,
+    "tp1_then_net_loss": 24,
+    "tp1_then_net_loss_R": -6.89316804837471,
+    "premature_runner_stops": 63,
+    "missed_targets_after_closure": 0,
+    "giveback_tp1_trades_R": {
+     "median": -0.11546465173066989,
+     "sum": -14.33660000887334
+    },
+    "avg_win_R": 1.2496423009933315,
+    "avg_loss_R": -1.0534515537004432,
+    "portion_exits": {
+     "stop": 232,
+     "target": 195,
+     "target_gap_capped": 55,
+     "stop_gap": 46,
+     "scheduled_open": 14
+    },
+    "years_positive": 4,
+    "trades_per_year": {
+     "2016": 48,
+     "2017": 31,
+     "2018": 55,
+     "2019": 45,
+     "2020": 56,
+     "2021": 60
+    }
+   }
+  }
+ },
+ "comparisons": {
+  "R1 vs R0 [setup]": {
+   "delta_net_R": 2.360124863436774,
+   "ci95": [
+    -2.8426722772316317,
+    7.847943617926354
+   ],
+   "weeks": 112,
+   "exp_base": 0.03832532583678065,
+   "exp_arm": 0.05375097853898179,
+   "class": "directionally supported"
+  },
+  "R2 vs R1 [setup]": {
+   "delta_net_R": 0.48341073358782083,
+   "ci95": [
+    -8.434189168082423,
+    11.235330310640315
+   ],
+   "weeks": 112,
+   "exp_base": 0.05375097853898179,
+   "exp_arm": 0.05691052581733358,
+   "class": "directionally supported"
+  },
+  "R3 vs R2 [setup]": {
+   "delta_net_R": 5.942857355370693,
+   "ci95": [
+    -1.5397673610106173,
+    14.430048136824993
+   ],
+   "weeks": 112,
+   "exp_base": 0.05691052581733358,
+   "exp_arm": 0.09575273075439693,
+   "class": "directionally supported"
+  },
+  "R3 vs R1 [setup]": {
+   "delta_net_R": 6.426268088958513,
+   "ci95": [
+    -4.964688727584056,
+    18.286348398983105
+   ],
+   "weeks": 112,
+   "exp_base": 0.05375097853898179,
+   "exp_arm": 0.09575273075439693,
+   "class": "directionally supported"
+  },
+  "R3 vs R0 [setup]": {
+   "delta_net_R": 8.786392952395287,
+   "ci95": [
+    -2.6279611846305695,
+    21.27361771533313
+   ],
+   "weeks": 112,
+   "exp_base": 0.03832532583678065,
+   "exp_arm": 0.09575273075439693,
+   "class": "directionally supported"
+  },
+  "N0 vs R0 [setup]": {
+   "delta_net_R": -12.797295864742471,
+   "ci95": [
+    -31.94901041191476,
+    5.893918399587392
+   ],
+   "weeks": 173,
+   "exp_base": 0.03832532583678065,
+   "exp_arm": -0.02251143185621765,
+   "class": "not supported"
+  },
+  "N0 vs R0 [portfolio]": {
+   "delta_net_R": -9.673920948282323,
+   "ci95": [
+    -26.962205615707354,
+    7.676949014478812
+   ],
+   "weeks": 173,
+   "exp_base": 0.055309154640691645,
+   "exp_arm": -0.005607096696210274,
+   "class": "not supported"
+  },
+  "N1 vs R1 [setup]": {
+   "delta_net_R": -16.015252325971094,
+   "ci95": [
+    -48.34042948232489,
+    16.686182479613358
+   ],
+   "weeks": 173,
+   "exp_base": 0.05375097853898179,
+   "exp_arm": -0.025296599381515832,
+   "class": "not supported"
+  },
+  "N1 vs R1 [portfolio]": {
+   "delta_net_R": -12.533584099002022,
+   "ci95": [
+    -44.01095596444971,
+    19.33801761837614
+   ],
+   "weeks": 173,
+   "exp_base": 0.07158587783680737,
+   "exp_arm": -0.007300446822593067,
+   "class": "not supported"
+  },
+  "R1 vs R0 [portfolio]": {
+   "delta_net_R": 2.360124863436774,
+   "ci95": [
+    -2.842672277231631,
+    7.847943617926354
+   ],
+   "weeks": 112,
+   "exp_base": 0.055309154640691645,
+   "exp_arm": 0.07158587783680737,
+   "class": "directionally supported"
+  }
+ },
+ "guards": {
+  "R1 vs R0 [setup]": {
+   "dd_not_deeper": false,
+   "pos_years_not_fewer": true,
+   "profitable_pct_not_lower": false
+  },
+  "R2 vs R1 [setup]": {
+   "dd_not_deeper": false,
+   "pos_years_not_fewer": true,
+   "profitable_pct_not_lower": true
+  },
+  "R3 vs R2 [setup]": {
+   "dd_not_deeper": true,
+   "pos_years_not_fewer": false,
+   "profitable_pct_not_lower": true
+  },
+  "R3 vs R1 [setup]": {
+   "dd_not_deeper": false,
+   "pos_years_not_fewer": false,
+   "profitable_pct_not_lower": true
+  },
+  "R3 vs R0 [setup]": {
+   "dd_not_deeper": false,
+   "pos_years_not_fewer": false,
+   "profitable_pct_not_lower": true
+  },
+  "N0 vs R0 [setup]": {
+   "dd_not_deeper": false,
+   "pos_years_not_fewer": false,
+   "profitable_pct_not_lower": false
+  },
+  "N0 vs R0 [portfolio]": {
+   "dd_not_deeper": false,
+   "pos_years_not_fewer": false,
+   "profitable_pct_not_lower": false
+  },
+  "N1 vs R1 [setup]": {
+   "dd_not_deeper": false,
+   "pos_years_not_fewer": true,
+   "profitable_pct_not_lower": false
+  },
+  "N1 vs R1 [portfolio]": {
+   "dd_not_deeper": false,
+   "pos_years_not_fewer": false,
+   "profitable_pct_not_lower": false
+  },
+  "R1 vs R0 [portfolio]": {
+   "dd_not_deeper": false,
+   "pos_years_not_fewer": true,
+   "profitable_pct_not_lower": false
+  }
+ },
+ "selection": {
+  "R2_retained": false,
+  "R3_retained": false,
+  "M_star": "R1",
+  "E_star": "A0",
+  "COMBO": "R1"
+ },
+ "matching": {
+  "N1 vs R1": {
+   "both": 153,
+   "both_dR": 0.84,
+   "both_median_entry_diff_atr": 0.0,
+   "both_median_entry_diff_min": 0.0,
+   "both_win_to_loss": 0,
+   "both_loss_to_win": 0,
+   "base_only": {
+    "n": 0,
+    "winners": 0,
+    "net_R": 0.0,
+    "reasons": {},
+    "winner_reasons": {}
+   },
+   "arm_only": {
+    "n": 155,
+    "winners": 64,
+    "net_R": -16.85
+   }
+  },
+  "N0 vs R0": {
+   "both": 153,
+   "both_dR": 0.84,
+   "both_median_entry_diff_atr": 0.0,
+   "both_median_entry_diff_min": 0.0,
+   "both_win_to_loss": 0,
+   "both_loss_to_win": 0,
+   "base_only": {
+    "n": 0,
+    "winners": 0,
+    "net_R": 0.0,
+    "reasons": {},
+    "winner_reasons": {}
+   },
+   "arm_only": {
+    "n": 155,
+    "winners": 68,
+    "net_R": -13.63
+   }
+  }
+ },
+ "admitted_subgroups_setup": {
+  "E1_1h_rejection_removed": {
+   "n": 63,
+   "net_R": -12.169,
+   "profitable_pct": 0.397,
+   "tp1_attainment": 0.476,
+   "by_year": {
+    "2016": -8.27,
+    "2017": -2.03,
+    "2018": 1.56,
+    "2019": -2.03,
+    "2020": -0.53,
+    "2021": -0.86
+   }
+  },
+  "EMA_momentum_or_warmup": {
+   "n": 98,
+   "net_R": -16.812,
+   "profitable_pct": 0.378,
+   "tp1_attainment": 0.439,
+   "by_year": {
+    "2016": 2.52,
+    "2017": -9.97,
+    "2018": -0.5,
+    "2019": -3.84,
+    "2020": 1.5,
+    "2021": -6.53
+   }
+  },
+  "EMA_displacement": {
+   "n": 111,
+   "net_R": -14.119,
+   "profitable_pct": 0.396,
+   "tp1_attainment": 0.459,
+   "by_year": {
+    "2016": -0.09,
+    "2017": -10.2,
+    "2018": -0.31,
+    "2019": -2.09,
+    "2020": 3.86,
+    "2021": -5.28
+   }
+  },
+  "EMA_consolidation_state": {
+   "n": 21,
+   "net_R": 7.006,
+   "profitable_pct": 0.619,
+   "tp1_attainment": 0.619,
+   "by_year": {
+    "2018": -1.55,
+    "2019": 3.21,
+    "2020": 3.77,
+    "2021": 1.58
+   }
+  },
+  "no_EMA_flag_failed": {
+   "n": 0,
+   "net_R": 0.0,
+   "profitable_pct": null,
+   "tp1_attainment": null,
+   "by_year": {}
+  }
+ }
+}

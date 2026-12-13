@@ -1,0 +1,58 @@
+{
+ "R0_setup": {
+  "tp1_trades": 85,
+  "giveback_median_R": 0.631,
+  "giveback_sum_R": 82.29,
+  "mfe_uncapped_median_R": 1.525,
+  "realized_median_R_tp1_trades": 1.079
+ },
+ "R0_portfolio": {
+  "tp1_trades": 82,
+  "giveback_median_R": 0.672,
+  "giveback_sum_R": 79.32,
+  "mfe_uncapped_median_R": 1.495,
+  "realized_median_R_tp1_trades": 1.076
+ },
+ "R1_setup": {
+  "tp1_trades": 86,
+  "giveback_median_R": 0.579,
+  "giveback_sum_R": 81.01,
+  "mfe_uncapped_median_R": 1.495,
+  "realized_median_R_tp1_trades": 1.094
+ },
+ "R1_portfolio": {
+  "tp1_trades": 83,
+  "giveback_median_R": 0.528,
+  "giveback_sum_R": 78.05,
+  "mfe_uncapped_median_R": 1.465,
+  "realized_median_R_tp1_trades": 1.092
+ },
+ "R2_setup": {
+  "tp1_trades": 86,
+  "giveback_median_R": 0.504,
+  "giveback_sum_R": 66.41,
+  "mfe_uncapped_median_R": 1.25,
+  "realized_median_R_tp1_trades": 1.026
+ },
+ "R2_portfolio": {
+  "tp1_trades": 83,
+  "giveback_median_R": 0.526,
+  "giveback_sum_R": 63.77,
+  "mfe_uncapped_median_R": 1.245,
+  "realized_median_R_tp1_trades": 1.026
+ },
+ "R3_setup": {
+  "tp1_trades": 86,
+  "giveback_median_R": 0.406,
+  "giveback_sum_R": 65.1,
+  "mfe_uncapped_median_R": 1.214,
+  "realized_median_R_tp1_trades": 1.013
+ },
+ "R3_portfolio": {
+  "tp1_trades": 83,
+  "giveback_median_R": 0.418,
+  "giveback_sum_R": 62.66,
+  "mfe_uncapped_median_R": 1.206,
+  "realized_median_R_tp1_trades": 1.01
+ }
+}
