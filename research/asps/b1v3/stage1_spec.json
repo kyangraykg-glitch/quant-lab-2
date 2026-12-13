@@ -1,0 +1,32 @@
+{
+ "stage": "Revised B1 V3 Stage 1",
+ "frozen_before_outcomes": true,
+ "foundation_commit": "63d31a7",
+ "fills_file": "b1v2/evidence/run/primary/B_setup/trades.csv.gz",
+ "fills_content_sha256": "c024e728fa97078b7a3bad059939df0c600927165c778e8e7d498612c7a17297",
+ "n_fills": 40,
+ "exit_function": "execution_foundation/model.evaluate_exit (unchanged)",
+ "models": {
+  "M0": "frozen X['cx']['al15'] (15m EMA opposing alignment exit)",
+  "M1": "al15 := 0 everywhere (stop, target, deadline only)",
+  "M2": "al15 := -1 only at 15m bars whose end equals the close of a 1H bar with a d=+1 protection_invalidated transition from sss_v1/sss/structure.track on B1 1H bars and X['raw']['major'] swings (side=type, price, ext_idx, avail_ns=c, id=row index); no buffer; exit label h1_protected_invalidation"
+ },
+ "validation_gate": "M0 reproduces V2 xi, exit, why for all 40 or stage stops",
+ "costs": {
+  "base_round_trip_per_share": "contract",
+  "stress_round_trip_per_share": "contract"
+ },
+ "bootstrap": {
+  "kind": "week-block by entry week",
+  "resamples": 2000,
+  "seed": 7,
+  "ci": 0.95
+ },
+ "interpretation": {
+  "remove_ema_supported": "delta>0 and CI low>0",
+  "directionally_supported": "delta>0, CI includes 0",
+  "not_supported": "delta<=0",
+  "M2_vs_M1": "M2 remains proposed unless M2-M1 CI upper<0; if indistinguishable note M1 as equally supported simpler alternative"
+ },
+ "scope": "long-only, Setup B only, SPY/QQQ 2016-2021 development data, reserved masks preserved, no promotion"
+}
