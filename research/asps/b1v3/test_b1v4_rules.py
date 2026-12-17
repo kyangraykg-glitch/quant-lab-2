@@ -47,7 +47,7 @@ def test_a0_mode_reproduces_frozen_capped_plan_and_r3_targets_exactly():
         ref, rref = capped_plan(R, z, close, atr, inv, C)
         # controlling highs and a breakout-bar low far below must have no effect in A0 mode
         got, rgot = V.plan(R, z, close, atr, edge, atr_k, low_k=inv - 5 * atr, z_base=inv - 3 * atr,
-                           controlling_highs=[close + .1 * atr, close + .3 * atr], contract=C, flags=V.Flags.a0())
+                           controlling_highs=[close + .1 * atr, close + .3 * atr], contract=C, flags=V.Flags.a0(), I=inv)
         assert rgot == rref
         if ref is None:
             assert got is None

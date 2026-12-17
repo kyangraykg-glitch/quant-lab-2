@@ -1,0 +1,247 @@
+{
+ "checks": {
+  "a0_intents_equal_b1v2_intents_a": true,
+  "a0_reproduces_committed_setup_trades": true,
+  "a0_reproduces_committed_setup_orders": true,
+  "a0_legs_equal_rev_R3_setup": true,
+  "a0_reproduces_committed_portfolio_trades": true,
+  "a0_reproduces_committed_portfolio_orders": true,
+  "a0_legs_equal_rev_R3_portfolio": true,
+  "capacity_checker_accepts_committed_A0_portfolio": true,
+  "one_decision_equivalent_to_rearm (T, I constant per opportunity)": true,
+  "v4_setup_stop_never_tighter_than_A0": true,
+  "v4_setup_stop_not_below_area_base_unless_A0": true,
+  "v4_setup_cap_never_looser_than_A0": true,
+  "v4_setup_TP1_above_cap": true,
+  "v4_setup_swing_cap_at_cap": true,
+  "v4_setup_room_W_ge_u": true,
+  "v4_setup_no_obstacle_inside_supply": true,
+  "v4_setup_targets_ascending": true,
+  "v4_setup_fill_one_minute_after_decision": true,
+  "v4_setup_fill_le_cap": true,
+  "v4_setup_fill_is_min_cap_open_plus_slip": true,
+  "v4_setup_cancels_only_when_open_above_cap": true,
+  "v4_setup_no_trade_in_reserved_session": true,
+  "v4_setup_one_fill_per_opportunity": true,
+  "v4_setup_portions_sum_to_one": true,
+  "v4_setup_trade_exit_is_weighted_portion_exit": true,
+  "v4_setup_R_is_exit_minus_fill_over_risk": true,
+  "v4_setup_stop_exit_at_stop_minus_slip_and_low_touch": true,
+  "v4_setup_stop_gap_at_open_le_stop": true,
+  "v4_setup_target_exit_at_target_with_trade_through": true,
+  "v4_setup_targets_fill_in_order": true,
+  "v4_setup_same_minute_stop_and_target_resolved_as_stop": true,
+  "v4_setup_first_touch_exit": true,
+  "v4_setup_thesis_exit_at_first_accepted_signal": true,
+  "v4_setup_thesis_never_after_a_target": true,
+  "v4_setup_sized_runner_weights_bounded": true,
+  "v4_setup_sized_runner_stop_tighter_and_below_price": true,
+  "v4_setup_sized_runner_planned_protection": true,
+  "v4_setup_sized_runner_allocation_proportional": true,
+  "v4_setup_pending_closed_at_next_open": true,
+  "v4_setup_stop_never_loosened": true,
+  "v4_portfolio_stop_never_tighter_than_A0": true,
+  "v4_portfolio_stop_not_below_area_base_unless_A0": true,
+  "v4_portfolio_cap_never_looser_than_A0": true,
+  "v4_portfolio_TP1_above_cap": true,
+  "v4_portfolio_swing_cap_at_cap": true,
+  "v4_portfolio_room_W_ge_u": true,
+  "v4_portfolio_no_obstacle_inside_supply": true,
+  "v4_portfolio_targets_ascending": true,
+  "v4_portfolio_fill_one_minute_after_decision": true,
+  "v4_portfolio_fill_le_cap": true,
+  "v4_portfolio_fill_is_min_cap_open_plus_slip": true,
+  "v4_portfolio_cancels_only_when_open_above_cap": true,
+  "v4_portfolio_no_trade_in_reserved_session": true,
+  "v4_portfolio_one_fill_per_opportunity": true,
+  "v4_portfolio_portfolio_capacity_respected": true,
+  "v4_portfolio_portions_sum_to_one": true,
+  "v4_portfolio_trade_exit_is_weighted_portion_exit": true,
+  "v4_portfolio_R_is_exit_minus_fill_over_risk": true,
+  "v4_portfolio_stop_exit_at_stop_minus_slip_and_low_touch": true,
+  "v4_portfolio_stop_gap_at_open_le_stop": true,
+  "v4_portfolio_target_exit_at_target_with_trade_through": true,
+  "v4_portfolio_targets_fill_in_order": true,
+  "v4_portfolio_same_minute_stop_and_target_resolved_as_stop": true,
+  "v4_portfolio_first_touch_exit": true,
+  "v4_portfolio_thesis_exit_at_first_accepted_signal": true,
+  "v4_portfolio_thesis_never_after_a_target": true,
+  "v4_portfolio_sized_runner_weights_bounded": true,
+  "v4_portfolio_sized_runner_stop_tighter_and_below_price": true,
+  "v4_portfolio_sized_runner_planned_protection": true,
+  "v4_portfolio_sized_runner_allocation_proportional": true,
+  "v4_portfolio_pending_closed_at_next_open": true,
+  "v4_portfolio_stop_never_loosened": true,
+  "causality_decisions_with_regenerated_structure": true,
+  "perturbation_runner_refs": true,
+  "perturbation_thesis_signal": true
+ },
+ "all_pass": true,
+ "notes": {
+  "a0_setup_trades": {
+   "columns_compared": 74,
+   "mismatched": [],
+   "missing_in_new": []
+  },
+  "a0_setup_orders": {
+   "columns_compared": 38,
+   "mismatched": [],
+   "missing_in_new": []
+  },
+  "a0_portfolio_trades": {
+   "columns_compared": 74,
+   "mismatched": [],
+   "missing_in_new": []
+  },
+  "a0_portfolio_orders": {
+   "columns_compared": 38,
+   "mismatched": [],
+   "missing_in_new": []
+  },
+  "causality": [
+   {
+    "sym": "SPY",
+    "opp": "A+1:3322:209.24",
+    "t": 1467831600000000000,
+    "equal": true,
+    "reason": null
+   },
+   {
+    "sym": "SPY",
+    "opp": "A+1:24616:295.26",
+    "t": 1570812300000000000,
+    "equal": true,
+    "reason": "limit risk exceeds swing cap"
+   },
+   {
+    "sym": "SPY",
+    "opp": "A+1:3373:212.52",
+    "t": 1468005300000000000,
+    "equal": true,
+    "reason": null
+   },
+   {
+    "sym": "SPY",
+    "opp": "A+1:23921:293.08",
+    "t": 1567611900000000000,
+    "equal": true,
+    "reason": "entry inside supply"
+   },
+   {
+    "sym": "QQQ",
+    "opp": "A+1:25305:202.81",
+    "t": 1574102700000000000,
+    "equal": true,
+    "reason": null
+   },
+   {
+    "sym": "QQQ",
+    "opp": "A+1:10574:143.90",
+    "t": 1502821800000000000,
+    "equal": true,
+    "reason": "entry inside supply"
+   },
+   {
+    "sym": "QQQ",
+    "opp": "A+1:34121:315.96",
+    "t": 1617038100000000000,
+    "equal": true,
+    "reason": null
+   },
+   {
+    "sym": "QQQ",
+    "opp": "A+1:1214:104.03",
+    "t": 1457640900000000000,
+    "equal": true,
+    "reason": "entry inside supply"
+   },
+   {
+    "sym": "QQQ",
+    "opp": "A+1:27151:214.74",
+    "t": 1583345700000000000,
+    "equal": true,
+    "reason": null
+   },
+   {
+    "sym": "SPY",
+    "opp": "A+1:25944:321.45",
+    "t": 1577373300000000000,
+    "equal": true,
+    "reason": "limit risk exceeds swing cap"
+   },
+   {
+    "sym": "SPY",
+    "opp": "A+1:16914:284.37",
+    "t": 1533573900000000000,
+    "equal": true,
+    "reason": null
+   },
+   {
+    "sym": "SPY",
+    "opp": "A+1:3623:216.82",
+    "t": 1469205000000000000,
+    "equal": true,
+    "reason": "whole-position structural reward below the A0 reward unit"
+   }
+  ],
+  "perturbation_runner_refs": {
+   "sampled": 31,
+   "unchanged": 31
+  },
+  "perturbation_thesis_signal": {
+   "signals_over_horizon": 119,
+   "unchanged_after_perturbation": 119,
+   "signal_after_actual_exit (pre-empted by stop/target/flat)": 119,
+   "signal_before_exit_executed": 0
+  }
+ },
+ "audit_counts": {
+  "setup": {
+   "plans_audited": 236,
+   "fills_audited": 220,
+   "cancels_audited": 10,
+   "exit_paths_exercised": {
+    "stop": true,
+    "stop_gap": true,
+    "target": true,
+    "target_gap_capped": true,
+    "thesis_exit": false,
+    "runner_closed_no_valid_stop": true,
+    "runner_sized_close": true,
+    "scheduled_open": true,
+    "fill_beyond_stop_unwind": false
+   },
+   "integer_quantity_1R_budget_for_one_share_per_kept_portion_usd": {
+    "n": 60,
+    "q25": 1.73,
+    "median": 2.56,
+    "q75": 3.32,
+    "max": 6.36
+   }
+  },
+  "portfolio": {
+   "plans_audited": 241,
+   "fills_audited": 200,
+   "cancels_audited": 8,
+   "exit_paths_exercised": {
+    "stop": true,
+    "stop_gap": true,
+    "target": true,
+    "target_gap_capped": true,
+    "thesis_exit": false,
+    "runner_closed_no_valid_stop": true,
+    "runner_sized_close": true,
+    "scheduled_open": true,
+    "fill_beyond_stop_unwind": false
+   },
+   "integer_quantity_1R_budget_for_one_share_per_kept_portion_usd": {
+    "n": 58,
+    "q25": 1.73,
+    "median": 2.61,
+    "q75": 3.32,
+    "max": 6.36
+   }
+  }
+ },
+ "statement": "No V4 performance statistic was computed; V4 books were replayed in memory for mechanics audits only."
+}

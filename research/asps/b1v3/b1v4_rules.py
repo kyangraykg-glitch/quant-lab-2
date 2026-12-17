@@ -51,16 +51,17 @@ V4_RULES = ("controlling_obstacles", "obstacle_targets", "entry_inside_supply", 
 
 
 # ----------------------------------------------------------------------------------------------- risk
-def a0_stop(edge, atr_k, atr_q):
-    """S0: the frozen A0 stop, I - 0.05 ATR_q with I = edge - 0.25 ATR_k."""
-    return edge - INVALIDATION_ATR * atr_k - STOP_BUF_ATR * atr_q
+def a0_stop(edge, atr_k, atr_q, I=None):
+    """S0: the frozen A0 stop, I - 0.05 ATR_q with I = edge - 0.25 ATR_k (the engine's own I when given)."""
+    inv = edge - INVALIDATION_ATR * atr_k if I is None else I
+    return inv - STOP_BUF_ATR * atr_q
 
 
-def protective_stop(edge, atr_k, atr_q, low_k, z_base, flags):
+def protective_stop(edge, atr_k, atr_q, low_k, z_base, flags, I=None):
     """Precedence (spec §4.D): (1) never tighter than S0; (2) at the breakout's origin (breakout-bar low);
     (3) never below the broken area's base, unless (1) requires it. Trendline breaks (z_base None): S0.
     Returns (stop, source)."""
-    s0 = a0_stop(edge, atr_k, atr_q)
+    s0 = a0_stop(edge, atr_k, atr_q, I)
     if not flags.protective_stop or z_base is None:
         return s0, "A0"
     buf = STOP_BUF_ATR * atr_q
@@ -104,13 +105,14 @@ def geometry(entry, tps, edge, atr_k, stop, contract):
             "max_protective_risk_gross": entry - stop, "max_protective_risk_net": entry - stop + slip + cs}
 
 
-def plan(R, zones, close, atr_q, edge, atr_k, low_k, z_base, controlling_highs, contract, flags):
+def plan(R, zones, close, atr_q, edge, atr_k, low_k, z_base, controlling_highs, contract, flags, I=None):
     """Decision-bar plan. Returns (plan, None) or (None, reason). With Flags.a0() identical to
-    capped.capped_plan(R, zones, close, atr_q, edge - 0.25 ATR_k, contract) plus rev.targets_for(..., 3)."""
+    capped.capped_plan(R, zones, close, atr_q, I, contract) plus rev.targets_for(..., 3), I = edge - 0.25 ATR_k
+    (pass the engine's I to keep the floating-point value identical)."""
     sig = R["areas"]["significant_strength"]
     anchor = close + contract.entry_limit_tolerance_per_share
-    s0 = a0_stop(edge, atr_k, atr_q)
-    stop, src = protective_stop(edge, atr_k, atr_q, low_k, z_base, flags)
+    s0 = a0_stop(edge, atr_k, atr_q, I)
+    stop, src = protective_stop(edge, atr_k, atr_q, low_k, z_base, flags, I)
     floor = max(R["risk"]["stop_floor_atr"] * atr_q, R["risk"]["stop_floor_usd"])
     cap_atr = R["risk"]["stop_cap_atr"]["swing"] * atr_q
     if flags.natural_clause and (close - stop <= atr_q or close - stop < floor):

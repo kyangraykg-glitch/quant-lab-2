@@ -1,9 +1,9 @@
 # B1 V4: consolidated breakout strategy specification
 
-**Status: revision 4, submitted for approval to freeze.**
-- Revision 3 was conditionally approved as the V4 development design. This revision makes only the six pre-freeze corrections the owner required; there is no broad redesign.
-- Not frozen. No historical evaluation has been run, and none is authorized.
-- Freezing would not authorize execution. Continuation remains suspended.
+**Status: revision 4, approved for integration; implementation verified; FROZEN** (hashes in `b1v4_freeze.sha256`, verification in `V4_VERIFICATION_REPORT.md`, contract in `b1v4_contract.json`).
+- Revision 3 was conditionally approved as the V4 development design. Revision 4 made only the six pre-freeze corrections the owner required; there was no broad redesign.
+- No V4 historical evaluation has been run, and none is authorized. Freezing does not authorize execution. Continuation remains suspended.
+- The integration (§6.1) added no rule. Gaps the text left open were resolved as listed in §9 and disclosed.
 
 **What was added in this revision**
 - The per-chart blind-review comparison (§1).
@@ -206,6 +206,7 @@ Controlling levels are computed with the engine's causal `structure_pass`, on 1H
 | Bullish | Structure high (`last_high`): a close above it is a BOS | Protected low (`prot`, type −1) |
 | Neutral | Range high: the highest confirmed swing high since the state became neutral | Range low |
 
+- **Gap resolution (§9):** in a bearish state before any bearish BOS has set a protected high, the controlling high is the last swing high (the engine's nearest structural break level above, the same level used in bullish states). Symmetrically, a bullish state with no protected low uses the last swing low (lows are not used in plans).
 - Ordinary internal swings are not obstacles unless they coincide with a significant area.
 - Swing confirmation is late (median about 1,118 minutes for 1H); this is reported, not patched.
 
@@ -515,7 +516,10 @@ The module reads no data and simulates nothing.
 
 **Defect found and fixed by these tests:** the room and cap geometry (§3.4). Revision 3's room check, evaluated at the 0.25·R cap, rejected all uncapped single-target plans.
 
-**Not yet implemented, to be written before freezing and covered by the freeze:**
+### 6.1 Integration and data-level verification (done at freeze)
+- `b1v4.py` runs the rules over the frozen engine (`b1v2.replay`, capped entry, `rev` R3 exits) and contract. `test_b1v4.py` (217 synthetic exit-engine test cases: 17 tests, the equivalence test over 200 random paths) and `b1v4_verify.py` (41 data-level checks, development data only) pass. Results: `V4_VERIFICATION_REPORT.md`, `evidence/v4_verify/checks.json`.
+
+**Originally listed here as to be written before freezing (now done):**
 - The integration layer `b1v4.py`, which runs these rules over the frozen engine and contract:
   - controlling levels from `structure_pass`, including the neutral range bounds;
   - the thesis exit inside the per-portion exit loop;
@@ -597,6 +601,14 @@ No change after freezing without a new owner decision.
 
 **Reserved-session exits:** reported separately.
 
+**Required distinctions (added at freeze, owner's approval of revision 4).** Exact definitions are in `b1v4_contract.json` → `reporting.required_distinctions`:
+1. **Entry quality vs nearer targets.** Entry quality is measured independently of targets: MFE/MAE in A0 units u and +1u before −1u. TP1 rates are reported separately for obstacle-capped and uncapped TP1, and at A0's vs V4's TP1 price on matched opportunities.
+2. **Avoided unnecessary stop-outs vs larger losses on genuine structural failures.** Matched-opportunity avoided stops with their subsequent outcome; the extra loss when both stop; structural failure defined as a 15m close below the area base.
+3. **Runner retention vs overnight exposure.** Hold time, sessions held, overnight gap R on runner portions, intraday vs overnight runner contribution.
+4. **Profitability vs sizing and the R denominator.** Results in R, in u and in constant dollar risk; the change vs A0 is decomposed into price outcome and the denominator effect.
+5. **Whole-position profitability vs target-hit rates.** Net R by target-hit pattern, and trades that hit TP1 but finished net negative.
+6. **Practical runner quantities vs fractional positions.** Integer-share accounting at $100 and $1,000 per 1R, rounded down, and its difference from fractional accounting.
+
 ### 7.5 Development criteria (all must hold, in both books)
 1. Stressed expectancy ≥ A0's + 0.05R.
 2. Stressed PF ≥ 1.35.
@@ -620,4 +632,19 @@ No change after freezing without a new owner decision.
 - No historical evaluation was run. The only computations in this revision:
   - the chart-review join on existing ledgers;
   - the synthetic rule tests.
-- **Requested decision:** approve this specification, contract and verification for freezing, and authorize the integration layer with its data-level reproduction tests. A separate authorization is needed for the single evaluation run.
+- Integration, verification and freezing were authorized for revision 4. The data-level checks used development data only, for A0 reproduction and integrity. V4 books were replayed in memory for mechanics audits; no V4 performance statistic was computed or reported.
+- **Next decision:** authorization of the single comprehensive V4 historical evaluation (§7.3, `b1v4_contract.json`).
+
+---
+
+## 9. Implementation resolutions and disclosures (freeze)
+1. **Bearish state with no protected high.** The controlling high is the last swing high (§3.1). It is active at 191 of 513 V4 decisions. Removing it would change the targets of 5 plans and no accept/reject decision. This is a plan-level count with no outcomes.
+2. **Bullish state with no protected low.** The controlling low is the last swing low. It is reported only.
+3. **Thesis exit timing.** The exit is at the open of the minute t15[j] + 1 min, the frozen 1-minute latency convention.
+4. **Thesis exit rarely reachable.**
+   - The test level (edge − 0.15·ATR_k) lies only about 0.15 ATR above S0.
+   - In the in-memory V4 replay, all 119 acceptance signals over the swing horizon came after the trade had already exited by stop, target or flat. The rule therefore never executed.
+   - It is implemented, tested synthetically and perturbation-tested on data. It is not changed (no new rule).
+5. **One decision per opportunity.** As in A0, T and I are constant per opportunity, so a rejected plan is terminal. The frozen stale-rearm rule implements this; it was verified on all V4 decisions.
+6. **Fractional portions.** The backtest uses fractional portion weights. Integer quantities are audited (the median 1R budget for one share per kept runner portion is about $2.6) and will be reported per distinction 6.
+7. **Evaluation reporting script.** It does not exist yet. It must be committed with its hash before the authorized run, and may compute only what the contract defines.

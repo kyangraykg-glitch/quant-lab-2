@@ -1,0 +1,86 @@
+{
+ "name": "B1 V4 evaluation contract",
+ "status": "frozen with the V4 implementation (b1v4_freeze.sha256); execution NOT authorized",
+ "specification": "research/asps/b1v3/B1_V4_SPEC.md (revision 4, approved for integration)",
+ "implementation": {
+  "rules": "research/asps/b1v3/b1v4_rules.py",
+  "integration": "research/asps/b1v3/b1v4.py",
+  "flags": "b1v4_rules.Flags.v4() (all nine V4 switches on; natural_clause, room_rule_1r and consolidation_gate off)",
+  "baseline": "b1v4_rules.Flags.a0() reproduces the committed A0 x R3 setup and portfolio ledgers exactly (evidence/v4_verify/checks.json)"
+ },
+ "scope": {
+  "instruments": ["SPY", "QQQ"],
+  "period": "2016-2021 development data only (dev/data/cache/lab5), reserved-session masks applied",
+  "direction": "long breakouts (A0 recognition)",
+  "books": ["setup (no portfolio constraint)", "portfolio (frozen max_total and one position per instrument)"],
+  "execution_contract": "execution_foundation/contract.json, unchanged (latency 1 min, limit tolerance 0.02, entry slippage 0.02, market-exit slippage 0.02, trade-through 0.01)",
+  "costs_per_share_round_trip": {"base": 0.02, "stressed": 0.04, "stressed_x1.5": 0.06},
+  "restricted": "no reserved validation instruments, no 2022-2024 reference data, no 2025-2026 holdout, no sealed chart-review materials"
+ },
+ "run": {
+  "count": 1,
+  "rule": "One run of Flags.v4() on both books at the three cost levels, alongside the frozen A0 x R3 ledgers. No parameter, threshold, flag or rule may change after this contract; no reruns with alternatives; no sweeps.",
+  "runner_script": "A reporting script that only computes the quantities defined here is to be written and its SHA-256 recorded and committed before the run; it may not contain strategy logic. Its absence at freeze is disclosed.",
+  "authorization": "required separately from the owner; freezing is not authorization"
+ },
+ "a0_reference_values": {
+  "source": "evidence/c1/BASE_{setup,portfolio}_trades.csv.gz (committed A0 x R3)",
+  "setup": {"trades": 153, "stressed_net_R": 14.65, "stressed_expectancy_R": 0.0958, "stressed_PF": 1.185, "max_drawdown_R": 22.45,
+            "positive_years": 3, "net_R_by_instrument": {"QQQ": 5.30, "SPY": 9.35}, "stressed_net_R_ex_top15": -21.01,
+            "net_R_at_1.5x_stressed": 9.79, "win_rate": 0.569},
+  "portfolio": {"trades": 146, "stressed_net_R": 16.10, "stressed_expectancy_R": 0.1103, "stressed_PF": 1.217, "max_drawdown_R": 18.64,
+                "positive_years": 5, "net_R_by_instrument": {"QQQ": 7.60, "SPY": 8.50}, "stressed_net_R_ex_top15": -19.45,
+                "net_R_at_1.5x_stressed": 11.57, "win_rate": 0.575},
+  "conventions": "R = (exit - fill) / (fill - stop) per trade, weighted over portions; stressed net = gross - 0.04/risk; drawdown on the stressed cumulative sum ordered by exit time, from a zero start; year = trade year column"
+ },
+ "development_criteria": {
+  "rule": "all must hold in BOTH books (stressed costs unless stated)",
+  "criteria": [
+   "1. stressed expectancy >= A0 stressed expectancy + 0.05R (setup >= 0.1458R, portfolio >= 0.1603R)",
+   "2. stressed PF >= 1.35",
+   "3. maximum drawdown not deeper than A0 (setup <= 22.45R, portfolio <= 18.64R)",
+   "4. positive years not fewer than A0 (setup >= 3, portfolio >= 5) and both instruments net-positive",
+   "5. stressed net R without the top 15 winners >= A0 equivalent (setup >= -21.01R, portfolio >= -19.45R)",
+   "6. net R > 0 at 1.5x stressed costs",
+   "7. at least 110 setup-book trades",
+   "8. all integrity checks pass (synthetic suites, A0 reproduction, causality, perturbation, audits)"
+  ],
+  "meaning": "Passing only permits a request for separately authorized validation on data V4 was not designed on. It does not establish the objectives, is not validation, not promotion and not a live-trading decision. Failing: no promotion, no salvage cycle; attribution goes to owner review."
+ },
+ "objectives_reported_against": {
+  "win_rate": "65-75%", "stressed_expectancy": ">= +0.30R", "profit_factor": "1.75-2.0", "max_drawdown": "<= 15R",
+  "rule": "reported alongside the criteria with the gap stated plainly; not changed"
+ },
+ "reporting": {
+  "books_separately": "setup and portfolio books reported separately, each with MFE and MAE (R and u units)",
+  "core": ["trades, win rate, TP1/TP2/TP3 rates, expectancy, PF, net R, drawdown, underwater time; base, stressed, 1.5x stressed",
+           "by year and by instrument", "concentration: with and without the top 15 winners",
+           "reserved-session exits reported separately"],
+  "geometry": ["distributions of u, W, theta and R at the anchor and at the cap", "realized fill vs cap",
+               "realized loss on thesis exits vs theta and on stops vs R", "realized R and target-hit rates by W/u band"],
+  "exits": ["thesis exits, reclaimed tests, protective stops, gaps", "overnight exposure before TP1",
+            "thesis signals pre-empted by the stop (development verification found every acceptance signal of the in-memory replay fell after the actual exit)"],
+  "runners": ["runner decisions: kept whole / sized (distribution of k) / closed", "giveback",
+              "every protected exit that realized a net loss, with its cause"],
+  "cohorts": ["breakout type and controlling obstacle (including the bearish last-high fallback cohort)",
+              "entry inside supply (shadow)", "N-type entries", "friction bands", "trigger delay"],
+  "attribution_vs_A0": ["matched opportunity: same entry different plan; new entries by admitting rule; lost entries by rejecting rule",
+                        "shadow trades simulated under the same contract, never mixed into results"],
+  "required_distinctions": {
+   "entry_quality_vs_nearer_targets": "Entry quality measured independently of target placement: MFE and MAE in A0 reward units u (fixed per opportunity), the share reaching +1u before -1u, and MFE/MAE at 60 min, session close and the swing horizon. TP1 hit rate reported separately for obstacle-capped TP1 (TP1 < anchor + u) and uncapped TP1, and on matched opportunities with TP1 at A0's price vs V4's price.",
+   "unnecessary_stopouts_vs_structural_failures": "On matched opportunities: stop-outs avoided by the wider stop (A0 stop touched, V4 stop not), with their subsequent outcome; stop-outs under both, with the extra loss (V4 loss - A0 loss, in u and in R); genuine structural failure defined as a 15m close below the broken area's base (trendline: below S0) before the stop, reported with loss in u.",
+   "runner_retention_vs_overnight_exposure": "Runner hold time, number of sessions held, overnight gap R on runner portions, runner contribution split intraday-closed vs held overnight; sized runners vs R3-kept runners vs R3-closed.",
+   "profitability_vs_sizing_and_R_denominator": "All headline results in three units: R (V4 risk at fill), u (A0 planned risk, fixed denominator) and constant-dollar risk per trade. Change vs A0 decomposed into per-share price outcome (u units) and the denominator effect (ratio R/u).",
+   "whole_position_vs_target_hit_rates": "Whole-position net R distribution per trade; net R by target-hit pattern (none / TP1 only / TP1+TP2 / all); count and sum of trades that hit TP1 but finished net negative.",
+   "practical_runner_quantities_vs_fractional": "Integer-share accounting at fixed 1R budgets of $100 and $1,000: q0 = floor(budget / risk); portions i >= 2 get floor(w_i q0), TP1 portion takes the remainder; sized runners keep b1v4_rules.shares(kept_w_i, q0) per portion (rounded down, never more exposure). Report $ and R results, trades with any zero-share portion, and the difference from fractional accounting."
+  }
+ },
+ "disclosures_at_freeze": [
+  "Bearish state with no protected high: the controlling high falls back to the last swing high (the engine's nearest structural break level; the same level the spec uses in bullish states). Active at 191 of 513 V4 decisions; removing it changes the targets of 5 plans and no accept/reject decision (plan-level count, no outcomes).",
+  "Bullish state with no protected low: the controlling low falls back to the last swing low (lows are reported only; not used in plans).",
+  "Thesis exit is timed by the frozen 1-minute latency convention: open of the minute at t15[j] + 1 min.",
+  "In the in-memory V4 replay used for audits the thesis exit never executed: the test level (edge - 0.15 ATR_k) sits about 0.15 ATR above S0, and every acceptance signal (119 over the swing horizon) came after the stop, target or flat exit. The rule is implemented and tested synthetically; it is not changed.",
+  "Backtest portions are fractional; integer quantities are audited (median 1R budget of about $2.6 for one share per kept runner portion) and reported per the distinction above.",
+  "The evaluation reporting script is not yet written; it is to be committed with its hash before the authorized run."
+ ]
+}
