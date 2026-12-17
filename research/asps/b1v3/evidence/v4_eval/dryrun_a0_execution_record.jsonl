@@ -1,0 +1,2 @@
+{"start_utc": "2026-12-17T02:34:58", "mode": "dryrun-a0", "head": "d3cba5ec91906f8f66e3972f43cfa6e4def454da", "script_sha256": "03707469e6193a6dae1831db0a4acc8c28abf122fd03ca4beb94625109c3c517", "status": "started"}
+{"start_utc": "2026-12-17T02:34:58", "mode": "dryrun-a0", "head": "d3cba5ec91906f8f66e3972f43cfa6e4def454da", "script_sha256": "03707469e6193a6dae1831db0a4acc8c28abf122fd03ca4beb94625109c3c517", "end_utc": "2026-12-17T02:35:20", "status": "completed", "integrity_all_pass": true}

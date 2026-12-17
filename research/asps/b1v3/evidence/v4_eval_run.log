@@ -1,0 +1,24 @@
+A0 setup trades 153
+A0 portfolio trades 146
+V4 setup trades 220
+V4 portfolio trades 200
+{
+ "integrity_all_pass": true,
+ "failed_checks": [],
+ "A0_reference_reproduced": {
+  "setup": {
+   "stressed_net_R": true,
+   "max_drawdown_R": true,
+   "positive_years": true,
+   "ex_top15": true,
+   "x1.5": true
+  },
+  "portfolio": {
+   "stressed_net_R": true,
+   "max_drawdown_R": true,
+   "positive_years": true,
+   "ex_top15": true,
+   "x1.5": true
+  }
+ }
+}

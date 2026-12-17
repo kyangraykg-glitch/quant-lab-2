@@ -1,0 +1,2 @@
+{"start_utc": "2026-12-17T02:35:47+00:00", "mode": "run", "head": "60b101b020bb3d844c130cd02afa570ede42fdb6", "script_sha256": "1ccbb4e3a85118cb8e67d0fcff65b171f00aac61ad1e397d481c22b0197ec1be", "status": "started"}
+{"start_utc": "2026-12-17T02:35:47+00:00", "mode": "run", "head": "60b101b020bb3d844c130cd02afa570ede42fdb6", "script_sha256": "1ccbb4e3a85118cb8e67d0fcff65b171f00aac61ad1e397d481c22b0197ec1be", "end_utc": "2026-12-17T02:36:08+00:00", "status": "completed", "integrity_all_pass": true}
