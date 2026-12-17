@@ -208,4 +208,4 @@ The setup and portfolio books are reported separately, each with MFE and MAE.
 
 **Implementation checksums:** `b1v4_freeze.sha256`, which covers the spec, rules, integration, tests, verifier, contract and `checks.json`, plus the frozen engine dependencies.
 
-**Frozen commit:** recorded in the research ledger row for this freeze, and in the reply that delivered this report.
+**Frozen commit:** `d6c78ef12c1204dfebe0fd0ed39ab002f86454b6`. Every checksum in `b1v4_freeze.sha256` was verified against that tree with `sha256sum -c`.
