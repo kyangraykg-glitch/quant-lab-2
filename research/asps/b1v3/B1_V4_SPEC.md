@@ -1,574 +1,623 @@
 # B1 V4: consolidated breakout strategy specification
 
-**Status: revision 3, for final independent review.**
-- Not frozen, implemented, configuration-tested or backtested.
-- No historical evaluation, outcome computation or geometry computation was run to prepare it.
-- Freezing it would not authorize execution.
-- Continuation remains suspended.
+**Status: revision 4, submitted for approval to freeze.**
+- Revision 3 was conditionally approved as the V4 development design. This revision makes only the six pre-freeze corrections the owner required; there is no broad redesign.
+- Not frozen. No historical evaluation has been run, and none is authorized.
+- Freezing would not authorize execution. Continuation remains suspended.
 
-**Basis**
-- Owner directive "B1 V4 — Consolidated Strategy Development Directive".
-- The reviewer's "B1 Blind Chart Review — Overall Answers".
-- The owner's rejection of revision 1.
-- The owner's review of revision 2: "improvement, not yet approved", with final design corrections 1–7.
+**What was added in this revision**
+- The per-chart blind-review comparison (§1).
+- Corrected rule arithmetic (§3.4–3.6, §4).
+- A decision-time rule module with synthetic tests, `b1v4_rules.py` and `test_b1v4_rules.py` (§6).
+- The proposed frozen evaluation contract (§7).
+
+**Objectives (preserved, unchanged)**
+
+| Objective | Target |
+|---|---|
+| Win rate | 65–75% |
+| Stressed expectancy | ≥ +0.30R |
+| Profit factor | 1.75–2.0 |
+| Maximum drawdown | ≤ 15R |
+
+Passing the intermediate development criteria in §7.5 would **not** establish that V4 meets these objectives, that it is validated, or that it is ready for live trading.
 
 **Frozen benchmark: A0 × R3**
 
-| Book | Trades | Net R | Per trade | Profitable | PF | Max DD |
+| Book | Trades | Net R | Per trade | Profitable | PF | Max drawdown |
 |---|---|---|---|---|---|---|
 | Setup | 153 | +14.65R | +0.096R | 56.9% | 1.19 | 22.45R |
 | Portfolio | 146 | +16.10R | | | | 18.64R |
 
 **Scope**
 - SPY/QQQ, long breakouts, 2016–2021 development data.
-- Corrected execution contract and portfolio constraints, unchanged.
-- No restricted data accessed: validation instruments, 2022–2024, 2025–2026, or the sealed lab5 material.
-
-**Principle of this revision.** Revision 3 strengthens the B1 foundation; it is not a new framework.
-- The breakout recognition, trigger, momentum conditions, execution contract and R3 target hierarchy stay.
-- Revision 2's coordinated risk design stays: the thesis exit is separate from the protective stop, and TP1 is tied to the thesis.
-- Three things are developed:
-  - which structure *controls* the trade;
-  - what the complete position can realistically earn against it;
-  - how the runner is protected by structure rather than by a tightened stop.
+- The execution contract and its safeguards, and the portfolio constraints, are unchanged.
+- No restricted data was accessed.
 
 ---
 
-## 0. What changed from revision 2
+## 0. Corrections in this revision
 
-| # | Owner correction | Revision 2 | Revision 3 |
+| # | Owner requirement | Resolution | Where |
 |---|---|---|---|
-| 1 | Controlling vs ordinary swings; 4H and 1H used meaningfully | Most recent confirmed 1H high used as the obstacle | **Controlling levels** come from the engine's own structure-break logic: the protected swing and the range bounds, on both 1H and 4H. Ordinary internal swings are not obstacles (§3.1) |
-| 2 | Practical transition / trend / range interpretation | External or internal role only | **Three breakout types.** Each is defined by the structural event the break represents and by what price must do for it to pay. The type sets the controlling obstacle and the thesis. No scoring (§3.2) |
-| 3 | Coordinate opportunity, momentum, location | Trigger plus a 0.5R TP1 room check | Location is judged by **structural reward remaining against thesis risk**, not by distance or bar count. Earlier and later entries are treated alike (§3.3, §4.E) |
-| 4 | Normal corrections must not invalidate | Thesis exit on one 15m close back inside | Thesis exit requires **acceptance**: a close back inside that the next bar does not reclaim. The protective stop is bounded by the broken area's base, so risk is not widened beyond structure (§4.D) |
-| 5 | Whole-position reward; near obstacles not ignored | TP1-only room check; obstacles within 0.25 ATR ignored | **Position reward ≥ thesis risk**, computed over all three portions. An obstacle at the entry means the trade is still inside supply, so there is no trade (§3.4, §4.E) |
-| 6 | Last 15m low not meaningful; net-positive is not guaranteed | TP1-bar low added as runner reference | TP1-bar low **withdrawn**. When the real structure is deeper than the net-positive floor, the runner is **resized to fit the structure** instead of being closed or given an artificial stop. Protection is stated as conditional on execution (§4.F) |
-| 7 | Complete the per-chart comparison | Blocked | **Still blocked:** no CSV has reached this session (§1) |
+| 1 | Per-chart comparison from the supplied CSV | Done. No rating discriminates beyond chance. Reviewer mistakes are identified. Two premises are confirmed; no rule changes | §1 |
+| 2 | Runner-sizing arithmetic | Accounts for realized partial proceeds, a conservative valuation of the closed part, market-exit slippage, stressed round-trip cost, remaining weights and target allocation. Never adds exposure and never loosens a stop. Identical to R3 wherever R3 keeps a runner | §3.6, §4.F |
+| 3 | Area-bounded stop vs never tighter than A0 | Explicit precedence: never tighter than A0 first, then the breakout-bar low, then the area base | §3.5, §4.D |
+| 4 | Theoretical reward vs expected reward, thesis risk and maximum protective risk | Four quantities defined separately, gross and stressed-net. Only the theoretical structural reward is gated; expected reward is measured, not assumed | §3.4 |
+| 5 | Execution-price geometry | Synthetic tests found a flaw: the 0.25R cap on the wider risk admitted fills that broke the reward geometry. The cap now uses A0's risk unit, so it is never looser than A0's. TP1 and the swing cap are checked at the worst admissible fill | §3.4, §4.E, §6 |
+| 6 | Baseline reproduction disables every V4 rule | Nine switches. With all off, the code reproduces the frozen capped plan and R3 targets exactly on a synthetic grid, and the frozen R3 runner-stop selection exactly on random states | §6 |
 
 ---
 
-## 1. Per-chart blind-review comparison (correction 7)
+## 1. Per-chart blind-review comparison (correction 1)
 
-### 1.1 Status
-The review says "the supplied CSV", but **no CSV has reached this session**. This is the fourth request. Before writing this revision I searched again:
-- the repository;
-- the remote branch (head `68b56ee`);
-- the upload and attachment folders (both empty);
-- every recently modified file on the machine.
+### 1.1 Data and method
+- **Answers:** the supplied CSV, stored at `evidence/chart_review_answers/B1_blind_review_answers.csv` (45 rows, none missing).
+- **Joined to:** the key and outcome ledgers by `review_eval.py`.
+- **Outputs:** `evidence/chart_review_eval/` (`review_joined.csv`, `review_eval.json`, `review_eval.txt`).
+- **Statistical work:** bootstrap intervals (2,000 resamples, seed 7), done in this session from the joined file.
+- **Evidence groups,** never pooled:
 
-**Consequences**
-- I have not compared any individual classification, and I will not infer or reconstruct one.
-- §1.2 lists only what the answer key alone can establish.
-- No design element in §3–§4 rests on the reviewer's ratings.
-
-**How to supply it.** Paste the 45 rows as plain text in a message, or commit `B1_blind_review_answers.csv` to the branch. `review_eval.py` (committed in `006d8e3`) then runs the pre-registered comparison (§1.3) without changes. Its result is appended to this specification as an addendum before any freeze.
-
-### 1.2 What the key alone establishes about the reviewer's overall answers
-
-**1. Bearish-1H ratings.** The reviewer stated that no bearish-1H example was rated low.
-- 18 of the 45 charts carry a bearish-1H footer.
-- 4 of the 5 `ordinary_stop` losers (net −6.05R) are bearish-1H.
-- So at least four losing bearish-1H trades were rated medium or high.
-
-**2. The sample was selected, not drawn at random.**
-- It is five charts per audit category; bearish-1H is 40% of the sample against 29% of A0 trades.
-- The aggregate counts describe this sample, not the strategy: quality 12 high / 25 medium / 8 low; timing 8 early / 23 mid / 14 extended.
-
-**3. The 45 charts fall into three evidence groups:**
-
-| Group | Charts | What a rating can be compared with |
+| Group | Charts | What it means |
 |---|---|---|
-| Executed A0 × R3 trades | 35 | Trade outcome |
-| EMA-excluded winners (another arm, other management) | 5 | Outcome under that arm only |
-| Natural-rejected, never executed | 5 | The later price path only, never a trade result |
+| Executed A0 × R3 trades | 35 | Primary evidence |
+| EMA-excluded winners | 5 | Executed only in the EMA-free arm |
+| Natural-rejected | 5 | Never A0 trades. Their outcome under Configuration N is taken from the existing N ledger |
 
-**4. Two unclear judgements cannot carry a rule.**
-- "Progression unclear" in 23 of 45.
-- The self-reported subjectivity of boundaries.
+**Sample caveat.** The 35 executed charts were selected as five per audit category, so they over-represent failures: −15.28R in total. The figures below describe this sample, not the strategy.
 
-### 1.3 Pre-registered comparison (runs on receipt)
-**Method**
-- Groups are reported separately.
+### 1.2 Results (executed A0 × R3, n = 35)
 
-**Mistakes identified**
-- Accepted losers: a high rating on a category 1–2 trade.
-- Missed winners: a low rating on a category 3–6 trade.
-- Confident mistakes: either of the above with high confidence.
-- Bias: ratings by 1H state, by breakout type (§3.2), and internal vs controlling level.
+| Reviewer rating | n | Net R | Per trade | Win rate |
+|---|---|---|---|---|
+| Quality high | 9 | −6.81 | −0.757 | 33% |
+| Quality medium | 21 | −5.60 | −0.266 | 43% |
+| Quality low | 5 | −2.87 | −0.573 | 40% |
+| Progression "yes" | 17 | −13.14 | −0.773 | 29% |
+| Progression "unclear" | 18 | −2.13 | −0.118 | 50% |
+| Timing early | 4 | −0.19 | −0.047 | 50% |
+| Timing mid | 18 | −9.25 | −0.514 | 33% |
+| Timing extended | 13 | −5.84 | −0.449 | 46% |
+| Boundary: internal level | 21 | −5.83 | −0.277 | 48% |
+| Boundary: range | 10 | −7.68 | −0.768 | 30% |
+| Boundary: trendline | 3 | −0.60 | −0.199 | 33% |
 
-**Discrimination**
-- Spearman correlation of rating with net R.
-- Pairwise successful-over-failed ranking, where 0.5 is chance, with small-sample intervals.
+**Discrimination: none beyond chance**
+- **Pairwise ranking:** a winner was rated above a loser 46.9% of the time; 50% is chance (95% CI 30.0–64.4%).
+- **Spearman** correlation of quality with net R: −0.16 (95% CI −0.44 to +0.13).
+- **Average quality score by category** (0 = low, 2 = high):
+  - ordinary stop 1.6 (the highest);
+  - early entry 1.4;
+  - bearish 1H and fast failure 1.2;
+  - successful 1.0;
+  - failure 2016 0.8;
+  - delayed entry 0.6.
 
-**Timing**
-- The timing rating is compared with outcomes.
-- Separately, it is compared with fill distance.
-- Distance is never treated as timing.
+**The reviewer's mistakes**
+1. **Accepted losers:** 6 of 21 losers were rated high quality:
+   - B07, B11 and B31, all ordinary stops;
+   - B12, a fast failure;
+   - B16, bearish 1H;
+   - B43, an early entry (−2.76R).
 
-**Admission rule**
-- A finding enters V4 only as a correction of a design premise, never as a filter.
-- It must also hold in the 35 executed trades with an interval that excludes chance.
-- Anything weaker is recorded, not used.
+   Only 3 of 21 losers were rated low. Ordinary stop-outs, the trades the stop redesign targets, received the *highest* average quality.
+2. **The structural-progression premise is contradicted in this sample.** Charts judged to show meaningful progression lost more (−0.773R per trade, 29% wins) than charts judged "unclear" (−0.118R, 50%).
+3. **Missed winners:** B23 (+0.14R) and B34 (+0.27R), both small. Among the other groups:
+   - two of the five EMA-free winners were rated low (B02, B04);
+   - B25, natural-rejected and rated low, was a winner under N (+1.06R).
+4. **"Extended" was penalised without outcome support.** Extended entries did no worse than mid entries (−0.45 vs −0.51R per trade). The reviewer's self-critique was right on this point.
+
+**Bias check: bearish 1H**
+- Ratings of the 18 bearish-1H charts: 7 high, 11 medium, 0 low.
+- They account for 7 of the 12 high ratings across all 45 charts.
+- Among executed trades, the mean quality score was 1.33 for bearish 1H, 0.88 for bullish and 1.00 for neutral.
+- In this sample, though, bearish-1H trades were not worse:
+
+| 1H state | n | Net R | Win rate |
+|---|---|---|---|
+| Bearish | 15 | −3.30 | 47% |
+| Bullish | 8 | −7.74 | 25% |
+| Neutral | 12 | −4.23 | 42% |
+
+- **Conclusion:** the rating pattern is consistent with the footer influencing judgement, but the sample does not show it as an error. It is recorded, not acted on.
+
+**What the reviewer got right**
+1. **Factual decision-time citations are accurate.** Eleven checked claims match the decision data, for example:
+   - B02 "trigger below EMA20": −0.88 ATR;
+   - B03 "4.21 ATR EMA distance";
+   - B34 "eight-bar delay".
+2. **Boundary recognition matches the engine.**
+   - Every "internal level" rating (21/21) is internal in the audit.
+   - 8 of the 10 "range boundary" ratings are external.
+   - This supports the premise that the controlling vs internal distinction in §3.1 is visually reproducible.
+3. **"Extended" tracks displacement and delay more than distance from the edge:**
+
+| Timing rating | Median close − EMA20 (ATR) | Median bars after breakout | Median distance above edge (ATR) |
+|---|---|---|---|
+| Early | 1.55 | 1 | 1.02 |
+| Mid | 1.88 | 1 | 0.96 |
+| Extended | 3.28 | 2.5 | 1.34 |
+
+   This is consistent with the owner's correction that distance is not timing.
+4. **Calibration was cautious.**
+   - No rating was given high confidence.
+   - Both low-confidence charts (B10, B32) were the compressed-scale charts the reviewer flagged.
+
+**Natural-rejected group** (outcomes under the existing N ledger, not A0 trades)
+
+| Chart | Rating | Outcome under N |
+|---|---|---|
+| B21 | High | +1.05R |
+| B25 | Low | +1.06R |
+| B27 | Medium | +0.03R |
+| B38 | Medium | −1.00R |
+| B20 | High | Not executed under N either |
+
+**An exploratory observation (post hoc, not admissible)**
+- I coded the reviewer's free-text evidence afterwards for mentions of overhead, nearby or remaining levels. That coding was chosen after seeing outcomes.
+- Executed charts with such mentions: 16 trades, +0.13R, 56% wins. Charts without them: 19 trades, −15.40R, 26% wins.
+- This is not evidence for any rule. It agrees with Focused A2: perceived nearby obstacles did not mark losers.
+- It is the reason the near-obstacle rule (§3.4) stays limited to price *inside* supply and is reported separately (§7.4).
+
+### 1.3 What is incorporated
+**The admission rule, set in advance:** a finding enters V4 only as a correction of a design premise, and only if it holds among the executed trades with an interval that excludes chance. **No finding meets it.**
+- **No rule is added, removed or changed** because of the chart review.
+- **Premises confirmed descriptively:**
+  1. No timing or extension restriction is added.
+  2. No structural-progression requirement is added.
+- **Premise supported:** boundary classification agrees with the mechanical internal/external classes, so the controlling-level design is reproducible by eye.
+- **Recorded, not acted on:** the bearish-1H rating tendency, and the high rating of ordinary stop-outs.
 
 ---
 
-## 2. Evidence, read correctly
-All relationships below are descriptive, in-sample and unvalidated. None is a causal finding.
-
-- **Distance is not timing.**
-  - The fill-distance terciles (nearest −2.89R, middle +12.25R, farthest +5.29R) describe location relative to one level only.
-- **The pre-TP1 failure rate is not a known cause.**
-  - 44% of trades (67 trades, −79.0R) failed before TP1. That establishes an entry-quality problem, not that range movement caused it.
-- **Initial stops.**
-  - 48 of A0's 66 initial stops had closed back below the edge first.
-  - In 18 the boundary held on closes, and 12 of those 18 later traded to the TP1 price.
-- **S1, the breakout-candle stop.**
-  - The arm lost overall (−4.55R) through a target set at 1R of the wider risk, and through overnight exposure.
-  - On the 136 trades both arms filled, the stop location gained +4.38R.
-  - S1T0, the same stop with A0's target price, made +5.80R with a 15.5R drawdown. It is a diagnostic only.
-- **Room rule.** The trades it removed were of roughly average quality (Focused A2).
+## 2. Evidence base (descriptive, in-sample; unchanged from revision 3)
+- **Distance is not timing.** The fill-distance terciles are location relative to one level only.
+- **Pre-TP1 failures have no known cause.** 44% of trades failed before TP1 (67 trades, −79.0R). That is an entry-quality problem; its cause is not identified.
+- **Initial stops.** Of 66 initial stops:
+  - 48 had already closed back below the edge;
+  - in 18 the boundary held on closes, and 12 of those 18 later traded to the TP1 price.
+- **S1 (Phase 1 wider stop).**
+  - Overall: −4.55R, through a target set at 1R of the wider risk and through overnight exposure.
+  - On common trades the stop location gained +4.38R.
+  - The S1T0 diagnostic made +5.80R.
+- **Room rule.** It removed trades of roughly average quality (Focused A2).
 - **Runner closures (restoration review).** 46 portions were closed:
   - 16 had no structure yet;
-  - 27 had a structure, but deeper than the net-positive floor (median 2.20 ATR for 15m and 1.52 ATR for 5m below the TP1-minute low, against a floor 1.83 ATR below);
-  - 28 later reached their target, 17 of them without trading below the floor;
-  - holding at the floor was judged likely negative.
-- **Cost bands (preserved; no threshold).**
-  - Stressed cost below 5% of risk: +20.20R. From 5% to 10%: +11.80R. At 10% or more: −17.35R, which was already −14.48R before costs.
-  - Most of the last band falls in 2016–2017 and the low-volatility tercile.
-- **Internal breakouts.** +15.40R with runners, −11.88R without them.
+  - 27 had structure deeper than the net-positive floor;
+  - 28 later reached their target, 17 of them without trading below the floor.
+- **Cost bands, kept as evidence only, with no threshold:**
+
+| Stressed cost as share of risk | Net R |
+|---|---|
+| < 5% | +20.20R |
+| 5–10% | +11.80R |
+| ≥ 10% | −17.35R (−14.48R gross) |
 
 ---
 
 ## 3. Design
 
-### 3.1 Market structure: controlling levels (correction 1)
-**The problem.** The most recently confirmed swing is often a minor internal pivot. A level controls the trade only if its break *changes the structure*. The engine already identifies such levels causally in `structure_pass`, for both 1H and 4H:
+### 3.1 Controlling levels (unchanged from revision 3)
+Controlling levels are computed with the engine's causal `structure_pass`, on 1H (`major` swings) and on 4H (`context` swings):
 
-| Controlling level | Engine definition | Meaning |
+| 1H/4H structure | Controlling high | Controlling low |
 |---|---|---|
-| **Protected high** (bearish structure) | The swing high from which the last bearish break of structure (BOS) began (`prot`, type +1) | A close above it is a bullish CHoCH: the bearish structure is over |
-| **Protected low** (bullish structure) | The swing low from which the last bullish BOS began (`prot`, type −1) | A close below it ends the bullish structure |
-| **Structure high** (bullish structure) | The last swing high not yet broken (`last_high`) | A close above it is a bullish BOS: trend expansion |
-| **Range high / low** (neutral structure) | The highest high and lowest low among the confirmed swings since the structure last became neutral | Leaving the range is a range expansion |
+| Bearish | Protected high (`prot`, type +1): a close above it is a bullish CHoCH | Last swing low |
+| Bullish | Structure high (`last_high`): a close above it is a BOS | Protected low (`prot`, type −1) |
+| Neutral | Range high: the highest confirmed swing high since the state became neutral | Range low |
 
-**Definitions used below**
-- **Controlling high** on a timeframe (1H and 4H):
-  - the protected high if the structure is bearish;
-  - the structure high if it is bullish;
-  - the range high if it is neutral.
-- **Controlling low:** the protected low if bullish, the range low if neutral, and the last swing low if bearish.
+- Ordinary internal swings are not obstacles unless they coincide with a significant area.
+- Swing confirmation is late (median about 1,118 minutes for 1H); this is reported, not patched.
 
-**What is excluded**
-- Ordinary swings between these levels are **not** obstacles, unless they coincide with a significant area (strength ≥ 2), which already includes 4H swings, prior-day and prior-week extremes.
-- This removes revision 2's use of the last confirmed 1H high as an automatic ceiling.
+### 3.2 Breakout types (unchanged)
 
-**Timing caveat.** Confirmation is causal but late: 1H swings confirm a median of about 1,118 minutes after their extreme. A controlling level can be stale or not yet formed. This is reported as a limitation, not patched.
+| Type | 1H structure | The type's controlling obstacle |
+|---|---|---|
+| Transition | Bearish, with alignment ≠ −1 | 1H protected high |
+| Trend expansion | Bullish | 1H structure high |
+| Range expansion | Neutral | 1H range high |
 
-### 3.2 Breakout types (correction 2)
-**Classification.** Each opportunity takes exactly one type, from the 1H structure at the breakout bar and where the broken level sits relative to the 1H controlling high:
+- Once the 1H controlling high is broken, the 4H controlling high takes its place as the next ceiling. The 4H controlling high is always an obstacle.
+- The type sets the obstacles only. It is not a veto, a score, or an extra confirmation.
 
-| Type | 1H structure | What the break represents | What must happen for it to pay | Controlling obstacle (first ceiling) |
-|---|---|---|---|---|
-| **Transition** | Bearish, alignment not −1 (aligned bearish is rejected [A0]) | Recovery against a bearish structure | Price must travel to the 1H protected high | The 1H protected high. If the break itself closes above it, this is the CHoCH and the obstacle passes to the 4H controlling high |
-| **Trend expansion** | Bullish | Continuation of an established up-structure | Price must extend the leg beyond the structure high | The 1H structure high if still above. Once broken (BOS), the 4H controlling high |
-| **Range expansion** | Neutral | Price leaving balance | Price must leave the range | The 1H range high if still above. Once broken, the 4H controlling high |
+### 3.3 Entry (unchanged)
+- A0 recognition, trigger, extension cap, candle rules and EMA momentum/displacement.
+- One decision per opportunity: a rejected plan ends the opportunity.
+- Location is judged by structural reward remaining against risk (§3.4), not by distance or delay. No early or late preference.
 
-**The 4H role**
-- The 4H controlling high is always in the obstacle set (§4.A).
-- So a 1H expansion that runs into 4H supply has its profit potential bounded there.
-- There is no 4H alignment requirement and no 4H veto. 4H matters by limiting reward, which is what it does to price.
+### 3.4 Reward and risk quantities (corrections 4 and 5)
+**Units.** Per share. "Gross" excludes costs. "Net" adds the stressed round trip ($0.04) and, on market exits, the $0.02 slippage. Each quantity is computed at the anchor (decision close + $0.02) and at the capped limit (the worst admissible fill).
 
-**What the type changes.** It is not a label: it sets which controlling high bounds the trade, and so the targets and the room check (§3.4).
-- **No type is excluded.** The transition cohort (+15.61R) and internal breakouts are runner-dependent and descriptive.
-- **No type gets a different trigger, momentum or confirmation rule.** Additional confirmation requirements are not added.
+| Quantity | Definition | What it is | What it is not |
+|---|---|---|---|
+| **u, A0 reward unit** | anchor − S0, where S0 = edge − 0.25·ATR15[k] − 0.05·ATR15[q] | A0's planned risk. It sets TP1 (= anchor + u, A0's TP1 price) and the entry cap | Not V4's risk |
+| **W, theoretical whole-position reward** | Σ wᵢ·(TPᵢ − entry), over R3's portions (thirds, halves or single as the targets exist) | The reward **if every target fills**: an upper bound | Not an expectation |
+| **Expected reward** | Not computed at decision time | Measured only from realized trades in the evaluation (§7.4): realized R, MFE, target-hit rates | No probability is assumed anywhere in the rules |
+| **Thesis risk θ** | entry − (edge − 0.15·ATR15[k]); net adds slippage and cost | Planned loss if the thesis exit executes at its trigger level | Not a bound. The exit fills at the next open after the acceptance close, possibly lower, and gaps can be worse |
+| **Maximum protective risk R** | entry − S; net adds slippage and cost | Planned loss at the protective stop price. **Sizes the position:** 1R of account risk at the anchor (A0 convention) | Not a bound through gaps or fast moves |
 
-### 3.3 Entry: opportunity, momentum and location together (correction 3)
-**Kept unchanged** [A0]
-- Recognition, the trigger, momentum and displacement.
-- One decision per opportunity: the first qualifying bar. A rejected plan ends the opportunity, because waiting only changes the price paid (chasing).
+Typically u > θ, by 0.10·ATR15[k] + 0.05·ATR15[q] gross, and R ≥ u.
 
-**Location is judged against the structure the opportunity is about**
-- An early entry, near the broken edge, has a small thesis risk u and most of the structural room still ahead.
-- A later entry has a larger u and less room.
-- The room check (§3.4) compares the whole position's structural reward with u.
-- Neither earlier nor later is preferred: the same rule admits an early entry with modest room and a late entry with large room, and rejects either when the remaining room no longer pays for the thesis risk.
-- This replaces the hidden 0.70 ATR distance (not adopted; revision 2 §3.3 reasoning stands) and revision 2's TP1-only 0.5R check.
+**The room check (gated): W_gross at the anchor ≥ u**
+- It requires the obstacles to leave the whole position at least A0's own reward unit.
+- With no obstacle (single uncapped target), W = u exactly and the check passes. A0's geometry is never rejected.
+- It rejects a trade only when obstacles cap the targets so that the whole position's structural reward falls below what A0 would have targeted.
+- It is a gross structural comparison, deliberately without costs.
 
-**Momentum** [A0]
-- EMA5 > EMA9.
-- Close at least 0.5 ATR above EMA20.
-- Upper-half closes on the breakout and trigger bars.
+**Why revision 3's "W ≥ thesis risk" was replaced.** The synthetic tests showed two defects:
+1. **At the capped limit it rejects every uncapped single-target trade.** At the worst fill, W shrinks and θ grows by the same entry shift.
+2. **With costs included it becomes a hidden volatility threshold.** Uncapped W − θ = 0.10·ATR_k + 0.05·ATR_q − slippage − 2 × cost, which is negative whenever the 15m ATR is below about $0.67. That would reintroduce an outcome-like cost filter the owner prohibited.
 
-These are the only entry components with independent support (the EMA-free arms N0/N1 were strongly negative). They are not duplicated or extended.
+**Execution geometry at the worst admissible fill (gated).** The frozen safeguards are kept: marketable limit cap, 1-minute latency, fill = min(cap, arrival open + $0.02), cancel above the cap. With the V4 stop wider than A0's, a cap of 0.25·R would have allowed worse fills than A0 permits. So:
 
-### 3.4 Profit potential of the complete position (correction 5)
-**Why TP1 alone is the wrong test.** A higher win rate bought with smaller wins need not raise expectancy. Revision 2 tested TP1 only.
+| Rule | Definition | Effect |
+|---|---|---|
+| **Entry cap** | close + 0.25·u | Identical to A0's cap when S = S0, never looser in price |
+| **TP1 above every admissible fill** | TP1 > cap + $0.01 trade-through | – |
+| **Swing cap at the cap price** | cap − S ≤ 2.5·ATR15[q] | – |
+| **Entry inside supply** | No obstacle's near edge below cap + 0.25·ATR15 | Price must not still be inside supply at any admissible fill |
 
-**V4 compares the structural reward of the whole position with the thesis risk**
+All four quantities are recorded at both the anchor and the cap for every plan (§7.4).
+
+**Tests** (§6) confirm the following over 3,000 random plans × 7 fills between the anchor and the cap:
+- reward remains ahead of every admissible fill;
+- TP1 lies above every admissible fill;
+- the swing cap holds;
+- fills are bounded by the A0-unit cap.
+
+### 3.5 Risk: thesis exit and protective stop (correction 3)
+**Thesis exit** (unchanged)
+- A 15m close ≤ edge − 0.15·ATR15[k] is a test.
+- The next 15m close ≤ edge confirms acceptance back inside, and the position exits at the following minute open.
+- A test that is reclaimed on the next close is a normal correction: no exit.
+
+**Protective stop: resolved precedence**
 
 ```
-W = (1/3)·(TP1 − anchor) + (1/3)·(TP2 − anchor) + (1/3)·(TP3 − anchor)
+S = min( S0 , max(L_k , Z_base) − 0.05·ATR15[q] )        (area breakouts)
+S = S0                                                    (trendline breakouts: no area to bound widening)
 ```
 
-- The targets are those of §4.E.
-- Where R3 merges portions because a target is missing, W uses the merged allocation. Example: a single target means W = TP1 − anchor.
-- **Room check: W ≥ u.**
-  - If the trade reaches its structural targets, the position must earn at least what it loses when the thesis fails.
-  - This is the break-even relation between reward and the thesis loss, not a tuned number.
-- **Consequence for the A0-like case.** With no obstacle, TP1 = anchor + u, the same TP1 price as A0, so the check passes exactly.
-  - It fails only when obstacles cap the targets so that the whole position cannot earn back the thesis risk.
+The rules apply in this order:
+1. **Never tighter than A0.** S ≤ S0 always.
+2. **At the breakout's origin.** If the breakout-bar low lies below S0, the stop goes there.
+3. **Never below the broken area's base,** unless rule 1 requires it. If the bar came from below the area, the stop is the area base − buffer, not the bar low.
 
-**Win size is not reduced in price**
-- The uncapped TP1 price equals A0's.
-- Average wins in R units are smaller only because R, the protective risk, is the denominator for sizing. Losses on thesis exits are expected near u, not R.
-- So the R-unit comparison with A0 is like-for-like in account risk: both risk 1R per trade.
-- The evaluation judges expectancy and drawdown, not win rate (§7.5).
+**Resolved conflict.** When the area is so thin that its base lies above S0, rule 1 wins and S = S0. The area bound never makes the stop tighter than A0, and is inactive in that case. Trendline breaks keep S0, since they have no area to bound how far the stop could widen.
 
-**Near obstacles are not ignored**
-- A significant area or controlling high whose near edge is within the engine's merge distance (0.25 ATR15) above the anchor means price is still inside that supply: the breakout has not cleared it. **No trade.**
-- If that obstacle is later broken, its break is its own opportunity, recognized normally.
-- Obstacles beyond the merge distance cap TP1 or set TP2/TP3.
+**Tests** (§6) cover the five precedence cases by name, plus 5,000 random cases of the invariants:
+- S ≤ S0;
+- S ≥ min(S0, Z_base − buffer);
+- S = the formula.
 
-### 3.5 Risk: thesis invalidation and protective stop (correction 4)
-**Thesis invalidation is acceptance back inside the broken area**
-- A 15m close ≤ edge − 0.15·ATR15[k], A0's own invalidation definition, marks a **test**.
-- The thesis fails only if the **next** 15m bar also closes ≤ edge.
-- A correction that dips into the area and is reclaimed on the next close is a normal retest and does not exit.
-- This adds no threshold; it requires the close inside to be accepted.
+### 3.6 Runner protection (correction 2)
+**R3, unchanged where R3 keeps a runner**
+- At a target fill, the R3 reference hierarchy is: 15m fractal low, then 5m protected low.
+- A reference is valid if it is:
+  - strictly tighter than the current stop;
+  - strictly below the target-minute low;
+  - at a level where the *whole* remaining runner keeps the trade's planned protected value above the requirement:
+    - after TP1, need = 0;
+    - after TP2, need = the protected value before TP2.
+- If a reference passes, the whole runner is kept: R3 exactly. Tested against `rev.select_stop` on 5,000 random states.
 
-**The protective stop sits at the breakout's structural origin, bounded by the area**
-- Its level is the breakout-bar low, but never below the broken area's base and never above A0's stop.
-- So risk is wider than A0's only where the breakout bar's own structure is lower.
-- It is never wider than the area that was broken.
-- For trendline breaks, which have no area, it is the breakout-bar low.
+**V4 runner sizing: only where R3 would close the runner**
+- Take the first reference that is tighter and below price.
+- Keep the largest weight k of the remaining weight w_r such that the planned whole-trade value is at least the requirement:
 
-**Not S1**
-- TP1 is not 1R of the wider risk; it stays at A0's price or the obstacle.
-- Most failures should exit at the thesis level.
-- Overnight gap exposure remains, and is reported (§7.4).
+```
+V(k) = realized
+     + k · (s − slip − fill) / R
+     + (w_r − k) · (m_low − slip − fill) / R
+     − cost_R                                  ≥ need
+```
 
-### 3.6 Runner protection (correction 6)
-**Why the TP1-bar low is withdrawn.** It has no structural meaning: it would turn normal corrections into exits.
+**Terms**
 
-**The real conflict**
-- Meaningful support (the 15m higher low, the 5m protected low) often lies deeper than the level at which the trade stays net-positive.
-- R3 resolves this by closing the runner.
-- Revision 2 resolved it by inventing a nearer stop.
+| Term | Meaning |
+|---|---|
+| realized | Weighted R of all portions already exited, at their actual exit prices. That includes the actual proceeds of any earlier partial closure |
+| s | The reference stop |
+| m_low | The low of the target-fill minute. It conservatively values the closed part, which actually exits at the next open |
+| slip | Market-exit slippage on both the kept stop and the closed part |
+| cost_R | Stressed round-trip cost per share ÷ planned R, charged once for the whole original quantity (as in R3) |
+| R | Planned risk per share |
 
-**V4 keeps the meaningful stop and sizes the runner to it**
-- At TP1, find the R3 reference, 15m first and then 5m, using R3's validity tests apart from net-positivity.
-- If the full runner would remain net-positive there, keep it [R3].
-- If not, keep only the **fraction** of the runner whose loss at that stop the realized TP1 profit covers after costs. The rest closes at the next open.
-- The stop stays at real structure, so the corrections that structure allows are allowed. The banked profit is protected by **position size**, not by a tighter stop.
+**Properties**
+- V is linear in k, so k = min(w_r, (V(0) − need) ÷ ((m_low − s) / R)).
+- If V(0) < need, then k = 0: close, as in R3.
 
-**Unchanged from R3**
-- If no structural reference exists yet ("no structure", 16 of 46 closures), the runner closes [R3].
-- Holding at the financial floor stays rejected.
+**What the rule guarantees**
+- **Never more exposure:** 0 ≤ k ≤ w_r.
+- Integer shares are rounded **down**.
+- **Never a looser stop:** s > the current stop.
+- The kept quantity's targets keep R3's allocation in proportion; the kept weight is spread over the remaining targets.
+- After a partial closure, the next decision (after TP2) uses the **actual** next-open proceeds in "realized", not the valuation.
 
 **Protection is conditional on execution**
-- A stop is a trigger, not a price.
-- An overnight gap or a fast move through the stop can fill below it and turn the trade net-negative.
-- V4 does not claim the trade stays net-positive. It claims the planned loss at the stop does not exceed the realized profit.
-- The evaluation reports every protected exit that realized a net loss, and its cause (§7.4).
+- V ≥ need holds at the planned stop price and the planned valuation of the closed part.
+- An overnight gap, a gap at the next open or a fast move can execute below either and realize a net loss.
+- Every protected exit that realized a loss is reported, with its cause (§7.4).
+
+**No structure yet:** close the runner (R3). The TP1-bar low and the financial-floor hold are both rejected.
+
+**Tests (§6)**
+- The worked example is exactly protected at the solved k, and any larger k is not.
+- 20,000 random runner states:
+  - k is within [0, w_r];
+  - k + closed weight = w_r;
+  - the stop is never loosened and is below price;
+  - V ≥ need;
+  - the result is identical to R3 wherever R3 keeps a runner.
 
 ---
 
 ## 4. The B1 V4 strategy (complete rules)
 
 **Tags**
-- **[A0]**: unchanged.
-- **[R3]**: unchanged R3.
-- **[V4]**: new or redesigned.
-- **[–]**: removed.
+- **[A0]:** unchanged.
+- **[R3]:** unchanged R3.
+- **[V4]:** new or redesigned; each has an implementation switch (§6).
 
-**Conventions**
-- Completed 15m bars; k is the breakout bar and q the decision bar.
-- ATR15 is the 14-period 15m ATR.
-- Structure, areas, trendlines and EMA states use the engine's existing causal definitions (`structure_pass` on the 1H `major` and 4H `context` swings).
+### A. Context
+1. **Rejection [A0].** 1H structure bearish **and** 1H EMA alignment −1 at the breakout bar → no opportunity.
+2. **Controlling levels [V4: `controlling_obstacles`].** As in §3.1, at bar q.
+3. **Breakout type [V4].** As in §3.2.
+4. **Obstacle set [V4: `controlling_obstacles`].**
+   - Members:
+     - significant areas (strength ≥ 2) whose upper edge is above the anchor;
+     - the 1H controlling high and the 4H controlling high, if above the anchor.
+   - Obstacles are merged when the gap between them is less than 0.25·ATR15[q].
+   - Each obstacle's level is its near (lower) edge.
+5. **Recorded only:** 4H state, area freshness, position in the 1H leg.
 
-### A. Context and structural map
-1. **Rejection [A0].** At bar k, 1H structure bearish **and** 1H EMA alignment −1 means no opportunity.
-2. **Controlling levels [V4].** At bar q, the controlling high and low on 1H and on 4H, as in §3.1.
-3. **Breakout type [V4].** Transition, trend expansion or range expansion, as in §3.2.
-4. **Obstacle set at bar q [V4].** Only the following; ordinary internal swings are excluded. Each obstacle's level is its near (lower) edge, and obstacles within 0.25·ATR15 of each other merge at the lower edge.
-   - every significant area (strength ≥ 2) whose near edge is above the anchor;
-   - the 1H controlling high, if above the anchor;
-   - the 4H controlling high, if above the anchor.
-5. **Recorded, not rules:** 4H state; area freshness; and position in the 1H leg (ATR(1H) from the 1H controlling low).
-
-### B. Opportunity recognition [A0]
-1. **Level:** the upper edge of a significant area (strength ≥ 2, known at k−1), or a 1H trendline at bar k.
-2. **Breakout bar:**
-   - C[k] − edge ≥ 0.15·ATR15[k], with the previous close not past it;
-   - body at least 0.3 of the range;
-   - close in the upper half.
-3. **Duplicate:** within 0.25 ATR of a level broken in the last 26 bars.
-4. **Life:** bars k+1 … k+16. It ends at the first of:
-   - a close ≤ edge − 0.15·ATR15[k];
-   - a retest touch (low ≤ edge + 0.25·ATR15);
-   - a decision;
-   - k+16.
-5. **Breakout-bar values:** T = H[k] and L_k = L[k]. For an area, Z_base = the area's lower edge.
+### B. Recognition [A0]
+- **Level:** a significant area's upper edge (known at k−1), or a 1H trendline.
+- **Breakout bar:**
+  - close ≥ edge + 0.15·ATR15[k], with the previous close not at or past that threshold;
+  - body ≥ 0.3 of the bar's range;
+  - close in the upper half of the bar.
+- **Duplicates:** a level within 0.25 ATR of one broken in the last 26 bars is not a new opportunity.
+- **Opportunity life:** bars k+1…k+16. It ends at the first of:
+  - an invalidation close (≤ edge − 0.15·ATR15[k]);
+  - a retest touch (low ≤ edge + 0.25·ATR15);
+  - a decision;
+  - bar k+16.
+- **Values kept:** T = H[k], L_k = L[k], Z_base = the broken area's lower edge.
 
 ### C. Entry
-The decision bar is the **first** bar in the opportunity's life with all four conditions:
+- The decision bar is the first bar in the opportunity's life with all of:
+  - **trigger** [A0]: C[q] > T and C[q] − T ≤ 0.5·ATR15[q];
+  - **trigger-bar close** in the upper half [A0];
+  - **EMA** [A0]: warm-up complete; EMA5 > EMA9; C[q] − EMA20 ≥ 0.5·ATR15[q];
+  - **window** [A0]: 09:45–15:30 ET, not the session's last bar, not a reserved session.
+- **Removed:** the consolidation-classifier gate and the natural-risk clause.
+- **One decision [V4: `one_decision`].** The plan is computed once, at the first triggered bar. A rejected plan ends the opportunity.
 
-| # | Condition | Tag |
-|---|---|---|
-| C1 | C[q] > T and C[q] − T ≤ 0.5·ATR15[q] | [A0] |
-| C2 | Trigger-bar close in the upper half of its range | [A0] |
-| C3 | EMA warm-up complete; EMA5 > EMA9; C[q] − EMA20 ≥ 0.5·ATR15[q] | [A0] |
-| C4 | 09:45–15:30 ET; not the last bar; not a reserved session | [A0] |
-| – | Consolidation-classifier gate; natural-risk clause | [–] |
-
-- If C1–C4 fail, the next bar is tried [A0].
-- At the decision bar the plan (§4.D–E) is computed once. If it is rejected, the opportunity ends [V4].
-
-### D. Risk [V4]
+### D. Risk [V4: `protective_stop`, `thesis_exit`]
 **Levels**
+- Anchor = C[q] + $0.02.
+- S0 = edge − 0.25·ATR15[k] − 0.05·ATR15[q].
+- u = anchor − S0.
+- S as in §3.5.
+- R = anchor − S; the position is sized to 1R of account risk.
 
-| Level | Definition |
-|---|---|
-| Anchor | C[q] + $0.02 [A0] |
-| S0 | A0's stop = edge − 0.25·ATR15[k] − 0.05·ATR15[q] |
-| u | thesis unit = anchor − S0 |
-| S | protective stop = min(S0, max(L_k, Z_base) − 0.05·ATR15[q]). For a trendline: min(S0, L_k − 0.05·ATR15[q]) |
-| R | anchor − S. Position size = 1R of account risk [A0 convention] |
+**Plan checks [A0]**
+- Floor: C[q] − S ≥ max(0.4·ATR15[q], $0.20).
+- Swing cap: R ≤ 2.5·ATR15[q].
 
 **Before TP1**
-- **Protective stop:** any minute low ≤ S. A gap through the stop fills at the open [A0 contract].
-- **Thesis exit:**
-  - a 15m close ≤ edge − 0.15·ATR15[k], followed by the next 15m close ≤ edge, closes the position at the following minute open;
-  - this is a market exit with the contract's slippage;
-  - it is evaluated on completed bars in every session held, the session boundary included.
+- **Protective stop:** any minute low ≤ S. A gap opening below the stop fills at the open [contract].
+- **Thesis exit:** as in §3.5. It is a market exit, with slippage. It is evaluated on completed bars in every session held.
 
-**After TP1:** the thesis exit no longer applies; §4.F governs the position.
+**After TP1:** §4.F governs the position.
 
-### E. Targets and room [V4]
-**Entry inside supply.** If an obstacle's near edge is within 0.25·ATR15[q] above the anchor, there is **no trade**.
+### E. Targets, room and execution geometry [V4: `obstacle_targets`, `entry_inside_supply`, `position_room`, `limit_geometry`]
+**Cap**
+- Cap = C[q] + 0.25·u (the frozen 0.25 fraction, applied to A0's unit).
+- Fill = min(cap, arrival open + $0.02). Cancel if the arrival open is above the cap [contract].
 
 **Targets**
 
-| Target | Price |
+| Target | Rule |
 |---|---|
-| TP1 | min(anchor + u, O1 − $0.01), where O1 is the lowest obstacle |
-| TP2 | The next obstacle at least 0.25·ATR15 above TP1 |
-| TP3 | The next obstacle at least 0.25·ATR15 above TP2 |
+| TP1 | anchor + u, or the first obstacle's near edge − $0.01 if that is lower |
+| TP2 | The next merged obstacle beyond TP1's: beyond O1 if TP1 is obstacle-capped, else the first obstacle above anchor + u |
+| TP3 | The merged obstacle after TP2's |
 
-**Portions [R3]**
-- Thirds.
-- Halves if there is no TP3.
-- A single target if there is no TP2.
+**Portions [R3]:** thirds, halves or a single target, as the targets exist.
 
-**Plan checks.** Any failure ends the opportunity.
+**No trade (terminal) if any of:**
+- an obstacle's near edge lies below cap + 0.25·ATR15[q] (entry inside supply);
+- TP1 ≤ cap + $0.01;
+- cap − S > 2.5·ATR15[q];
+- W_gross at the anchor < u.
 
-| # | Check | Tag |
-|---|---|---|
-| P1 | R ≤ 2.5·ATR15[q] | [A0] |
-| P2 | R ≥ max(0.4·ATR15[q], $0.20) | [A0] |
-| P3 | **Position room:** W ≥ u (§3.4) | [V4]; replaces revision 2's 0.5R TP1 check and the original room rule |
+### F. Runner management [R3 + V4: `runner_sizing`]
+- As in §3.6, after TP1 and after TP2.
 
-**Order [A0]**
-- Limit = C[q] + 0.25R, submitted one minute after the bar.
-- Fill = min(limit, arrival open + $0.02).
-- Cancelled if the arrival open is above the limit.
-
-**Costs [A0]**
-- $0.02 base / $0.04 stressed round trip, plus $0.02 market-exit slippage.
-- $0.01 trade-through for target fills.
-
-### F. Runner management [R3 with structural sizing]
-**At the TP1 fill**
-1. **Reference** [R3]:
-   - the latest intact 15m two-bar fractal low formed at or after k and confirmed by a closed 15m bar;
-   - otherwise, the 5m protected higher low of the breakout expansion.
-2. **Validity** [R3]:
-   - reference − 0.05·ATR15 is above the current stop;
-   - it is below the TP1-minute low.
-3. **Sizing** [V4]. Let P1 be the realized TP1 profit after stressed costs, and L the planned loss per share at the reference stop including stressed costs.
-   - If the whole remaining runner's L ≤ P1, keep the whole runner [R3].
-   - Otherwise keep floor(P1 ÷ L) shares, capped at the runner's size, and close the rest at the next minute open.
-4. **No valid reference:** close the runner at the next minute open [R3].
-
-**After TP2** [R3]
-- The same steps, with the realized profit to date.
-- The protected net R must increase.
-
-**Hold** [A0]
-- Three sessions; overnight allowed at every stage.
+**Hold [A0]**
+- Three sessions; overnight holding allowed.
 - Exit 5 minutes before the close of session 3.
-- No EMA exit, break-even move, trailing stop or 4th session.
-
-**Protection** applies at the stop *price*. Gap and slippage fills may realize a net loss (§3.6).
+- None of: EMA exit, break-even move, trailing stop, fourth session.
 
 ### G. Portfolio [A0]
 - At most 1 position per instrument and 2 in total.
 - A 15-minute duplicate-submission window.
 
 ### H. No-trade conditions
-1. 1H structure bearish with 1H alignment −1.
-2. Recognition fails: a non-significant level that is not a trendline; a break of less than 0.15 ATR; the candle body or close fails; or a duplicate.
-3. The opportunity has ended:
-   - an invalidation close;
-   - a retest touch;
-   - 16 bars elapsed;
-   - a decision already made.
-4. Trigger, extension, trigger-bar close or EMA conditions fail; or the bar is outside the time window, the session's last bar, or a reserved session.
-5. An obstacle within 0.25·ATR15 above the anchor (entry inside supply).
-6. R outside [max(0.4·ATR15, $0.20), 2.5·ATR15].
-7. Whole-position structural reward W < thesis risk u.
-8. Arrival open above the limit; capacity full; or a duplicate submission.
+1. 1H bearish structure with 1H alignment −1.
+2. Recognition fails.
+3. The opportunity has ended.
+4. Trigger, extension, trigger-bar close, EMA or time-window conditions fail.
+5. Floor or swing cap fails, at the anchor or at the cap.
+6. Entry inside supply.
+7. TP1 not above the cap.
+8. Whole-position structural reward below u.
+9. Arrival open above the cap; capacity full; or a duplicate submission.
 
-**Out of scope:** shorts, retests and continuation.
+**Out of scope:** shorts, retests, continuation.
 
 ---
 
-## 5. Component status
-
-| Component | V4 | Support | Notes |
-|---|---|---|---|
-| 1H combined rejection | Kept | Integrated | Never isolated |
-| Controlling levels (1H/4H) | **New use of existing engine logic** | None | Replaces "latest swing". Swings confirm late |
-| Breakout type | **New** | None | Sets the controlling obstacle. Adds no veto or confirmation |
-| Recognition, trigger, extension, candle | Kept | Integrated | |
-| EMA momentum / displacement | Kept | **Supported** | N0/N1 |
-| Consolidation gate, natural-risk clause | Removed | Directional (C1) / mixed (N) | Simplification |
-| One decision per opportunity | Kept, explicit | Integrated | No chasing |
-| Thesis exit (acceptance) + protective stop | **Redesigned** | Partial: the 18 held-boundary stops; S1 common trades | Untested combination |
-| TP1 = min(A0 price, obstacle) | **Redesigned** | Diagnostic (S1T0) | Same price as A0 when uncapped |
-| Room rule | **Replaced** by entry-inside-supply plus W ≥ u | The old veto removed average trades | W ≥ u is a break-even relation, unvalidated |
-| R3 targets, thirds, hold | Kept | **Supported** | |
-| Runner structural sizing | **New** | Restoration counts (27 too-deep closures) | Untested |
-| TP1-bar low, 0.5R check, $0.40 rule, 0.70 ATR | Withdrawn | – | |
-| Execution contract, portfolio | Unchanged | Contract | |
-
-**New parameters: none.**
-- Every distance reuses an existing engine or A0 value: 0.15, 0.25 and 0.05 ATR.
-- The two new relations are logical rather than tuned:
-  - W ≥ u (break-even of reward against thesis loss);
-  - runner loss ≤ realized profit (R3's own net-positive principle).
+## 5. Critical review of the corrections
+1. **Runner sizing may keep only small fractions.**
+   - Where structure is deep, k can be a small share of the runner.
+   - The benefit over R3's closure is then small; the downside is bounded by V ≥ need, except through gaps.
+   - Reported: the distribution of k and the realized value of sized runners.
+2. **The A0-unit cap.**
+   - It keeps the frozen safeguard's price bound.
+   - It may cancel some fills that a 0.25·R cap would have accepted. These are reported as cancellations by reason.
+3. **The room check compares with A0's own target.** It is a structural, not economic, test. The economics are judged by the evaluation, not assumed.
+4. **Trendline breaks keep S0.** That forgoes wider structural stops on 8-trade-scale cohorts, in exchange for no unbounded widening.
+5. **The objectives remain unlikely to be met in-sample** (revision 3, §6 limits stand):
+   - false breakouts are not prevented;
+   - the R-unit denominator grows where S < S0;
+   - the 2016–2017 low-volatility losses are not targeted by any threshold.
 
 ---
 
-## 6. Critical review
+## 6. Implementation verification (synthetic; no market data)
 
-| Element | Problem addressed | Mechanism | Evidence against / risk | Prior attempt | Redundant or restrictive? | Simpler alternative |
-|---|---|---|---|---|---|---|
-| Controlling levels | The latest swing mistaken for the ceiling | The structure-break logic identifies which level changes structure | Late confirmation; a protected high can be far, overstating room | None | No: changes targets only | Significant areas only, ignoring 1H/4H structure |
-| Breakout types | Context as labels | The type picks the controlling obstacle | Type outcomes are runner-dependent and descriptive | Cohorts only | No veto | One obstacle rule for all |
-| W ≥ u room check | Trades whose whole structure cannot repay the thesis loss | Break-even relation | May remove trades of average quality, as the room veto did. Unvalidated | Room rule, A2 | Partly overlaps entry-inside-supply (complementary: near vs total) | No check, as in A2: more trades, deeper drawdown |
-| Entry-inside-supply | Close obstacles ignored | Price has not cleared supply | Reuses the merge distance; may reject breakouts that would resolve through | None | Small | Ignore (revision 2) |
-| Acceptance-based thesis exit | Normal retests ending trades | Exit needs the close inside to be accepted | One more bar of exposure on true failures; untested | None | – | Single-close exit (revision 2) or A0 stop |
-| Area-bounded protective stop | Room without artificial widening | Structural origin, capped by the area base | Wider R lowers R-unit expectancy; overnight gaps (S1) | S1 | – | A0 stop |
-| Runner structural sizing | Premature closures without fake stops | Keeps the real stop, protects profit by size | Small kept fractions may add little; gaps can produce net losses | Restoration "hold at floor" (rejected) | – | R3 closure |
+**Module:** `b1v4_rules.py`. Decision-time pure functions:
+- `Flags`;
+- `protective_stop`;
+- `obstacle_set`;
+- `geometry`;
+- `plan`;
+- `thesis_exit_due`;
+- `runner_keep` / `runner_decision`;
+- `scale_portions`;
+- `shares`.
 
-**Honest limits**
-1. **False breakouts are not prevented.** V4 changes the controlling structure, the exits and the room, not the trigger. The 44% pre-TP1 failure rate may change little.
-2. **The objectives are unlikely to be reached in-sample** (65–75% wins, +0.30R, PF ≥ 1.75, drawdown ≤ 15R). No evidence supports them, and the R-unit denominator grows where the protective stop widens.
-3. **2016–2017 and low-volatility losses** are not addressed by any threshold, by instruction. They are reported by friction band.
-4. **Concentration** may increase if runner sizing keeps more runners.
-5. **Sample size:** roughly 120–190 trades on two correlated instruments. Every prior confidence interval has crossed zero.
-6. **Late 1H/4H confirmation** limits how current the controlling levels are.
+The module reads no data and simulates nothing.
+
+**Tests:** `test_b1v4_rules.py`. **20 passed.** Run from `research/asps/source` with the repository's standard environment.
+
+| Test | Checks |
+|---|---|
+| `test_a0_flags_disable_every_v4_rule` | All nine V4 switches are off in A0 mode, and A0's three rules are restored (natural clause, 1R room rule, classifier gate). Together these cover every flag |
+| `test_a0_mode_reproduces_frozen_capped_plan_and_r3_targets_exactly` | On 2,430 synthetic plans (areas, closes, ATRs, invalidations, differing ATR_k), A0 mode returns exactly `capped.capped_plan` and `rev.targets_for`, including rejection reasons. Controlling highs and a far breakout-bar low are supplied and have no effect |
+| `test_protective_stop_precedence` (5 cases) | Origin above the area base; bar from below the area; bar low above S0; thin area base above S0; trendline |
+| `test_protective_stop_randomised_invariants` | 5,000 cases: never tighter than S0; never below the area base unless S0 requires it; exact formula |
+| `test_geometry_quantities_are_distinct_and_ordered` | Worked example: u, cap from u, TP1 at A0's price. W, θ and R gross/net at the anchor and the cap; θ < R; W = u when uncapped |
+| `test_cap_never_looser_than_a0` | 3,000 cases: V4 cap ≤ A0 cap |
+| `test_room_rejects_when_obstacles_cap_the_whole_position` | An obstacle-capped single target is rejected. The same TP1 cap is accepted when TP2/TP3 compensate |
+| `test_any_fill_at_or_below_the_limit_keeps_accepted_geometry` | 3,000 random plans × 7 fills: reward ahead, TP1 above the fill, swing cap holds, fill ≤ the A0-unit cap |
+| `test_entry_inside_supply_uses_the_limit_and_counts_controlling_highs` | Controlling high near the cap → rejected; a non-significant area is ignored; the switch removes controlling highs |
+| `test_obstacles_merge_and_targets_follow_them` | Merging under 0.25 ATR; TP2/TP3 from areas and the 1H high |
+| `test_thesis_exit_needs_acceptance` | Test-and-reclaim keeps the trade; test-and-accept exits |
+| `test_runner_r3_behaviour_unchanged_when_full_runner_is_protected` | V4 = R3 when R3 keeps the runner |
+| `test_runner_sizing_arithmetic` | The solved k is exactly protected, a 1% larger k is not, and R3 would close |
+| `test_runner_sizing_randomised_invariants` | 20,000 states: exposure bound, weights, stop never loosened and below price, V ≥ need, equal to R3 where R3 keeps |
+| `test_rev_select_stop_matches_runner_decision_in_r3_mode` | 5,000 states: identical to the frozen `rev.select_stop` |
+| `test_allocation_preserved_and_integer_shares_round_down` | Proportional allocation; shares rounded down |
+
+**Defect found and fixed by these tests:** the room and cap geometry (§3.4). Revision 3's room check, evaluated at the 0.25·R cap, rejected all uncapped single-target plans.
+
+**Not yet implemented, to be written before freezing and covered by the freeze:**
+- The integration layer `b1v4.py`, which runs these rules over the frozen engine and contract:
+  - controlling levels from `structure_pass`, including the neutral range bounds;
+  - the thesis exit inside the per-portion exit loop;
+  - runner sizing inside `rev.run_portions` semantics.
+- Its tests:
+  - the data-level A0 reproduction (all switches off must reproduce the committed A0 × R3 ledgers exactly);
+  - the causality and perturbation tests.
+
+  These tests run on development data. They compare ledgers but compute no V4 outcome. Running them requires your authorization (§7.2).
 
 ---
 
-## 7. Evaluation plan (one run; only after explicit authorization)
+## 7. Frozen evaluation contract (proposed for approval)
 
-### 7.1 Freeze before outcomes
-Commit and push, with hashes, before any outcome is computed:
+### 7.1 Freeze (after approval, before any V4 outcome)
+Commit and push, with SHA-256 hashes:
 - this specification;
-- `b1v4.py` (plan, exit and management over the frozen engine and contract);
-- unit tests;
-- criteria and the attribution plan.
+- `b1v4_rules.py` and `b1v4.py`;
+- all tests;
+- `b1v4_contract.json`, containing the criteria below;
+- the attribution plan.
 
-### 7.2 Integrity tests
-**Synthetic unit tests** for every rule in §4 and every no-trade condition, including:
-- controlling-level selection;
-- the type rule;
-- W with merged portions;
-- the acceptance exit;
-- the area-bounded stop;
-- runner sizing, including the zero-share case.
+No change after freezing without a new owner decision.
 
-**A0 reproduction.** With the following settings, the code must reproduce A0 × R3 exactly:
-- S = S0, and the thesis exit off;
-- TP1 = anchor + R;
-- the room rule, gate and natural clause restored;
-- runner sizing off.
+### 7.2 Pre-run integrity (must all pass)
+- The synthetic suite (§6).
+- **Data-level A0 reproduction:** all switches off reproduces the A0 × R3 setup and portfolio ledgers exactly.
+- Causality and perturbation, with structure regeneration.
+- **Audits:**
+  - reserved sessions;
+  - duplicates;
+  - latency;
+  - fill ≤ cap;
+  - thesis-exit timing;
+  - runner reference validity;
+  - k ≤ w_r;
+  - stop monotonicity.
 
-**Causality and perturbation**, with structure regeneration.
-
-**Audits**
-- Reserved sessions, duplicates, latency and fill limits.
-- Thesis-exit timing.
-- Runner-reference validity and sizing arithmetic.
-
-### 7.3 Run
-- One run: SPY/QQQ 2016–2021.
-- Setup and portfolio books, separately.
-- Base, stressed and 1.5× stressed costs.
+### 7.3 One run
+- SPY/QQQ, 2016–2021.
+- Setup and portfolio books.
+- Costs: base, stressed, and 1.5× stressed.
 
 ### 7.4 Pre-registered reporting (descriptive)
 **Both books**
 - Trades, win rate, TP1 rate, expectancy, PF, net R, drawdown and underwater time.
-- MFE/MAE.
-- By year and instrument.
+- MFE and MAE.
+- Results by year and by instrument.
 
-**Breakout types and obstacles**
-- By breakout type.
-- By controlling obstacle (area, 1H, 4H).
-- By W/u band.
+**Geometry**
+- Distributions of u, W, θ and R at the anchor and at the cap.
+- Realized fill vs cap.
+- Realized loss on thesis exits vs θ, and on stops vs R.
+- **Expected reward measured:** realized R and target-hit rates by W/u band.
 
 **Exits**
-- Thesis exits vs tests that were reclaimed.
-- Protective stops and gaps.
+- Thesis exits; tests that were reclaimed; protective stops; gaps.
 - Overnight exposure before TP1.
 
 **Runners**
-- Runner actions: kept whole, kept partially (fraction), closed with no reference.
+- How each runner decision went: kept whole, sized (with the distribution of k), or closed.
 - Giveback.
-- **Every protected exit that realized a net loss**, with its cause.
+- **Every protected exit that realized a net loss, with its cause.**
 
-**Concentration and cohorts**
-- Results with and without the top 15 winners.
-- The N-type cohort: entries A0 rejected through its natural clause.
+**Cohorts**
+- By breakout type and by controlling obstacle.
+- Entry inside supply (shadow).
+- N-type entries.
 - Friction bands.
 - Trigger delay.
+
+**Concentration:** results with and without the top 15 winners.
 
 **Attribution vs A0 × R3, by matched opportunity**
 - Same entry, different plan.
 - New entries, by admitting rule.
-- Lost entries, by rejecting rule (entry inside supply, W check, cap, floor).
-- Shadow trades for rejected plans are simulated under the same contract and **never** mixed into results.
+- Lost entries, by rejecting rule.
+- Shadow trades are simulated under the same contract and never mixed into results.
 
 **Reserved-session exits:** reported separately.
 
-### 7.5 Frozen decision criteria
-V4 may be proposed for validation only if **all** of the following hold, in both books:
-1. Stressed expectancy ≥ A0's + 0.05R (both use 1R of account risk).
+### 7.5 Development criteria (all must hold, in both books)
+1. Stressed expectancy ≥ A0's + 0.05R.
 2. Stressed PF ≥ 1.35.
-3. Maximum drawdown not deeper than A0's (22.45R setup / 18.64R portfolio).
+3. Maximum drawdown not deeper than A0's: 22.45R setup / 18.64R portfolio.
 4. Positive years not fewer than A0's, and both instruments net-positive.
 5. Net R without the top 15 winners ≥ A0's equivalent.
 6. Net R > 0 at 1.5× stressed costs.
 7. At least 110 setup trades.
 8. All integrity checks pass.
 
-**Not gates.** The objectives are reported against, and win rate is never a gate on its own.
-
-**On failure**
-- No promotion.
-- No salvage cycle.
-- The attribution goes to owner review.
-
-### 7.6 Validation
-Out-of-sample confirmation needs separate authorization and is subject to the owner's data rules.
+**Meaning of the result**
+- **Passing:** only permits a request for separately authorized validation on data V4 was not designed on. It does **not** show the objectives are met, and is not a promotion or a live-trading decision.
+- **Objectives:** reported against, alongside the criteria, with the gap stated plainly.
+- **Failing:** no promotion, no salvage cycle, attribution goes to owner review.
 
 ---
 
 ## 8. Governance
-- **Preserved:** A0 × R3, every benchmark, ledger and checksum, and the execution contract.
-- **Unchanged:** restricted-data boundaries.
-- **Not done:** nothing here is implemented, configured or run.
-- **Next:** V4 requires final independent review and explicit authorization. §1 is completed by addendum when the per-chart answers reach this session.
+- Preserved: A0 × R3, every benchmark, ledger and checksum, and the execution contract with its safeguards.
+- Restricted-data boundaries are unchanged. Continuation remains suspended.
+- No historical evaluation was run. The only computations in this revision:
+  - the chart-review join on existing ledgers;
+  - the synthetic rule tests.
+- **Requested decision:** approve this specification, contract and verification for freezing, and authorize the integration layer with its data-level reproduction tests. A separate authorization is needed for the single evaluation run.

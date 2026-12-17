@@ -1,0 +1,46 @@
+blind_id,boundary_type,meaningful_structural_progression,entry_timing,expected_quality,decision_time_evidence,confidence
+B01,internal level,unclear,extended,medium,Recovery from deep decline; five bars after break and overhead bands remain,medium
+B02,internal level,no,early expansion,low,Small rebound at base of sharp selloff; trigger below EMA20,medium
+B03,range boundary,yes,extended,medium,Strong recovery toward prior highs; abrupt expansion and 4.21 ATR EMA distance,medium
+B04,internal level,no,early expansion,low,Flat base after selloff; modest lift inside broader decline,medium
+B05,range boundary,yes,extended,medium,Established rally and gap through upper boundary; extended from EMA20,medium
+B06,internal level,yes,early expansion,high,Sharp selloff recovery through local ceiling; higher timeframe overhead remains,medium
+B07,internal level,yes,mid,high,V recovery then flattening beneath prior highs; renewed push,medium
+B08,internal level,unclear,extended,medium,Recovery within larger decline; six-bar delay and nearby bands,medium
+B09,internal level,yes,extended,medium,Sustained recovery into former range; long advance before entry,medium
+B10,unclear,unclear,mid,medium,Compressed chart scale obscures boundary; local advance near highs,low
+B11,trendline,yes,mid,high,Recovery from local low breaks falling line; overhead horizontal areas remain,medium
+B12,range boundary,yes,mid,high,Repeated range highs cleared after pullback and renewed ascent,medium
+B13,internal level,unclear,early expansion,medium,Fresh local lift from depressed base; larger bearish context remains,medium
+B14,range boundary,yes,extended,medium,Recovery to upper range after gap; already far above EMA20,medium
+B15,internal level,unclear,early expansion,medium,Local recovery through nearby ceiling; broader downtrend intact,medium
+B16,internal level,yes,mid,high,Stepwise recovery from deep pullback into prior range,medium
+B17,range boundary,yes,mid,high,Recovery and consolidation near prior highs followed by renewed break,medium
+B18,range boundary,unclear,mid,medium,Flat upper range after earlier gap; fresh local push but limited visible expansion,medium
+B19,internal level,unclear,mid,medium,V recovery then sideways action near former ceiling; modest renewed push,medium
+B20,internal level,yes,mid,high,Stepwise recovery toward previous high; small boundary extension despite EMA distance,medium
+B21,range boundary,yes,mid,high,Established uptrend with local pause and renewed high,medium
+B22,trendline,unclear,mid,medium,Falling line crossed after recovery; larger range ceiling remains,medium
+B23,internal level,unclear,extended,low,Long steady advance into overhead area; little recent reset,medium
+B24,internal level,yes,extended,medium,Recovery with pause then renewed surge; already elevated above EMA20,medium
+B25,internal level,unclear,extended,low,Strong rebound into prior congestion within broader decline,medium
+B26,internal level,unclear,early expansion,medium,Local base and late-session rebound; broader recovery not yet established,medium
+B27,internal level,unclear,mid,medium,Gap-led recovery then long flat pause; renewed push but large EMA distance,medium
+B28,internal level,unclear,early expansion,medium,Sharp dip and local reclaim; broader upper range remains,medium
+B29,internal level,unclear,early expansion,medium,Early rebound in pronounced decline; short higher timeframe history,medium
+B30,internal level,yes,mid,high,Pullback recovery and renewed push within established bullish context,medium
+B31,internal level,yes,mid,high,Same recovery sequence as B16 at earlier lower boundary,medium
+B32,unclear,unclear,mid,medium,Compressed scale obscures structure; local rebound visible,low
+B33,range boundary,yes,extended,low,Long advance into upper range; five-bar delay and large boundary extension,medium
+B34,internal level,unclear,extended,low,Recovery after steep drop; eight-bar delay and overhead range,medium
+B35,internal level,unclear,extended,low,Recovery inside prior range; five-bar delay and large boundary extension,medium
+B36,internal level,unclear,mid,medium,Local rebound in broad decline; higher timeframe resistance remains,medium
+B37,internal level,unclear,mid,medium,Recovery from local low into former congestion; broader decline remains,medium
+B38,internal level,unclear,mid,medium,Gradual recovery within choppy range; nearby overhead levels,medium
+B39,range boundary,yes,extended,medium,Sustained recovery toward prior ceiling; large EMA displacement,medium
+B40,trendline,unclear,mid,low,Trendline crossing within choppy range; nearby horizontal obstacles,medium
+B41,range boundary,yes,extended,medium,Long sustained recovery into prior ceiling; elevated EMA distance,medium
+B42,internal level,unclear,mid,medium,Gradual recovery inside broader range; overhead levels close,medium
+B43,range boundary,yes,mid,high,Recovery from correction and renewed push through local high,medium
+B44,internal level,yes,mid,high,Same recovery as B20 at lower boundary; higher risk distance,medium
+B45,internal level,unclear,mid,medium,Local recovery after sharp dip; prior range highs remain overhead,medium
