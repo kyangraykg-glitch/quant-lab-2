@@ -5,5 +5,12 @@
  "approval": "Owner approved the frozen transition reference specification at f01b54b, subject to the historical data requests incurring no additional charges; single authorized 2022-2024 reference evaluation; frozen strategy, execution, classification, management and S1-S8 criteria retained; no repeat.",
  "data_cost_confirmation": "Alpaca market data is billed as a flat plan subscription with no per-request charges; the free Basic plan covers SIP history older than 15 minutes; all requests end at or before 2024-12-31 16:00 ET (same basis as adaptive_playbook_v1/DATA_VERIFICATION.md). An unsupported request is refused by the API, not billed.",
  "owner_acknowledgement_recorded": "Moving excess-gap dependence from a mandatory test (first draft of S5) to a conditional verdict label relaxes eligibility for consideration; it does not make the overall selection criteria strictly tougher (correcting spec section 4 wording).",
- "ultimate_objectives_not_replaced": "win 65-75%+, stressed expectancy >= +0.30R, PF >= 1.75, DD preferably <= 15R, consistent profitability after realistic costs"
+ "ultimate_objectives_not_replaced": "win 65-75%+, stressed expectancy >= +0.30R, PF >= 1.75, DD preferably <= 15R, consistent profitability after realistic costs",
+ "retry_authorization": {
+  "approved": "2026-12-19",
+  "attempt": 2,
+  "output": "research/asps/b1v3/evidence/t_ref_attempt2",
+  "basis": "Owner-approved technical recovery, not an additional strategy evaluation: attempt 1 failed TLS verification before receiving any market data or computing any outcome.",
+  "conditions": "pass through HTTPS_PROXY, REQUESTS_CA_BUNDLE, SSL_CERT_FILE; certificate verification kept; keys from env, never printed; attempt 1 record preserved; frozen candidate f01b54b and S1-S8 unchanged; stop on any further technical failure"
+ }
 }
