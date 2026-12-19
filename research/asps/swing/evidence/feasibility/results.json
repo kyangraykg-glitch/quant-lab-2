@@ -1,0 +1,43 @@
+{
+ "mode": "feasibility",
+ "checks": {
+  "frozen:swing/ps.py": true,
+  "frozen:swing/test_ps.py": true,
+  "frozen:swing/ps_verify.py": true,
+  "frozen:swing/ps_contract.json": true,
+  "frozen:source/lab5/data.py": true,
+  "frozen:source/lab5/safety.py": true
+ },
+ "events_with_10_session_window": 31,
+ "events_any": 31,
+ "per_instrument": {
+  "SPY": 16,
+  "QQQ": 4,
+  "IWM": 11
+ },
+ "per_year": {
+  "2016": 4,
+  "2017": 6,
+  "2018": 3,
+  "2019": 6,
+  "2020": 9,
+  "2021": 3
+ },
+ "years_with_events": 6,
+ "pullback_state_sessions": {
+  "SPY": 162,
+  "QQQ": 91,
+  "IWM": 195
+ },
+ "uptrend_context_sessions": {
+  "SPY": 609,
+  "QQQ": 627,
+  "IWM": 440
+ },
+ "thresholds": {
+  "min_events": 90,
+  "min_per_instrument": 25,
+  "min_years": 5
+ },
+ "passed": false
+}

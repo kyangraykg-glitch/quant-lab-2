@@ -1,0 +1,32 @@
+{
+ "SPY": {
+  "highs_20": 170,
+  "ctx_structure": 96,
+  "ctx_ema": 92,
+  "depth": 39,
+  "depth_and_intact": 27,
+  "area": 22,
+  "trigger_any": 17,
+  "event": 16
+ },
+ "QQQ": {
+  "highs_20": 161,
+  "ctx_structure": 92,
+  "ctx_ema": 87,
+  "depth": 44,
+  "depth_and_intact": 30,
+  "area": 21,
+  "trigger_any": 6,
+  "event": 4
+ },
+ "IWM": {
+  "highs_20": 107,
+  "ctx_structure": 57,
+  "ctx_ema": 57,
+  "depth": 31,
+  "depth_and_intact": 24,
+  "area": 23,
+  "trigger_any": 12,
+  "event": 11
+ }
+}
