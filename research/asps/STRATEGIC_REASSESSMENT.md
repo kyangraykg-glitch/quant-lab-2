@@ -99,6 +99,8 @@ Partly. Four restrictions materially changed what was tested.
 
 ## 4. Concepts to retire permanently
 
+> **Correction (owner review, 2026-12-19):** this section retires *implementations* (intraday, 15m-triggered, ~1–1.5 ATR15 stops), not the broader concepts at untested scales. See `REMAINING_DIRECTIONS_PROTOCOLS.md` §0.
+
 Each has been tested enough, in several forms, that further variants would be optimisation.
 
 | Concept | Evidence |
