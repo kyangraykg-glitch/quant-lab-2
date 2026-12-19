@@ -1,0 +1,71 @@
+{
+ "name": "B1 T: B1 V3 (A0 x R3) restricted to the existing structural-transition classification",
+ "spec": "TRANSITION_REFERENCE_SPEC.md",
+ "classification_of_evaluation": "reference-period confirmation (2022-2024 was examined earlier in the project); not independent validation",
+ "candidate": {
+  "intents": "b1v2.intents_a (frozen A0 recognition, trigger, EMA momentum/displacement, consolidation gate, 1H-against rejection)",
+  "eligibility": "breakout bar k of the opportunity: cx.st1h[k] == 'bearish' and cx.al1h[k] != -1 (b1t.is_transition; identical to b1d5.context_type == 'transition')",
+  "plan": "capped.capped_plan (frozen, natural minimum included)",
+  "management": "rev.managed('R3'): three targets, structural runner stops",
+  "execution": "b1v2.replay, execution_foundation/contract.json (latency 1 min, slippage 0.02, trade-through 0.01, costs 0.02 base / 0.04 stressed)",
+  "books": "setup (every qualifying setup) and portfolio (frozen capacity rules); the portfolio book is primary",
+  "hypothesis_recorded_not_a_rule": "momentum recovery while the lagging 1H structure label is still bearish, not a structural reversal"
+ },
+ "data": {
+  "reference_period": [
+   2022,
+   2024
+  ],
+  "instruments": [
+   "SPY",
+   "QQQ"
+  ],
+  "history": "continuous 2016-2024 minutes (2016-2021 development CSV archive + 2022-2024 SIP split-adjusted 1m bars fetched once via lab5.data into research/asps/dev/data/cache/lab5_ref, gitignored)",
+  "reserved_sessions": "development list plus 2022-2024 replay-reserved sessions with 5-session buffers (lab5.replay_exclusion on the sealed manifest, script only)",
+  "excluded": "independent validation instruments (GLD/TLT/XLE, IWM 2022-2024), 2025-2026 holdout, sealed chart-review materials"
+ },
+ "criteria": {
+  "min_trades": 15,
+  "min_exp_R": 0.2,
+  "min_PF": 1.3,
+  "max_dd_R": 15,
+  "min_years_nonneg": 2,
+  "book": "portfolio (setup book reported alongside)",
+  "costs": "stressed (0.04/share round trip) for every R figure",
+  "tests": {
+   "S1": "expectancy >= +0.20R",
+   "S2": "PF >= 1.30",
+   "S3": "max drawdown <= 15R",
+   "S4": "net R excluding the 3 largest winners > 0",
+   "S5": "drift-adjusted net R > 0, i.e. net R minus the portion-weighted overnight drift the same holdings would earn at the instrument-year mean overnight gap",
+   "S6": "mean excess entry->session-flat return vs unconditional same-minute entries (same instrument-year) > 0 ATR",
+   "S7": "non-negative net R in >= 2 of 3 years",
+   "S8": "non-negative net R in both SPY and QQQ"
+  },
+  "contradicts_if": "n >= 15 and (expectancy <= 0 or PF <= 1.0)",
+  "supports_if": "n >= 15 and S1..S8 all pass; labelled 'SUPPORTS (overnight-continuation dependent)' when net R with every held gap replaced by the average gap is <= 0",
+  "otherwise": "INCONCLUSIVE (includes n < 15)"
+ },
+ "decision_mapping": {
+  "SUPPORTS": "consider promotion to independent validation (separate owner approval)",
+  "SUPPORTS (overnight-continuation dependent)": "no automatic promotion: the owner decides whether an overnight-continuation effect is worth independent validation",
+  "CONTRADICTS": "close the transition opportunity; no optimization",
+  "INCONCLUSIVE": "not established; close without an optimization cycle"
+ },
+ "R_convention": "R = (exit - fill) / plan risk; plan risk = anchor limit - stop",
+ "reported_not_gated": [
+  "win rate (Wilson CI)",
+  "gross/base/stressed",
+  "DD duration",
+  "by year and instrument",
+  "trades per year",
+  "validity (follow-through vs structural failure)",
+  "intraday vs overnight",
+  "net R ex all gaps",
+  "net R ex excess gaps",
+  "excess returns +60m / next open / 3-session swing",
+  "ex-top-1/5, top-3 share",
+  "market buy-and-hold, summed overnight and intraday returns",
+  "development objectives (win>=0.65, exp>=0.30, PF>=1.75, DD<=15)"
+ ]
+}
