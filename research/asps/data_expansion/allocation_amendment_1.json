@@ -1,0 +1,18 @@
+{
+  "record": "data_expansion_allocation_amendment_1",
+  "amends": "allocation.json (sha256 25b38be6fe0c4df12187911da0cd1bfee6899cf81504e66956d42b9e3b39c6e3), which is not modified",
+  "date": "2026-12-19",
+  "status": "committed before any dividend-adjusted request",
+  "authority": "owner approval of the zero-cost dividend cross-check (2026-12-19)",
+  "adds": {
+    "purpose": "cross-check of the cash-dividend record and of the XLF 2016-09-19 distribution; analytical use only (executable prices stay raw)",
+    "symbols": ["SPY", "QQQ", "IWM", "XLF", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB"],
+    "timeframe": "1Day",
+    "adjustment": "dividend",
+    "feed": "sip",
+    "request_window_et": ["2016-01-04T00:00:00", "2021-12-31T23:59:59"],
+    "expected_requests": 10,
+    "additional_cost": "none permitted"
+  },
+  "unchanged": "every other term of allocation.json: no new instruments, no new periods, sealed and reserved data untouched, large caps deferred"
+}

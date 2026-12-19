@@ -75,3 +75,25 @@ def check_frame(df, a=None):
     lo, hi = window(a)
     if len(df) and (df.index.min() < lo or df.index.max() > hi):
         raise Refused("downloaded bars fall outside the allocated window")
+
+
+def amendment_1() -> dict:
+    raw = (HERE / "allocation_amendment_1.json").read_bytes()
+    want = (HERE / "allocation_amendment_1.sha256").read_text().split()[0]
+    if hashlib.sha256(raw).hexdigest() != want:
+        raise Refused("allocation_amendment_1.json does not match its committed checksum")
+    return json.loads(raw)
+
+
+def check_dividend_daily(sym, start, end, timeframe, adjustment, feed):
+    """Amendment 1: dividend-adjusted daily bars for the same instruments and period only."""
+    a, m = allocation(), amendment_1()["adds"]
+    check_symbol(sym, a)
+    if sym not in m["symbols"]:
+        raise Refused(f"{sym} not in amendment 1")
+    lo, hi = (pd.Timestamp(x, tz=TZ) for x in m["request_window_et"])
+    s, e = _ts(start), _ts(end)
+    if s < lo or e > hi or s > e:
+        raise Refused("outside the amendment window")
+    if (timeframe, adjustment, feed) != (m["timeframe"], m["adjustment"], m["feed"]):
+        raise Refused(f"{timeframe}/{adjustment}/{feed} not allowed by amendment 1")

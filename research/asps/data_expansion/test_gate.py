@@ -33,3 +33,15 @@ def test_corporate_actions():
         gate.check_corporate_actions(["XLF"], "2016-01-01", "2022-06-30", ["cash_dividend"], A)
     with pytest.raises(gate.Refused):
         gate.check_corporate_actions(["GLD"], "2016-01-01", "2021-12-31", ["cash_dividend"], A)
+
+
+def test_amendment_1():
+    gate.check_dividend_daily("XLF", "2016-01-04", "2021-12-31 23:59:59", "1Day", "dividend", "sip")
+    for args in [("GLD", "2016-01-04", "2021-12-31", "1Day", "dividend", "sip"),
+                 ("XLF", "2016-01-04", "2022-03-01", "1Day", "dividend", "sip"),
+                 ("XLF", "2016-01-04", "2021-12-31", "1Day", "all", "sip"),
+                 ("XLF", "2016-01-04", "2021-12-31", "30Min", "dividend", "sip")]:
+        with pytest.raises(gate.Refused):
+            gate.check_dividend_daily(*args)
+    with pytest.raises(gate.Refused):     # amendment does not widen the 30-minute gate
+        gate.check_bars("XLF", "2016-01-04", "2016-02-01", "30Min", "dividend", "sip")
