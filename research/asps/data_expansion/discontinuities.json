@@ -1,0 +1,15 @@
+{
+  "note": "Price discontinuities found in verification that the split adjustment and the Alpaca corporate-action record do not cover. Analytical returns spanning a listed session are excluded (set missing) until an authoritative adjustment factor is recorded; executable raw prices are never changed.",
+  "items": [
+    {"symbol": "XLF", "session": "2016-09-19", "raw_overnight_gap": -0.1815,
+     "cause": "distribution of Real Estate Select Sector SPDR (XLRE) shares to XLF holders when real estate left the financials sector (GICS change, Sept 2016); not a split, absent from the corporate-action record as a spin-off",
+     "handling": "XLF analytical return on 2016-09-19 excluded; any level or structure spanning 2016-09-16/19 must be rescaled with a verified factor or restarted after the break"}
+  ],
+  "dividend_record_gaps": {
+    "missing_quarter": {"SPY": ["2016Q1", "2018Q2", "2021Q4"], "XLB": ["2016Q1"], "XLI": ["2016Q1"], "XLP": ["2016Q1"],
+                        "XLU": ["2016Q1"], "XLV": ["2016Q1"], "XLY": ["2016Q1"]},
+    "exact_duplicate_records_removed": 4,
+    "unverified_records": [{"symbol": "XLF", "ex_date": "2016-09-19", "rate": 0.139146}, {"symbol": "XLV", "ex_date": "2019-12-30", "rate": 0.66554}],
+    "handling": "duplicates removed by (symbol, ex_date, rate); missing quarters left missing (not imputed); total-return series therefore understate returns on those ex-dates by about one quarterly dividend (0.3-0.6%)"
+  }
+}

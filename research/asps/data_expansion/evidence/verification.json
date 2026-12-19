@@ -1,0 +1,736 @@
+{
+ "sessions": 1511,
+ "early_close_sessions": 12,
+ "corporate_action_records": {
+  "cash_dividends": 237
+ },
+ "symbols": {
+  "SPY": {
+   "raw": {
+    "bars_all_hours": 47065,
+    "bars_rth": 19571,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 04:00:00-05:00",
+    "last_bar": "2021-12-31 17:30:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 0,
+    "sessions_incomplete": 0,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split": {
+    "bars_all_hours": 47065,
+    "bars_rth": 19571,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 04:00:00-05:00",
+    "last_bar": "2021-12-31 17:30:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 0,
+    "sessions_incomplete": 0,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split_check": {
+    "ratio_min": 1.0,
+    "ratio_max": 1.0,
+    "ratio_steps": [],
+    "corporate_action_splits": []
+   },
+   "largest_overnight_gaps_raw": [
+    {
+     "session": "2020-03-16",
+     "gap": -0.1098
+    },
+    {
+     "session": "2020-03-09",
+     "gap": -0.0744
+    },
+    {
+     "session": "2020-03-18",
+     "gap": -0.0706
+    }
+   ],
+   "dividends_per_year": {
+    "2016": 3,
+    "2017": 4,
+    "2018": 3,
+    "2019": 4,
+    "2020": 4,
+    "2021": 3
+   },
+   "dividend_ex_dates_off_calendar": 0
+  },
+  "QQQ": {
+   "raw": {
+    "bars_all_hours": 46456,
+    "bars_rth": 19570,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 04:00:00-05:00",
+    "last_bar": "2021-12-31 17:30:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 1,
+    "sessions_incomplete": 1,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split": {
+    "bars_all_hours": 46456,
+    "bars_rth": 19570,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 04:00:00-05:00",
+    "last_bar": "2021-12-31 17:30:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 1,
+    "sessions_incomplete": 1,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split_check": {
+    "ratio_min": 1.0,
+    "ratio_max": 1.0,
+    "ratio_steps": [],
+    "corporate_action_splits": []
+   },
+   "largest_overnight_gaps_raw": [
+    {
+     "session": "2020-03-16",
+     "gap": -0.1021
+    },
+    {
+     "session": "2020-03-09",
+     "gap": -0.0702
+    },
+    {
+     "session": "2020-03-12",
+     "gap": -0.0676
+    }
+   ],
+   "dividends_per_year": {
+    "2016": 4,
+    "2017": 4,
+    "2018": 4,
+    "2019": 4,
+    "2020": 4,
+    "2021": 4
+   },
+   "dividend_ex_dates_off_calendar": 0
+  },
+  "IWM": {
+   "raw": {
+    "bars_all_hours": 44305,
+    "bars_rth": 19571,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 04:00:00-05:00",
+    "last_bar": "2021-12-31 17:30:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 0,
+    "sessions_incomplete": 0,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split": {
+    "bars_all_hours": 44305,
+    "bars_rth": 19571,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 04:00:00-05:00",
+    "last_bar": "2021-12-31 17:30:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 0,
+    "sessions_incomplete": 0,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split_check": {
+    "ratio_min": 1.0,
+    "ratio_max": 1.0,
+    "ratio_steps": [],
+    "corporate_action_splits": []
+   },
+   "largest_overnight_gaps_raw": [
+    {
+     "session": "2020-03-16",
+     "gap": -0.1189
+    },
+    {
+     "session": "2020-11-09",
+     "gap": 0.0772
+    },
+    {
+     "session": "2020-03-12",
+     "gap": -0.0727
+    }
+   ],
+   "dividends_per_year": {
+    "2016": 4,
+    "2017": 4,
+    "2018": 4,
+    "2019": 4,
+    "2020": 4,
+    "2021": 4
+   },
+   "dividend_ex_dates_off_calendar": 0
+  },
+  "XLF": {
+   "raw": {
+    "bars_all_hours": 38107,
+    "bars_rth": 19571,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 04:00:00-05:00",
+    "last_bar": "2021-12-31 17:30:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 0,
+    "sessions_incomplete": 0,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split": {
+    "bars_all_hours": 38107,
+    "bars_rth": 19571,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 04:00:00-05:00",
+    "last_bar": "2021-12-31 17:30:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 0,
+    "sessions_incomplete": 0,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split_check": {
+    "ratio_min": 1.0,
+    "ratio_max": 1.0,
+    "ratio_steps": [],
+    "corporate_action_splits": []
+   },
+   "largest_overnight_gaps_raw": [
+    {
+     "session": "2016-09-19",
+     "gap": -0.1815
+    },
+    {
+     "session": "2020-03-16",
+     "gap": -0.162
+    },
+    {
+     "session": "2020-03-09",
+     "gap": -0.0899
+    }
+   ],
+   "dividends_per_year": {
+    "2016": 5,
+    "2017": 4,
+    "2018": 4,
+    "2019": 4,
+    "2020": 4,
+    "2021": 4
+   },
+   "dividend_ex_dates_off_calendar": 0
+  },
+  "XLV": {
+   "raw": {
+    "bars_all_hours": 27364,
+    "bars_rth": 19571,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 08:00:00-05:00",
+    "last_bar": "2021-12-31 16:30:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 0,
+    "sessions_incomplete": 0,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split": {
+    "bars_all_hours": 27364,
+    "bars_rth": 19571,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 08:00:00-05:00",
+    "last_bar": "2021-12-31 16:30:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 0,
+    "sessions_incomplete": 0,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split_check": {
+    "ratio_min": 1.0,
+    "ratio_max": 1.0,
+    "ratio_steps": [],
+    "corporate_action_splits": []
+   },
+   "largest_overnight_gaps_raw": [
+    {
+     "session": "2020-03-16",
+     "gap": -0.091
+    },
+    {
+     "session": "2020-03-09",
+     "gap": -0.0593
+    },
+    {
+     "session": "2020-03-12",
+     "gap": -0.0592
+    }
+   ],
+   "dividends_per_year": {
+    "2016": 3,
+    "2017": 4,
+    "2018": 4,
+    "2019": 5,
+    "2020": 4,
+    "2021": 4
+   },
+   "dividend_ex_dates_off_calendar": 0
+  },
+  "XLI": {
+   "raw": {
+    "bars_all_hours": 26434,
+    "bars_rth": 19571,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 04:00:00-05:00",
+    "last_bar": "2021-12-31 17:30:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 0,
+    "sessions_incomplete": 0,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split": {
+    "bars_all_hours": 26434,
+    "bars_rth": 19571,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 04:00:00-05:00",
+    "last_bar": "2021-12-31 17:30:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 0,
+    "sessions_incomplete": 0,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split_check": {
+    "ratio_min": 1.0,
+    "ratio_max": 1.0,
+    "ratio_steps": [],
+    "corporate_action_splits": []
+   },
+   "largest_overnight_gaps_raw": [
+    {
+     "session": "2020-03-16",
+     "gap": -0.1075
+    },
+    {
+     "session": "2020-03-12",
+     "gap": -0.0852
+    },
+    {
+     "session": "2020-03-09",
+     "gap": -0.0792
+    }
+   ],
+   "dividends_per_year": {
+    "2016": 3,
+    "2017": 4,
+    "2018": 4,
+    "2019": 4,
+    "2020": 4,
+    "2021": 4
+   },
+   "dividend_ex_dates_off_calendar": 0
+  },
+  "XLY": {
+   "raw": {
+    "bars_all_hours": 24777,
+    "bars_rth": 19571,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 08:30:00-05:00",
+    "last_bar": "2021-12-31 17:30:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 0,
+    "sessions_incomplete": 0,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split": {
+    "bars_all_hours": 24777,
+    "bars_rth": 19571,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 08:30:00-05:00",
+    "last_bar": "2021-12-31 17:30:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 0,
+    "sessions_incomplete": 0,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split_check": {
+    "ratio_min": 1.9997081995914794,
+    "ratio_max": 2.0002797985450473,
+    "ratio_steps": [],
+    "corporate_action_splits": []
+   },
+   "largest_overnight_gaps_raw": [
+    {
+     "session": "2020-03-16",
+     "gap": -0.1059
+    },
+    {
+     "session": "2020-03-09",
+     "gap": -0.0747
+    },
+    {
+     "session": "2020-03-12",
+     "gap": -0.0724
+    }
+   ],
+   "dividends_per_year": {
+    "2016": 3,
+    "2017": 4,
+    "2018": 4,
+    "2019": 4,
+    "2020": 4,
+    "2021": 4
+   },
+   "dividend_ex_dates_off_calendar": 0
+  },
+  "XLP": {
+   "raw": {
+    "bars_all_hours": 26382,
+    "bars_rth": 19571,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 04:00:00-05:00",
+    "last_bar": "2021-12-31 16:00:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 0,
+    "sessions_incomplete": 0,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split": {
+    "bars_all_hours": 26382,
+    "bars_rth": 19571,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 04:00:00-05:00",
+    "last_bar": "2021-12-31 16:00:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 0,
+    "sessions_incomplete": 0,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split_check": {
+    "ratio_min": 1.0,
+    "ratio_max": 1.0,
+    "ratio_steps": [],
+    "corporate_action_splits": []
+   },
+   "largest_overnight_gaps_raw": [
+    {
+     "session": "2020-03-16",
+     "gap": -0.0921
+    },
+    {
+     "session": "2020-03-12",
+     "gap": -0.0601
+    },
+    {
+     "session": "2020-03-09",
+     "gap": -0.0574
+    }
+   ],
+   "dividends_per_year": {
+    "2016": 3,
+    "2017": 4,
+    "2018": 4,
+    "2019": 4,
+    "2020": 4,
+    "2021": 4
+   },
+   "dividend_ex_dates_off_calendar": 0
+  },
+  "XLU": {
+   "raw": {
+    "bars_all_hours": 28737,
+    "bars_rth": 19571,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 04:30:00-05:00",
+    "last_bar": "2021-12-31 16:30:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 0,
+    "sessions_incomplete": 0,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split": {
+    "bars_all_hours": 28737,
+    "bars_rth": 19571,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 04:30:00-05:00",
+    "last_bar": "2021-12-31 16:30:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 0,
+    "sessions_incomplete": 0,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split_check": {
+    "ratio_min": 1.9995355318160704,
+    "ratio_max": 2.0003108486167234,
+    "ratio_steps": [],
+    "corporate_action_splits": []
+   },
+   "largest_overnight_gaps_raw": [
+    {
+     "session": "2020-03-16",
+     "gap": -0.0986
+    },
+    {
+     "session": "2020-03-18",
+     "gap": -0.0571
+    },
+    {
+     "session": "2020-03-12",
+     "gap": -0.0547
+    }
+   ],
+   "dividends_per_year": {
+    "2016": 3,
+    "2017": 4,
+    "2018": 4,
+    "2019": 4,
+    "2020": 4,
+    "2021": 4
+   },
+   "dividend_ex_dates_off_calendar": 0
+  },
+  "XLB": {
+   "raw": {
+    "bars_all_hours": 24826,
+    "bars_rth": 19571,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 09:30:00-05:00",
+    "last_bar": "2021-12-31 16:00:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 0,
+    "sessions_incomplete": 0,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split": {
+    "bars_all_hours": 24826,
+    "bars_rth": 19571,
+    "duplicates": 0,
+    "first_bar": "2016-01-04 09:30:00-05:00",
+    "last_bar": "2021-12-31 16:00:00-05:00",
+    "outside_window": 0,
+    "misaligned_rth_bars": 0,
+    "sessions": 1511,
+    "sessions_missing": 0,
+    "rth_slots_expected": 19571,
+    "rth_slots_missing": 0,
+    "sessions_incomplete": 0,
+    "early_close_sessions": 12,
+    "early_close_bars_after_close_in_rth": 0,
+    "ohlc_invalid": 0
+   },
+   "split_check": {
+    "ratio_min": 1.9994635193133048,
+    "ratio_max": 2.000521376433785,
+    "ratio_steps": [],
+    "corporate_action_splits": []
+   },
+   "largest_overnight_gaps_raw": [
+    {
+     "session": "2020-03-16",
+     "gap": -0.1355
+    },
+    {
+     "session": "2020-03-12",
+     "gap": -0.0732
+    },
+    {
+     "session": "2020-03-09",
+     "gap": -0.0716
+    }
+   ],
+   "dividends_per_year": {
+    "2016": 3,
+    "2017": 4,
+    "2018": 4,
+    "2019": 4,
+    "2020": 4,
+    "2021": 4
+   },
+   "dividend_ex_dates_off_calendar": 0
+  }
+ },
+ "minute_consistency": {
+  "SPY": {
+   "bars_30m": 19571,
+   "bars_from_minutes": 19571,
+   "matched": 19571,
+   "only_30m": 0,
+   "only_minutes": 0,
+   "open_exact_share": 1.0,
+   "open_max_abs_diff": 0.0,
+   "high_exact_share": 1.0,
+   "high_max_abs_diff": 0.0,
+   "low_exact_share": 1.0,
+   "low_max_abs_diff": 0.0,
+   "close_exact_share": 1.0,
+   "close_max_abs_diff": 0.0,
+   "volume_ratio_median": 1.0,
+   "daily_high_exact_share": 1.0,
+   "daily_low_exact_share": 1.0,
+   "daily_close_exact_share": 1.0
+  },
+  "QQQ": {
+   "bars_30m": 19570,
+   "bars_from_minutes": 19570,
+   "matched": 19570,
+   "only_30m": 0,
+   "only_minutes": 0,
+   "open_exact_share": 1.0,
+   "open_max_abs_diff": 0.0,
+   "high_exact_share": 1.0,
+   "high_max_abs_diff": 0.0,
+   "low_exact_share": 1.0,
+   "low_max_abs_diff": 0.0,
+   "close_exact_share": 1.0,
+   "close_max_abs_diff": 0.0,
+   "volume_ratio_median": 1.0,
+   "daily_high_exact_share": 1.0,
+   "daily_low_exact_share": 1.0,
+   "daily_close_exact_share": 1.0
+  },
+  "IWM": {
+   "bars_30m": 19571,
+   "bars_from_minutes": 19571,
+   "matched": 19571,
+   "only_30m": 0,
+   "only_minutes": 0,
+   "open_exact_share": 1.0,
+   "open_max_abs_diff": 0.0,
+   "high_exact_share": 1.0,
+   "high_max_abs_diff": 0.0,
+   "low_exact_share": 1.0,
+   "low_max_abs_diff": 0.0,
+   "close_exact_share": 1.0,
+   "close_max_abs_diff": 0.0,
+   "volume_ratio_median": 1.0,
+   "daily_high_exact_share": 1.0,
+   "daily_low_exact_share": 1.0,
+   "daily_close_exact_share": 1.0
+  }
+ },
+ "causal": {
+  "SPY": {
+   "cuts": 40,
+   "timeframes": 3,
+   "mismatches": 0
+  },
+  "XLF": {
+   "cuts": 40,
+   "timeframes": 3,
+   "mismatches": 0
+  },
+  "XLU": {
+   "cuts": 40,
+   "timeframes": 3,
+   "mismatches": 0
+  }
+ },
+ "reserved_sessions": 260
+}

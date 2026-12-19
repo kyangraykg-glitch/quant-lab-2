@@ -1,0 +1,94 @@
+{
+ "sessions": 1511,
+ "early_close_sessions": 12,
+ "corporate_action_records": {
+  "cash_dividends": 237
+ },
+ "minute_consistency": {
+  "SPY": {
+   "bars_30m": 19571,
+   "bars_from_minutes": 19571,
+   "matched": 19571,
+   "only_30m": 0,
+   "only_minutes": 0,
+   "open_exact_share": 1.0,
+   "open_max_abs_diff": 0.0,
+   "high_exact_share": 1.0,
+   "high_max_abs_diff": 0.0,
+   "low_exact_share": 1.0,
+   "low_max_abs_diff": 0.0,
+   "close_exact_share": 1.0,
+   "close_max_abs_diff": 0.0,
+   "volume_ratio_median": 1.0,
+   "daily_high_exact_share": 1.0,
+   "daily_low_exact_share": 1.0,
+   "daily_close_exact_share": 1.0
+  },
+  "QQQ": {
+   "bars_30m": 19570,
+   "bars_from_minutes": 19570,
+   "matched": 19570,
+   "only_30m": 0,
+   "only_minutes": 0,
+   "open_exact_share": 1.0,
+   "open_max_abs_diff": 0.0,
+   "high_exact_share": 1.0,
+   "high_max_abs_diff": 0.0,
+   "low_exact_share": 1.0,
+   "low_max_abs_diff": 0.0,
+   "close_exact_share": 1.0,
+   "close_max_abs_diff": 0.0,
+   "volume_ratio_median": 1.0,
+   "daily_high_exact_share": 1.0,
+   "daily_low_exact_share": 1.0,
+   "daily_close_exact_share": 1.0
+  },
+  "IWM": {
+   "bars_30m": 19571,
+   "bars_from_minutes": 19571,
+   "matched": 19571,
+   "only_30m": 0,
+   "only_minutes": 0,
+   "open_exact_share": 1.0,
+   "open_max_abs_diff": 0.0,
+   "high_exact_share": 1.0,
+   "high_max_abs_diff": 0.0,
+   "low_exact_share": 1.0,
+   "low_max_abs_diff": 0.0,
+   "close_exact_share": 1.0,
+   "close_max_abs_diff": 0.0,
+   "volume_ratio_median": 1.0,
+   "daily_high_exact_share": 1.0,
+   "daily_low_exact_share": 1.0,
+   "daily_close_exact_share": 1.0
+  }
+ },
+ "causal": {
+  "SPY": {
+   "cuts": 40,
+   "timeframes": 3,
+   "mismatches": 0
+  },
+  "XLF": {
+   "cuts": 40,
+   "timeframes": 3,
+   "mismatches": 0
+  },
+  "XLU": {
+   "cuts": 40,
+   "timeframes": 3,
+   "mismatches": 0
+  }
+ },
+ "reserved_sessions": 260
+}
+SPY {'bars_rth': 19571, 'duplicates': 0, 'sessions_missing': 0, 'rth_slots_missing': 0, 'misaligned_rth_bars': 0, 'ohlc_invalid': 0, 'outside_window': 0} [] [{'session': '2020-03-16', 'gap': -0.1098}, {'session': '2020-03-09', 'gap': -0.0744}] {2016: 3, 2017: 4, 2018: 3, 2019: 4, 2020: 4, 2021: 3}
+QQQ {'bars_rth': 19570, 'duplicates': 0, 'sessions_missing': 0, 'rth_slots_missing': 1, 'misaligned_rth_bars': 0, 'ohlc_invalid': 0, 'outside_window': 0} [] [{'session': '2020-03-16', 'gap': -0.1021}, {'session': '2020-03-09', 'gap': -0.0702}] {2016: 4, 2017: 4, 2018: 4, 2019: 4, 2020: 4, 2021: 4}
+IWM {'bars_rth': 19571, 'duplicates': 0, 'sessions_missing': 0, 'rth_slots_missing': 0, 'misaligned_rth_bars': 0, 'ohlc_invalid': 0, 'outside_window': 0} [] [{'session': '2020-03-16', 'gap': -0.1189}, {'session': '2020-11-09', 'gap': 0.0772}] {2016: 4, 2017: 4, 2018: 4, 2019: 4, 2020: 4, 2021: 4}
+XLF {'bars_rth': 19571, 'duplicates': 0, 'sessions_missing': 0, 'rth_slots_missing': 0, 'misaligned_rth_bars': 0, 'ohlc_invalid': 0, 'outside_window': 0} [] [{'session': '2016-09-19', 'gap': -0.1815}, {'session': '2020-03-16', 'gap': -0.162}] {2016: 5, 2017: 4, 2018: 4, 2019: 4, 2020: 4, 2021: 4}
+XLV {'bars_rth': 19571, 'duplicates': 0, 'sessions_missing': 0, 'rth_slots_missing': 0, 'misaligned_rth_bars': 0, 'ohlc_invalid': 0, 'outside_window': 0} [] [{'session': '2020-03-16', 'gap': -0.091}, {'session': '2020-03-09', 'gap': -0.0593}] {2016: 3, 2017: 4, 2018: 4, 2019: 5, 2020: 4, 2021: 4}
+XLI {'bars_rth': 19571, 'duplicates': 0, 'sessions_missing': 0, 'rth_slots_missing': 0, 'misaligned_rth_bars': 0, 'ohlc_invalid': 0, 'outside_window': 0} [] [{'session': '2020-03-16', 'gap': -0.1075}, {'session': '2020-03-12', 'gap': -0.0852}] {2016: 3, 2017: 4, 2018: 4, 2019: 4, 2020: 4, 2021: 4}
+XLY {'bars_rth': 19571, 'duplicates': 0, 'sessions_missing': 0, 'rth_slots_missing': 0, 'misaligned_rth_bars': 0, 'ohlc_invalid': 0, 'outside_window': 0} [] [{'session': '2020-03-16', 'gap': -0.1059}, {'session': '2020-03-09', 'gap': -0.0747}] {2016: 3, 2017: 4, 2018: 4, 2019: 4, 2020: 4, 2021: 4}
+XLP {'bars_rth': 19571, 'duplicates': 0, 'sessions_missing': 0, 'rth_slots_missing': 0, 'misaligned_rth_bars': 0, 'ohlc_invalid': 0, 'outside_window': 0} [] [{'session': '2020-03-16', 'gap': -0.0921}, {'session': '2020-03-12', 'gap': -0.0601}] {2016: 3, 2017: 4, 2018: 4, 2019: 4, 2020: 4, 2021: 4}
+XLU {'bars_rth': 19571, 'duplicates': 0, 'sessions_missing': 0, 'rth_slots_missing': 0, 'misaligned_rth_bars': 0, 'ohlc_invalid': 0, 'outside_window': 0} [] [{'session': '2020-03-16', 'gap': -0.0986}, {'session': '2020-03-18', 'gap': -0.0571}] {2016: 3, 2017: 4, 2018: 4, 2019: 4, 2020: 4, 2021: 4}
+XLB {'bars_rth': 19571, 'duplicates': 0, 'sessions_missing': 0, 'rth_slots_missing': 0, 'misaligned_rth_bars': 0, 'ohlc_invalid': 0, 'outside_window': 0} [] [{'session': '2020-03-16', 'gap': -0.1355}, {'session': '2020-03-12', 'gap': -0.0732}] {2016: 3, 2017: 4, 2018: 4, 2019: 4, 2020: 4, 2021: 4}
