@@ -1,0 +1,43 @@
+{
+  "strategy": "HTC v1 higher-timeframe trend continuation",
+  "spec": "HTC_STRATEGY_SPEC.md with the owner's three corrections (section 11 of the spec)",
+  "approved": "owner approval 2026-12-19 of HTC v1 and V30 with three corrections",
+  "configurations": {"primary": {"trigger_tf": "1h"}, "V30": {"trigger_tf": "30m"}},
+  "instruments": {"primary": ["SPY", "QQQ"], "secondary": ["IWM", "XLB", "XLF", "XLI", "XLP", "XLU", "XLV", "XLY"]},
+  "period": ["2016-01-04", "2021-12-31"],
+  "direction": "long",
+  "parameters": {"fractal": 2, "atr_n": 14, "depth_atr": 1.0, "age_sessions": [1, 20], "stop_buffer_atr": 0.10,
+                 "risk_atr": [0.4, 2.5], "room_min_R": 1.0, "t1_fraction": 0.5, "t1_time_stop_sessions": 15,
+                 "runner_time_stop_sessions": 30, "t2": "H + (H - L)", "open_risk_cap_R": 3.0},
+  "corrections": {
+    "1_structural_profit_protection": "no automatic breakeven and no mechanical trailing; after T1 the runner keeps the structural stop until a 4h swing low formed after entry is confirmed as a higher low by a later 4h close above the highest 4h high between the entry bar and that low; the stop then moves to that low - 0.10 ATR_d (never down). With room >= 1R at the fill, the structural stop alone keeps the whole trade at or above zero before costs and gaps after T1.",
+    "2_recheck_at_executable_entry": "risk bounds and room >= 1.0R are recomputed at the actual fill (next 30m open + slippage); failure cancels the trade",
+    "3_verdict_tiers": "PASS / INCONCLUSIVE / PROMISING / UNSUCCESSFUL as below; only PASS advances to validation"
+  },
+  "execution": {"entry": "market at next 30m open + 0.02", "stop_fill": "min(stop, open) - 0.02",
+                "limit_fill": "at limit if 30m high >= limit + 0.01; gap above T1 fills at T1 (conservative)",
+                "ambiguity": "stop first; T1 then runner stop in the same bar = runner stopped",
+                "costs": {"stress_round_trip": 0.04, "base_round_trip": 0.02},
+                "time_exits": "close of session e+15 (no T1) / e+30 (runner) - 0.02",
+                "dividends": "verified reconciled dividends credited to longs held over the ex-date",
+                "data_rules": "no trigger on reserved sessions (correction consumed); XLF setups with structure window spanning 2016-09-19 excluded; positions closed at the close before a recorded discontinuity; open positions closed at the last 2021 bar (flagged)"},
+  "feasibility_gate": {"unit": "executable setups (signal passing all rules and the recheck at the fill)",
+                       "min_total": 150, "min_spy_qqq": 40, "min_clusters": 60, "min_per_year": 10,
+                       "applies_to": "each configuration separately; a failing configuration is INFEASIBLE and not evaluated"},
+  "acceptance_primary_portfolio_stressed": {
+    "A1_win_rate": 0.65, "A2_expectancy_R": 0.30, "A3_profit_factor": 1.75, "A4_max_drawdown_R": 15,
+    "A5": "net positive in >= 5 of 6 years and no year below -3R",
+    "A6": "net positive without the 5 best trades; month-block bootstrap (5000, seed 0) 90% lower bound of expectancy > 0",
+    "A7": "setup-book expectancy exceeds the matched random-entry control expectancy by >= 0.10R",
+    "A8": "portfolio >= 20 trades/year and SPY+QQQ portfolio >= 6 trades/year",
+    "A9": "SPY+QQQ portfolio book: expectancy >= 0.15R, PF >= 1.40, win >= 0.60"},
+  "control": "per setup-book trade, 20 entries at random complete trigger-tf bars of the same instrument and year, in non-reserved sessions whose daily structure (as of the prior close) has ascending last two confirmed swing highs and lows; stop, T1 and T2 at the trade's own distances in R/ATR from the fill; identical management and costs; seed 0",
+  "verdicts": {
+    "PASS": "A1-A9 all met -> may proceed to validation (separate step)",
+    "INCONCLUSIVE": "A1-A5, A7, A9 and the ex-top-5 part of A6 met, but the bootstrap bound of A6 or A8 missed -> retained, not validated",
+    "PROMISING": "not PASS/INCONCLUSIVE but all of: expectancy >= 0.15R, PF >= 1.35, win >= 0.55, A7 excess >= 0.05R, ex-top-5 net > 0, >= 4 of 6 years positive, max DD <= 20R, SPY+QQQ expectancy > 0 -> retained for one targeted refinement cycle, not validated",
+    "UNSUCCESSFUL": "otherwise -> this implementation closed; the concept is not retired"},
+  "variant_rule": "V30 judged on the same criteria; no automatic promotion; two configurations disclosed",
+  "single_run": true,
+  "no_access": ["2022 onward", "sealed or reclassified instruments", "large caps", "holdout"]
+}

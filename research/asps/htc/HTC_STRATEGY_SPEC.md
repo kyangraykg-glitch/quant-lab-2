@@ -376,3 +376,28 @@ Every element is objective, so automation follows the same definitions.
 - B1 is not reopened.
 - No validation or holdout access.
 - Evaluation awaits approval.
+
+---
+
+## 11. Owner's corrections (approval 2026-12-19); these supersede the sections above where they differ
+1. **Structural profit protection replaces automatic breakeven and mechanical trailing.**
+   - Before T1, the stop stays at the structural level (L − 0.10 ATR_d).
+   - After T1, the runner keeps that stop. It moves only when a **4h swing low formed after entry** is confirmed as a **higher low**: a later 4h close above the highest 4h high between the entry bar and that low. The stop then goes to that low − 0.10 ATR_d. It never moves down.
+   - Ordinary corrections that have not produced a confirmed higher low leave the stop alone.
+   - Realised profit is protected structurally: with room ≥ 1R at the fill, the T1 half (≥ +0.5R) covers a runner stop at the structural level (−0.5R) before costs and gaps.
+2. **Reward-to-risk rechecked at the executable entry:**
+   - R1 (0.4–2.5 ATR_d) and R2 (room ≥ 1.0R) are recomputed at the actual fill (next 30m open + $0.02).
+   - Failure cancels the trade ("cancel_recheck_at_fill").
+3. **Verdict tiers.** The strict objectives (A1–A9) still govern advancement to validation.
+   - **PASS:** A1–A9 met; may proceed to validation.
+   - **INCONCLUSIVE:** A1–A5, A7, A9 and the ex-top-5 part of A6 met, but the A6 bootstrap bound or A8 missed. Retained.
+   - **PROMISING:** short of the objectives but meaningful progress. All of: expectancy ≥ +0.15R, PF ≥ 1.35, win ≥ 55%, excess over control ≥ +0.05R, positive without the top 5, ≥ 4 of 6 years positive, maximum drawdown ≤ 20R, SPY + QQQ expectancy > 0. **Retained for one targeted refinement cycle**, not validated.
+   - **UNSUCCESSFUL:** otherwise. This implementation is closed; the concept is not retired.
+
+**Clarifications fixed before outcomes:**
+- A7 compares the **setup book** with the control (like for like, no caps). The portfolio-minus-control difference is also reported.
+- A gap above H at the next open fills T1 at H (conservative).
+- The feasibility gate counts **executable** setups (after the recheck at the fill), for each configuration separately.
+- Positions are closed at the close before a recorded discontinuity, and at the last 2021 bar (flagged).
+
+**Disclosure:** implementation smoke runs and outcome-blind verification displayed recognition counts before this freeze. No rule or parameter was changed after seeing them. No exit, R or P&L on real data was computed before the freeze.

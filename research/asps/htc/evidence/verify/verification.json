@@ -1,0 +1,107 @@
+{
+ "instruments": {
+  "SPY": {
+   "1h": {
+    "recognised": 61
+   },
+   "30m": {
+    "recognised": 80
+   }
+  },
+  "QQQ": {
+   "1h": {
+    "recognised": 58
+   },
+   "30m": {
+    "recognised": 86
+   }
+  },
+  "IWM": {
+   "1h": {
+    "recognised": 44
+   },
+   "30m": {
+    "recognised": 61
+   }
+  },
+  "XLB": {
+   "1h": {
+    "recognised": 52
+   },
+   "30m": {
+    "recognised": 73
+   }
+  },
+  "XLF": {
+   "1h": {
+    "recognised": 53
+   },
+   "30m": {
+    "recognised": 77
+   }
+  },
+  "XLI": {
+   "1h": {
+    "recognised": 59
+   },
+   "30m": {
+    "recognised": 78
+   }
+  },
+  "XLP": {
+   "1h": {
+    "recognised": 52
+   },
+   "30m": {
+    "recognised": 77
+   }
+  },
+  "XLU": {
+   "1h": {
+    "recognised": 58
+   },
+   "30m": {
+    "recognised": 73
+   }
+  },
+  "XLV": {
+   "1h": {
+    "recognised": 48
+   },
+   "30m": {
+    "recognised": 64
+   }
+  },
+  "XLY": {
+   "1h": {
+    "recognised": 58
+   },
+   "30m": {
+    "recognised": 85
+   }
+  }
+ },
+ "checks": {
+  "independent_rederivation": [
+   1297,
+   0
+  ],
+  "first_trigger_sampled": [
+   160,
+   0
+  ],
+  "prefix_invariance": [
+   60,
+   0
+  ],
+  "future_perturbation": [
+   60,
+   0
+  ],
+  "entry_mechanics": [
+   384,
+   0
+  ]
+ },
+ "all_pass": true
+}
