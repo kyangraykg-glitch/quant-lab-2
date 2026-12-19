@@ -1,0 +1,77 @@
+"""Data gate for the authorized data expansion (allocation.json, committed before any download).
+
+Every request of this package passes check_bars or check_corporate_actions. The gate refuses:
+- any instrument not enabled in the allocation (sealed, previously examined, conditional large caps included);
+- any time outside 2016-01-04 00:00 ET .. 2021-12-31 23:59:59 ET (2022-2026 never requested);
+- any feed other than SIP, any timeframe other than 30Min, any adjustment other than raw/split;
+- an allocation file whose SHA-256 does not match allocation.sha256.
+The lab5 gate (source/lab5/safety.py) is not modified; this gate extends access only for the approved
+instruments and period, and only for this package."""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+TZ = "America/New_York"
+NEVER = {"GLD", "TLT", "XLE", "DIA", "TSLA", "AAPL", "NVDA", "PLTR"}   # sealed or previously examined
+
+
+class Refused(PermissionError):
+    pass
+
+
+def allocation() -> dict:
+    raw = (HERE / "allocation.json").read_bytes()
+    want = (HERE / "allocation.sha256").read_text().split()[0]
+    if hashlib.sha256(raw).hexdigest() != want:
+        raise Refused("allocation.json does not match its committed checksum")
+    return json.loads(raw)
+
+
+def window(a=None):
+    a = a or allocation()
+    s, e = a["enabled_downloads"]["request_window_et"]
+    return pd.Timestamp(s, tz=TZ), pd.Timestamp(e, tz=TZ)
+
+
+def _ts(x):
+    x = pd.Timestamp(x)
+    return x.tz_localize(TZ) if x.tzinfo is None else x.tz_convert(TZ)
+
+
+def check_symbol(sym, a=None):
+    a = a or allocation()
+    if sym in NEVER or sym not in a["enabled_downloads"]["symbols"]:
+        raise Refused(f"{sym} is not enabled by the allocation")
+
+
+def check_bars(sym, start, end, timeframe, adjustment, feed, a=None):
+    a = a or allocation()
+    check_symbol(sym, a)
+    lo, hi = window(a)
+    s, e = _ts(start), _ts(end)
+    if s < lo or e > hi or s > e:
+        raise Refused(f"{sym} {s}..{e} is outside the allocated window")
+    b = a["enabled_downloads"]["bars"]
+    if timeframe != b["timeframe"] or adjustment not in b["adjustments"] or feed != a["provider"]["feed"]:
+        raise Refused(f"{timeframe}/{adjustment}/{feed} not allocated")
+
+
+def check_corporate_actions(symbols, start, end, types, a=None):
+    a = a or allocation()
+    for s in symbols:
+        check_symbol(s, a)
+    c = a["enabled_downloads"]["corporate_actions"]
+    if str(start) < c["window"][0] or str(end) > c["window"][1] or not set(types) <= set(c["types"]):
+        raise Refused("corporate-action request outside the allocation")
+
+
+def check_frame(df, a=None):
+    """Post-download check: no bar outside the allocated window."""
+    lo, hi = window(a)
+    if len(df) and (df.index.min() < lo or df.index.max() > hi):
+        raise Refused("downloaded bars fall outside the allocated window")

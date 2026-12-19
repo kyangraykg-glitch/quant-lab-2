@@ -1,0 +1,59 @@
+{
+  "record": "data_expansion_allocation_v1",
+  "date": "2026-12-19",
+  "status": "final allocation, committed before any download",
+  "authority": "owner approval of DATA_EXPANSION_PROPOSAL.md in principle, with requirements (2026-12-19)",
+  "provider": {
+    "name": "Alpaca Market Data API",
+    "plan": "Basic (owner checked the official documentation: historical equity data from 2016, historical SIP outside the latest 15 minutes, 200 historical requests per minute)",
+    "feed": "sip",
+    "additional_cost": "none permitted; no subscription upgrade; stop on any paid-plan or permission error",
+    "self_rate_limit_per_minute": 100
+  },
+  "enabled_downloads": {
+    "symbols": ["SPY", "QQQ", "IWM", "XLF", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB"],
+    "first_session": "2016-01-04",
+    "last_session": "2021-12-31",
+    "request_window_et": ["2016-01-04T00:00:00", "2021-12-31T23:59:59"],
+    "bars": {"timeframe": "30Min", "adjustments": ["raw", "split"]},
+    "corporate_actions": {
+      "types": ["reverse_split", "forward_split", "unit_split", "cash_dividend", "stock_dividend", "spin_off",
+                "cash_merger", "stock_merger", "stock_and_cash_merger", "redemption", "name_change",
+                "worthless_removal", "rights_distribution"],
+      "window": ["2016-01-01", "2021-12-31"]
+    },
+    "storage": "research/asps/dev/data/cache/dx/ (gitignored); checksums committed in data_expansion/manifest.sha256"
+  },
+  "conditional_not_enabled": {
+    "large_caps": {
+      "rule": "For each of the 10 GICS sectors as defined on 2015-12-31, the largest US-listed common stock by market capitalization on 2015-12-31. Excluded, in order: (1) instruments already examined (AAPL, NVDA, TSLA, PLTR); (2) instruments with a continuity-breaking corporate action in 2016-2021 (merger of the line, delisting, or a spin-off or distribution worth more than 5% of the share price), in which case the next-largest name in the sector is taken. Every exclusion is recorded with its selection-bias note.",
+      "status": "NOT ENABLED. 2015-12-31 market capitalizations could not be verified from a source reachable in this session; nothing is downloaded until the owner accepts a verification source (see DATA_EXPANSION_REPORT.md).",
+      "selection_must_not_use": ["performance after 2015-12-31", "survival after 2015-12-31", "present-day market capitalization"]
+    }
+  },
+  "untouched_confirmation_reserve": {
+    "instruments": ["XLF", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB", "the large caps, if later approved"],
+    "period": ["2022-01-01", "2024-12-31"],
+    "rule": "not requested, downloaded, opened or inspected; a separate owner approval is required"
+  },
+  "sealed_validation": {
+    "instruments": ["TLT", "XLE"],
+    "period": ["2016-01-04", "2024-12-31"],
+    "rule": "not requested; no research exposure found (see EXPOSURE_AUDIT.md)"
+  },
+  "previously_examined_reclassified": [
+    {"instrument": "GLD", "period": ["2016-01-04", "2024-12-31"], "exposure": "Lab 4 primary line (downloaded, evaluated; drove the C-long excess)", "new_status": "previously examined; not independent validation; access restricted (not requested)"},
+    {"instrument": "IWM", "period": ["2022-01-01", "2024-12-31"], "exposure": "Lab 4 secondary line over 2016-2024 (descriptive) and the Lab 2 single test run 2020-12-05 to 2026-12-04 (Setup A)", "new_status": "previously examined; not independent validation; access restricted (not requested)"}
+  ],
+  "final_holdout": {"instruments": "all", "period": ["2025-01-01", "2026-12-31"], "rule": "not requested; already disclosed as locked, not untouched (Lab 2 test run)"},
+  "reserved_sessions": {
+    "file": "research/asps/dev/replay_reserved_sessions_2016_2021.csv",
+    "sha256": "441175a1c531dee50a2e64e7d5936ab458d872e132ad4c57811075ca7f682d30",
+    "rule": "the same 260 sessions are reserved on every instrument, new ones included; bars are stored for continuity, but reserved sessions are flagged and may not be used as event sessions"
+  },
+  "existing_datasets_preserved": [
+    "research/asps/dev/data/cache/lab5/ (SPY, QQQ, IWM 1-minute 2016-2021)",
+    "research/asps/dev/data/cache/lab5_ref/ (SPY, QQQ 1-minute 2022-2024)"
+  ],
+  "not_authorized": ["strategy construction or evaluation", "setup frequency or profitability on the new data", "rerunning or loosening Protocol S", "reopening B1", "parameter optimization", "exploratory research labs"]
+}

@@ -1,0 +1,35 @@
+import pytest
+import gate
+
+A = gate.allocation()
+
+
+def test_enabled_ok():
+    gate.check_bars("XLF", "2016-01-04", "2016-12-31 23:00", "30Min", "raw", "sip", A)
+
+
+@pytest.mark.parametrize("sym", ["GLD", "TLT", "XLE", "DIA", "AAPL", "MSFT", "XOM", "BRK.B", "XLK"])
+def test_refused_symbols(sym):
+    with pytest.raises(gate.Refused):
+        gate.check_bars(sym, "2016-01-04", "2016-02-01", "30Min", "raw", "sip", A)
+
+
+@pytest.mark.parametrize("s,e", [("2015-12-31", "2016-02-01"), ("2021-06-01", "2022-01-01 00:00"),
+                                 ("2022-01-03", "2022-02-01"), ("2025-01-02", "2025-02-01")])
+def test_refused_periods(s, e):
+    with pytest.raises(gate.Refused):
+        gate.check_bars("SPY", s, e, "30Min", "split", "sip", A)
+
+
+@pytest.mark.parametrize("tf,adj,feed", [("1Min", "raw", "sip"), ("30Min", "all", "sip"), ("30Min", "raw", "iex")])
+def test_refused_kinds(tf, adj, feed):
+    with pytest.raises(gate.Refused):
+        gate.check_bars("SPY", "2016-01-04", "2016-02-01", tf, adj, feed, A)
+
+
+def test_corporate_actions():
+    gate.check_corporate_actions(["XLF"], "2016-01-01", "2021-12-31", ["cash_dividend"], A)
+    with pytest.raises(gate.Refused):
+        gate.check_corporate_actions(["XLF"], "2016-01-01", "2022-06-30", ["cash_dividend"], A)
+    with pytest.raises(gate.Refused):
+        gate.check_corporate_actions(["GLD"], "2016-01-01", "2021-12-31", ["cash_dividend"], A)

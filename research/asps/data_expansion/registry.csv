@@ -1,0 +1,27 @@
+instrument,period_start,period_end,status,exposure,access
+SPY,2016-01-04,2021-12-31,development,all labs and ASPS cycles,1-minute cached; 30-minute approved
+QQQ,2016-01-04,2021-12-31,development,all labs and ASPS cycles,1-minute cached; 30-minute approved
+IWM,2016-01-04,2021-12-31,development,Labs 2-4; playbook review; Strategy A; MPO; APv1; Protocol S,1-minute cached; 30-minute approved
+SPY,2022-01-01,2024-12-31,reference (examined),Lab 2 test run; Lab 4 TRAIN; B1 T reference; Protocol R,1-minute cached (lab5_ref); no new requests
+QQQ,2022-01-01,2024-12-31,reference (examined),Lab 2 test run; Lab 4 TRAIN; B1 T reference; Protocol R,1-minute cached (lab5_ref); no new requests
+IWM,2022-01-01,2024-12-31,previously examined (reclassified from sealed validation),Lab 4 secondary line; Lab 2 test run (Setup A),restricted; not requested
+GLD,2016-01-04,2024-12-31,previously examined (reclassified from sealed validation),Lab 4 primary line; drove the C-long excess,restricted; not requested
+TLT,2016-01-04,2024-12-31,sealed validation,none found,restricted; not requested
+XLE,2016-01-04,2024-12-31,sealed validation,none found,restricted; not requested
+DIA,2016-01-04,2024-12-31,previously examined (not in current universe),Labs 2-3b; Lab 4 secondary line; Lab 2 test run,not requested
+TSLA,2016-01-04,2024-12-31,previously examined (not in current universe),Lab 4 primary line,not requested
+AAPL,2016-01-04,2024-12-31,previously examined (not in current universe),Lab 4 primary line,not requested
+NVDA,2016-01-04,2024-12-31,previously examined (not in current universe),Lab 4 primary line,not requested
+PLTR,2020-09-30,2024-12-31,previously examined (not in current universe),Lab 4 primary line,not requested
+XLF,2016-01-04,2021-12-31,development (new),none,30-minute raw+split and corporate actions approved
+XLV,2016-01-04,2021-12-31,development (new),none,30-minute raw+split and corporate actions approved
+XLI,2016-01-04,2021-12-31,development (new),none,30-minute raw+split and corporate actions approved
+XLY,2016-01-04,2021-12-31,development (new),none,30-minute raw+split and corporate actions approved
+XLP,2016-01-04,2021-12-31,development (new),none,30-minute raw+split and corporate actions approved
+XLU,2016-01-04,2021-12-31,development (new),none,30-minute raw+split and corporate actions approved
+XLB,2016-01-04,2021-12-31,development (new),none,30-minute raw+split and corporate actions approved
+XLF XLV XLI XLY XLP XLU XLB,2022-01-01,2024-12-31,untouched confirmation reserve,none,not requested; separate approval
+large caps (conditional),2016-01-04,2021-12-31,conditional development (not enabled),none,pending verification of the 2015-12-31 selection
+large caps (conditional),2022-01-01,2024-12-31,untouched confirmation reserve,none,not requested; separate approval
+all instruments,2025-01-01,2026-12-31,final holdout (locked; not untouched: Lab 2 test run),Lab 2 test run (SPY QQQ IWM DIA),not requested
+all instruments,260 reserved sessions in 2016-2021,,reserved (replay),none by rule,stored for continuity; flagged; never event sessions
