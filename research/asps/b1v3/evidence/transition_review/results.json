@@ -1,0 +1,1158 @@
+{
+ "setup": {
+  "transition": {
+   "n": 42,
+   "gross_R": 19.17,
+   "net_R": 16.24,
+   "exp": 0.387,
+   "exp_ci95": [
+    0.01,
+    0.774
+   ],
+   "win": 0.667,
+   "PF": 1.998,
+   "max_dd": 5.97,
+   "avg_win": 1.161,
+   "avg_loss": -1.162,
+   "cost_R": 2.94,
+   "cost_share_med": 0.059,
+   "top1": 2.92,
+   "top5": 12.69,
+   "ex_top5": 3.54,
+   "ex_top10": -2.88,
+   "tp1": 0.667,
+   "validity_ft": 0.786
+  },
+  "other": {
+   "n": 111,
+   "gross_R": 5.2,
+   "net_R": -1.59,
+   "exp": -0.014,
+   "exp_ci95": [
+    -0.247,
+    0.222
+   ],
+   "win": 0.532,
+   "PF": 0.975,
+   "max_dd": 19.45,
+   "avg_win": 1.037,
+   "avg_loss": -1.207,
+   "cost_R": 6.78,
+   "cost_share_med": 0.054,
+   "top1": 4.44,
+   "top5": 14.82,
+   "ex_top5": -16.41,
+   "ex_top10": -24.14,
+   "tp1": 0.523,
+   "validity_ft": 0.631
+  },
+  "by_type": {
+   "range expansion": {
+    "n": 63,
+    "gross_R": 2.85,
+    "net_R": -1.01,
+    "exp": -0.016,
+    "exp_ci95": [
+     -0.334,
+     0.312
+    ],
+    "win": 0.524,
+    "PF": 0.973,
+    "max_dd": 15.43,
+    "avg_win": 1.094,
+    "avg_loss": -1.237,
+    "cost_R": 3.86,
+    "cost_share_med": 0.053,
+    "top1": 4.44,
+    "top5": 12.66,
+    "ex_top5": -13.67,
+    "ex_top10": -20.25,
+    "tp1": 0.508,
+    "validity_ft": 0.651
+   },
+   "transition": {
+    "n": 42,
+    "gross_R": 19.17,
+    "net_R": 16.24,
+    "exp": 0.387,
+    "exp_ci95": [
+     0.01,
+     0.774
+    ],
+    "win": 0.667,
+    "PF": 1.998,
+    "max_dd": 5.97,
+    "avg_win": 1.161,
+    "avg_loss": -1.162,
+    "cost_R": 2.94,
+    "cost_share_med": 0.059,
+    "top1": 2.92,
+    "top5": 12.69,
+    "ex_top5": 3.54,
+    "ex_top10": -2.88,
+    "tp1": 0.667,
+    "validity_ft": 0.786
+   },
+   "trend expansion": {
+    "n": 48,
+    "gross_R": 2.35,
+    "net_R": -0.58,
+    "exp": -0.012,
+    "exp_ci95": [
+     -0.347,
+     0.328
+    ],
+    "win": 0.542,
+    "PF": 0.978,
+    "max_dd": 8.67,
+    "avg_win": 0.964,
+    "avg_loss": -1.166,
+    "cost_R": 2.93,
+    "cost_share_med": 0.059,
+    "top1": 2.5,
+    "top5": 9.65,
+    "ex_top5": -10.23,
+    "ex_top10": -15.52,
+    "tp1": 0.542,
+    "validity_ft": 0.604
+   }
+  },
+  "years": {
+   "2016": [
+    8,
+    -0.92
+   ],
+   "2017": [
+    4,
+    -0.71
+   ],
+   "2018": [
+    5,
+    0.3
+   ],
+   "2019": [
+    9,
+    7.85
+   ],
+   "2020": [
+    4,
+    5.83
+   ],
+   "2021": [
+    12,
+    3.9
+   ]
+  },
+  "years_other": {
+   "2016": [
+    21,
+    -12.53
+   ],
+   "2017": [
+    8,
+    0.14
+   ],
+   "2018": [
+    24,
+    -0.44
+   ],
+   "2019": [
+    16,
+    2.82
+   ],
+   "2020": [
+    17,
+    5.6
+   ],
+   "2021": [
+    25,
+    2.83
+   ]
+  },
+  "instruments": {
+   "QQQ": {
+    "n": 23,
+    "gross_R": 8.86,
+    "net_R": 7.1,
+    "exp": 0.309,
+    "exp_ci95": [
+     -0.252,
+     0.895
+    ],
+    "win": 0.609,
+    "PF": 1.656,
+    "max_dd": 5.04,
+    "avg_win": 1.281,
+    "avg_loss": -1.203,
+    "cost_R": 1.76,
+    "cost_share_med": 0.062,
+    "top1": 2.92,
+    "top5": 11.66,
+    "ex_top5": -4.56,
+    "ex_top10": -9.2,
+    "tp1": 0.609,
+    "validity_ft": 0.739
+   },
+   "SPY": {
+    "n": 19,
+    "gross_R": 10.31,
+    "net_R": 9.14,
+    "exp": 0.481,
+    "exp_ci95": [
+     0.018,
+     0.945
+    ],
+    "win": 0.737,
+    "PF": 2.678,
+    "max_dd": 1.32,
+    "avg_win": 1.041,
+    "avg_loss": -1.089,
+    "cost_R": 1.18,
+    "cost_share_med": 0.049,
+    "top1": 2.55,
+    "top5": 7.36,
+    "ex_top5": 1.78,
+    "ex_top10": -2.9,
+    "tp1": 0.737,
+    "validity_ft": 0.842
+   }
+  },
+  "bands": {
+   "5-<10%": [
+    13,
+    12.67,
+    11.7
+   ],
+   "<5%": [
+    20,
+    9.81,
+    9.1
+   ],
+   ">=10%": [
+    9,
+    -3.31,
+    -4.56
+   ]
+  },
+  "overnight": {
+   "held_overnight_any": [
+    20,
+    17.7
+   ],
+   "intraday": [
+    22,
+    -1.46
+   ],
+   "overnight_incremental_R": 14.73,
+   "post_tp1_overnight_incremental_R": 1.23,
+   "gap_R": 25.26,
+   "adverse_gap_R": 0.57,
+   "runner15_in_cohort": [
+    4,
+    9.11
+   ],
+   "ex_runner15": {
+    "n": 38,
+    "gross_R": 9.9,
+    "net_R": 7.13,
+    "exp": 0.188,
+    "exp_ci95": [
+     -0.176,
+     0.537
+    ],
+    "win": 0.632,
+    "PF": 1.438,
+    "max_dd": 6.36,
+    "avg_win": 0.975,
+    "avg_loss": -1.162,
+    "cost_R": 2.77,
+    "cost_share_med": 0.062,
+    "top1": 2.55,
+    "top5": 8.64,
+    "ex_top5": -1.51,
+    "ex_top10": -6.59,
+    "tp1": 0.632,
+    "validity_ft": 0.763
+   }
+  },
+  "categories": {
+   "1 pre-TP1 failure, same session": [
+    10,
+    -11.0
+   ],
+   "2 pre-TP1, held overnight, no TP1": [
+    4,
+    -5.27
+   ],
+   "3 TP1 only (single target, no runner)": [
+    7,
+    6.61
+   ],
+   "4 TP1, remainder closed: no valid structural stop": [
+    7,
+    6.2
+   ],
+   "5 TP1, runner closed in the TP1 session": [
+    10,
+    10.6
+   ],
+   "6 TP1, runner held overnight after TP1": [
+    4,
+    9.11
+   ]
+  },
+  "al1h_k": {
+   "0": [
+    2,
+    0.51
+   ],
+   "1": [
+    40,
+    15.73
+   ]
+  },
+  "above_ctrl_high": {
+   "False": [
+    35,
+    14.25
+   ],
+   "True": [
+    7,
+    1.98
+   ]
+  },
+  "edge_below_ctrl_high_atr_q": {
+   "0.1": 0.0,
+   "0.25": 2.96,
+   "0.5": 9.85,
+   "0.75": 20.25,
+   "0.9": 26.32
+  },
+  "win_vs_loss_median": {
+   "fill_edge_atr": [
+    1.125,
+    1.037
+   ],
+   "risk_atr": [
+    1.405,
+    1.378
+   ],
+   "breakout_close_above_edge_atr": [
+    0.595,
+    0.432
+   ],
+   "trigger_minus_e20_atr": [
+    2.767,
+    2.579
+   ],
+   "edge_below_ctrl_high_atr": [
+    9.851,
+    9.537
+   ],
+   "strength": [
+    3.0,
+    3.0
+   ],
+   "next_sig_zone_above_atr": [
+    3.4,
+    3.129
+   ],
+   "major_swing_confirm_delay_min": [
+    1138.0,
+    300.0
+   ],
+   "cost_share": [
+    0.053,
+    0.063
+   ],
+   "hour": [
+    11.0,
+    11.0
+   ]
+  },
+  "win_rate_by": {
+   "polarity": {
+    "H": [
+     29,
+     0.66,
+     14.14
+    ],
+    "HL": [
+     7,
+     0.71,
+     1.02
+    ],
+    "L": [
+     4,
+     0.75,
+     0.68
+    ],
+    "trendline": [
+     2,
+     0.5,
+     0.39
+    ]
+   },
+   "violated_prior_5_sessions": {
+    "False": [
+     26,
+     0.65,
+     8.83
+    ],
+    "True": [
+     16,
+     0.69,
+     7.4
+    ]
+   },
+   "st4h": {
+    "bearish": [
+     13,
+     0.77,
+     4.73
+    ],
+    "bullish": [
+     8,
+     0.62,
+     1.54
+    ],
+    "neutral": [
+     21,
+     0.62,
+     9.97
+    ]
+   },
+   "st15": {
+    "aligned": [
+     7,
+     0.71,
+     6.54
+    ],
+    "established": [
+     18,
+     0.67,
+     3.9
+    ],
+    "transition": [
+     1,
+     1.0,
+     0.76
+    ],
+    "unavailable": [
+     8,
+     0.5,
+     -0.92
+    ],
+    "weakening": [
+     8,
+     0.75,
+     5.96
+    ]
+   },
+   "vol_tercile": {
+    "high ATR/price": [
+     12,
+     0.67,
+     6.6
+    ],
+    "low ATR/price": [
+     16,
+     0.56,
+     0.9
+    ],
+    "mid": [
+     14,
+     0.79,
+     8.74
+    ]
+   },
+   "kinds": {
+    "PD+PW": [
+     3,
+     0.33,
+     -1.19
+    ],
+    "PW": [
+     1,
+     1.0,
+     0.84
+    ],
+    "none": [
+     2,
+     0.5,
+     0.39
+    ],
+    "swing_1h": [
+     3,
+     0.67,
+     0.56
+    ],
+    "swing_1h+PD": [
+     3,
+     1.0,
+     4.13
+    ],
+    "swing_1h+PW": [
+     2,
+     1.0,
+     4.02
+    ],
+    "swing_1h+swing_4h": [
+     14,
+     0.64,
+     1.39
+    ],
+    "swing_1h+swing_4h+PD": [
+     1,
+     0.0,
+     -1.01
+    ],
+    "swing_1h+swing_4h+PW": [
+     5,
+     0.6,
+     1.54
+    ],
+    "swing_4h": [
+     8,
+     0.75,
+     5.55
+    ]
+   },
+   "cohort_internal": {
+    "False": [
+     10,
+     0.7,
+     2.92
+    ],
+    "True": [
+     32,
+     0.66,
+     13.32
+    ]
+   },
+   "al1h_k": {
+    "0": [
+     2,
+     0.5,
+     0.51
+    ],
+    "1": [
+     40,
+     0.68,
+     15.73
+    ]
+   },
+   "instrument": {
+    "QQQ": [
+     23,
+     0.61,
+     7.1
+    ],
+    "SPY": [
+     19,
+     0.74,
+     9.14
+    ]
+   }
+  }
+ },
+ "portfolio": {
+  "transition": {
+   "n": 38,
+   "gross_R": 18.71,
+   "net_R": 16.24,
+   "exp": 0.427,
+   "exp_ci95": [
+    0.039,
+    0.82
+   ],
+   "win": 0.684,
+   "PF": 2.182,
+   "max_dd": 3.62,
+   "avg_win": 1.153,
+   "avg_loss": -1.145,
+   "cost_R": 2.47,
+   "cost_share_med": 0.049,
+   "top1": 2.92,
+   "top5": 12.69,
+   "ex_top5": 3.54,
+   "ex_top10": -2.33,
+   "tp1": 0.684,
+   "validity_ft": 0.789
+  },
+  "other": {
+   "n": 108,
+   "gross_R": 6.44,
+   "net_R": -0.14,
+   "exp": -0.001,
+   "exp_ci95": [
+    -0.237,
+    0.246
+   ],
+   "win": 0.537,
+   "PF": 0.998,
+   "max_dd": 18.49,
+   "avg_win": 1.039,
+   "avg_loss": -1.209,
+   "cost_R": 6.58,
+   "cost_share_med": 0.054,
+   "top1": 4.44,
+   "top5": 14.82,
+   "ex_top5": -14.96,
+   "ex_top10": -22.7,
+   "tp1": 0.528,
+   "validity_ft": 0.639
+  },
+  "by_type": {
+   "range expansion": {
+    "n": 61,
+    "gross_R": 2.9,
+    "net_R": -0.84,
+    "exp": -0.014,
+    "exp_ci95": [
+     -0.343,
+     0.334
+    ],
+    "win": 0.525,
+    "PF": 0.977,
+    "max_dd": 15.43,
+    "avg_win": 1.101,
+    "avg_loss": -1.243,
+    "cost_R": 3.74,
+    "cost_share_med": 0.053,
+    "top1": 4.44,
+    "top5": 12.66,
+    "ex_top5": -13.5,
+    "ex_top10": -20.08,
+    "tp1": 0.508,
+    "validity_ft": 0.656
+   },
+   "transition": {
+    "n": 38,
+    "gross_R": 18.71,
+    "net_R": 16.24,
+    "exp": 0.427,
+    "exp_ci95": [
+     0.039,
+     0.82
+    ],
+    "win": 0.684,
+    "PF": 2.182,
+    "max_dd": 3.62,
+    "avg_win": 1.153,
+    "avg_loss": -1.145,
+    "cost_R": 2.47,
+    "cost_share_med": 0.049,
+    "top1": 2.92,
+    "top5": 12.69,
+    "ex_top5": 3.54,
+    "ex_top10": -2.33,
+    "tp1": 0.684,
+    "validity_ft": 0.789
+   },
+   "trend expansion": {
+    "n": 47,
+    "gross_R": 3.54,
+    "net_R": 0.7,
+    "exp": 0.015,
+    "exp_ci95": [
+     -0.32,
+     0.356
+    ],
+    "win": 0.553,
+    "PF": 1.029,
+    "max_dd": 8.67,
+    "avg_win": 0.964,
+    "avg_loss": -1.16,
+    "cost_R": 2.84,
+    "cost_share_med": 0.058,
+    "top1": 2.5,
+    "top5": 9.65,
+    "ex_top5": -8.95,
+    "ex_top10": -14.24,
+    "tp1": 0.553,
+    "validity_ft": 0.617
+   }
+  },
+  "years": {
+   "2016": [
+    7,
+    0.36
+   ],
+   "2017": [
+    3,
+    0.55
+   ],
+   "2018": [
+    5,
+    0.3
+   ],
+   "2019": [
+    7,
+    5.31
+   ],
+   "2020": [
+    4,
+    5.83
+   ],
+   "2021": [
+    12,
+    3.9
+   ]
+  },
+  "years_other": {
+   "2016": [
+    21,
+    -12.53
+   ],
+   "2017": [
+    8,
+    0.14
+   ],
+   "2018": [
+    23,
+    0.83
+   ],
+   "2019": [
+    16,
+    2.82
+   ],
+   "2020": [
+    16,
+    4.71
+   ],
+   "2021": [
+    24,
+    3.9
+   ]
+  },
+  "instruments": {
+   "QQQ": {
+    "n": 20,
+    "gross_R": 9.48,
+    "net_R": 8.12,
+    "exp": 0.406,
+    "exp_ci95": [
+     -0.193,
+     1.012
+    ],
+    "win": 0.65,
+    "PF": 1.979,
+    "max_dd": 2.93,
+    "avg_win": 1.263,
+    "avg_loss": -1.185,
+    "cost_R": 1.35,
+    "cost_share_med": 0.054,
+    "top1": 2.92,
+    "top5": 11.25,
+    "ex_top5": -3.13,
+    "ex_top10": -7.33,
+    "tp1": 0.65,
+    "validity_ft": 0.75
+   },
+   "SPY": {
+    "n": 18,
+    "gross_R": 9.24,
+    "net_R": 8.12,
+    "exp": 0.451,
+    "exp_ci95": [
+     -0.036,
+     0.922
+    ],
+    "win": 0.722,
+    "PF": 2.491,
+    "max_dd": 1.32,
+    "avg_win": 1.043,
+    "avg_loss": -1.089,
+    "cost_R": 1.12,
+    "cost_share_med": 0.049,
+    "top1": 2.55,
+    "top5": 7.32,
+    "ex_top5": 0.8,
+    "ex_top10": -3.74,
+    "tp1": 0.722,
+    "validity_ft": 0.833
+   }
+  },
+  "bands": {
+   "5-<10%": [
+    11,
+    9.98,
+    9.16
+   ],
+   "<5%": [
+    20,
+    9.81,
+    9.1
+   ],
+   ">=10%": [
+    7,
+    -1.08,
+    -2.02
+   ]
+  },
+  "overnight": {
+   "held_overnight_any": [
+    18,
+    17.44
+   ],
+   "intraday": [
+    20,
+    -1.2
+   ],
+   "overnight_incremental_R": 14.95,
+   "post_tp1_overnight_incremental_R": 1.23,
+   "gap_R": 23.01,
+   "adverse_gap_R": 0.57,
+   "runner15_in_cohort": [
+    4,
+    9.11
+   ],
+   "ex_runner15": {
+    "n": 34,
+    "gross_R": 9.43,
+    "net_R": 7.13,
+    "exp": 0.21,
+    "exp_ci95": [
+     -0.148,
+     0.575
+    ],
+    "win": 0.647,
+    "PF": 1.519,
+    "max_dd": 4.01,
+    "avg_win": 0.948,
+    "avg_loss": -1.145,
+    "cost_R": 2.31,
+    "cost_share_med": 0.055,
+    "top1": 2.55,
+    "top5": 8.23,
+    "ex_top5": -1.1,
+    "ex_top10": -5.98,
+    "tp1": 0.647,
+    "validity_ft": 0.765
+   }
+  },
+  "categories": {
+   "1 pre-TP1 failure, same session": [
+    9,
+    -9.73
+   ],
+   "2 pre-TP1, held overnight, no TP1": [
+    3,
+    -4.01
+   ],
+   "3 TP1 only (single target, no runner)": [
+    7,
+    6.61
+   ],
+   "4 TP1, remainder closed: no valid structural stop": [
+    6,
+    5.18
+   ],
+   "5 TP1, runner closed in the TP1 session": [
+    9,
+    9.08
+   ],
+   "6 TP1, runner held overnight after TP1": [
+    4,
+    9.11
+   ]
+  },
+  "al1h_k": {
+   "0": [
+    1,
+    -1.01
+   ],
+   "1": [
+    37,
+    17.25
+   ]
+  },
+  "above_ctrl_high": {
+   "False": [
+    31,
+    14.25
+   ],
+   "True": [
+    7,
+    1.98
+   ]
+  },
+  "edge_below_ctrl_high_atr_q": {
+   "0.1": 0.0,
+   "0.25": 1.69,
+   "0.5": 9.85,
+   "0.75": 20.25,
+   "0.9": 26.39
+  },
+  "win_vs_loss_median": {
+   "fill_edge_atr": [
+    1.159,
+    1.037
+   ],
+   "risk_atr": [
+    1.405,
+    1.417
+   ],
+   "breakout_close_above_edge_atr": [
+    0.61,
+    0.432
+   ],
+   "trigger_minus_e20_atr": [
+    3.148,
+    2.5
+   ],
+   "edge_below_ctrl_high_atr": [
+    9.851,
+    9.782
+   ],
+   "strength": [
+    3.0,
+    3.0
+   ],
+   "next_sig_zone_above_atr": [
+    3.042,
+    3.129
+   ],
+   "major_swing_confirm_delay_min": [
+    1138.0,
+    281.0
+   ],
+   "cost_share": [
+    0.048,
+    0.056
+   ],
+   "hour": [
+    11.0,
+    11.0
+   ]
+  },
+  "win_rate_by": {
+   "polarity": {
+    "H": [
+     26,
+     0.69,
+     15.16
+    ],
+    "HL": [
+     7,
+     0.71,
+     1.02
+    ],
+    "L": [
+     3,
+     0.67,
+     -0.34
+    ],
+    "trendline": [
+     2,
+     0.5,
+     0.39
+    ]
+   },
+   "violated_prior_5_sessions": {
+    "False": [
+     24,
+     0.71,
+     11.37
+    ],
+    "True": [
+     14,
+     0.64,
+     4.87
+    ]
+   },
+   "st4h": {
+    "bearish": [
+     13,
+     0.77,
+     4.73
+    ],
+    "bullish": [
+     7,
+     0.57,
+     0.02
+    ],
+    "neutral": [
+     18,
+     0.67,
+     11.49
+    ]
+   },
+   "st15": {
+    "aligned": [
+     6,
+     0.67,
+     5.03
+    ],
+    "established": [
+     16,
+     0.69,
+     4.14
+    ],
+    "transition": [
+     1,
+     1.0,
+     0.76
+    ],
+    "unavailable": [
+     7,
+     0.57,
+     0.36
+    ],
+    "weakening": [
+     8,
+     0.75,
+     5.96
+    ]
+   },
+   "vol_tercile": {
+    "high ATR/price": [
+     11,
+     0.64,
+     5.58
+    ],
+    "low ATR/price": [
+     14,
+     0.57,
+     0.64
+    ],
+    "mid": [
+     13,
+     0.85,
+     10.02
+    ]
+   },
+   "kinds": {
+    "PD+PW": [
+     3,
+     0.33,
+     -1.19
+    ],
+    "PW": [
+     1,
+     1.0,
+     0.84
+    ],
+    "none": [
+     2,
+     0.5,
+     0.39
+    ],
+    "swing_1h": [
+     3,
+     0.67,
+     0.56
+    ],
+    "swing_1h+PD": [
+     3,
+     1.0,
+     4.13
+    ],
+    "swing_1h+PW": [
+     2,
+     1.0,
+     4.02
+    ],
+    "swing_1h+swing_4h": [
+     13,
+     0.69,
+     2.67
+    ],
+    "swing_1h+swing_4h+PD": [
+     1,
+     0.0,
+     -1.01
+    ],
+    "swing_1h+swing_4h+PW": [
+     4,
+     0.75,
+     2.8
+    ],
+    "swing_4h": [
+     6,
+     0.67,
+     3.02
+    ]
+   },
+   "cohort_internal": {
+    "False": [
+     10,
+     0.7,
+     2.92
+    ],
+    "True": [
+     28,
+     0.68,
+     13.32
+    ]
+   },
+   "al1h_k": {
+    "0": [
+     1,
+     0.0,
+     -1.01
+    ],
+    "1": [
+     37,
+     0.7,
+     17.25
+    ]
+   },
+   "instrument": {
+    "QQQ": [
+     20,
+     0.65,
+     8.12
+    ],
+    "SPY": [
+     18,
+     0.72,
+     8.12
+    ]
+   }
+  }
+ },
+ "other_arms_setup": {
+  "N": {
+   "range expansion": [
+    82,
+    0.47,
+    0.006
+   ],
+   "transition": [
+    49,
+    13.44,
+    0.274
+   ],
+   "trend expansion": [
+    58,
+    2.02,
+    0.035
+   ]
+  },
+  "D5": {
+   "range expansion": [
+    98,
+    -2.4,
+    -0.025
+   ],
+   "transition": [
+    64,
+    -3.09,
+    -0.048
+   ],
+   "trend expansion": [
+    82,
+    -15.58,
+    -0.19
+   ]
+  }
+ },
+ "a0_opportunities_by_type": {
+  "range expansion": 2285,
+  "transition": 811,
+  "trend expansion": 1608,
+  "bearish+EMA against (rejected)": 1420
+ }
+}
