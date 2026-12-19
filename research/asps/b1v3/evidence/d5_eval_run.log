@@ -1,0 +1,37 @@
+A0 setup 153
+A0 portfolio 146
+N setup 189
+N portfolio 176
+D5 setup 244
+D5 portfolio 243
+{
+ "decision": "REJECT",
+ "criteria": {
+  "setup": {
+   "1_net_R": false,
+   "1_exp": false,
+   "2_PF": false,
+   "3_DD": false,
+   "4_instruments": false,
+   "6_ex_top15": false,
+   "7_lt10": false,
+   "5_years": false,
+   "8_matched_net_atr": false
+  },
+  "portfolio": {
+   "1_net_R": false,
+   "1_exp": false,
+   "2_PF": false,
+   "3_DD": false,
+   "4_instruments": false,
+   "6_ex_top15": false,
+   "7_lt10": false
+  }
+ },
+ "objectives": {
+  "exp_ge_0.30": false,
+  "PF_ge_1.75": false,
+  "DD_le_15": false,
+  "win_ge_0.65": false
+ }
+}
