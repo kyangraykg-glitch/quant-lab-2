@@ -1,6 +1,8 @@
 # B1 D5: Direct 5m Breakout Entry. Specification, Critical Review and Plan (pre-test)
 
-**Status:** proposal for owner approval. **No historical evaluation has been run.** The only data work is an
+**Status:** Option B approved by the owner (2026-12-19), with the amendments in §8. Frozen with `b1d5_contract.json` / `b1d5_freeze.sha256`.
+
+**Original status:** proposal for owner approval. **No historical evaluation has been run.** The only data work is an
 outcome-blind activation and geometry count (`d5_feasibility.py`, `evidence/d5_feasibility/`): candidate
 counts, distances and planned risk. No exit, P&L, MFE/MAE or trade ledger was read.
 
@@ -360,3 +362,119 @@ The "close − stop ≤ 1·A" clause is **removed** (Option B). The stop is neve
 ## 7. Files
 - `d5_feasibility.py`: the outcome-blind activation and geometry count (33 s).
 - `evidence/d5_feasibility/summary.json`, `candidates.csv.gz`: candidate rows with gates and geometry only.
+
+---
+
+## 8. Amendments approved by the owner with Option B (2026-12-19; frozen before any D5 outcome)
+
+The owner approved removing **only** the "close − stop > 1·ATR" clause. Unchanged:
+- every other B1 V3 requirement;
+- the structural stop formula;
+- R3 management;
+- the execution assumptions.
+
+The rules in §2 are unchanged. The amendments below define measurement and attribution only. **None of them feeds back into any entry decision.**
+
+**Notation**
+- **ATR_q**: the ATR of the last completed 15m bar at decision.
+- **edge**: the broken level. For A0 it is the opportunity's level; for D5 it is the recognised level.
+- **Window**: the trade's three-session swing horizon, from the fill minute to the scheduled liquidation minute, independent of the actual exits.
+
+### 8.1 Breakout validity (owner point 1)
+**Classification.** Each trade, in both arms, is classified over the window:
+- **follow-through**: a minute high ≥ fill + 1.0·ATR_q occurs first;
+- **structural failure**: a completed 15m close ≤ edge − 0.15·ATR_q occurs first. This is A0's own "invalidated: failed breakout" rule (`engine_v2.fam_a`);
+- **neither**.
+
+**Use of the labels**
+- **False breakout** = structural failure before follow-through.
+- **Unconfirmed 5m breakout** = the containing 15m bar closes below the threshold. It is recorded only after the fact and is **not** labelled false. It is cross-tabulated against the three classes.
+- The subsequent 15m candle has **no influence** on the entry: the decision is made at the 5m close, and the test `test_gates_use_bar_q_not_k` covers this.
+
+### 8.2 Entry quality in common units (owner point 2)
+**Per trade, both arms** (per share, in ATR_q units)
+- fill − edge;
+- forward move (close at horizon − fill) at +30 min, +60 min and the entry-session close;
+- MFE and MAE at +60 min and over the session;
+- TP1 distance from the fill;
+- planned risk.
+
+**Matched opportunities**
+- A D5 trade matches an A0 trade on these conditions:
+  - same instrument;
+  - |edge difference| ≤ 0.25·ATR_q (the duplicate tolerance);
+  - A0's breakout bar k_A within [k_D, k_D + 26) (the duplicate window).
+- For matched pairs:
+  - entry-price advantage, (A0 fill − D5 fill) / ATR;
+  - D5's MAE before A0's fill minute, and whether D5 had exited before A0 filled;
+  - forward moves and excursions of each;
+  - **realised stressed net P&L per share in ATR units** (independent of the R denominator);
+  - net R.
+- **A higher win rate is never, on its own, evidence of a better entry.**
+
+### 8.3 Transaction costs (owner point 4)
+- Results are reported for the existing friction bands (< 5%, 5–10%, ≥ 10% stressed cost / planned risk), gross, base and stressed, for both arms.
+- No cost filter is added.
+
+### 8.4 Market structure (owner point 5)
+- Each breakout type is reported for both arms: transition, trend expansion, range expansion, from st1h/al1h at the decision bar.
+- Within each type, D5 trades are split into matched (A0 also traded) and D5-only, which answers "improves the promising contexts, or adds lower-quality ones?".
+
+### 8.5 Attribution (owner point 6)
+**What D5 changes.** D5 changes both the entry timing and the natural-minimum eligibility.
+
+**What can be separated**
+- **N** (committed, frozen, ledgers in `evidence/n/`) is A0's 15m entry without the natural clause.
+  - It is re-run in the same harness and must reproduce its committed ledgers. It is a reference, not a new configuration.
+- **Eligibility effect at 15m timing:** N − A0, as already evidenced (setup +15.93 vs +14.65R).
+- **Timing effect with eligibility held constant:** D5 vs N on matched opportunities, both trading without the clause.
+
+**D5 trades are grouped by their A0 counterpart**
+- **M**: A0 traded the same opportunity (pure timing on the same opportunity);
+- **E**: A0 rejected it on the natural minimum (eligibility-enabled);
+- **F**: A0 had the opportunity but did not trade it for another reason (another plan rejection, no trigger, invalidation, capacity);
+- **U**: no A0 opportunity (the 15m chart never closed beyond within the window).
+
+The groups also report **L**, the A0 trades with no matched D5 trade.
+
+### 8.6 Selection criteria (final wording of §5; frozen)
+**Comparisons**
+- Stressed costs.
+- Both books unless stated.
+- A0 values are those re-run in the harness (equal to the committed ones).
+
+**Reject if any of the following holds**
+1. Net R or expectancy ≤ A0's.
+2. PF ≤ A0's.
+3. Max DD > A0's.
+4. Either instrument's net R < 0.
+5. Setup book: fewer than 4 of 6 positive years.
+6. Ex-top-15 net R ≤ A0's.
+7. Net R summed over trades with cost share < 10% ≤ A0's sum over its own < 10% trades.
+8. Matched pairs (setup book): mean D5 − A0 realised stressed net P&L per share in ATR units ≤ 0.
+
+**Decision**
+- **Retain as development candidate**: no reject condition.
+- **Proceed to validation** (requires separate owner approval): no reject condition **and** the portfolio book reaches stressed expectancy ≥ +0.30R, PF ≥ 1.75, max DD ≤ 15R and win rate ≥ 65%.
+
+**Boundaries.** One run. No other configuration, no parameter variation, no change to any criterion after the run.
+
+### 8.7 Pre-freeze verification (`b1d5_verify.py`, `evidence/d5_verify/checks.json`; no D5 outcome computed)
+**Synthetic tests** (`test_b1d5.py`): 21 passed. They cover:
+- recognition, first-beyond and the "not already broken on 15m" rule;
+- mask and significance;
+- every gate, the extension boundary, and that bar k is not used;
+- failed-candle termination and duplicates;
+- trendlines, prefix causality, context types;
+- the plan, with only the natural clause removed, plus the floor and room rules.
+
+**Data-level checks**
+- 3,559 recognised opportunities and 764 intents: **identical** to the outcome-blind feasibility set.
+- `plan_d5` equals the frozen `capped_plan` wherever that accepts, and differs only on natural-minimum rejections; the stop, anchor and cap formulae are exact. 357 plans are accepted, every one enabled by the clause removal; 311 fall inside the decision window, as forecast.
+- Prefix causality on real data: 40/40.
+- A0 × R3 run through the same harness reproduces the committed setup and portfolio ledgers.
+
+**In the evaluation run itself**, as in-run assertions on the D5 ledgers:
+- execution timing (fill exactly 1 minute after the decision, fill ≤ limit);
+- no reserved-session entries; one trade per opportunity;
+- R3 runner-stop integrity (stop below the event-minute low, tighter than before, protected R positive).

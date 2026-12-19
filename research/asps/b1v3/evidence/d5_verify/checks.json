@@ -1,0 +1,24 @@
+{
+ "recognised_opportunities": 3559,
+ "intents": 764,
+ "gate_counts": {
+  "no momentum": 991,
+  "intent": 764,
+  "rejected: 1h structure and EMA against": 740,
+  "breakout candle not accepted": 586,
+  "extended beyond the level": 322,
+  "consolidation": 127,
+  "no displacement": 29
+ },
+ "intents_equal_feasibility_set": true,
+ "recognised_equal_feasibility_crossings": true,
+ "plan_differs_only_on_natural_and_formula_exact": true,
+ "plans_enabled_by_natural_clause_removal": 357,
+ "plans_accepted": 357,
+ "plans_accepted_in_decision_window": 311,
+ "feasibility_expected_311": true,
+ "prefix_causality_40": true,
+ "A0_reproduces_committed_setup": true,
+ "A0_reproduces_committed_portfolio": true,
+ "all_pass": true
+}

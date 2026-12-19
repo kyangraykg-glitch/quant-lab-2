@@ -1,0 +1,22 @@
+{
+ "name": "B1 D5 direct 5m breakout entry (Option B)",
+ "spec": "B1_D5_SPEC.md (sections 2 and 8)",
+ "owner_approval": "2026-12-19: Option B; remove only the natural-minimum 'close - stop > 1 ATR' clause",
+ "rules": {
+  "recognition": "first completed 5m close >= edge + 0.15*ATR15[q], previous 5m close below it, 15m close[q] below it; q = last completed 15m bar; levels: zones Z[q] with strength >= 2 (upper edge) and TL[q]",
+  "candle": "body >= 0.30 of range; close location > 0.5",
+  "context": "EMA5[q] > EMA9[q] and warm; close - EMA20[q] >= 0.5*ATR15[q]; st15[q] != consolidation; not (st1h bearish and al1h == -1)",
+  "extension": "close - edge <= 0.5*ATR15[q]",
+  "plan": "natrisk.capped_plan_n(drop_atr_clause=True): I = edge - 0.25*ATR15[q]; stop = I - 0.05*ATR15[q]; floor max(0.4 ATR, $0.20); swing cap 2.5 ATR; room rule; anchor close + 0.02; cap close + 0.25 risk",
+  "lifecycle": "one decision per recognised opportunity; failed candle or plan ends it; duplicate level within 0.25 ATR in 26 completed 15m bars not re-recognised",
+  "execution_management": "b1v2.replay under rev.managed('R3'), contract execution_foundation/contract.json; R3 kb = 15m bar containing the 5m candle"
+ },
+ "measurement": {
+  "validity": {"follow_through_atr": 1.0, "failure": "15m close <= edge - 0.15*ATR_q (engine_v2.fam_a failed breakout)", "window": "fill to scheduled 3-session liquidation"},
+  "forward_horizons_min": [30, 60], "matching": {"edge_tol_atr": 0.25, "k_window_bars": 26},
+  "extension_tercile_cuts_atr": [0.254, 0.390], "friction_bands": "tradefeat.band (<5%, 5-10%, >=10%)"
+ },
+ "criteria": "B1_D5_SPEC.md section 8.6",
+ "reference_arms": {"A0xR3": "b1v2.intents_a + rev.managed R3; must reproduce evidence/n/BASE_*", "N": "natrisk.configuration_n; must reproduce evidence/n/N_*; attribution reference only"},
+ "R_convention": "R = (exit - fill) / plan risk, plan risk = anchor limit - stop (engine)"
+}
