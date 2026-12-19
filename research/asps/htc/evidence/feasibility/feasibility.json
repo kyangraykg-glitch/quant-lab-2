@@ -1,0 +1,103 @@
+{
+ "primary": {
+  "trigger_tf": "1h",
+  "executable_setups": 104,
+  "spy_qqq": 22,
+  "clusters": 64,
+  "per_year": {
+   "2016": 13,
+   "2017": 17,
+   "2018": 15,
+   "2019": 18,
+   "2020": 26,
+   "2021": 15
+  },
+  "per_instrument": {
+   "XLU": 16,
+   "XLI": 16,
+   "SPY": 13,
+   "XLV": 12,
+   "XLY": 10,
+   "QQQ": 9,
+   "XLP": 9,
+   "XLB": 8,
+   "IWM": 7,
+   "XLF": 4
+  },
+  "status_counts": {
+   "R2_fail": 306,
+   "signal": 128,
+   "reserved_session": 107,
+   "entry_ok": 104,
+   "cancel_recheck_at_fill": 24,
+   "R1_fail": 2
+  },
+  "risk_atr_quantiles": [
+   0.69,
+   0.99,
+   1.41
+  ],
+  "room_R_quantiles": [
+   1.09,
+   1.41,
+   2.36
+  ],
+  "age_quantiles": [
+   2.0,
+   4.0,
+   7.0
+  ],
+  "gate": "INFEASIBLE"
+ },
+ "V30": {
+  "trigger_tf": "30m",
+  "executable_setups": 217,
+  "spy_qqq": 44,
+  "clusters": 101,
+  "per_year": {
+   "2016": 34,
+   "2017": 28,
+   "2018": 27,
+   "2019": 34,
+   "2020": 54,
+   "2021": 40
+  },
+  "per_instrument": {
+   "XLV": 26,
+   "XLU": 25,
+   "SPY": 23,
+   "XLF": 22,
+   "QQQ": 21,
+   "XLI": 21,
+   "XLY": 21,
+   "IWM": 20,
+   "XLP": 20,
+   "XLB": 18
+  },
+  "status_counts": {
+   "R2_fail": 335,
+   "signal": 256,
+   "reserved_session": 153,
+   "entry_ok": 217,
+   "cancel_recheck_at_fill": 38,
+   "cancel_gap_below_stop": 1,
+   "R1_fail": 10
+  },
+  "risk_atr_quantiles": [
+   0.54,
+   0.76,
+   1.17
+  ],
+  "room_R_quantiles": [
+   1.09,
+   1.46,
+   2.75
+  ],
+  "age_quantiles": [
+   1.0,
+   2.0,
+   4.0
+  ],
+  "gate": "PASS"
+ }
+}
