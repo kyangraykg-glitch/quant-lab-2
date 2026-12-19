@@ -1,0 +1,16 @@
+{
+ "name": "Protocol S: direction-first measurement of the daily swing premise P-S",
+ "spec": "../SWING_R_S_FREEZE.md (Protocol S) and ../REMAINING_DIRECTIONS_PROTOCOLS.md",
+ "data": {"instruments": ["SPY", "QQQ", "IWM"], "years": [2016, 2021], "source": "development 1-minute cache; daily bars from regular-hours minutes", "not_accessed": "2022-2024, sealed validation, 2025-2026 holdout"},
+ "primary": "mean excess 10-session net forward return (daily ATR at decision) of events vs C1 (uptrend-context sessions, same instrument-year); entry next open; costs 0.07 $/share",
+ "criteria": {
+  "feasibility": {"min_events": 90, "min_per_instrument": 25, "min_years": 5},
+  "hurdle_atr": 0.30, "min_years_positive": 4,
+  "SUPPORTED": "T1 excess10 vs C1 >= 0.30; T2 CI lower > 0 (2-month block bootstrap); T3 excess10 vs C2 > 0; T4 excess5 vs C1 > 0; T5 >= 4/6 years positive; T6 all 3 instruments positive; T7 positive without top 5% events",
+  "CONTRADICTED": "excess10 vs C1 <= 0 and CI upper < 0.30",
+  "INSUFFICIENT_EVIDENCE": "otherwise",
+  "INFEASIBLE": "feasibility fails"
+ },
+ "consequence": "any non-SUPPORTED verdict closes this premise and definition only; broader swing concepts remain unproven; SUPPORTED authorizes nothing further without approval",
+ "descriptive_only": ["horizons 1, 2, 3, 20", "close entry", "race +1R/+2R before -1R", "volatility terciles", "overnight/intraday split", "exposure book vs buy-and-hold", "win rates"]
+}

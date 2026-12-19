@@ -1,0 +1,14 @@
+{
+ "SPY_bars_valid": true,
+ "SPY_prefix_invariance": true,
+ "SPY_no_reserved_events": true,
+ "SPY_one_event_per_correction": true,
+ "QQQ_bars_valid": true,
+ "QQQ_prefix_invariance": true,
+ "QQQ_no_reserved_events": true,
+ "QQQ_one_event_per_correction": true,
+ "IWM_bars_valid": true,
+ "IWM_prefix_invariance": true,
+ "IWM_no_reserved_events": true,
+ "IWM_one_event_per_correction": true
+}

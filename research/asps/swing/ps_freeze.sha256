@@ -1,0 +1,7 @@
+# Protocol S freeze (paths relative to research/asps)
+b770edeb6af6b7f5f5971569bfccf3cd8f10c6f3e6e5630cc30620a9681fe5df  swing/ps.py
+d249e4f477140ceb10fc274106accd437fd573b5c3ed5563e5b136bb00e274b4  swing/test_ps.py
+6c1f08b4d644f30eed3467203426af9229cebb965add3c76e1ede4d49d399bfd  swing/ps_verify.py
+b3014b86657d14c27d315af77d8967f0a4d5adf47bbea1aeef01fa3cd7dfeca8  swing/ps_contract.json
+8e6a7a6b1dc7469ac19284136f569467352c87f26087791dc5af5c905bcf0647  source/lab5/data.py
+0c14bbda0e1ccb4cefe4daf6bb4686bad8fee2a23067807199a66c2d4b30c590  source/lab5/safety.py

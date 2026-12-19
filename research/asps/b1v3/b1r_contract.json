@@ -1,0 +1,11 @@
+{
+ "name": "Protocol R: one-time recent-period evaluation of unchanged B1 V3 (A0 x R3)",
+ "spec": "../REMAINING_DIRECTIONS_PROTOCOLS.md (Protocol R) and ../SWING_R_S_FREEZE.md",
+ "candidate": "b1v2.intents_a (unfiltered) + capped.capped_plan + rev.managed('R3') + b1v2.replay + execution_foundation/contract.json; setup and portfolio books (portfolio primary)",
+ "periods": {"development": [2016, 2021], "reference": [2022, 2024], "holdout_2025_2026": "not accessed"},
+ "criteria": {"book": "portfolio, 2022-2024, stressed", "min_exp_R": 0.20, "min_PF": 1.30, "max_dd_R": 15, "min_years_nonneg": 2,
+              "RECENT_STRENGTH": "exp >= 0.20, PF >= 1.30, DD <= 15R, ex-top5 > 0, >= 2/3 years >= 0, both instruments >= 0, drift-adjusted > 0, ex-excess-gap > 0",
+              "FAILS": "exp <= 0 or PF <= 1.0", "otherwise": "NOT MATERIALLY DIFFERENT"},
+ "consequences": {"RECENT STRENGTH": "permits consideration of further validation; authorizes nothing", "FAILS": "benchmark retired", "NOT MATERIALLY DIFFERENT": "B1 line stays closed"},
+ "objectives_reported": {"win": ">= 0.65", "exp_R": ">= 0.30", "PF": ">= 1.75", "max_dd_R": "<= 15"}
+}
