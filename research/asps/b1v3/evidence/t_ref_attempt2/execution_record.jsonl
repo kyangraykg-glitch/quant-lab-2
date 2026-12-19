@@ -1,0 +1,2 @@
+{"mode": "reference", "start_utc": "2026-12-19T20:17:51.115016+00:00", "head": "d83c96ccdc8b8931bc5627e59002e7bf17f77b1e", "result": "started"}
+{"mode": "reference", "start_utc": "2026-12-19T20:17:51.115016+00:00", "head": "d83c96ccdc8b8931bc5627e59002e7bf17f77b1e", "end_utc": "2026-12-19T20:19:06.069530+00:00", "checks_ok": true, "result": "completed", "verdict": "INCONCLUSIVE"}
