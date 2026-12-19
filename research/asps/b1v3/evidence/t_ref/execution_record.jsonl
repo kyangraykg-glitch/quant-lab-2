@@ -1,0 +1,2 @@
+{"mode": "reference", "start_utc": "2026-12-19T20:15:47.233057+00:00", "head": "48744b358a5be174a069e3baaf29261c92c31c62", "result": "started"}
+{"mode": "reference", "attempt": 1, "end_utc": "2026-12-19T20:16:06Z", "result": "failed before any data: TLS certificate verification failed on the first request (SPY 2022) because env -i dropped the session proxy CA settings; no bars received, no cache file written, no outcome computed"}
