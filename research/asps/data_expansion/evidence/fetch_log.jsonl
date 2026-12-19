@@ -119,3 +119,13 @@
 {"kind": "bars", "symbol": "XLB", "adjustment": "split", "year": 2020, "rows": 4364, "utc": "2026-12-19T22:01:36.384035+00:00"}
 {"kind": "bars", "symbol": "XLB", "adjustment": "split", "year": 2021, "rows": 5014, "utc": "2026-12-19T22:01:38.975884+00:00"}
 {"kind": "corporate_actions", "records": 237, "utc": "2026-12-19T22:01:39.854595+00:00"}
+{"kind": "bars_dividend_1d", "symbol": "SPY", "rows": 1511, "utc": "2026-12-19T22:34:47.299303+00:00"}
+{"kind": "bars_dividend_1d", "symbol": "QQQ", "rows": 1511, "utc": "2026-12-19T22:34:47.973291+00:00"}
+{"kind": "bars_dividend_1d", "symbol": "IWM", "rows": 1511, "utc": "2026-12-19T22:34:48.653412+00:00"}
+{"kind": "bars_dividend_1d", "symbol": "XLF", "rows": 1511, "utc": "2026-12-19T22:34:49.331103+00:00"}
+{"kind": "bars_dividend_1d", "symbol": "XLV", "rows": 1511, "utc": "2026-12-19T22:34:50.011256+00:00"}
+{"kind": "bars_dividend_1d", "symbol": "XLI", "rows": 1511, "utc": "2026-12-19T22:34:50.712136+00:00"}
+{"kind": "bars_dividend_1d", "symbol": "XLY", "rows": 1511, "utc": "2026-12-19T22:34:51.386114+00:00"}
+{"kind": "bars_dividend_1d", "symbol": "XLP", "rows": 1511, "utc": "2026-12-19T22:34:52.057218+00:00"}
+{"kind": "bars_dividend_1d", "symbol": "XLU", "rows": 1511, "utc": "2026-12-19T22:34:52.741157+00:00"}
+{"kind": "bars_dividend_1d", "symbol": "XLB", "rows": 1511, "utc": "2026-12-19T22:34:53.430166+00:00"}

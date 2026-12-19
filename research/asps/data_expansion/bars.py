@@ -137,3 +137,9 @@ def discontinuities() -> dict:
     for it in items:
         out.setdefault(it["symbol"], []).append(pd.Timestamp(it["session"]))
     return out
+
+
+def dividends_reconciled(sym) -> pd.DataFrame:
+    """Amendment-1 reconciled dividends (crosscheck.py): ex_date, rate, source, usage."""
+    d = pd.read_csv(CACHE / "dividends_reconciled_2016_2021.csv", parse_dates=["ex_date"])
+    return d[d["symbol"] == sym].sort_values("ex_date").reset_index(drop=True)

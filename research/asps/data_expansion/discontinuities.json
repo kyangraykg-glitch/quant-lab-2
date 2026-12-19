@@ -1,15 +1,55 @@
 {
   "note": "Price discontinuities found in verification that the split adjustment and the Alpaca corporate-action record do not cover. Analytical returns spanning a listed session are excluded (set missing) until an authoritative adjustment factor is recorded; executable raw prices are never changed.",
   "items": [
-    {"symbol": "XLF", "session": "2016-09-19", "raw_overnight_gap": -0.1815,
-     "cause": "distribution of Real Estate Select Sector SPDR (XLRE) shares to XLF holders when real estate left the financials sector (GICS change, Sept 2016); not a split, absent from the corporate-action record as a spin-off",
-     "handling": "XLF analytical return on 2016-09-19 excluded; any level or structure spanning 2016-09-16/19 must be rescaled with a verified factor or restarted after the break"}
+    {
+      "symbol": "XLF",
+      "session": "2016-09-19",
+      "raw_overnight_gap": -0.1815,
+      "cause": "distribution of Real Estate Select Sector SPDR (XLRE) shares to XLF holders when real estate left the financials sector (GICS change, Sept 2016); not a split, absent from the corporate-action record as a spin-off",
+      "handling": "XLF analytical return on 2016-09-19 excluded; any level or structure spanning 2016-09-16/19 must be rescaled with a verified factor or restarted after the break",
+      "verification_amendment_1": "Alpaca's dividend-adjusted daily series shows no adjustment for the XLRE distribution: its only step around 2016-09-16/19 is about 1.6% (implied $0.374 = two duplicate $0.114 records plus a $0.139 record), against an 18.2% raw gap. No reliable independent factor is available from an approved source, so the documented exclusion is preserved."
+    }
   ],
   "dividend_record_gaps": {
-    "missing_quarter": {"SPY": ["2016Q1", "2018Q2", "2021Q4"], "XLB": ["2016Q1"], "XLI": ["2016Q1"], "XLP": ["2016Q1"],
-                        "XLU": ["2016Q1"], "XLV": ["2016Q1"], "XLY": ["2016Q1"]},
+    "missing_quarter": {
+      "SPY": [
+        "2016Q1",
+        "2018Q2",
+        "2021Q4"
+      ],
+      "XLB": [
+        "2016Q1"
+      ],
+      "XLI": [
+        "2016Q1"
+      ],
+      "XLP": [
+        "2016Q1"
+      ],
+      "XLU": [
+        "2016Q1"
+      ],
+      "XLV": [
+        "2016Q1"
+      ],
+      "XLY": [
+        "2016Q1"
+      ]
+    },
     "exact_duplicate_records_removed": 4,
-    "unverified_records": [{"symbol": "XLF", "ex_date": "2016-09-19", "rate": 0.139146}, {"symbol": "XLV", "ex_date": "2019-12-30", "rate": 0.66554}],
-    "handling": "duplicates removed by (symbol, ex_date, rate); missing quarters left missing (not imputed); total-return series therefore understate returns on those ex-dates by about one quarterly dividend (0.3-0.6%)"
+    "unverified_records": [
+      {
+        "symbol": "XLF",
+        "ex_date": "2016-09-19",
+        "rate": 0.139146
+      },
+      {
+        "symbol": "XLV",
+        "ex_date": "2019-12-30",
+        "rate": 0.66554
+      }
+    ],
+    "handling": "duplicates removed by (symbol, ex_date, rate); missing quarters left missing (not imputed); total-return series therefore understate returns on those ex-dates by about one quarterly dividend (0.3-0.6%)",
+    "amendment_1_result": "Cross-check against Alpaca dividend-adjusted daily bars (same vendor, so a consistency check, not independent): 220 records consistent; 2 XLF records triple/double-counted by Alpaca's own adjustment (duplicates confirmed, deduplicated); 8 small records whose implied size differs by 20-40% (noise-limited, record kept); 3 records with no adjustment step (XLF 2016-09-19, XLV 2019-12-30, QQQ 2020-09-21: unverified); SPY 2021-12-17 recovered from the adjustment ($1.5806, unverified); 3 small steps rejected as noise; still missing in both sources: SPY 2016 and 2018 (one each), XLV/XLI/XLY/XLP/XLU/XLB 2016 (one each). IWM's July ex-dates had been miscounted as missing quarters in the first report; IWM is complete. Usage rule: verified-consistent dividends apply to both directions; unverified ones debit shorts and are not credited to longs."
   }
 }

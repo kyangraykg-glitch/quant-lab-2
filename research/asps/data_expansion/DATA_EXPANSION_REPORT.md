@@ -175,3 +175,38 @@ None of these steps begins without the owner's approval.
   - no credentials printed;
   - no evaluation performed.
 - **Risk ahead:** with more instruments available, the next cycle must keep to one or two pre-registered complete strategies. The larger universe makes subset-mining easier, not harder.
+
+---
+
+## Addendum: dividend cross-check (allocation amendment 1, `b92deeb`)
+**Download:** 10 zero-cost requests for dividend-adjusted SIP daily bars (same 10 instruments, 2016–2021). The amendment was committed before the requests; the original allocation is unchanged.
+
+**Method (`crosscheck.py`):**
+- Factor f = dividend-adjusted daily close / raw regular-session close.
+- A 9-session centred median removes one-day close mismatches.
+- Persistent steps are matched to records within ±5 sessions.
+
+**Both sources are Alpaca's,** so agreement is consistency, not independent verification. The adjusted prices are used **only** to check the record. Executable prices stay raw.
+
+| Outcome | Count |
+|---|---|
+| Consistent | 220 |
+| Duplicates confirmed (Alpaca's own adjustment double- or triple-counts XLF 2016-03 and 2016-06) | 2 (deduplicated) |
+| Implied size 20–40% off (small dividends; noise-limited) | 8 (record kept) |
+| Record with no adjustment step (XLF 2016-09-19 $0.139; XLV 2019-12-30 $0.666; QQQ 2020-09-21) | 3 (unverified) |
+| Recovered from the adjustment (SPY 2021-12-17, $1.58) | 1 (unverified) |
+| Small steps rejected as noise | 3 |
+| Missing in both sources: SPY 2016 and 2018; XLV, XLI, XLY, XLP, XLU and XLB 2016 (one each) | 8 |
+
+**Corrections to the main report:**
+- IWM pays in July, so its "missing quarters" were a counting artefact. IWM is complete.
+- SPY 2021Q4 is recovered.
+
+**Usage rule** (reconciled record in the gitignored cache; checksum in `manifest_dividends.sha256`):
+- Verified-consistent dividends apply to both directions.
+- Unverified dividends are charged to shorts and **not credited** to longs.
+- Missing dividends are not imputed for longs (conservative). For shorts, the instrument's median quarterly rate is charged on the third Friday of the quarter's last month.
+
+**XLF/XLRE:** the dividend-adjusted series has **no** adjustment for the distribution. Its only step near 2016-09-16/19 is about 1.6%, made up of the duplicate and unverified records, against an 18.2% raw gap. No reliable factor is available, so **the documented exclusion is preserved**.
+
+**Large caps:** deferred until the 2015 selection rule can be independently verified.
