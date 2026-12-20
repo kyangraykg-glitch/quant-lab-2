@@ -1,6 +1,6 @@
 # HCR — feasibility outcome and critical review
 
-Status: **INFEASIBLE in both periods. Evaluation not authorised and not run** (date 2026-12-20).
+Status: **CLOSED** — INFEASIBLE in both periods (evaluation not authorised) and no directional advantage in the focused diagnostic (`diagnostic/HCR_DIAGNOSTIC.md`); closed under the owner directive of 2026-12-20. Original classification below unchanged.
 
 ## 1. Provenance
 
