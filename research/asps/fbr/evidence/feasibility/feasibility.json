@@ -1,0 +1,82 @@
+{
+ "triggers": 1157,
+ "executable_setups": 189,
+ "per_year": {
+  "2016": 10,
+  "2017": 0,
+  "2018": 29,
+  "2019": 39,
+  "2020": 50,
+  "2021": 61
+ },
+ "per_direction": {
+  "bull": 100,
+  "bear": 89
+ },
+ "per_level": {
+  "OR": 151,
+  "PD": 38
+ },
+ "per_instrument": {
+  "QQQ": 96,
+  "SPY": 93
+ },
+ "status_counts": {
+  "room_fail": 506,
+  "risk_floor_fail": 455,
+  "entry_ok": 189,
+  "reach_fail": 7
+ },
+ "status_by_direction": {
+  "bear": {
+   "risk_floor_fail": 237,
+   "room_fail": 167,
+   "entry_ok": 89,
+   "reach_fail": 2
+  },
+  "bull": {
+   "room_fail": 339,
+   "risk_floor_fail": 218,
+   "entry_ok": 100,
+   "reach_fail": 5
+  }
+ },
+ "nearest_obstacle_on_room_fail": {
+  "SESSION_HIGH": 150,
+  "PDM": 119,
+  "PDH": 77,
+  "ORH": 58,
+  "PDL": 53,
+  "ORL": 49
+ },
+ "target_kind": {
+  "SESSION_HIGH": 84,
+  "PDL": 23,
+  "internal": 23,
+  "PDM": 21,
+  "ORH": 17,
+  "ORL": 12,
+  "PDH": 9
+ },
+ "risk_atr_q": [
+  0.123,
+  0.162,
+  0.239
+ ],
+ "room_R_q": [
+  1.56,
+  1.91,
+  2.69
+ ],
+ "bars_from_break_q": [
+  0.0,
+  1.0,
+  1.0
+ ],
+ "gate_requirements": {
+  "min_total": 150,
+  "min_per_year": 15,
+  "per_direction_reported": true
+ },
+ "gate": "INFEASIBLE"
+}
