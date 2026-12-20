@@ -1,0 +1,2 @@
+{"start_utc": "2026-12-20T04:16:21.440730+00:00", "head": "9976f7ff70f9c8c3d5d6b5af25e5b89d282972ad", "result": "started"}
+{"start_utc": "2026-12-20T04:16:21.440730+00:00", "head": "9976f7ff70f9c8c3d5d6b5af25e5b89d282972ad", "end_utc": "2026-12-20T04:16:22.177957+00:00", "result": "completed", "verdict": "INFEASIBLE"}
