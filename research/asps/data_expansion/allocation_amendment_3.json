@@ -1,0 +1,31 @@
+{
+  "record": "data_expansion_allocation_amendment_3",
+  "amends": "allocation.json (sha256 25b38be6fe0c4df12187911da0cd1bfee6899cf81504e66956d42b9e3b39c6e3), amendment 1 and amendment 2, none of which is modified",
+  "date": "2026-12-20",
+  "status": "committed before any request for a 2025-2026 session",
+  "authority": "owner directive of 2026-12-20: expand the authorized historical evaluation of HTC-A, HTC-B, V3_D, V3_E, B1 R3 and B1 Transition T through the latest available completed trading session; obtain missing data through the authorized free provider; update the data allocation protocol before accessing newly released periods; future unseen sessions serve as prospective independent validation",
+  "reclassification": {
+    "final_holdout_2025_2026": "SPY and QQQ sessions 2025-01-02 through 2026-12-18 are released from the final holdout for the six named candidates only. They become the 2025-present historical evaluation period of the single consolidated evaluation. They are no longer independent validation for these candidates or for any later rule derived after seeing them.",
+    "prospective_validation": "sessions after 2026-12-18 that have not been requested or observed (first: 2026-12-21) are the prospective independent validation set",
+    "still_sealed_or_restricted": "TLT and XLE 2016-2024 (sealed); sector ETFs 2022-2024 (confirmation reserve); GLD 2016-2024 and IWM 2022-2024 (restricted); every instrument other than SPY and QQQ in 2025-2026; the lab5 replay-reserved sessions (sealed manifest read by script, counts only)",
+    "htc_a_paper_observation": "unchanged: amendment 2 and PAPER_OBSERVATION_PROTOCOL.md keep their terms (observation from 2027-01-04; its 2026-07-01..2026-12-31 30Min warm-up requests stay restricted to recognition state). The historical evaluation reads 2026-07-01..2026-12-18 outcomes from the amendment-3 1Min cache only, which does not alter the prospective observation set."
+  },
+  "adds": {
+    "purpose": "consolidated historical evaluation of six frozen candidates (research/asps/consolidated/)",
+    "symbols": ["SPY", "QQQ"],
+    "bars": [
+      {"timeframe": "1Min", "adjustment": "split", "feed": "sip", "hours": "all (session filtering in the frozen bar builders)"},
+      {"timeframe": "1Day", "adjustment": "raw", "feed": "sip", "use": "split check only"},
+      {"timeframe": "1Day", "adjustment": "split", "feed": "sip", "use": "split check only"}
+    ],
+    "request_window_first_et": "2025-01-01T00:00:00",
+    "request_window_last_et": "2026-12-18T23:59:59",
+    "latest_completed_session": "2026-12-18",
+    "request_end_rule": "end <= request time - 16 minutes (Basic plan SIP delay) and <= request_window_last_et",
+    "planned_requests": "8 (1Min: 2 symbols x 2 calendar years; 1Day raw and split: 2 symbols x 2 adjustments)",
+    "cache": "research/asps/dev/data/cache/recent/ (gitignored); never overwritten; bars never printed",
+    "additional_cost": "none permitted (Basic plan)",
+    "credentials": "environment only; never printed or logged"
+  },
+  "unchanged": "every other term of allocation.json and amendments 1-2; the lab5 gate (source/lab5/safety.py) is not modified"
+}

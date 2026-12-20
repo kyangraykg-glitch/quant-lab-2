@@ -63,3 +63,29 @@ def test_amendment_2_paper_observation():
                  ("SPY", "2032-01-01", "2032-01-02", "30Min", "raw", "sip", "2032-01-03")]:
         with pytest.raises(gate.Refused):
             gate.check_paper_bars(*args)
+
+
+def test_amendment_3_window_and_scope():
+    import pandas as pd
+    now = pd.Timestamp("2026-12-20 12:00", tz=gate.TZ)
+    gate.check_recent_bars("SPY", "2025-01-01", "2025-12-31 23:59", "1Min", "split", "sip", now)
+    gate.check_recent_bars("QQQ", "2026-01-01", "2026-12-18 23:59", "1Day", "raw", "sip", now)
+    bad = [("IWM", "2025-01-01", "2025-02-01", "1Min", "split", "sip"),
+           ("SPY", "2024-12-31", "2025-02-01", "1Min", "split", "sip"),
+           ("SPY", "2026-01-01", "2026-12-19 10:00", "1Min", "split", "sip"),
+           ("SPY", "2025-01-01", "2025-02-01", "1Min", "raw", "sip"),
+           ("SPY", "2025-01-01", "2025-02-01", "30Min", "split", "sip"),
+           ("TLT", "2025-01-01", "2025-02-01", "1Min", "split", "sip")]
+    for b in bad:
+        try:
+            gate.check_recent_bars(*b, now)
+        except gate.Refused:
+            continue
+        raise AssertionError(f"not refused: {b}")
+    try:
+        gate.check_recent_bars("SPY", "2026-12-18", "2026-12-18 16:00", "1Min", "split", "sip",
+                               pd.Timestamp("2026-12-18 16:10", tz=gate.TZ))
+    except gate.Refused:
+        pass
+    else:
+        raise AssertionError("delay rule not enforced")

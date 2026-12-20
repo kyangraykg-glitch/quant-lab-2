@@ -120,3 +120,25 @@ def check_paper_bars(sym, start, end, timeframe, adjustment, feed, now):
         raise Refused("paper-observation requests are not allowed at this time")
     if s < pd.Timestamp(m["request_window_first_et"], tz=TZ) or s > e or e > n - pd.Timedelta(minutes=16):
         raise Refused(f"{sym} {s}..{e} outside the amendment-2 window")
+
+
+def amendment_3() -> dict:
+    raw = (HERE / "allocation_amendment_3.json").read_bytes()
+    want = (HERE / "allocation_amendment_3.sha256").read_text().split()[0]
+    if hashlib.sha256(raw).hexdigest() != want:
+        raise Refused("allocation_amendment_3.json does not match its committed checksum")
+    return json.loads(raw)
+
+
+def check_recent_bars(sym, start, end, timeframe, adjustment, feed, now):
+    """Amendment 3: consolidated evaluation. SPY/QQQ only; 1Min split or 1Day raw/split SIP; 2025-01-01 .. 2026-12-18
+    (latest completed session at the amendment); no end later than now - 16 minutes."""
+    m = amendment_3()["adds"]
+    if sym not in m["symbols"] or sym in NEVER:
+        raise Refused(f"{sym} not in amendment 3")
+    if not any((timeframe, adjustment, feed) == (b["timeframe"], b["adjustment"], b["feed"]) for b in m["bars"]):
+        raise Refused(f"{timeframe}/{adjustment}/{feed} not allowed by amendment 3")
+    s, e, n = _ts(start), _ts(end), _ts(now)
+    lo, hi = pd.Timestamp(m["request_window_first_et"], tz=TZ), pd.Timestamp(m["request_window_last_et"], tz=TZ)
+    if s < lo or s > e or e > hi or e > n - pd.Timedelta(minutes=16):
+        raise Refused(f"{sym} {s}..{e} outside the amendment-3 window")
