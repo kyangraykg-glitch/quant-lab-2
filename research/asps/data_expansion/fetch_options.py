@@ -34,8 +34,29 @@ def trade_list():
     return t[pd.to_datetime(t["entry_ns"], utc=True) >= FIRST].reset_index(drop=True)
 
 
+def friday(cs):
+    """Amendment 4a: in the earliest week with a listed Friday or Thursday expiration, the Friday;
+    the Thursday only when that week's Friday is not listed (exchange holiday)."""
+    weeks = {}
+    for c in cs:
+        if c.expiration_date.weekday() in (3, 4):
+            weeks.setdefault(tuple(c.expiration_date.isocalendar()[:2]), []).append(c)
+    for w in sorted(weeks):
+        fri = [c for c in weeks[w] if c.expiration_date.weekday() == 4]
+        return fri if fri else weeks[w]
+    return []
+
+
 def main():
     a4 = amendment()
+    fix = "--a4a" in sys.argv
+    if fix:
+        import hashlib
+        raw = (HERE / "allocation_amendment_4a.json").read_bytes()
+        if hashlib.sha256(raw).hexdigest() != (HERE / "allocation_amendment_4a.sha256").read_text().split()[0]:
+            raise PermissionError("amendment 4a checksum mismatch")
+        prev = pd.read_csv(HERE / "evidence/options_selection.csv")
+        redo = set(prev.loc[prev["status"] != "ok", "entry_ns"].astype("int64"))
     assert a4["adds"]["options_contract_bars_conditional"]["max_requests"] == MAX_REQ
     from alpaca.data.historical.option import OptionHistoricalDataClient
     from alpaca.data.requests import OptionBarsRequest
@@ -46,7 +67,9 @@ def main():
     tc, oc = TradingClient(k, s, paper=True), OptionHistoricalDataClient(k, s)
     CACHE.mkdir(parents=True, exist_ok=True)
     T = trade_list()
-    n_req, rows = 0, []
+    n_req, rows = (33, []) if fix else (0, [])
+    if fix:
+        T = T[T["entry_ns"].astype("int64").isin(redo)].reset_index(drop=True)
     for _, t in T.iterrows():
         if n_req + 3 > MAX_REQ:
             log(kind="options_budget_stop", requests=n_req)
@@ -66,11 +89,16 @@ def main():
                     strike_price_lte=str(round(t.fill * 1.05, 2)), limit=1000))
                 n_req += 1
                 cs += list(r.option_contracts or [])
-                if cs:
+                if cs and not fix:
                     break
             if not cs:
                 rows.append({**row, "status": "no_contract"})
                 continue
+            if fix:
+                cs = friday(cs)
+                if not cs:
+                    rows.append({**row, "status": "no_contract"})
+                    continue
             e = min(c.expiration_date for c in cs)
             cand = [c for c in cs if c.expiration_date == e]
             c = min(cand, key=lambda c: (abs(float(c.strike_price) - t.fill), float(c.strike_price)))
@@ -97,7 +125,7 @@ def main():
                 break
         rows.append(row)
     sel = pd.DataFrame(rows)
-    sel.to_csv(HERE / "evidence/options_selection.csv", index=False)
+    sel.to_csv(HERE / ("evidence/options_selection_a4a.csv" if fix else "evidence/options_selection.csv"), index=False)
     log(kind="options_done", requests=n_req, trades=len(T), status=sel["status"].value_counts().to_dict() if len(sel) else {})
 
 

@@ -5,3 +5,6 @@
 {"kind": "probe_bars_recent", "contracts_listed": 1000, "bars": 3, "first": "2026-11-02", "last": "2026-11-04", "utc": "2026-12-20T04:39:04.942368+00:00"}
 {"kind": "probe_done", "requests": 6, "utc": "2026-12-20T04:39:04.942591+00:00"}
 {"kind": "dividends", "records": 41, "by_symbol": {"SPY": 20, "QQQ": 21}, "utc": "2026-12-20T04:39:11.122688+00:00"}
+{"kind": "options_done", "requests": 31, "trades": 15, "status": {"no_bars": 11, "ok": 4}, "utc": "2026-12-20T04:44:27.831019+00:00"}
+{"kind": "options_diagnostic", "contract_expiration": "2024-04-22", "timeframe": "1Day", "bars": 0, "first": null, "last": null, "entry": "2024-03-06 15:00:00+00:00", "utc": "2026-12-20T04:44:38.770261+00:00"}
+{"kind": "options_diagnostic", "contract_expiration": "2024-04-22", "timeframe": "1Min", "bars": 0, "first": null, "last": null, "entry": "2024-03-06 15:00:00+00:00", "utc": "2026-12-20T04:44:38.848901+00:00"}

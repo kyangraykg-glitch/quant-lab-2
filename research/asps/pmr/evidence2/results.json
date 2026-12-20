@@ -1,0 +1,166 @@
+{
+ "head": "82a04df83c69e79910830af70ae2969b76d156b5",
+ "integrity": {
+  "pmr/PMR2_SPEC.md": true,
+  "pmr/pmr.py": true,
+  "pmr/pmr2.py": true,
+  "pmr/pmr2_eval.py": true,
+  "pmr/test_pmr2.py": true,
+  "htc/htc.py": true,
+  "htc/htc_eval.py": true,
+  "consolidated/periods.py": true,
+  "data_expansion/allocation_amendment_4.json": true,
+  "committed_unmodified": true
+ },
+ "stage1": {
+  "counts": {
+   "SPY": {
+    "2016": 22,
+    "2017": 23,
+    "2018": 21,
+    "2019": 23,
+    "2020": 16,
+    "2021": 22
+   },
+   "QQQ": {
+    "2016": 19,
+    "2017": 21,
+    "2018": 24,
+    "2019": 21,
+    "2020": 16,
+    "2021": 21
+   }
+  },
+  "G0_pass": true,
+  "summary": {
+   "n": 249,
+   "mean_fwd": 0.2198,
+   "mean_cost": 0.0171,
+   "mean_excess_control": -0.0375,
+   "excess_q05": -0.2165,
+   "excess_q95": 0.1445,
+   "mean_excess_drift": -0.0335,
+   "share_net_positive": 0.6345,
+   "excess_by_year": {
+    "2016": 0.3296,
+    "2017": -0.227,
+    "2018": -0.4248,
+    "2019": 0.1191,
+    "2020": -0.3708,
+    "2021": 0.2995
+   },
+   "n_by_year": {
+    "2016": 41,
+    "2017": 44,
+    "2018": 45,
+    "2019": 44,
+    "2020": 32,
+    "2021": 43
+   },
+   "excess_by_instrument": {
+    "QQQ": 0.0277,
+    "SPY": -0.1001
+   },
+   "overnight_mean": 0.1308,
+   "intraday_mean": 0.0889,
+   "next_open_mean_fwd": 0.2043,
+   "next_open_share_net_positive": 0.5904,
+   "horizons": {
+    "1": {
+     "mean_fwd": 0.075,
+     "mean_excess_control": -0.0059,
+     "excess_q05": -0.144,
+     "share_net_positive": 0.6185
+    },
+    "2": {
+     "mean_fwd": 0.2136,
+     "mean_excess_control": 0.0555,
+     "excess_q05": -0.1046,
+     "share_net_positive": 0.6145
+    },
+    "3": {
+     "mean_fwd": 0.2198,
+     "mean_excess_control": -0.0375,
+     "excess_q05": -0.2165,
+     "share_net_positive": 0.6345
+    },
+    "5": {
+     "mean_fwd": 0.45,
+     "mean_excess_control": 0.0353,
+     "excess_q05": -0.2419,
+     "share_net_positive": 0.6707
+    }
+   },
+   "mae_quartiles": [
+    0.0,
+    0.3789,
+    1.1449,
+    2.5648
+   ],
+   "mfe3_quartiles": [
+    0.5001,
+    0.9855,
+    1.5554,
+    2.1764
+   ],
+   "fwd3_quantiles_10_25_50_75_90": [
+    -1.7599,
+    -0.5992,
+    0.4042,
+    1.2218,
+    1.8979
+   ],
+   "context_diagnostic": {
+    "context_true": {
+     "n": 117,
+     "mean_excess": -0.3064,
+     "excess_q05": -0.599,
+     "share_net_positive": 0.5641
+    },
+    "context_false": {
+     "n": 132,
+     "mean_excess": 0.2008,
+     "excess_q05": 0.0172,
+     "share_net_positive": 0.697
+    },
+    "difference_true_minus_false": {
+     "mean": -0.5072,
+     "q05": -0.8389,
+     "q95": -0.1736
+    }
+   },
+   "stress": {
+    "2018Q4": {
+     "n": 16,
+     "mean_fwd3": -0.7825,
+     "mean_mae": 1.8494
+    },
+    "2020_crash": {
+     "n": 7,
+     "mean_fwd3": -1.8189,
+     "mean_mae": 5.2839
+    },
+    "2022_bear": {
+     "n": 0,
+     "mean_fwd3": null,
+     "mean_mae": null
+    },
+    "2025_spring": {
+     "n": 0,
+     "mean_fwd3": null,
+     "mean_mae": null
+    }
+   },
+   "n_controls": 2217
+  },
+  "gate": {
+   "G1": false,
+   "G2": false,
+   "G3": true
+  },
+  "verdict": "NOT SUPPORTED"
+ },
+ "stage2": {
+  "verdict": "NOT RUN (stage 1 not SUPPORTED)"
+ }
+}

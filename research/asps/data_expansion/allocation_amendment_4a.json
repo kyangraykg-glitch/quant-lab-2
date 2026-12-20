@@ -1,0 +1,14 @@
+{
+ "record": "data_expansion_allocation_amendment_4a",
+ "amends": "allocation_amendment_4.json (not modified)",
+ "date": "2026-12-20",
+ "status": "committed before any request it enables; no option price has been read",
+ "defect": "The amendment-4 expiration rule ('first listed expiration >= entry + N days') selects non-Friday daily expirations (Mon/Tue/Thu). For 11 of 15 HTC-A trades the provider returned no bars (daily or minute) for the selected contract; all 4 contracts with bars were Friday or monthly expirations. Evidence: evidence/options_selection.csv, evidence/amendment_4_log.jsonl (options_diagnostic). This is a contract-selection defect, not absence of options coverage.",
+ "correction": {
+  "expiration": "first listed Friday expiration >= entry + N days (N = 45 HTC-A, 14 B); if that week's Friday is not listed (exchange holiday), the Thursday expiration of the same week",
+  "strike": "unchanged: nearest the underlying entry fill, tie -> lower",
+  "applies_to": "only trades whose amendment-4 selection returned no bars; trades with bars keep their amendment-4 contract",
+  "max_requests": "within the amendment-4 budget of 400 (31 + 2 diagnostic used)"
+ },
+ "unchanged": "every other term of amendment 4"
+}
