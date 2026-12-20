@@ -457,7 +457,10 @@ def simulate(inst: Inst, sig: dict, cost=None, control=None, entry_only=False):
 
 
 def open_risk_at(tr, t):
-    """Open risk (R) of trade tr at time t: 1R before T1; after T1, runner fraction x distance to its stop."""
+    """Open risk (R) of trade tr at time t: 1R before T1; after T1, runner fraction x distance to its stop.
+    Management B trades use open_risk_full."""
+    if tr.get("mgmt") == "B":
+        return open_risk_full(tr, t)
     if t < tr["entry_time"] or t >= tr["exit_time"]:
         return 0.0
     if tr["t1_time"] is None or (isinstance(tr["t1_time"], float) and np.isnan(tr["t1_time"])) or t < tr["t1_time"]:
@@ -500,3 +503,119 @@ def clusters(entry_sessions, window=5):
             first = s
         lab[i] = cid
     return lab
+
+
+# ===================================================================== HTC continuation cycle: full-position management B
+def simulate_full(inst: Inst, sig: dict, cost=None, control=None):
+    """Management B (HTC2_SPEC.md): identical recognition, entry, cancellations, recheck at the fill and initial
+    structural stop as management A. The whole position is held: no partial exit at H. From entry, the stop moves only
+    to a confirmed 4h higher low (higher_low_events) minus 0.10 ATR_d, never down. Exit: stop, or the whole position at
+    T2 = H + (H - L), or at the close of session e+15 if H has not been traded through (high >= H + 0.01) by then, or at
+    the close of session e+30. Stop-first on ambiguous bars; gap-through fills at the open; a gap above T2 fills at T2."""
+    cost = P["cost_stress"] if cost is None else cost
+    b = inst.b30
+    st, op, hi, lo, cl, ss = (b[c].to_numpy() for c in ("t0", "open", "high", "low", "close", "s"))
+    e = int(np.searchsorted(st, sig["trig_end"], side="left"))
+    out = dict(sig)
+    if e >= len(b):
+        out["status"] = "no_entry_bar"
+        return out
+    A = sig["atr"]
+    o = op[e]
+    if control is None:
+        H, S = sig["H"], sig["stop"]
+        if o >= H:
+            out["status"] = "cancel_gap_above_H"
+            return out
+        if o <= S:
+            out["status"] = "cancel_gap_below_stop"
+            return out
+        fill = o + P["entry_slip"]
+        risk = fill - S
+        room = (H - fill) / risk if risk > 0 else -np.inf
+        if not (P["risk_min_atr"] <= risk / A <= P["risk_max_atr"]) or room < P["room_min"]:
+            out.update(status="cancel_recheck_at_fill", fill=float(fill), room_fill=float(room), risk_fill_atr=float(risk / A))
+            return out
+        T2 = H + (H - sig["L"])
+    else:
+        fill = o + P["entry_slip"]
+        risk = control[0] * A
+        S, H, T2 = fill - risk, fill + control[1] * risk, fill + control[2] * risk
+        room = control[1]
+    es = int(ss[e])
+    ev = higher_low_events(inst, st[e], A)
+    stop, nxt = S, 0
+    stops_hist = [(st[e], S)]
+    progress, prog_t = False, None
+    divs, gap_pnl, mfe, mae, ambiguous = 0.0, 0.0, 0.0, 0.0, False
+    disc_stop = min([x for x in inst.disc if x >= es], default=None)
+    exit_px, reason, prev_close = None, None, None
+    i = e
+    while i < len(b):
+        s = int(ss[i])
+        if prev_close is not None and s != ss[i - 1]:
+            if s in inst.divs:
+                divs += inst.divs[s]
+            gap_pnl += op[i] - prev_close
+        while nxt < len(ev) and ev[nxt][0] <= st[i]:
+            if ev[nxt][1] > stop:
+                stop = ev[nxt][1]
+                stops_hist.append((st[i], stop))
+            nxt += 1
+        o, h, l, c = op[i], hi[i], lo[i], cl[i]
+        if i > e and o <= stop:
+            exit_px, reason = o - P["exit_slip"], "stop_gap"
+            break
+        if i > e and o >= T2:
+            exit_px, reason = T2, "t2_gap"
+            break
+        mfe = max(mfe, (h - fill) / risk)
+        mae = min(mae, (l - fill) / risk)
+        if not progress and h >= H + P["trade_through"]:
+            progress, prog_t = True, st[i]
+        if l <= stop:
+            ambiguous = h >= T2 + P["trade_through"]
+            exit_px, reason = min(stop, o) - P["exit_slip"], ("stop" if stop == S else "structural_stop")
+            break
+        if h >= T2 + P["trade_through"]:
+            exit_px, reason = T2, "t2"
+            break
+        last_of_sess = (i + 1 >= len(b)) or ss[i + 1] != s
+        if last_of_sess:
+            if not progress and s >= es + P["t1_sessions"]:
+                exit_px, reason = c - P["exit_slip"], "time_no_progress"
+                break
+            if s >= es + P["runner_sessions"]:
+                exit_px, reason = c - P["exit_slip"], "time_max"
+                break
+            if disc_stop is not None and s + 1 == disc_stop:
+                exit_px, reason = c - P["exit_slip"], "discontinuity_exit"
+                break
+            if i + 1 >= len(b):
+                exit_px, reason = c - P["exit_slip"], "data_end"
+                break
+        prev_close = c
+        i += 1
+    i = min(i, len(b) - 1)
+    gross = exit_px - fill
+    pnl = gross + divs - cost
+    out.update(status="trade", mgmt="B", entry_time=int(st[e]), entry_s=es, fill=float(fill), risk=float(risk),
+               room_fill=float(room), risk_fill_atr=float(risk / A), T2=float(T2), R=float(pnl / risk),
+               R_base=float((pnl + cost - P["cost_base"]) / risk), R_gross=float(gross / risk), div_R=float(divs / risk),
+               cost_R=float(cost / risk), win=bool(pnl > 0), t1_hit=bool(progress),
+               t1_time=None if prog_t is None else int(prog_t), exit_time=int(b["t1"].to_numpy()[i]), exit_s=int(ss[i]),
+               exit_reason=reason, legs=[(1.0, float(exit_px), reason)], mfe_R=float(mfe), mae_R=float(mae),
+               hold_sessions=int(ss[i] - es), t1_leg_R=np.nan, runner_leg_R=np.nan,
+               stops_hist=[(int(t), float(v)) for t, v in stops_hist], overnight_R=float(gap_pnl / risk),
+               intraday_R=float((gross - gap_pnl) / risk), ambiguous_exit=bool(ambiguous))
+    return out
+
+
+def open_risk_full(tr, t):
+    if t < tr["entry_time"] or t >= tr["exit_time"]:
+        return 0.0
+    stop = tr["stops_hist"][0][1]
+    for ts, v in tr["stops_hist"]:
+        if ts <= t:
+            stop = v
+    return max(0.0, (tr["fill"] - stop) / tr["risk"])

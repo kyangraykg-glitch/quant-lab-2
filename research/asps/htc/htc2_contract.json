@@ -1,0 +1,47 @@
+{
+ "cycle": "HTC2 focused continuation cycle (owner approval 2026-12-20)",
+ "instruments": ["SPY", "QQQ"],
+ "recognition_entry_initial_stop": "unchanged: HTC v1 V30 (htc.py scan with trigger_tf 30m; entry, cancellations, R1/R2 recheck at the fill and initial stop exactly as frozen at 1c88fd5)",
+ "managements": {
+  "A": "existing V30 management: htc.simulate (50% at H, runner structural stop moved only to confirmed 4h higher lows after T1, runner target T2 = H + (H - L), time exits e+15 without T1 and e+30)",
+  "B": "full-position continuation: htc.simulate_full (no partial exit; stop moves only to confirmed 4h higher lows from entry minus 0.10 ATR_d, never down; whole position exits at T2 = H + (H - L); time exit at the close of e+15 if H has not been traded through, maximum e+30)"
+ },
+ "execution": "frozen contract unchanged: next 30m open + 0.02, stop-first on ambiguous bars, gap-through fills at the open, limits need 0.01 trade-through, stressed round-trip cost 0.04 (base 0.02), exit slippage 0.02",
+ "development": {"period": "2016-2021", "data": "dx raw 30m SIP bars", "reserved_sessions": "dev/replay_reserved_sessions_2016_2021.csv", "dividends": "reconciled, both_directions only"},
+ "books": {
+  "setup": "every executable SPY/QQQ setup (no caps)",
+  "portfolio": "htc.portfolio restricted to SPY and QQQ (one position per instrument, open risk <= 3R; the cap cannot bind with two instruments)"
+ },
+ "control": "matched random-entry control per management: same instrument, same year, same risk/ATR, room and T2 geometry, 20 draws per trade, seed 0, entry bars on complete 30m bars after a simple daily higher-high/higher-low state, reserved sessions excluded; managed by the same management",
+ "criteria_spy_qqq_portfolio_stressed": {
+  "C1_win_rate_min": 0.50, "C1_win_rate_preferred": [0.65, 0.75],
+  "C2_expectancy_R_min": 0.30,
+  "C3_profit_factor_min": 1.75,
+  "C4_max_drawdown_R_max": 15.0,
+  "C5": "at least 5 of 6 years positive and no year below -3R",
+  "C6": "positive net without the 5 best trades and month-block bootstrap 90% lower bound of expectancy > 0 (5000 reps, seed 0)",
+  "C7": "setup-book expectancy minus matched-control expectancy >= +0.10R",
+  "C8": "at least 6 portfolio trades per year on average"
+ },
+ "tiers": {
+  "PASS": "all of C1-C8",
+  "INCONCLUSIVE": "all except the C6 bootstrap bound and/or C8",
+  "PROMISING": "expectancy >= 0.15R, PF >= 1.35, win >= 45%, excess over control >= 0.05R, positive without the top 5, >= 4 of 6 years positive, DD <= 20R",
+  "UNSUCCESSFUL": "otherwise"
+ },
+ "selection_rule": "among A and B, the managements with development portfolio win >= 50% and DD <= 15R are eligible; the eligible one with the higher stressed portfolio expectancy is selected. If neither is eligible, the higher stressed portfolio expectancy is selected and labelled 'selected without meeting the eligibility floor'. Ties (difference < 0.005R) go to B only if its win rate is higher, else A.",
+ "disclosure": "management A's SPY+QQQ development portfolio results (41 trades, +0.652R, PF 2.25, DD 6.1R, win 51.2%) were seen in HTC_RESULTS.md before this contract; management B's outcomes have not been computed on any real data.",
+ "reference": {
+  "period": "2022-2024 (trigger sessions); 2021 dx raw 30m bars as warm-up only",
+  "data": "dev/data/cache/lab5_ref/{SPY,QQQ}_sip_split_1m_{2022,2023,2024}.parquet aggregated to regular-session 30m bars (split-adjusted equals raw: no SPY/QQQ splits 2022-2024); local read guard refuses any other instrument or year",
+  "reserved_sessions": "development list plus 2022-2024 sessions reserved by the sealed replay manifest (5-session buffer), computed by script only; no date printed",
+  "dividends": "none credited (no reconciled 2022-2024 record; conservative for longs)",
+  "management": "the selected management only, with no modification",
+  "minimum_executable_setups": 12,
+  "classification": {"INSUFFICIENT": "fewer than 12 executable setups", "CONFIRMS": "portfolio expectancy >= +0.15R and PF >= 1.35 and DD <= 15R", "SUPPORTS WEAKLY": "expectancy > 0 otherwise", "CONTRADICTS": "expectancy <= 0"},
+  "status": "reference-period confirmation on previously examined years; not independent validation",
+  "objectives_reported": "C1-C4 and per-year results reported descriptively on the reference period"
+ },
+ "untouched": "TLT, XLE 2016-2024; sector ETFs 2022-2024; GLD; IWM 2022-2024; all instruments 2025-2026",
+ "single_run": "htc2_eval.py refuses to run if evidence/htc2/results.json exists"
+}

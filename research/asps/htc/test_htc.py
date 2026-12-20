@@ -223,3 +223,57 @@ def test_reserved_session_consumes_correction():
     I = htc.make_inst("TST", SESS, bars_from_blocks(hl), reserved_dates=pd.DatetimeIndex([SESS.index[44]]), divs={}, disc=[])
     sig = htc.scan(I, "1h")
     assert (sig["status"] == "reserved_session").any() and not (sig["status"] == "signal").any()
+
+
+# ------------------------------------------------------------------ management B (full-position continuation)
+def test_B_entry_identical_to_A():
+    for blocks, H in [({}, 103.0), ({30: [FLAT] * 2 + [(103.5, 104, 103, 103.5)] + [FLAT] * 10}, 103.0), ({}, 101.5)]:
+        I = inst(blocks)
+        a = htc.simulate(I, sig_at(I, 30, 1, H=H, stop=98.5, L=98.6, atr=2.0))
+        b = htc.simulate_full(I, sig_at(I, 30, 1, H=H, stop=98.5, L=98.6, atr=2.0))
+        assert a["status"] == b["status"] and a.get("fill") == b.get("fill")
+
+
+def test_B_no_partial_holds_through_H_to_T2():
+    blocks = {30: [FLAT] * 3 + [(100, 103.2, 99.9, 103)] + [(103, 103.1, 102.9, 103)] * 9}
+    for s in range(31, 40):
+        blocks[s] = (103, 103.1, 102.9, 103)
+    blocks[40] = (103, 108.0, 102.9, 107)
+    I = inst(blocks)
+    t = htc.simulate_full(I, sig_at(I, 30, 1, H=103.0, stop=98.5, L=98.6, atr=2.0))
+    assert t["exit_reason"] == "t2" and t["legs"] == [(1.0, 107.4, "t2")]
+    assert abs(t["R"] - ((107.4 - 100.02) - C) / (100.02 - 98.5)) < 1e-9
+
+
+def test_B_structural_stop_moves_only_on_confirmed_higher_low_from_entry():
+    up = (103, 104, 102.9, 103.8)
+    blocks = {30: [FLAT] * 3 + [(100, 104.2, 99.9, 104)] + [up] * 9,
+              31: [(103.5, 103.6, 99.5, 101.5)] * 8 + [(101.5, 102, 101.4, 101.9)] * 5,
+              32: [(102, 103, 101.8, 102.8)] * 8 + [(102.8, 103.5, 102.5, 103.4)] * 5,
+              33: [(103.4, 103.9, 103.2, 103.8)] * 8 + [(103.8, 104.9, 103.7, 104.8)] * 5,
+              34: [(104.8, 105, 104.6, 104.9)] * 13,
+              35: [(104.9, 104.9, 99.0, 99.1)] + [FLAT] * 12}
+    I = inst(blocks)
+    t = htc.simulate_full(I, sig_at(I, 30, 1, H=104.0, stop=98.5, L=98.6, atr=2.0))
+    lvl = 99.5 - 0.2
+    assert t["exit_reason"] == "structural_stop" and abs(t["legs"][0][1] - (lvl - 0.02)) < 1e-9
+
+
+def test_B_time_exits():
+    I = inst({})
+    t = htc.simulate_full(I, sig_at(I, 30, 1, H=103.0, stop=98.5, L=98.6, atr=2.0))
+    assert t["exit_reason"] == "time_no_progress" and t["exit_s"] == 45
+    blocks = {30: [FLAT] * 3 + [(100, 103.2, 99.9, 103)] + [(103, 103.1, 102.9, 103)] * 9}
+    for s in range(31, 70):
+        blocks[s] = (103, 103.1, 102.9, 103)
+    I = inst(blocks)
+    t = htc.simulate_full(I, sig_at(I, 30, 1, H=103.0, stop=98.5, L=98.6, atr=2.0))
+    assert t["exit_reason"] == "time_max" and t["exit_s"] == 60
+
+
+def test_B_ambiguous_stop_first_and_gap():
+    I = inst({30: [FLAT] * 3 + [(100, 108, 98.0, 101)] + [FLAT] * 9})
+    t = htc.simulate_full(I, sig_at(I, 30, 1, H=103.0, stop=98.5, L=98.6, atr=2.0))
+    assert t["exit_reason"] == "stop" and t["ambiguous_exit"]
+    I = inst({30: [FLAT] * 13, 31: [(97.0, 97.2, 96.8, 97.0)] * 13})
+    assert htc.simulate_full(I, sig_at(I, 30, 1, H=103.0, stop=98.5, L=98.6, atr=2.0))["exit_reason"] == "stop_gap"
