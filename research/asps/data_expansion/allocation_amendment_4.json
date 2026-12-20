@@ -1,0 +1,45 @@
+{
+ "record": "data_expansion_allocation_amendment_4",
+ "amends": "allocation.json and amendments 1-3, none of which is modified",
+ "date": "2026-12-20",
+ "status": "committed before any request it enables",
+ "authority": "owner directive of 2026-12-20: candidates A (HTC-A, frozen), B (primary shallow daily pullback without mandatory bullish context; context evaluated diagnostically) and the $500 account-growth schedule; 'Historical SPY and QQQ underlying data through December 18, 2026, has already been acquired and verified... Do not apply the original repository's obsolete data restrictions to this project'; 'Verify actual historical options-data availability through our existing authorized provider. Do not purchase data without approval.'",
+ "reclassification": {
+  "spy_qqq_2016_2026": "SPY and QQQ sessions 2016-01-04..2026-12-18 already in the gitignored cache are released for Candidate B (P-MR2) and for the account-growth simulation of HTC-A and Candidate B. No new underlying-bar request. Candidate B keeps a two-stage design of its own (development 2016-2021, then confirmation 2022-01-03..2026-12-18 only if development is SUPPORTED).",
+  "unchanged": "TLT/XLE 2016-2024 sealed; sector ETFs 2022-2024 confirmation reserve; GLD 2016-2024 and IWM 2022-2024 restricted; the lab5 replay-reserved sessions stay excluded as decision sessions and the sealed replay manifest is not opened; sessions after 2026-12-18 remain prospective validation; HTC-A paper-observation protocol (amendment 2) unchanged."
+ },
+ "adds": {
+  "dividends": {
+   "purpose": "total-return closes for Candidate B confirmation 2022-2026",
+   "request": "Alpaca corporate actions, type cash_dividend, symbols SPY and QQQ, 2022-01-01..2026-12-18",
+   "expected_requests": 1
+  },
+  "options_probe": {
+   "purpose": "verify historical options-bar availability on the existing Basic plan (no purchase, no upgrade)",
+   "requests": [
+    "option contracts listing for SPY, expired calls, expiration 2024-03-15 (trading API, read-only)",
+    "1Day option bars SPY240315C00510000, 2024-01-02..2024-03-15",
+    "1Day option bars SPY230317C00400000, 2023-01-03..2023-03-17",
+    "1Day option bars QQQ250117C00510000, 2024-11-01..2025-01-17",
+    "1Day option bars SPY with an expired call chosen from the listing in the latest available month (2026), first contract returned with expiration <= 2026-12-18"
+   ],
+   "max_requests": 6,
+   "record": "counts of bars, first and last bar date per probe; no prices printed"
+  },
+  "options_contract_bars_conditional": {
+   "condition": "only if the probe returns option bars; covers trades of HTC-A and Candidate B whose entry lies on or after the first month with probe-confirmed coverage",
+   "contract_rule_frozen_here": {
+    "right": "call (both candidates are long only)",
+    "expiration_HTC_A": "first listed expiration >= entry date + 45 calendar days (HTC-A holds up to ~30 days)",
+    "expiration_B": "first listed expiration >= entry date + 14 calendar days (Candidate B holds 3 sessions)",
+    "strike": "listed strike nearest the underlying entry fill; tie -> lower strike",
+    "listing": "contracts endpoint, as listed for that underlying and expiration window"
+   },
+   "bars": "1Min option bars for the selected contract from the entry minute to the end of the underlying trade's exit session",
+   "max_requests": 400
+  },
+  "provider": "Alpaca, existing Basic plan, existing keys; credentials never printed",
+  "additional_cost": "none permitted: stop on the first payment, subscription or permission error; no retry with another feed or plan",
+  "cache": "research/asps/dev/data/cache/options/ and cache/recent/corporate_actions_2022_2026.json (gitignored); files never overwritten"
+ }
+}
