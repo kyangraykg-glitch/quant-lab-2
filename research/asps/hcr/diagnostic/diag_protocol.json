@@ -1,0 +1,25 @@
+{
+ "name": "HCR focused diagnostic (owner directive 2026-12-20)",
+ "status": "frozen before any post-decision price is read",
+ "scope": "The 557 recognised HCR opportunities (context-aligned triggers, all qualification statuses) in SPY/QQQ 2016-2021 and 2022-2024, identical to evidence/feasibility/triggers_all.csv.gz (reproduction check: identical sym/direction/s/j/status). The 2,430 non-aligned triggers from the same frozen intraday rules serve only the daily-context comparison. HCR rules, configuration and INFEASIBLE classification unchanged. No alternative entry, no sweep, no new configuration. Holdout 2025+ and sealed sets not read.",
+ "not_a_strategy_result": "No measurement here is a trade or a strategy return. Rejected opportunities are never treated as executed trades; first-passage rates and forward moves are diagnostic path statistics only.",
+ "entry_point": "Observable and executable: the open of the first 1m bar after the trigger 5m close (the frozen execution minute e). Forward moves are measured from that raw open; first-passage levels from ref = trigger close + 0.02 with the frozen stop (Lc - 0.05 ATR_d) and Rp = ref - stop.",
+ "measures": {
+  "M1_forward": "direction-adjusted move from the entry open at +15, +30, +60, +120 minutes and at the frozen time exit (open of the minute 5 minutes before the close); in ATR_d (primary) and in Rp. A horizon beyond the time exit is truncated to the time exit.",
+  "M2_excursions": "MFE and MAE from the entry open to +60m and to the time exit, in ATR_d and Rp; MFE in R before the structural stop is touched (to the time exit).",
+  "M3_first_passage": "within the session, does price reach ref + k*Rp (high >= level + 0.01; a later minute opening at or above it counts) before the frozen stop (low <= stop; stop first on an ambiguous minute), k in {0.5, 1, 2}; otherwise the time exit. Rate of target first.",
+  "M4_levels": "for the nearest significant level T1 (frozen definition, <= P) and for the session high P: reached before the stop/time exit; given reached, CROSSED if price then trades >= 0.10 ATR_d beyond it before the stop/time exit, otherwise TERMINATED; also the share later stopped after reaching it. Placebo: the same distance in Rp above each control's ref.",
+  "M5_room_decomposition": "outcome-blind identity with D = P - Lc, x = ref - Lc (recovery consumed at the decision), b = 0.05 ATR_d: room to P in R = (D - x)/(x + b). Each room failure is assigned to exactly one class: TARGET_INTERPRETATION (room to P >= 1R but the nearest intermediate level < 1R); LATE_CONFIRMATION (x >= D/2: confirmation consumed at least half the correction, room < 1R even without the stop buffer); RISK_GEOMETRY (x < D/2 but (D - x) < (x + b): fails only through the stop buffer). Also reported: retrace share x/D, K position (K - Lc)/D, minutes from the correction low's 5m bar to the trigger. INSUFFICIENT_MOVEMENT is assessed with outcomes: among room failures, the rate of M3 k=1 and of MFE-before-stop >= 1R vs matched controls, and the M4 crossing rate of the blocking level."
+ },
+ "controls": {
+  "matched_random": "per opportunity, 20 random 5m-close decisions (seed 0) in eligible sessions with the same direction's daily context and no conflict, same instrument, year and decision hour, window 10:00-15:00 (early close 12:30); identical geometry (risk = the opportunity's Rp/ATR_d x the control's ATR_d; first-passage targets and placebo levels at the same R distances). Excess = opportunity value - mean of its controls.",
+  "non_aligned": "the 2,430 non-aligned triggers measured identically, with matched controls drawn from eligible sessions without that direction's daily context (same instrument, year, hour)."
+ },
+ "statistics": "month-block bootstrap (fbr_eval.boot, 5000 reps, seed 0) of the mean per-opportunity excess; q05 reported. Groups: per direction (bull, bear) x period (2016-2021, 2022-2024, 2016-2024); all directions descriptive; by status (executable, room_fail, other) descriptive.",
+ "decision_rules": {
+  "meaningful_directional_advantage": "for a direction: in 2016-2024, at least one primary measure (M1 at +60m, M1 at the time exit, both in ATR_d; M3 k=1) has excess vs matched controls >= +0.05 ATR_d (M1) or >= +0.05 (M3 rate, i.e. 5 percentage points) with bootstrap q05 > 0, AND that measure's excess point estimate is > 0 in both 2016-2021 and 2022-2024.",
+  "daily_context_incremental": "MEANINGFUL for a direction if (aligned excess - non-aligned excess) on the qualifying primary measure is >= +0.05 ATR_d (or +0.05 rate) with month-block bootstrap q05 > 0 in 2016-2024; reported for all three primary measures regardless.",
+  "outcome": "If no direction shows meaningful directional advantage, HCR is closed. If a direction does, the report identifies the design limitation preventing practical application using M4 and M5 (which class dominates the room failures, and whether blocking levels terminate movement or are crossed); no rule is proposed or tested."
+ },
+ "single_run": "diag.py refuses to run if diagnostic/results.json exists."
+}
