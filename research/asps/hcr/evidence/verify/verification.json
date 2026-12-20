@@ -1,0 +1,18 @@
+{
+ "oracle": {
+  "sessions": 5964,
+  "d1_mismatch": 0,
+  "H_mismatch": 0,
+  "PL_mismatch": 0,
+  "context_mismatch": 0,
+  "atr_max_abs_diff": 0.0
+ },
+ "prefix": {
+  "checked": 557,
+  "mismatch": 0
+ },
+ "stop_identity_violations": 0,
+ "single_use_violations": 0,
+ "causality_violations": 0,
+ "pass": true
+}

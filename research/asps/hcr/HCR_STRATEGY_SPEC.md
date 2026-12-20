@@ -215,3 +215,13 @@ Recorded at the trigger: 5m and daily 5/9/20 EMA order, Lc within 0.10 ATR_d of 
 - The single evaluation (2016–2021, 2022–2024 and 2016–2024) runs if at least one period passes. Every classification is retained.
 - The context's incremental advantage counts as meaningful if aligned minus non-aligned stressed expectancy is ≥ +0.10R, with a 90% bootstrap lower bound > 0.
 - No filters, configurations or optimization are added.
+
+**13.7 Implementation and verification before the code freeze.**
+- **Files:** `hcr.py`, `hcr_eval.py`, `hcr_verify.py`, `test_hcr.py` (17 synthetic tests) and `hcr_contract.json`. The criteria were committed first (`83cd822`).
+- **Reuse:** HTC's frozen `context`/`fractals` and FBR's frozen instrument construction and metrics helpers, imported read-only.
+- **Real-data verification** (`evidence/verify/verification.json`; outcome-blind; run after the criteria freeze):
+  - context oracle: 5,964 session checks against HTC-A's definitions on HTC's native 30m instruments, with 0 mismatches and identical ATR;
+  - prefix invariance: 557/557 triggers (2016–2024) reproduce;
+  - 0 violations of stop identity, single use and causality.
+- **Disclosure:** the verification output shows the total trigger count (557). Feasibility counts by period, year and status had not been computed.
+- **Dry run:** the evaluation code paths were dry-run on synthetic data only.
