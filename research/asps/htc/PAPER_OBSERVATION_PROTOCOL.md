@@ -1,4 +1,4 @@
-# HTC-A prospective paper observation: protocol (prepared, not started)
+# HTC-A prospective paper observation: protocol (approved 2026-12-20; first run after 2027-01-04)
 
 ## Owner decision, 2026-12-20
 
@@ -46,12 +46,39 @@ Tests: `test_paper_observe.py` (6 tests) covers:
 - the window guard;
 - append-only merging;
 - the integrity stop when a closed trade or a fixed field changes;
-- refusal until approved;
+- refusal of any as-of date before the observation start;
 - freeze verification.
 
-## Decisions needed before the runner can start
+## Approval and data allocation (2026-12-20)
 
-`paper_observation.json` stays `"approved": false` until both decisions are made.
+**What was approved.** The owner approved the paper-observation allocation at zero additional cost, including restricted warm-up access solely for initialising frozen recognition state. HTC-A is not modified.
 
-1. **Warm-up from holdout bars.** Recognition needs prior history: daily fractals, ATR and the swing structure back to the last confirmed high. The proposed warm-up starts on 2026-07-01, inside the 2025–2026 final holdout. The proposal is that the script uses those bars for recognition state only: no warm-up signal, trade or outcome is recorded or printed, and the holdout test remains defined on 2025–2026 trades. The alternative is to run the holdout evaluation first. The low trade count (about 12 trades) argues against that.
-2. **Data allocation.** The observation bars (SPY/QQQ 30m SIP raw, from the warm-up start onwards) need an allocation record and a gate extension, committed before any request. The Basic plan covers this at no additional cost. Nothing has been requested.
+**Allocation.** The allocation is `data_expansion/allocation_amendment_2.json`, checksum in `allocation_amendment_2.sha256`. It was committed before any request.
+- The gate (`gate.check_paper_bars`, 1 test) allows only SPY and QQQ, 30Min raw SIP bars, starting from 2026-07-01.
+- It refuses any request before the close of 2027-01-04.
+- It refuses any end time later than the request time minus 16 minutes.
+- The allocation expires on 2031-12-31.
+
+**Fetcher.** `data_expansion/fetch_paper.py` fetches incrementally and writes one file per request to the gitignored cache. It never overwrites a file and never prints bars or credentials.
+
+**Runner.** `paper_observe.py` refuses any as-of date before the observation start.
+
+## Warm-up exposure (documented)
+
+| Item | Value |
+|---|---|
+| Holdout bars accessed | SPY and QQQ 30m raw, 2026-07-01 to 2026-12-31 (about 125 sessions each) |
+| Holdout bars never requested | 2025-01-01 to 2026-06-30, and every other instrument |
+| Who reads them | `paper_observe.py` only, to build daily ATR, fractals and swing structure for frozen HTC-A recognition |
+| What is never produced from them | any recorded, printed, charted or evaluated bar, signal, trade or outcome; warm-up signals are filtered out before any trade is simulated |
+| Residual exposure | observation trades can reference levels formed during the warm-up (for example H, or a correction low). This is inherent in initialising recognition. |
+| Holdout status | the 2025–2026 holdout evaluation stays defined on 2025–2026 trades. Its outcomes remain unread. The second half of 2026 for SPY and QQQ is recorded as *bars processed by script for warm-up, outcomes unread*. |
+
+## Operation
+
+Run after each session close, from 2027-01-04 onwards:
+
+```
+cd research/asps/data_expansion && python fetch_paper.py     # Alpaca keys from the environment, never printed
+cd ../htc && python paper_observe.py YYYY-MM-DD              # as-of session
+```

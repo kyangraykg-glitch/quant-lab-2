@@ -1,14 +1,18 @@
 {
- "approved": false,
+ "approved": true,
  "candidate": "HTC-A: HTC v1 V30 recognition, entry and initial stop with management A (htc.simulate), frozen at aad73ba (htc2_freeze.sha256)",
- "instruments": ["SPY", "QQQ"],
+ "instruments": [
+  "SPY",
+  "QQQ"
+ ],
  "start_session": "2027-01-04",
  "warmup_first_session": "2026-07-01",
- "warmup_use": "recognition state only; no warm-up signal, trade or outcome is recorded or printed (requires owner decision: these bars lie in the 2025-2026 final holdout)",
+ "warmup_use": "recognition state only; no warm-up bar, signal, trade or outcome is recorded, printed or evaluated (bars lie in the 2025-2026 final holdout; exposure documented in PAPER_OBSERVATION_PROTOCOL.md)",
  "costs": "stressed 0.04 round trip and 0.02 slippage per side, as frozen; base cost also recorded",
  "dividends": "not credited (conservative)",
  "reserved_sessions": "none (no replay exposure after 2024)",
  "target_closed_trades": 30,
- "data": "30m SIP raw bars in dev/data/cache/paper/{SPY,QQQ}_sip_raw_30m.parquet; requires an approved allocation record and gate extension before any request",
- "live_orders": false
+ "data": "30m SIP raw bars fetched by data_expansion/fetch_paper.py under allocation amendment 2 into dev/data/cache/paper/ (one file per request)",
+ "live_orders": false,
+ "approval": "owner 2026-12-20: paper-observation allocation at zero additional cost, restricted warm-up access solely for initializing frozen recognition state (data_expansion/allocation_amendment_2.json)"
 }

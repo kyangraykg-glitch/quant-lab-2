@@ -97,3 +97,26 @@ def check_dividend_daily(sym, start, end, timeframe, adjustment, feed):
         raise Refused("outside the amendment window")
     if (timeframe, adjustment, feed) != (m["timeframe"], m["adjustment"], m["feed"]):
         raise Refused(f"{timeframe}/{adjustment}/{feed} not allowed by amendment 1")
+
+
+def amendment_2() -> dict:
+    raw = (HERE / "allocation_amendment_2.json").read_bytes()
+    want = (HERE / "allocation_amendment_2.sha256").read_text().split()[0]
+    if hashlib.sha256(raw).hexdigest() != want:
+        raise Refused("allocation_amendment_2.json does not match its committed checksum")
+    return json.loads(raw)
+
+
+def check_paper_bars(sym, start, end, timeframe, adjustment, feed, now):
+    """Amendment 2: HTC-A paper observation. SPY/QQQ 30Min raw SIP only, from 2026-07-01 (restricted warm-up),
+    no request before the first observation session has closed, no end later than now - 16 minutes, not after expiry."""
+    m = amendment_2()["adds"]
+    if sym not in m["symbols"] or sym in NEVER:
+        raise Refused(f"{sym} not in amendment 2")
+    if (timeframe, adjustment, feed) != (m["timeframe"], m["adjustment"], m["feed"]):
+        raise Refused(f"{timeframe}/{adjustment}/{feed} not allowed by amendment 2")
+    s, e, n = _ts(start), _ts(end), _ts(now)
+    if n < pd.Timestamp(m["no_request_before_et"], tz=TZ) or n > pd.Timestamp(m["expires_et"], tz=TZ):
+        raise Refused("paper-observation requests are not allowed at this time")
+    if s < pd.Timestamp(m["request_window_first_et"], tz=TZ) or s > e or e > n - pd.Timedelta(minutes=16):
+        raise Refused(f"{sym} {s}..{e} outside the amendment-2 window")

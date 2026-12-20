@@ -45,3 +45,21 @@ def test_amendment_1():
             gate.check_dividend_daily(*args)
     with pytest.raises(gate.Refused):     # amendment does not widen the 30-minute gate
         gate.check_bars("XLF", "2016-01-04", "2016-02-01", "30Min", "dividend", "sip")
+
+
+def test_amendment_2_paper_observation():
+    now = "2027-01-05 18:00"
+    gate.check_paper_bars("SPY", "2026-07-01", "2027-01-05 17:00", "30Min", "raw", "sip", now)
+    gate.check_paper_bars("QQQ", "2027-01-05 09:30", "2027-01-05 17:00", "30Min", "raw", "sip", now)
+    for args in [("IWM", "2026-07-01", "2027-01-05 17:00", "30Min", "raw", "sip", now),
+                 ("TLT", "2026-07-01", "2027-01-05 17:00", "30Min", "raw", "sip", now),
+                 ("SPY", "2026-06-30", "2027-01-05 17:00", "30Min", "raw", "sip", now),   # before the warm-up
+                 ("SPY", "2025-03-01", "2025-04-01", "30Min", "raw", "sip", now),         # holdout outside warm-up
+                 ("SPY", "2026-07-01", "2027-01-05 17:50", "30Min", "raw", "sip", now),   # inside the SIP delay
+                 ("SPY", "2026-07-01", "2026-12-31", "30Min", "raw", "sip", "2026-12-21"),  # before observation start
+                 ("SPY", "2026-07-01", "2027-01-05 17:00", "1Min", "raw", "sip", now),
+                 ("SPY", "2026-07-01", "2027-01-05 17:00", "30Min", "split", "sip", now),
+                 ("SPY", "2026-07-01", "2027-01-05 17:00", "30Min", "raw", "iex", now),
+                 ("SPY", "2032-01-01", "2032-01-02", "30Min", "raw", "sip", "2032-01-03")]:
+        with pytest.raises(gate.Refused):
+            gate.check_paper_bars(*args)

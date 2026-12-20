@@ -1,0 +1,24 @@
+{
+  "record": "data_expansion_allocation_amendment_2",
+  "amends": "allocation.json (sha256 25b38be6fe0c4df12187911da0cd1bfee6899cf81504e66956d42b9e3b39c6e3) and amendment 1, neither of which is modified",
+  "date": "2026-12-20",
+  "status": "committed before any paper-observation request",
+  "authority": "owner approval of the HTC-A prospective paper-observation allocation at zero additional cost, including restricted warm-up access solely for initializing frozen recognition state (2026-12-20)",
+  "adds": {
+    "purpose": "HTC-A prospective paper observation (research/asps/htc/PAPER_OBSERVATION_PROTOCOL.md); executable raw bars",
+    "symbols": ["SPY", "QQQ"],
+    "timeframe": "30Min",
+    "adjustment": "raw",
+    "feed": "sip",
+    "request_window_first_et": "2026-07-01T00:00:00",
+    "warmup_last_et": "2026-12-31T23:59:59",
+    "observation_start_et": "2027-01-04T09:30:00",
+    "no_request_before_et": "2027-01-04T16:00:00",
+    "request_end_rule": "end <= request time - 16 minutes (Basic plan SIP delay); never a future time",
+    "expires_et": "2031-12-31T23:59:59",
+    "cache": "research/asps/dev/data/cache/paper/ (gitignored); one file per request, never overwritten",
+    "additional_cost": "none permitted (Basic plan)"
+  },
+  "warmup_restriction": "bars 2026-07-01..2026-12-31 lie in the 2025-2026 final holdout; they are used only by paper_observe.py to initialise frozen HTC-A recognition state. No warm-up bar, signal, trade or outcome is recorded, printed, charted or evaluated; the holdout evaluation stays defined on 2025-2026 and its outcomes stay unread.",
+  "unchanged": "every other term of allocation.json and amendment 1; no other instrument, timeframe, adjustment or period; 2025-01-01..2026-06-30 never requested; sealed and reserved data untouched"
+}

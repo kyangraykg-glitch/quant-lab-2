@@ -1,4 +1,4 @@
-# Complementary intraday strategy for SPY/QQQ: premise recommendation
+# Complementary intraday strategy for SPY/QQQ: premise recommendation (revision 1, NOT APPROVED 2026-12-20; superseded by INTRADAY_PREMISE_RECOMMENDATION_R2.md)
 
 This document recommends a premise only. Nothing was evaluated, no data was accessed and no rules are frozen.
 

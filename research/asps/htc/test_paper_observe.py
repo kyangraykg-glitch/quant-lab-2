@@ -41,9 +41,9 @@ def test_merge_refuses_changed_fixed_field_or_vanished_row():
         PO.merge(df(row(1), row(2)), df(row(1)))
 
 
-def test_runner_refuses_until_approved():
+def test_runner_refuses_before_observation_start():
     with pytest.raises(SystemExit):
-        PO.run("2027-01-29")
+        PO.run("2026-12-31")
 
 
 def test_freeze_verification_passes_on_frozen_code():

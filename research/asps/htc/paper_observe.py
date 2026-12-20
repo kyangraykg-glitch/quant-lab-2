@@ -1,8 +1,8 @@
 """HTC-A prospective paper observation runner (PAPER_OBSERVATION_PROTOCOL.md, paper_observation.json).
 
-Prepared, not started. It runs only once the owner has approved (a) the observation start and warm-up handling and
-(b) a data allocation record for the observation bars; until then `paper_observation.json` has "approved": false and
-the runner refuses. It never downloads: it reads local 30m SIP bars from dev/data/cache/paper/ (gitignored).
+Approved 2026-12-20 (allocation amendment 2, restricted warm-up). It refuses any as-of date before the observation
+start. It never downloads: it reads the local 30m SIP bars that data_expansion/fetch_paper.py stores in
+dev/data/cache/paper/ (gitignored).
 
 Each run, as of the last completed session:
   - verifies the frozen HTC code (htc.py) against htc2_freeze.sha256;
@@ -68,7 +68,12 @@ def merge(old: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
 
 def build(sym, cfg, asof):
     sess = htc.B.sessions(cfg["warmup_first_session"], asof)
-    x = pd.read_parquet(DATA / f"{sym}_sip_raw_30m.parquet")
+    files = sorted(DATA.glob(f"{sym}_sip_raw_30m_*.parquet"))
+    if not files:
+        raise FileNotFoundError(f"no paper bars for {sym}")
+    x = pd.concat([pd.read_parquet(p) for p in files]).sort_index()
+    if x.index.duplicated().any():
+        raise RuntimeError("overlapping paper bar files; integrity stop")
     x.index = pd.DatetimeIndex(x.index).tz_convert(htc.B.TZ)
     r = htc.B.rth30(x, sess)
     sidx = pd.Series(np.arange(len(sess)), index=sess.index)
@@ -82,6 +87,8 @@ def run(asof):
     cfg = json.loads(CFG.read_text())
     if not cfg.get("approved"):
         sys.exit("paper observation not approved (paper_observation.json); nothing run")
+    if pd.Timestamp(asof) < pd.Timestamp(cfg["start_session"]):
+        sys.exit("as-of date precedes the observation start; nothing run (warm-up bars are never evaluated)")
     verify_freeze()
     rows = []
     for sym in cfg["instruments"]:
