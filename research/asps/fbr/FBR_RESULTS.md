@@ -1,5 +1,7 @@
 # FBR consolidated evaluation: 2016–2021, 2022–2024 and 2016–2024
 
+> **Status: CLOSED — unsuccessful (owner decision 2026-12-20).** The premise was tested and failed for insufficient directional advantage. All code, freezes, evidence and findings are preserved unchanged. No further FBR variants.
+
 - **Authorization:** owner, 2026-12-20.
 - **Configuration:** the frozen FBR (`c483324`), unchanged. Every checksum was verified by the runner before the run.
 - **Runner and contract:** `fbr_period_eval.py` and `fbr_period_contract.json`, committed before the run (`a64d0ac`). It is a single run, and its evidence is in `evidence/period/`.
