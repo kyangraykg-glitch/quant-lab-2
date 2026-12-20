@@ -196,3 +196,22 @@ None of these has been fitted to SPY/QQQ outcomes. Each is a structural choice t
 - **Reachability against room.** The 1.5R room requirement combined with the 0.60 ATR_d move cap implies risk ≤ 0.40 ATR_d at the fill. That is inside the risk band and consistent with an intraday pullback stop. The combination is deliberate: it keeps only setups whose 1.5R move is achievable within a session.
 - **Main risk to the hypothesis.** The 15m recovery trigger is structurally similar to the failed intraday continuation entries (Lab 3 setup C, V1 setup A). Any edge has to come from the daily, session and target layers. The §9 diagnostics will show whether it does.
 - **Objective realism.** With targets at 1.5R or more and structural stops, PF ≥ 1.75 needs roughly a 45–50% hit rate on targets net of time exits. The 50% minimum win rate is a binding test. The 65–75% preference is unlikely to be reached with this payoff shape.
+
+## 13. Pre-freeze clarifications (owner approval 2026-12-20; implementation review)
+
+1. **Structural stops are never tightened.**
+   - The initial stop is exactly PB − 0.10 × ATR15 at the trigger bar.
+   - If the risk band, room or reachability check fails, the setup is not traded. The stop is never moved, re-centred or tightened to make a check pass, and the setup never switches to another level.
+   - Verified: a synthetic room-failure test, and 0 stop-identity violations on all 77 real triggers.
+2. **Stop adjustment needs confirmed supporting 15m structure.** The stop moves only when both of these hold:
+   - a 15m swing low (1/1) forms after entry and is confirmed by the close of the next bar;
+   - a later 15m bar closes above the highest high from the entry bar through that low.
+
+   The new stop is that low − 0.10 × ATR15, using the ATR15 of the trigger bar. It never moves down and takes effect from the next minute. A correction that makes a swing low but no new closing high leaves the stop where it is (synthetic test).
+3. **Conflicting daily context.**
+   - §7 assumed the bullish and bearish daily contexts were mutually exclusive. With HTC's D1/C2 definitions they are not: a contracting structure can satisfy both. This occurs on a handful of sessions.
+   - Such sessions are not traded in either direction.
+4. **Target gap.** A minute that opens at or beyond T + $0.01 fills the target at T. This applies the same $0.01 trade-through rule as for limits.
+5. **Session completeness.** The completeness exclusion is an ex-post data-quality mask. Prefix verification therefore holds the mask fixed.
+6. **Implementation.** Bearish setups are computed by the bullish code on the exactly price-mirrored instrument. A synthetic test confirms that the reflection matches.
+7. **Disclosure.** Outcome-blind trigger and status counts were seen during verification before the freeze: 77 triggers on SPY+QQQ, 2016–2021. No rule or constant was changed in response.
