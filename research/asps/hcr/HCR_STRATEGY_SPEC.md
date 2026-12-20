@@ -176,3 +176,42 @@ Recorded at the trigger: 5m and daily 5/9/20 EMA order, Lc within 0.10 ATR_d of 
    - The 2025–present holdout stays sealed until a candidate qualifies for final validation.
    - HTC-A and its paper-observation protocol are unchanged.
 6. **If the premise fails,** it is reported as failed without proposing adjustments.
+
+## 13. Owner clarifications before implementation (approval 2026-12-20); these supersede §§3–12 where they differ
+
+**13.1 Distinct structural events.**
+- The **daily correction** is a multi-session retracement of the daily trend: H − L_d ≥ 1.0 ATR_d, measured at the prior close. It is fixed before the session opens and locates the session within the higher-timeframe structure.
+- The **intraday correction** is the session's own move against that trend: at least 0.40 ATR_d from the session high, with a 15m lower high. It can occur on any session, with or without a daily correction.
+- Neither is derived from the other. One is a location in the daily structure; the other is an event inside the session.
+- Their combined effect is reported in the outcome-blind feasibility funnel. It covers sessions with the daily trend only, sessions with the full daily context, and sessions with a genuine intraday correction, both in all sessions and in context sessions. Triggers and executable setups are also counted with and without the daily context.
+
+**13.2 Destinations and reachability.**
+- **Significant levels:** P, ORH/ORL from 10:00, PDH, PDL, and daily H (context sessions only). All are known at the decision.
+- **T1:** the nearest such level above the decision reference and no higher than P. It must be ≥ 1.0R away and within the session's reach, measured from the decision time.
+- **T2:** the next significant level above T1. It is used **only if** it lies within that same reach. Otherwise there is no runner and the whole position exits at T1.
+- Only T1 must satisfy room and reach, and there is no risk band or upper cap. The risk, room and reach constraints therefore cannot conflict the way they did in DSC (risk band against room against fixed reach). A trade either has a reachable first destination ≥ 1R away or it is not taken.
+
+**13.3 Causal execution.**
+- Every qualification check is made at the **decision**, on the closed trigger bar, using the reference price ref = trigger close + $0.02. Position size is fixed by the planned risk Rp = ref − stop.
+- The market order at the next 1m open is **always executed**. Nothing is cancelled after the executed price is seen.
+- If that open is already through the stop, the stop exits at once (gap-through). If it is above a target, the target fills at the target.
+- R = (exit − fill − costs)/Rp.
+- This replaces the fill-recheck cancellation used in HTC, DSC and FBR. The decision-to-fill slippage is reported (fill_slip_R).
+
+**13.4 Objectives (unchanged).**
+- Preferred win rate 65–75%.
+- Minimum 50%, conditional on strong expectancy (≥ +0.30R), PF (≥ 1.75), drawdown (≤ 15R) and consistency.
+- Plus the bootstrap, concentration, control and frequency criteria.
+- The break-even win rate implied by the realized reward-to-risk is reported as arithmetic, not as an estimate of the probability of winning.
+
+**13.5 Evidence status and directions.**
+- HTC-A's positive intraday component supports the **hypothesis** that the daily context carries intraday value. It does not validate HCR's entry method.
+- The matched random controls (same context sessions) test the entry. The no-context comparison tests the context.
+- Bullish and bearish setups are evaluated **independently**, each with its own criteria and tier, in every period.
+
+**13.6 Frozen protocol.** Feasibility and evaluation criteria are fixed in `hcr_contract.json` and committed **before** any real-data count is observed.
+- 2016–2021 must reach ≥ 150 executable setups and ≥ 15 in each year. A failure there is a historical frequency limitation.
+- 2022–2024 must reach ≥ 75 and ≥ 15 in each year. This is the test of contemporary practical viability.
+- The single evaluation (2016–2021, 2022–2024 and 2016–2024) runs if at least one period passes. Every classification is retained.
+- The context's incremental advantage counts as meaningful if aligned minus non-aligned stressed expectancy is ≥ +0.10R, with a 90% bootstrap lower bound > 0.
+- No filters, configurations or optimization are added.
