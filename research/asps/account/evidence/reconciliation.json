@@ -1,0 +1,67 @@
+{
+ "HTC-A_U": {
+  "windows_with_capital_above_500": 0,
+  "max_capital_any_window": 500.0,
+  "best_window": "2022-06",
+  "best_end_equity": 572.47,
+  "capital_levels_in_best_window": [
+   500.0
+  ]
+ },
+ "HTC-A_H": {
+  "windows_with_capital_above_500": 10,
+  "max_capital_any_window": 1000.0,
+  "best_window": "2019-02",
+  "best_end_equity": 1400.0,
+  "capital_levels_in_best_window": [
+   500.0,
+   1000.0
+  ]
+ },
+ "B_U": {
+  "windows_with_capital_above_500": 0,
+  "max_capital_any_window": 500.0,
+  "best_window": "2019-06",
+  "best_end_equity": 631.63,
+  "capital_levels_in_best_window": [
+   497.2486934198438,
+   498.29502262726703,
+   500.0
+  ]
+ },
+ "B_H": {
+  "windows_with_capital_above_500": 59,
+  "max_capital_any_window": 4000.0,
+  "best_window": "2019-01",
+  "best_end_equity": 5350.0,
+  "capital_levels_in_best_window": [
+   500.0,
+   1000.0,
+   2000.0,
+   4000.0
+  ]
+ },
+ "A+B_U": {
+  "windows_with_capital_above_500": 0,
+  "max_capital_any_window": 500.0,
+  "best_window": "2019-06",
+  "best_end_equity": 631.63,
+  "capital_levels_in_best_window": [
+   497.2486934198438,
+   498.29502262726703,
+   500.0
+  ]
+ },
+ "A+B_H": {
+  "windows_with_capital_above_500": 61,
+  "max_capital_any_window": 4000.0,
+  "best_window": "2019-01",
+  "best_end_equity": 5350.0,
+  "capital_levels_in_best_window": [
+   500.0,
+   1000.0,
+   2000.0,
+   4000.0
+  ]
+ }
+}

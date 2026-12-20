@@ -31,7 +31,24 @@
 
 **Other points:**
 - $500 → $250,000 is ×500 in 12 months.
-- **Capital never advanced past $500 in any window.** Equity never reached $1,000, so under the owner's rule "advance only when equity supports it" the schedule stayed at month-1 size.
+- ~~Capital never advanced past $500 in any window.~~ **Corrected 2026-12-20 (see "Correction" below):** this held only for the **actual underlying (U)** simulations. There, equity never reached $1,000, so capital stayed at $500. In the **hypothetical fixed-premium (H)** simulations capital did advance: to $1,000 in 10 of 120 HTC-A windows, and up to $4,000 in the B and A+B windows.
+
+## Correction (2026-12-20): which statement applies to which simulation
+
+The original text said that capital never advanced past $500 while also reporting a best-case $5,350. Those statements describe **different simulations**. Source: `evidence/reconciliation.json`, from `reconcile.py`, which re-runs the frozen simulator with capital logging and no new data.
+
+| Simulation | Windows where capital > $500 | Highest capital | Best window: end equity (start month), capital levels used |
+|---|---|---|---|
+| HTC-A · U (actual underlying) | 0 of 120 | $500 | $572 (2022-06); $500 |
+| HTC-A · H (hypothetical fixed premium) | 10 of 120 | $1,000 | $1,400 (2019-02); $500 → $1,000 |
+| B · U | 0 of 61 | $500 | $632 (2019-06); ≤ $500 |
+| **B · H (hypothetical): the $5,350 figure** | 59 of 61 | **$4,000** | **$5,350 (2019-01); $500 → $1,000 → $2,000 → $4,000** |
+| A+B · U | 0 of 61 | $500 | $632 (2019-06) |
+| A+B · H (hypothetical) | 61 of 61 | $4,000 | $5,350 (2019-01) |
+
+- **The $5,350 is hypothetical.** It assumes every winning underlying trade pays exactly +30% of capital and every loser −20%.
+- **No actual options trade was taken.** The O simulation took no trade, because the selected contracts were unaffordable.
+- **The $5,350 also uses Candidate B,** whose premise failed (NOT SUPPORTED). Its 59% win rate is market drift.
 
 ## Results by version (rolling 12-month windows, start $500)
 
