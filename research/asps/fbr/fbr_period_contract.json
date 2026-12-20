@@ -1,0 +1,23 @@
+{
+ "authorization": "owner 2026-12-20: evaluate the existing frozen FBR configuration (freeze c483324) on 2016-2021 (historical diagnostic evaluation despite the failed per-year feasibility gate), 2022-2024 (contemporary reference) and 2016-2024 (combined); one consolidated evaluation",
+ "frozen_unchanged": "fbr.py, fbr_eval.py, fbr_contract.json and every rule, constant, execution assumption and objective; verified against fbr_freeze.sha256 before the run",
+ "feasibility": {
+  "2016-2021": "INFEASIBLE (original classification retained; 2016 = 10, 2017 = 0 executable setups)",
+  "2022-2024": "reported separately with the same per-year rule (>= 15 executable setups each year) and the pro-rata total (150 x 3/6 = 75)",
+  "2016-2024": "reported descriptively (>= 15 each year; pro-rata total 225)"
+ },
+ "data": {
+  "2016-2021": "dev/data/cache/lab5 SPY/QQQ 1m SIP CSV (as frozen)",
+  "2022-2024": "dev/data/cache/lab5_ref/{SPY,QQQ}_sip_split_1m_{2022,2023,2024}.parquet (already local; no download; split-adjusted equals raw, no SPY/QQQ splits 2022-2024)",
+  "history": "one continuous 2016-2024 instrument per symbol so 2022 levels and ATR use the real 2021 history; 2016-2021 results must reproduce the frozen feasibility triggers exactly",
+  "reserved_sessions": "development list plus 2022-2024 sessions reserved by the sealed replay manifest (5-session buffer), computed by script only; counts only, no date printed",
+  "read_guard": "SPY/QQQ only, no year after 2024"
+ },
+ "status_of_2022_2024": "previously examined years (B1 transition reference, HTC2 reference); a contemporary reference, not independent validation",
+ "per_period_outputs": "the fbr_contract.json acceptance criteria C1-C8 and tiers applied unchanged to each period; setup and portfolio books (gross, base, stressed); bullish/bearish; SPY/QQQ; prior-day/opening-range; annual frequency and profitability; matched controls (per period, same construction); directional advantage (management-free forward moves vs random entries); complementary diagnostics (descriptive only); MFE/MAE, exits, entry quality, management effectiveness",
+ "environment_outputs": "per year and instrument: median price, ATR_d ($ and % of price), daily range, 5m bar range; trigger funnel; natural stop distance ($ and ATR_d); stressed cost as a share of risk; risk-floor (cost-share) failure rate - outcome-blind; no outcome is computed for any non-executable trigger",
+ "holdout": "2025-present untouched (no read, no computation)",
+ "untouched": "TLT, XLE, sector ETFs 2022-2024, GLD, IWM 2022-2024; all instruments 2025-2026; HTC-A and its paper observation",
+ "single_run": "fbr_period_eval.py refuses a second run (evidence/period/results.json)",
+ "year_count_rules": "C5 and the PROMISING year rule are applied pro rata to the number of years n in a period: >= ceil(5n/6) positive years (PASS/C5; worst year >= -3R) and >= ceil(4n/6) (PROMISING). For n = 6 this is the frozen 5 and 4; for 2022-2024: 3 and 2; for 2016-2024: 8 and 6. All other thresholds unchanged."
+}
