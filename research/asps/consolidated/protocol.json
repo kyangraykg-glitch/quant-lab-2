@@ -1,0 +1,53 @@
+{
+ "name": "Consolidated historical evaluation of six frozen candidates through the latest completed session (owner directive 2026-12-20)",
+ "status": "frozen before any 2025-2026 outcome, any corrected-execution V3 outcome and any HTC-B 2022-2024 outcome is computed",
+ "data": "SPY/QQQ 1m SIP split-adjusted: dev CSV 2016-2021, lab5_ref 2022-2024, amendment-3 cache 2025-01-02..2026-12-18 (verified: 493/493 sessions, no splits); HTC dev 2016-2021 from the dx raw 30m bars as frozen. Replay-reserved sessions excluded (dev list; sealed manifest by script, counts only). No other instrument; sealed and restricted sets untouched.",
+ "candidates": {
+  "HTC-A": {"implementation": "htc.scan(trigger 30m) + htc.simulate (frozen 1c88fd5 / HTC2 aad73ba)", "books": "setup; portfolio = htc.portfolio(SPY,QQQ)"},
+  "HTC-B": {"implementation": "htc.scan(30m) + htc.simulate_full (HTC2 aad73ba)", "books": "setup; portfolio"},
+  "V3_D": {"implementation": "engine_v2 + engine_v3.applied([displacement, structural_stop, exit_opposing_only]), config V2_6, cells A_long+B_long, distinct trades (frozen results/strategy_v3_rules.sha256)", "books": "setup (distinct); portfolio = strategy_v2.portfolio selection (1 per instrument, 2 total)"},
+  "V3_E": {"implementation": "as V3_D plus the cycle-2 'acceptance' change (rejected under the declared rule; evaluated unchanged)", "books": "as V3_D"},
+  "B1 R3": {"implementation": "b1v2.intents_a + capped_plan + rev.managed('R3') + b1v2.replay + execution_foundation/contract.json (Protocol R, b1r_eval.run_period)", "books": "setup; portfolio"},
+  "B1 T": {"implementation": "b1t.intents_t (A0 restricted to the transition label) through the same path (b1t_eval)", "books": "setup; portfolio"}
+ },
+ "primary_book": "portfolio (executable) for every candidate; setup books reported alongside",
+ "defect_handling": {
+  "V3_D_V3_E": {
+   "preserved_benchmark": "original engine re-run unchanged in every period and reported as 'historical execution' (must reproduce the frozen 2016-2021 and 2022-2024 keys)",
+   "known_defects": ["zero entry latency: fill at the open of the minute that starts at the decision close, with no slippage (root-cause audit)", "favourable gap fills above the target at the open credited in full (root-cause audit: 72.65% of B1 executable development profit)", "no adverse slippage on market and stop exits", "family-B entry allowed on the bar that completes the leg (terminal-bar code defect, root-cause audit)"],
+   "corrections_applied": "consolidated/v3x.py: decision plan from the anchor close + 0.02 (stop, planned risk, floor, cap, target and +1R exit fixed at the decision); market order filled at the open of the minute starting 1 minute after the decision + 0.02 (no limit, no cancellation: a market order is executable); no entry-minute target fill; target fills capped at the target after a 0.01 trade-through (also at an opening print); stop gap at the open - 0.02, intraminute stop at the stop - 0.02, stop first in an ambiguous minute; opposing-alignment exit with 1-minute latency at the open - 0.02; scheduled exit at the 15:55 open - 0.02; a fill at or below the stop unwinds at the next open - 0.02; family-B rows end at the terminal bar (execution_foundation.model.terminal, corrected). R uses planned risk; base and stressed costs as frozen (0.02 / 0.04 per share round trip). No strategy rule changed.",
+   "identity_check": "v3x with historical parameters (latency 0, no slippage, uncapped gap fills, entry-minute targets, plan from the fill, no terminal fix) must reproduce the original engine trade-for-trade"
+  },
+  "B1_R3_B1_T": "none: already on the corrected contract with capped entries; development and 2022-2024 re-runs must equal the committed ledgers",
+  "HTC_A_HTC_B": "none required by a previously identified defect; frozen execution next 30m open + 0.02 (zero-latency at the bar open). Sensitivity reported, not used for classification: entry at the open of the minute starting 1 minute after the decision + 0.02 (all else unchanged). Dividends as frozen (2016-2021 reconciled credited; none credited later); R ex-dividends reported for comparability. Trades still open at 2026-12-18 are closed at the last close - 0.02 by the frozen data_end rule and reported (count and R)."
+ },
+ "periods": {
+  "P1": "2016-2021 (development; in-sample for every candidate)",
+  "P2": "2022-2024 (reference; previously examined for V3_D, V3_E, HTC-A, B1 R3, B1 T; first look for HTC-B and for corrected V3)",
+  "P3": "2025-01-02..2026-12-18 (released holdout; unseen by every candidate)",
+  "P4": "2022-present = P2 + P3",
+  "P5": "2016-present = P1 + P2 + P3",
+  "construction": "each of P1, P2, P3 is run with data ending at that period's end (as the frozen evaluations did; indicators continuous from 2016, HTC warm-up one prior year); combined periods concatenate the period ledgers in time order"
+ },
+ "metrics": ["n", "win rate", "gross, base and stressed expectancy (R)", "profit factor (stressed; base)", "max drawdown (R, stressed, by exit time) and longest underwater duration (calendar days)", "total net R", "average win / average loss", "trades per year", "per-year net R and counts; years positive", "per-instrument net R", "intraday vs overnight gross price contribution (R)", "profit concentration: top-1/3/5 share, net ex top 1/3/5", "month-block bootstrap of stressed expectancy (5000 reps, seed 0): q05, q10", "cost per trade (R) and cost share of gross", "drift-adjusted net R (instrument-year mean close-to-close return x fill x sessions held / risk)", "MFE / MAE medians", "market context per period (buy-and-hold return, mean daily range %)"],
+ "direction": "all six candidates are long-only: bullish/bearish split not applicable",
+ "objectives": {"O1_win": ">= 0.50 (preferred 0.65-0.75)", "O2_exp": "stressed >= +0.30R", "O3_pf": ">= 1.75 (preferred >= 2.0)", "O4_dd": "<= 15R", "O5_consistency": ">= 2/3 of calendar years positive and both instruments >= 0", "O6_frequency": ">= 6 portfolio trades per year"},
+ "classification": {
+  "FINALIZATION": "P5 primary book meets O1, O2, O3, O4, O5 and O6; P5 net ex-top-5 > 0 and bootstrap q05 > 0; P3 has >= 8 trades with stressed expectancy > 0 and PF >= 1.30",
+  "MEANINGFUL_POTENTIAL": "not FINALIZATION; P5 stressed expectancy >= +0.15R, PF >= 1.35, net ex-top-5 > 0, bootstrap q10 > 0; P4 stressed expectancy > 0; P3 not contradicted (expectancy > 0, or fewer than 8 trades)",
+  "REMAIN_CLOSED": "otherwise",
+  "V3_execution": "V3_D and V3_E are classified on corrected execution only"
+ },
+ "ranking": {
+  "reliability": "P5 bootstrap q10 of stressed expectancy (tie: share of years positive)",
+  "profitability": "mean of the ranks of P5 stressed expectancy and P5 PF",
+  "contemporary_relevance": "P4 stressed expectancy (tie: P3 stressed expectancy)",
+  "practical_usability": "mean of the ranks of trades per year (higher better), cost share of gross (lower better) and the manual-reproducibility score fixed here",
+  "manual_reproducibility_score_fixed_before_results": {"HTC-A": 4, "HTC-B": 4, "V3_D": 2, "V3_E": 2, "B1 R3": 1, "B1 T": 1},
+  "score_basis": "HTC: daily structure, 30m decisions, few rules, multi-session holds (decisions at bar closes). V3: area inventory with strength, 1H trendlines, EMA classifier, 15m triggers and 3-session management (software needed for areas). B1: V3 base plus candle quality, natural-risk minimum, capped limit, significant-area room and the R3 multi-target runner hierarchy.",
+  "overall": "mean of the four dimension ranks (1 = best); tie: reliability"
+ },
+ "attribution": "strategy vs market (drift-adjusted R, period market context, overnight share) vs execution model (V3 historical minus corrected; HTC latency sensitivity; gross vs stressed costs)",
+ "single_run": "consolidated/run_all.py refuses if evidence/results.json exists; no rule, parameter or classification threshold changes after outcomes",
+ "untouched": "HTC-A rules and its prospective paper-observation protocol (amendment 2, observation from 2027-01-04); sealed and restricted sets; sessions after 2026-12-18"
+}
