@@ -1,0 +1,15 @@
+{
+ "name": "Implementation addendum to protocol.json (written before any 2025-2026, corrected-V3 or HTC-B 2022-2024 outcome was computed)",
+ "decisions": {
+  "V3_P2_mask": "P2 V3 runs (historical and corrected) use the frozen V3 reference construction (strategy_v2.allowed_mask only, data through 2024-12-31); it reproduces the frozen 301-trade key. P1 uses the reconcile construction (allowed_mask + last-3-session cut; reproduces 564 / 422). P3 uses the B1 construction (allowed_mask + last-3-session cut at 2026-12-18).",
+  "V3_exit_order": "corrected scan keeps the engine order: the scheduled/deterioration exit minute is not scanned for gaps (engine._scan); stop first in an ambiguous minute.",
+  "V3_portfolio": "strategy_v2.portfolio selection (chronological, <=1 per instrument, <=2 total) on the distinct setup book of each execution variant.",
+  "HTC_latency_sensitivity": "fill' = open of the 1m bar starting 1 minute after the 30m bar open + 0.02; net P&L shifted by (fill - fill'); R on risk' = risk + (fill' - fill); exits, stops, targets and costs unchanged; the first minute's path is not re-simulated (approximation, sensitivity only).",
+  "overnight_intraday": "gross price R split at session boundaries: V3 = sum of (open - previous close) across sessions held (v3x); B1 = gap_R (frozen enrich); HTC = overnight_R (frozen simulate). HTC gross_R includes credited dividends (P1 only).",
+  "drift": "instrument-year mean RTH close-to-close return x fill x sessions held in trading time (session index + fraction of the 09:30-16:00 day) / risk.",
+  "combined_periods": "P4/P5 ledgers concatenate the period ledgers (portfolio constraints applied per period).",
+  "bootstrap": "calendar months of the span (empty months included) resampled with replacement; statistic = pooled mean stressed R.",
+  "years": "O5 counts calendar years 2016..2026 (P5: 11); trades per year = n / span in years (P5 span 2016-01-01..2026-12-18).",
+  "identity_evidence": "evidence/verify/*.json (all true): V3 historical == original engine trade-for-trade (P1 V3_D 564, V3_E 422; P2 V3_D 301, portfolio 271); B1 R3 / B1 T P1 and P2 == committed ledgers; HTC-A P1/P2 and HTC-B P1 == committed htc2 ledgers."
+ }
+}

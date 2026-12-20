@@ -129,3 +129,11 @@
 {"kind": "bars_dividend_1d", "symbol": "XLP", "rows": 1511, "utc": "2026-12-19T22:34:52.057218+00:00"}
 {"kind": "bars_dividend_1d", "symbol": "XLU", "rows": 1511, "utc": "2026-12-19T22:34:52.741157+00:00"}
 {"kind": "bars_dividend_1d", "symbol": "XLB", "rows": 1511, "utc": "2026-12-19T22:34:53.430166+00:00"}
+{"kind": "recent_1m", "symbol": "SPY", "year": 2025, "rows": 211613, "file": "SPY_sip_split_1m_2025.parquet", "utc": "2026-12-20T03:38:46.676607+00:00"}
+{"kind": "recent_1m", "symbol": "SPY", "year": 2026, "rows": 223901, "file": "SPY_sip_split_1m_2026.parquet", "utc": "2026-12-20T03:38:53.077926+00:00"}
+{"kind": "recent_1d", "symbol": "SPY", "adjustment": "raw", "rows": 493, "file": "SPY_sip_raw_1d_2025_2026.parquet", "utc": "2026-12-20T03:38:53.719438+00:00"}
+{"kind": "recent_1d", "symbol": "SPY", "adjustment": "split", "rows": 493, "file": "SPY_sip_split_1d_2025_2026.parquet", "utc": "2026-12-20T03:38:54.359853+00:00"}
+{"kind": "recent_1m", "symbol": "QQQ", "year": 2025, "rows": 221418, "file": "QQQ_sip_split_1m_2025.parquet", "utc": "2026-12-20T03:39:01.214376+00:00"}
+{"kind": "recent_1m", "symbol": "QQQ", "year": 2026, "rows": 231200, "file": "QQQ_sip_split_1m_2026.parquet", "utc": "2026-12-20T03:39:08.171472+00:00"}
+{"kind": "recent_1d", "symbol": "QQQ", "adjustment": "raw", "rows": 493, "file": "QQQ_sip_raw_1d_2025_2026.parquet", "utc": "2026-12-20T03:39:08.813409+00:00"}
+{"kind": "recent_1d", "symbol": "QQQ", "adjustment": "split", "rows": 493, "file": "QQQ_sip_split_1d_2025_2026.parquet", "utc": "2026-12-20T03:39:09.448624+00:00"}

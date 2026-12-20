@@ -1,0 +1,25 @@
+{
+ "sessions_expected_2025_2026": 493,
+ "early_close": 4,
+ "last_session": "2026-12-18",
+ "SPY": {
+  "dup": 0,
+  "rth_sessions": 493,
+  "missing_sessions": 0,
+  "min_rth_minutes_full_sessions": 390,
+  "sessions_lt_380": 0,
+  "last_rth_minute_et": "2026-12-18 15:59:00-05:00",
+  "split_ratio_max_dev": 0.0,
+  "daily_rows": 493
+ },
+ "QQQ": {
+  "dup": 0,
+  "rth_sessions": 493,
+  "missing_sessions": 0,
+  "min_rth_minutes_full_sessions": 390,
+  "sessions_lt_380": 0,
+  "last_rth_minute_et": "2026-12-18 15:59:00-05:00",
+  "split_ratio_max_dev": 0.0,
+  "daily_rows": 493
+ }
+}

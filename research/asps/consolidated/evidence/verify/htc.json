@@ -1,0 +1,14 @@
+{
+ "development_HTC-A_setup_equals_committed": true,
+ "development_HTC-A_setup_n": 44,
+ "development_HTC-A_portfolio_equals_committed": true,
+ "development_HTC-A_portfolio_n": 41,
+ "development_HTC-B_setup_equals_committed": true,
+ "development_HTC-B_setup_n": 44,
+ "development_HTC-B_portfolio_equals_committed": true,
+ "development_HTC-B_portfolio_n": 41,
+ "reference_HTC-A_setup_equals_committed": true,
+ "reference_HTC-A_setup_n": 22,
+ "reference_HTC-A_portfolio_equals_committed": true,
+ "reference_HTC-A_portfolio_n": 22
+}

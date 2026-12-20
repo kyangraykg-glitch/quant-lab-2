@@ -1,0 +1,8 @@
+{
+ "reference_V3_D_hist_equals_original_trade_for_trade": true,
+ "reference_V3_D_original_key_equals_frozen": true,
+ "reference_V3_D_n": 301,
+ "reference_V3_D_portfolio_equals_frozen": true,
+ "reference_V3_D_portfolio_n": 271,
+ "reference_V3_E_hist_equals_original_trade_for_trade": true
+}
