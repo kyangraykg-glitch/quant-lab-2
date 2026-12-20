@@ -1,0 +1,7 @@
+{"kind": "probe_listing", "expiration": "2024-03-15", "contracts": 208, "utc": "2026-12-20T04:39:04.520009+00:00"}
+{"kind": "probe_bars", "contract": "SPY240315C00510000", "bars": 39, "first": "2024-01-18", "last": "2024-03-14", "utc": "2026-12-20T04:39:04.718274+00:00"}
+{"kind": "probe_bars", "contract": "SPY230317C00400000", "bars": 0, "first": null, "last": null, "utc": "2026-12-20T04:39:04.747532+00:00"}
+{"kind": "probe_bars", "contract": "QQQ250117C00510000", "bars": 51, "first": "2024-11-01", "last": "2025-01-16", "utc": "2026-12-20T04:39:04.788141+00:00"}
+{"kind": "probe_bars_recent", "contracts_listed": 1000, "bars": 3, "first": "2026-11-02", "last": "2026-11-04", "utc": "2026-12-20T04:39:04.942368+00:00"}
+{"kind": "probe_done", "requests": 6, "utc": "2026-12-20T04:39:04.942591+00:00"}
+{"kind": "dividends", "records": 41, "by_symbol": {"SPY": 20, "QQQ": 21}, "utc": "2026-12-20T04:39:11.122688+00:00"}
