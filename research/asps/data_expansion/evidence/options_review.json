@@ -1,0 +1,196 @@
+{
+ "requests": 120,
+ "contracts": 288,
+ "by_expiry_strike": {
+  "E1_ATM": {
+   "n": 24,
+   "coverage_bar_on_d": 1.0,
+   "dte_median": 1.0,
+   "cost_per_contract_median": 276.0,
+   "cost_per_contract_min_max": [
+    159.0,
+    650.0
+   ],
+   "affordable_500_share": 0.958,
+   "premium_pct_underlying_median": 0.0049,
+   "volume_median": 26750.0,
+   "trades_median": 3776.0
+  },
+  "E1_ITM2": {
+   "n": 24,
+   "coverage_bar_on_d": 0.958,
+   "dte_median": 1.0,
+   "cost_per_contract_median": 1295.0,
+   "cost_per_contract_min_max": [
+    855.0,
+    1591.0
+   ],
+   "affordable_500_share": 0.0,
+   "premium_pct_underlying_median": 0.0204,
+   "volume_median": 194.0,
+   "trades_median": 44.0
+  },
+  "E1_OTM2": {
+   "n": 24,
+   "coverage_bar_on_d": 1.0,
+   "dte_median": 1.0,
+   "cost_per_contract_median": 6.0,
+   "cost_per_contract_min_max": [
+    1.0,
+    107.0
+   ],
+   "affordable_500_share": 1.0,
+   "premium_pct_underlying_median": 0.0001,
+   "volume_median": 8799.0,
+   "trades_median": 907.5
+  },
+  "F14_ATM": {
+   "n": 24,
+   "coverage_bar_on_d": 0.958,
+   "dte_median": 15.5,
+   "cost_per_contract_median": 907.0,
+   "cost_per_contract_min_max": [
+    614.0,
+    1965.0
+   ],
+   "affordable_500_share": 0.0,
+   "premium_pct_underlying_median": 0.0168,
+   "volume_median": 1143.0,
+   "trades_median": 235.0
+  },
+  "F14_ITM2": {
+   "n": 24,
+   "coverage_bar_on_d": 0.875,
+   "dte_median": 15.5,
+   "cost_per_contract_median": 1745.0,
+   "cost_per_contract_min_max": [
+    1240.0,
+    2329.0
+   ],
+   "affordable_500_share": 0.0,
+   "premium_pct_underlying_median": 0.03,
+   "volume_median": 89.0,
+   "trades_median": 25.0
+  },
+  "F14_OTM2": {
+   "n": 24,
+   "coverage_bar_on_d": 0.958,
+   "dte_median": 15.5,
+   "cost_per_contract_median": 397.0,
+   "cost_per_contract_min_max": [
+    170.0,
+    1258.0
+   ],
+   "affordable_500_share": 0.783,
+   "premium_pct_underlying_median": 0.0062,
+   "volume_median": 1230.0,
+   "trades_median": 160.0
+  },
+  "F45_ATM": {
+   "n": 24,
+   "coverage_bar_on_d": 0.833,
+   "dte_median": 48.5,
+   "cost_per_contract_median": 1686.0,
+   "cost_per_contract_min_max": [
+    977.0,
+    2859.0
+   ],
+   "affordable_500_share": 0.0,
+   "premium_pct_underlying_median": 0.0275,
+   "volume_median": 257.0,
+   "trades_median": 53.5
+  },
+  "F45_ITM2": {
+   "n": 24,
+   "coverage_bar_on_d": 0.75,
+   "dte_median": 48.5,
+   "cost_per_contract_median": 2582.0,
+   "cost_per_contract_min_max": [
+    1586.0,
+    3138.0
+   ],
+   "affordable_500_share": 0.0,
+   "premium_pct_underlying_median": 0.0409,
+   "volume_median": 26.5,
+   "trades_median": 7.5
+  },
+  "F45_OTM2": {
+   "n": 24,
+   "coverage_bar_on_d": 0.833,
+   "dte_median": 48.5,
+   "cost_per_contract_median": 975.0,
+   "cost_per_contract_min_max": [
+    484.0,
+    1995.0
+   ],
+   "affordable_500_share": 0.05,
+   "premium_pct_underlying_median": 0.0174,
+   "volume_median": 310.5,
+   "trades_median": 71.5
+  },
+  "F7_ATM": {
+   "n": 24,
+   "coverage_bar_on_d": 1.0,
+   "dte_median": 8.5,
+   "cost_per_contract_median": 702.0,
+   "cost_per_contract_min_max": [
+    463.0,
+    1616.0
+   ],
+   "affordable_500_share": 0.083,
+   "premium_pct_underlying_median": 0.0132,
+   "volume_median": 2122.0,
+   "trades_median": 307.0
+  },
+  "F7_ITM2": {
+   "n": 24,
+   "coverage_bar_on_d": 0.958,
+   "dte_median": 8.5,
+   "cost_per_contract_median": 1583.0,
+   "cost_per_contract_min_max": [
+    1093.0,
+    2487.0
+   ],
+   "affordable_500_share": 0.0,
+   "premium_pct_underlying_median": 0.0271,
+   "volume_median": 59.0,
+   "trades_median": 25.0
+  },
+  "F7_OTM2": {
+   "n": 24,
+   "coverage_bar_on_d": 1.0,
+   "dte_median": 8.5,
+   "cost_per_contract_median": 217.0,
+   "cost_per_contract_min_max": [
+    36.0,
+    970.0
+   ],
+   "affordable_500_share": 0.958,
+   "premium_pct_underlying_median": 0.0039,
+   "volume_median": 1327.5,
+   "trades_median": 144.5
+  }
+ },
+ "atm_otm2_call_debit_spread": {
+  "E1": {
+   "n": 24,
+   "debit_median": 264.0,
+   "affordable_500_share": 0.958
+  },
+  "F14": {
+   "n": 23,
+   "debit_median": 572.0,
+   "affordable_500_share": 0.304
+  },
+  "F45": {
+   "n": 18,
+   "debit_median": 737.0,
+   "affordable_500_share": 0.111
+  },
+  "F7": {
+   "n": 24,
+   "debit_median": 510.0,
+   "affordable_500_share": 0.417
+  }
+ }
+}
