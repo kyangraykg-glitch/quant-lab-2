@@ -1,0 +1,349 @@
+{
+ "head": "222f9f56d846e4fd95c75713b26e286b5a44546a",
+ "integrity": {
+  "account/ACCOUNT_SIM_SPEC.md": true,
+  "account/acct.py": true,
+  "account/acct_eval.py": true,
+  "account/test_acct.py": true,
+  "data_expansion/fetch_options.py": true,
+  "data_expansion/allocation_amendment_4.json": true,
+  "data_expansion/allocation_amendment_4a.json": true,
+  "committed_unmodified": true
+ },
+ "schedule": {
+  "capital": [
+   500,
+   500,
+   1000,
+   2000,
+   4000,
+   8000,
+   10000,
+   20000,
+   40000,
+   40000,
+   40000,
+   40000
+  ],
+  "weekly": [
+   300.0,
+   300.0,
+   600.0,
+   1200.0,
+   2400.0,
+   4800.0,
+   6000.0,
+   12000.0,
+   24000.0,
+   24000.0,
+   24000.0,
+   24000.0
+  ],
+  "monthly": [
+   1200.0,
+   1200.0,
+   2400.0,
+   4800.0,
+   9600.0,
+   19200.0,
+   24000.0,
+   48000.0,
+   96000.0,
+   96000.0,
+   96000.0,
+   96000.0
+  ]
+ },
+ "required_return_per_trade_on_capital": {
+  "2_trades_week": 0.3,
+  "3_trades_week": 0.2,
+  "note": "weekly goal = 60% of capital; every trade must earn this"
+ },
+ "candidates": {
+  "HTC-A": {
+   "trade_level": {
+    "U": {
+     "n": 72,
+     "win_rate": 0.5,
+     "mean_net_return": 0.00568,
+     "median_net_return": -0.00192,
+     "trades_per_year": 6.64
+    },
+    "O": {
+     "n": 4,
+     "win_rate": 0.5,
+     "mean_premium_return": 0.07,
+     "exit_reasons": {
+      "target": 2,
+      "time": 2
+     },
+     "min_entry_premium_x100": 1070.6,
+     "median_entry_premium_x100": 1661.45,
+     "unavailable": {
+      "no_option_data": 6,
+      "no_option_fill": 5
+     }
+    }
+   },
+   "U": {
+    "windows": 120,
+    "end_equity_min_q25_median_q75_max": [
+     484.24,
+     500.25,
+     513.6,
+     532.18,
+     572.47
+    ],
+    "windows_reaching_250k": 0,
+    "windows_ending_below_500": 29,
+    "max_dd_usd_median_max": [
+     10.47,
+     27.86
+    ],
+    "max_dd_pct_median_max": [
+     0.019,
+     0.0544
+    ],
+    "trades_per_window_median": 5.0,
+    "trades_per_week_mean": 0.103,
+    "weeks_traded_median": 5.0,
+    "weeks_meeting_weekly_goal_median": 0.0,
+    "share_of_weeks_meeting_weekly_goal": 0.0,
+    "months_meeting_monthly_goal_median_of_12": 0.0,
+    "trade_win_rate_in_account": 0.4984,
+    "skips_total": {
+     "skip_open": 167
+    }
+   },
+   "H": {
+    "windows": 120,
+    "end_equity_min_q25_median_q75_max": [
+     212.99,
+     420.0,
+     620.0,
+     750.0,
+     1400.0
+    ],
+    "windows_reaching_250k": 0,
+    "windows_ending_below_500": 39,
+    "max_dd_usd_median_max": [
+     200.0,
+     462.0
+    ],
+    "max_dd_pct_median_max": [
+     0.25,
+     0.6692
+    ],
+    "trades_per_window_median": 5.0,
+    "trades_per_week_mean": 0.103,
+    "weeks_traded_median": 5.0,
+    "weeks_meeting_weekly_goal_median": 0.0,
+    "share_of_weeks_meeting_weekly_goal": 0.0,
+    "months_meeting_monthly_goal_median_of_12": 0.0,
+    "trade_win_rate_in_account": 0.4984,
+    "skips_total": {
+     "skip_open": 167
+    }
+   },
+   "O": {
+    "windows": 24,
+    "end_equity_min_q25_median_q75_max": [
+     500.0,
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ],
+    "windows_reaching_250k": 0,
+    "windows_ending_below_500": 0,
+    "max_dd_usd_median_max": [
+     0.0,
+     0.0
+    ],
+    "max_dd_pct_median_max": [
+     0.0,
+     0.0
+    ],
+    "trades_per_window_median": 0.0,
+    "trades_per_week_mean": 0.0,
+    "weeks_traded_median": 0.0,
+    "weeks_meeting_weekly_goal_median": 0.0,
+    "share_of_weeks_meeting_weekly_goal": 0.0,
+    "months_meeting_monthly_goal_median_of_12": 0.0,
+    "trade_win_rate_in_account": 0.0,
+    "skips_total": {
+     "no_option_fill": 40,
+     "no_option_data": 54,
+     "unaffordable": 29
+    }
+   },
+   "O_note": "windows 2024-01..2025-12 only (option data coverage)"
+  },
+  "B": {
+   "trade_level": {
+    "U": {
+     "n": 249,
+     "win_rate": 0.5944,
+     "mean_net_return": 0.00405,
+     "median_net_return": 0.00278,
+     "trades_per_year": 42.36
+    },
+    "O": {
+     "n": 0,
+     "win_rate": null,
+     "mean_premium_return": null,
+     "exit_reasons": {},
+     "min_entry_premium_x100": null,
+     "median_entry_premium_x100": null,
+     "unavailable": {}
+    }
+   },
+   "U": {
+    "windows": 61,
+    "end_equity_min_q25_median_q75_max": [
+     483.11,
+     506.28,
+     527.36,
+     570.98,
+     631.63
+    ],
+    "windows_reaching_250k": 0,
+    "windows_ending_below_500": 7,
+    "max_dd_usd_median_max": [
+     27.06,
+     42.35
+    ],
+    "max_dd_pct_median_max": [
+     0.0529,
+     0.0825
+    ],
+    "trades_per_window_median": 26.0,
+    "trades_per_week_mean": 0.493,
+    "weeks_traded_median": 24.0,
+    "weeks_meeting_weekly_goal_median": 0.0,
+    "share_of_weeks_meeting_weekly_goal": 0.0,
+    "months_meeting_monthly_goal_median_of_12": 0.0,
+    "trade_win_rate_in_account": 0.5898,
+    "skips_total": {
+     "skip_open": 993
+    }
+   },
+   "H": {
+    "windows": 61,
+    "end_equity_min_q25_median_q75_max": [
+     600.0,
+     1450.0,
+     2000.0,
+     2800.0,
+     5350.0
+    ],
+    "windows_reaching_250k": 0,
+    "windows_ending_below_500": 0,
+    "max_dd_usd_median_max": [
+     600.0,
+     1600.0
+    ],
+    "max_dd_pct_median_max": [
+     0.36,
+     0.6604
+    ],
+    "trades_per_window_median": 26.0,
+    "trades_per_week_mean": 0.493,
+    "weeks_traded_median": 24.0,
+    "weeks_meeting_weekly_goal_median": 0.0,
+    "share_of_weeks_meeting_weekly_goal": 0.0019,
+    "months_meeting_monthly_goal_median_of_12": 0.0,
+    "trade_win_rate_in_account": 0.5898,
+    "skips_total": {
+     "skip_open": 993
+    }
+   }
+  },
+  "A+B": {
+   "trade_level": {
+    "U": {
+     "n": 321,
+     "win_rate": 0.5732,
+     "mean_net_return": 0.00441,
+     "median_net_return": 0.00254,
+     "trades_per_year": 29.6
+    },
+    "O": {
+     "n": 4,
+     "win_rate": 0.5,
+     "mean_premium_return": 0.07,
+     "exit_reasons": {
+      "target": 2,
+      "time": 2
+     },
+     "min_entry_premium_x100": 1070.6,
+     "median_entry_premium_x100": 1661.45,
+     "unavailable": {
+      "no_option_data": 6,
+      "no_option_fill": 5
+     }
+    }
+   },
+   "U": {
+    "windows": 61,
+    "end_equity_min_q25_median_q75_max": [
+     474.43,
+     513.55,
+     527.85,
+     561.76,
+     631.63
+    ],
+    "windows_reaching_250k": 0,
+    "windows_ending_below_500": 7,
+    "max_dd_usd_median_max": [
+     25.17,
+     47.33
+    ],
+    "max_dd_pct_median_max": [
+     0.0486,
+     0.093
+    ],
+    "trades_per_window_median": 26.0,
+    "trades_per_week_mean": 0.496,
+    "weeks_traded_median": 23.0,
+    "weeks_meeting_weekly_goal_median": 0.0,
+    "share_of_weeks_meeting_weekly_goal": 0.0,
+    "months_meeting_monthly_goal_median_of_12": 0.0,
+    "trade_win_rate_in_account": 0.582,
+    "skips_total": {
+     "skip_open": 1388
+    }
+   },
+   "H": {
+    "windows": 61,
+    "end_equity_min_q25_median_q75_max": [
+     740.54,
+     1450.0,
+     1808.4,
+     2400.0,
+     5350.0
+    ],
+    "windows_reaching_250k": 0,
+    "windows_ending_below_500": 0,
+    "max_dd_usd_median_max": [
+     600.0,
+     1600.0
+    ],
+    "max_dd_pct_median_max": [
+     0.375,
+     0.5
+    ],
+    "trades_per_window_median": 26.0,
+    "trades_per_week_mean": 0.496,
+    "weeks_traded_median": 23.0,
+    "weeks_meeting_weekly_goal_median": 0.0,
+    "share_of_weeks_meeting_weekly_goal": 0.0019,
+    "months_meeting_monthly_goal_median_of_12": 0.0,
+    "trade_win_rate_in_account": 0.582,
+    "skips_total": {
+     "skip_open": 1388
+    }
+   }
+  }
+ }
+}
