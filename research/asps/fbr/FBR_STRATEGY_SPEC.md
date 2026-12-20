@@ -116,3 +116,31 @@ The following sessions are excluded:
 - **Overlap with failed fades.** If the break requirement is too small, FBR overlaps the touch-fade families that lost money. 0.05 ATR_d plus a confirmed control shift is the guard against that.
 - **Frequency is not yet known.** DSC failed on frequency, and FBR should have far more candidates, because prior-day and opening-range breaks occur on most sessions. The outcome-blind gate will show whether it does.
 - **Win rate.** With targets of at least 1.5R, a 65–75% win rate is unlikely. The 50% minimum and PF ≥ 1.75 are the binding tests.
+
+## 11. Pre-freeze corrections (owner directive 2026-12-20; these supersede §3, §4, §6 and §9 where they differ)
+
+The directive kept the premise (genuine failed breaks of significant prior-day and opening-range boundaries, observable 5m failure and control, natural structural invalidation, realistic intraday destinations, both directions, one entry per distinct opportunity, one position per instrument, simple structural management, the frozen execution contract). It asked for the following to be resolved before freezing.
+
+**11.1 Reconciled geometry.** The §3 risk band (0.15–0.50 ATR_d), the 1.5R minimum room and the fixed 0.60 ATR_d reach conflicted: a stop at the natural excursion extreme with a wide range destination was frequently too wide for the band, and a narrow one too close for the reach. Replaced by:
+- **risk floor only:** risk ≥ 0.10 ATR_d **and** the stressed round-trip cost ≤ 10% of risk (risk ≥ $0.40); no upper risk cap, because the stop is the natural invalidation and wide risk already fails the room/reach checks on its own;
+- **room:** the first significant obstacle must be ≥ 1.5R from the fill;
+- **reachability scaled to the time left:** target distance ≤ ATR_d · sqrt(minutes from the fill to the time exit / 390).
+The stop is never moved to satisfy any of these.
+
+**11.2 Destinations.** Significant obstacles above the fill (long form): PDH, PDL, prior-day midpoint, the session high so far, and ORH/ORL once the opening range is complete. The first obstacle is never bypassed (room_fail if inside 1.5R). Between 1.5R and that obstacle, the target may be a causally confirmed internal destination: a 15m 1/1 swing high of the session whose confirming bar closed at or before the trigger. The target is the nearest admissible destination.
+
+**11.3 No confirmation delay.** The trigger is the first 5m close back inside the outermost broken level with a directional body (close above open for a long), evaluated from the break bar on. The §3 extra condition (close beyond the low/high of the extreme bar) is removed: it delayed entry, often until most of the return move was gone. Room and reachability are recomputed at the actual fill, so late entries fail naturally rather than by a fixed timeout.
+
+**11.4 Distinct opportunities.** One episode per break: it starts at the first break of any available level and collects every level broken while it is open (e.g. PDL and ORL close together). Its reference is the outermost broken level; its extreme E is the furthest excursion. Whatever ends the episode (trigger in or out of window, acceptance, expiry) retires all of its levels for the session, so overlapping levels give one opportunity and a failed setup is never re-entered.
+
+**11.5 Causality and execution.** Decisions at the 5m close using closed bars only; market order at the next 1m open + $0.02; cancelled if that open is at or beyond the stop; all qualification checks at the fill; the frozen contract for exits. Prior-day levels are used only if the session opened inside the prior range. Trigger window: trigger bar end 09:45–15:00 (early close: to 12:30); OR levels only from bars starting at or after 10:00.
+
+**11.6 Complementary diagnostics (recorded only).** Relative volume, SPY/QQQ relative strength since the open, daily structure, 5m EMA9/EMA20 and daily EMA20 context. They are never entry requirements or configurations; the evaluation reports whether they carry incremental information for possible future setup grading.
+
+**11.7 Evaluation additions.** A management-free directional-advantage test (forward moves after the executable entry against random entries), gross/base/stressed books, and the categories of the critical review (design, implementation, execution, management, insufficient directional advantage).
+
+**11.8 Disclosure.** During implementation, one smoke run printed outcome-blind status counts for SPY only (bull: 363 triggers, 51 entry_ok; bear: 239 triggers, 42 entry_ok; the rest risk_floor/room/reach fails). No exit, R or P&L was computed, and nothing was changed after it.
+
+Constants are in `fbr_contract.json`; the feasibility gate (≥ 150 executable setups, ≥ 15 per year) and the §8 objectives are unchanged.
+
+**11.9 Implementation and verification before the freeze.** `fbr.py`, `fbr_eval.py`, `fbr_verify.py`, `test_fbr.py` (19 synthetic tests), `fbr_contract.json`. A pre-freeze causality fix: the opening range is computed only from bars that already exist and is recorded only once it is complete. Before the fix, a PD trigger before 10:00 carried OR values in its record, although no decision used them. Real-data verification (`evidence/verify/verification.json`, outcome-blind): 1,157 triggers, prefix invariance 1,157/1,157, stop identity, distinct opportunities and causality with zero violations. The evaluation code paths were dry-run on synthetic data only. Frozen by `fbr_freeze.sha256` before any feasibility count or outcome.
