@@ -1,0 +1,7 @@
+# P-MR freeze: sha256 of frozen files, paths relative to research/asps
+8e64d3171b79474dfac7748a2bae189d35ebed5b02e246cf927585151488c812 pmr/PMR_PREMISE_SPEC.md
+000f28016ceb6c1d0162328356078856c7eab995cdf948b05095074ae93b96e5 pmr/pmr.py
+9a96afa5ae0b68f7604068545b884a5bcd67398e09afce908a37d83d94f7e3e1 pmr/pmr_eval.py
+e62d3eb1a8ee31d449b66d764d37e5819a39001dff86616173f5db316dc1b442 pmr/test_pmr.py
+72fd32cb3443bdd454c65a8d9df6054c97ee4bce0dd8128dfd199de6c668ee90 htc/htc.py
+8479c7318e2396bcb7ea8c4a51df7f56eef6c5598a2e0fb02e1d11f6b4d94f5f htc/htc_eval.py
