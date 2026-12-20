@@ -1,0 +1,142 @@
+{
+ "bars": {
+  "SPY": {
+   "native_bars": 19571,
+   "minute_bars": 19571,
+   "common": 19571,
+   "only_native": 0,
+   "only_minute": 0,
+   "all_ohlc_equal_share": 1.0,
+   "open_equal_share": 1.0,
+   "high_equal_share": 1.0,
+   "low_equal_share": 1.0,
+   "close_equal_share": 1.0,
+   "open_max_abs_diff": 0.0,
+   "high_max_abs_diff": 0.0,
+   "low_max_abs_diff": 0.0,
+   "close_max_abs_diff": 0.0,
+   "open_p999_abs_diff": 0.0,
+   "high_p999_abs_diff": 0.0,
+   "low_p999_abs_diff": 0.0,
+   "close_p999_abs_diff": 0.0,
+   "daily_close_equal_share": 1.0,
+   "atr_max_rel_diff": 0.0
+  },
+  "QQQ": {
+   "native_bars": 19570,
+   "minute_bars": 19570,
+   "common": 19570,
+   "only_native": 0,
+   "only_minute": 0,
+   "all_ohlc_equal_share": 1.0,
+   "open_equal_share": 1.0,
+   "high_equal_share": 1.0,
+   "low_equal_share": 1.0,
+   "close_equal_share": 1.0,
+   "open_max_abs_diff": 0.0,
+   "high_max_abs_diff": 0.0,
+   "low_max_abs_diff": 0.0,
+   "close_max_abs_diff": 0.0,
+   "open_p999_abs_diff": 0.0,
+   "high_p999_abs_diff": 0.0,
+   "low_p999_abs_diff": 0.0,
+   "close_p999_abs_diff": 0.0,
+   "daily_close_equal_share": 1.0,
+   "atr_max_rel_diff": 0.0
+  }
+ },
+ "recognition": {
+  "native": {
+   "R2_fail": 78,
+   "signal": 54,
+   "reserved_session": 34,
+   "trade": 44,
+   "cancel_recheck_at_fill": 9,
+   "cancel_gap_below_stop": 1
+  },
+  "minute": {
+   "R2_fail": 78,
+   "signal": 54,
+   "reserved_session": 34,
+   "trade": 44,
+   "cancel_recheck_at_fill": 9,
+   "cancel_gap_below_stop": 1
+  },
+  "signals_common": 54,
+  "signals_only_native": 0,
+  "signals_only_minute": 0
+ },
+ "trades": {
+  "native": {
+   "portfolio": {
+    "n": 41,
+    "win": 0.5121951219512195,
+    "exp": 0.6515502188190645,
+    "pf": 2.249405858860092,
+    "net": 26.713558971581644,
+    "max_dd": 6.092176655531365,
+    "per_year": {
+     "2016": -0.89,
+     "2017": 4.83,
+     "2018": 2.84,
+     "2019": 14.56,
+     "2020": 7.97,
+     "2021": -2.59
+    },
+    "trades_by_year": {
+     "2016": 6,
+     "2017": 3,
+     "2018": 5,
+     "2019": 6,
+     "2020": 13,
+     "2021": 8
+    },
+    "years_positive": 4,
+    "worst_year": -2.5903788045097196,
+    "ex_top5": 5.330836538659909,
+    "trades_per_year": 6.833333333333333,
+    "avg_win": 2.2902175628046386,
+    "avg_loss": -1.0690504923657884
+   }
+  },
+  "minute": {
+   "portfolio": {
+    "n": 41,
+    "win": 0.5121951219512195,
+    "exp": 0.6515502188190645,
+    "pf": 2.249405858860092,
+    "net": 26.713558971581644,
+    "max_dd": 6.092176655531365,
+    "per_year": {
+     "2016": -0.89,
+     "2017": 4.83,
+     "2018": 2.84,
+     "2019": 14.56,
+     "2020": 7.97,
+     "2021": -2.59
+    },
+    "trades_by_year": {
+     "2016": 6,
+     "2017": 3,
+     "2018": 5,
+     "2019": 6,
+     "2020": 13,
+     "2021": 8
+    },
+    "years_positive": 4,
+    "worst_year": -2.5903788045097196,
+    "ex_top5": 5.330836538659909,
+    "trades_per_year": 6.833333333333333,
+    "avg_win": 2.2902175628046386,
+    "avg_loss": -1.0690504923657884
+   }
+  },
+  "common": 44,
+  "only_native": 0,
+  "only_minute": 0,
+  "same_exit_reason_share": 1.0,
+  "R_abs_diff_max": 0.0,
+  "R_abs_diff_mean": 0.0,
+  "differing_trades": []
+ }
+}
