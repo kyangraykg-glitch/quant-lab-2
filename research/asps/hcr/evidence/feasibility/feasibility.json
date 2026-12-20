@@ -1,0 +1,344 @@
+{
+ "reserved_sessions_2022_2024_count": 125,
+ "periods": {
+  "2016-2021": {
+   "classification": "INFEASIBLE",
+   "required_total": 150,
+   "required_per_year": 15,
+   "executable": 26,
+   "per_year": {
+    "2016": 4,
+    "2017": 4,
+    "2018": 3,
+    "2019": 4,
+    "2020": 3,
+    "2021": 8
+   },
+   "per_direction": {
+    "bear": 18,
+    "bull": 8
+   },
+   "per_instrument": {
+    "QQQ": 14,
+    "SPY": 12
+   },
+   "per_direction_year": {
+    "bear": {
+     "2016": 2,
+     "2017": 2,
+     "2018": 3,
+     "2019": 4,
+     "2020": 2,
+     "2021": 5
+    },
+    "bull": {
+     "2016": 2,
+     "2017": 2,
+     "2020": 1,
+     "2021": 3
+    }
+   },
+   "triggers": 352,
+   "status_counts": {
+    "room_fail": 317,
+    "entry_ok": 26,
+    "reach_fail": 9
+   },
+   "status_by_direction": {
+    "bear": {
+     "room_fail": 94,
+     "entry_ok": 18,
+     "reach_fail": 2
+    },
+    "bull": {
+     "room_fail": 223,
+     "entry_ok": 8,
+     "reach_fail": 7
+    }
+   },
+   "t1_kind": {
+    "ORL": 11,
+    "ORH": 10,
+    "PDH": 2,
+    "PDL": 2,
+    "P": 1
+   },
+   "runner_share": 0.5384615384615384,
+   "t2_kind": {
+    "ORH": 9,
+    "PDH": 3,
+    "DH": 1,
+    "P": 1
+   },
+   "risk_atr_q": [
+    0.168,
+    0.245,
+    0.389
+   ],
+   "room1_R_q": [
+    1.03,
+    1.19,
+    1.72
+   ],
+   "session_funnel": {
+    "bull": {
+     "eligible": 2392,
+     "daily_trend_D1": 1400,
+     "daily_context": 542,
+     "intraday_correction_all": 1576,
+     "intraday_correction_in_context": 387
+    },
+    "bear": {
+     "eligible": 2392,
+     "daily_trend_D1": 560,
+     "daily_context": 273,
+     "intraday_correction_all": 1882,
+     "intraday_correction_in_context": 218
+    }
+   },
+   "without_daily_context": {
+    "triggers": 1963,
+    "executable": 174,
+    "executable_aligned": 26,
+    "executable_non_aligned": 148,
+    "executable_per_year": {
+     "2016": 30,
+     "2017": 31,
+     "2018": 20,
+     "2019": 24,
+     "2020": 25,
+     "2021": 44
+    }
+   }
+  },
+  "2022-2024": {
+   "classification": "INFEASIBLE",
+   "required_total": 75,
+   "required_per_year": 15,
+   "executable": 20,
+   "per_year": {
+    "2022": 8,
+    "2023": 7,
+    "2024": 5
+   },
+   "per_direction": {
+    "bear": 12,
+    "bull": 8
+   },
+   "per_instrument": {
+    "QQQ": 13,
+    "SPY": 7
+   },
+   "per_direction_year": {
+    "bear": {
+     "2022": 6,
+     "2023": 2,
+     "2024": 4
+    },
+    "bull": {
+     "2022": 2,
+     "2023": 5,
+     "2024": 1
+    }
+   },
+   "triggers": 205,
+   "status_counts": {
+    "room_fail": 181,
+    "entry_ok": 20,
+    "reach_fail": 4
+   },
+   "status_by_direction": {
+    "bear": {
+     "room_fail": 72,
+     "entry_ok": 12,
+     "reach_fail": 2
+    },
+    "bull": {
+     "room_fail": 109,
+     "entry_ok": 8,
+     "reach_fail": 2
+    }
+   },
+   "t1_kind": {
+    "ORH": 10,
+    "PDL": 4,
+    "P": 3,
+    "ORL": 2,
+    "PDH": 1
+   },
+   "runner_share": 0.65,
+   "t2_kind": {
+    "PDH": 4,
+    "ORH": 2,
+    "DH": 2,
+    "ORL": 2,
+    "PDL": 2,
+    "P": 1
+   },
+   "risk_atr_q": [
+    0.216,
+    0.275,
+    0.346
+   ],
+   "room1_R_q": [
+    1.01,
+    1.25,
+    1.57
+   ],
+   "session_funnel": {
+    "bull": {
+     "eligible": 1256,
+     "daily_trend_D1": 600,
+     "daily_context": 275,
+     "intraday_correction_all": 928,
+     "intraday_correction_in_context": 206
+    },
+    "bear": {
+     "eligible": 1256,
+     "daily_trend_D1": 437,
+     "daily_context": 197,
+     "intraday_correction_all": 1003,
+     "intraday_correction_in_context": 167
+    }
+   },
+   "without_daily_context": {
+    "triggers": 1024,
+    "executable": 102,
+    "executable_aligned": 20,
+    "executable_non_aligned": 82,
+    "executable_per_year": {
+     "2022": 35,
+     "2023": 34,
+     "2024": 33
+    }
+   }
+  },
+  "2016-2024": {
+   "classification": "INFEASIBLE (descriptive)",
+   "required_total": 225,
+   "required_per_year": 15,
+   "executable": 46,
+   "per_year": {
+    "2016": 4,
+    "2017": 4,
+    "2018": 3,
+    "2019": 4,
+    "2020": 3,
+    "2021": 8,
+    "2022": 8,
+    "2023": 7,
+    "2024": 5
+   },
+   "per_direction": {
+    "bear": 30,
+    "bull": 16
+   },
+   "per_instrument": {
+    "QQQ": 27,
+    "SPY": 19
+   },
+   "per_direction_year": {
+    "bear": {
+     "2016": 2,
+     "2017": 2,
+     "2018": 3,
+     "2019": 4,
+     "2020": 2,
+     "2021": 5,
+     "2022": 6,
+     "2023": 2,
+     "2024": 4
+    },
+    "bull": {
+     "2016": 2,
+     "2017": 2,
+     "2020": 1,
+     "2021": 3,
+     "2022": 2,
+     "2023": 5,
+     "2024": 1
+    }
+   },
+   "triggers": 557,
+   "status_counts": {
+    "room_fail": 498,
+    "entry_ok": 46,
+    "reach_fail": 13
+   },
+   "status_by_direction": {
+    "bear": {
+     "room_fail": 166,
+     "entry_ok": 30,
+     "reach_fail": 4
+    },
+    "bull": {
+     "room_fail": 332,
+     "entry_ok": 16,
+     "reach_fail": 9
+    }
+   },
+   "t1_kind": {
+    "ORH": 20,
+    "ORL": 13,
+    "PDL": 6,
+    "P": 4,
+    "PDH": 3
+   },
+   "runner_share": 0.5869565217391305,
+   "t2_kind": {
+    "ORH": 11,
+    "PDH": 7,
+    "DH": 3,
+    "P": 2,
+    "ORL": 2,
+    "PDL": 2
+   },
+   "risk_atr_q": [
+    0.176,
+    0.275,
+    0.372
+   ],
+   "room1_R_q": [
+    1.02,
+    1.22,
+    1.66
+   ],
+   "session_funnel": {
+    "bull": {
+     "eligible": 3648,
+     "daily_trend_D1": 2000,
+     "daily_context": 817,
+     "intraday_correction_all": 2504,
+     "intraday_correction_in_context": 593
+    },
+    "bear": {
+     "eligible": 3648,
+     "daily_trend_D1": 997,
+     "daily_context": 470,
+     "intraday_correction_all": 2885,
+     "intraday_correction_in_context": 385
+    }
+   },
+   "without_daily_context": {
+    "triggers": 2987,
+    "executable": 276,
+    "executable_aligned": 46,
+    "executable_non_aligned": 230,
+    "executable_per_year": {
+     "2016": 30,
+     "2017": 31,
+     "2018": 20,
+     "2019": 24,
+     "2020": 25,
+     "2021": 44,
+     "2022": 35,
+     "2023": 34,
+     "2024": 33
+    }
+   }
+  }
+ },
+ "evaluation_authorised": false,
+ "historical_frequency_limitation": true,
+ "contemporary_practical_viability": false
+}
