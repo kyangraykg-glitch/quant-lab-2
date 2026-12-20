@@ -1,0 +1,90 @@
+{
+ "triggers": 77,
+ "executable_setups": 6,
+ "per_year": {
+  "2016": 3,
+  "2017": 0,
+  "2018": 1,
+  "2019": 0,
+  "2020": 2,
+  "2021": 0
+ },
+ "per_direction": {
+  "bull": 6
+ },
+ "per_instrument": {
+  "QQQ": 4,
+  "SPY": 2
+ },
+ "status_counts": {
+  "no_target": 33,
+  "room_fail": 22,
+  "reach_range_fail": 15,
+  "entry_ok": 6,
+  "risk_band_fail": 1
+ },
+ "status_by_direction": {
+  "bear": {
+   "reach_range_fail": 8,
+   "room_fail": 5,
+   "no_target": 2
+  },
+  "bull": {
+   "no_target": 31,
+   "room_fail": 17,
+   "reach_range_fail": 7,
+   "entry_ok": 6,
+   "risk_band_fail": 1
+  }
+ },
+ "session_funnel": {
+  "SPY": {
+   "bull": {
+    "eligible_sessions": 1200,
+    "daily_context": 551,
+    "conflicting_context": 7,
+    "with_session_momentum": 195,
+    "opening_range_held_all_day": 81
+   },
+   "bear": {
+    "eligible_sessions": 1200,
+    "daily_context": 184,
+    "conflicting_context": 7,
+    "with_session_momentum": 45,
+    "opening_range_held_all_day": 25
+   }
+  },
+  "QQQ": {
+   "bull": {
+    "eligible_sessions": 1200,
+    "daily_context": 574,
+    "conflicting_context": 4,
+    "with_session_momentum": 217,
+    "opening_range_held_all_day": 117
+   },
+   "bear": {
+    "eligible_sessions": 1200,
+    "daily_context": 189,
+    "conflicting_context": 4,
+    "with_session_momentum": 50,
+    "opening_range_held_all_day": 20
+   }
+  }
+ },
+ "risk_atr_q": [
+  0.225,
+  0.278,
+  0.337
+ ],
+ "room_R_q": [
+  1.58,
+  1.72,
+  2.34
+ ],
+ "gate_requirements": {
+  "min_total": 150,
+  "min_per_year": 15,
+  "per_direction_reported": 60
+ },
+ "gate": "INFEASIBLE"
+}
