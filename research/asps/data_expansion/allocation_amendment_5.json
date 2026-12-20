@@ -1,0 +1,22 @@
+{
+ "record": "data_expansion_allocation_amendment_5",
+ "amends": "allocation.json and amendments 1-4a, none modified",
+ "date": "2026-12-20",
+ "status": "committed before any request it enables",
+ "authority": "owner directive of 2026-12-20: 'Review the existing options-data availability and determine what realistic contract-selection alternatives could accommodate a $500 account without introducing disproportionate expiration, liquidity or leverage risks. Do not assume cheaper contracts are inherently better.'",
+ "adds": {
+  "purpose": "cross-sectional options affordability, liquidity and coverage review (no strategy outcome)",
+  "sample_dates": "first trading session of Feb, May, Aug and Nov in 2024, 2025 and 2026 (12 dates), fixed by rule before any request",
+  "underlyings": ["SPY", "QQQ"],
+  "contracts_per_date_underlying": {
+   "expirations": {"E1": "first listed expiration >= d + 1 day (daily)", "F7": "first Friday >= d + 7", "F14": "first Friday >= d + 14", "F45": "first Friday >= d + 45"},
+   "strikes": {"ATM": "nearest the underlying close of d", "OTM2": "nearest close x 1.02", "ITM2": "nearest close x 0.98"},
+   "calls_only": true
+  },
+  "requests": "per date-underlying: 4 contract listings (one per expiration window) and 1 multi-symbol 1Day bar request for d..d+3 sessions; at most 150 requests in total",
+  "record": "aggregates only: coverage, cost per contract, volume, trade count, debit-spread cost; no bar printed"
+ },
+ "provider": "Alpaca, existing Basic plan and keys; credentials never printed",
+ "additional_cost": "none permitted; stop on the first payment, subscription or permission error",
+ "cache": "research/asps/dev/data/cache/options_review/ (gitignored)"
+}
