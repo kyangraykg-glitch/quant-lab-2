@@ -161,3 +161,23 @@ Execution contract unchanged:
 6. Single run (`htcx_eval.py evaluate`). It refuses a second run, changed checksums or uncommitted files.
 7. Independent post-run audit of the results.
 8. Report, then the ledger entry.
+
+## 9. Pre-freeze clarifications (independent audit, 2026-12-22; no outcome seen)
+
+| # | Audit finding | Resolution |
+|---|---|---|
+| D1 | Spin-offs missing from Alpaca (MRK/Organon 2021-06-03, IBM/Kyndryl 2021-11-04) | Supplementary discontinuity record (amendment 7b) |
+| D2 | Dividends missing after the request's process-date cut-off; GE 2021-06-25 duplicated | Re-requested to 2022-02-28; deduplicated on (symbol, ex-date, rate). Dividend-adjusted/split ratio cross-check added: an unrecorded distribution is inferred (≥ 5% becomes a discontinuity). Limitation: a dividend absent from Alpaca's records altogether (e.g. SBUX 2018-11) is also absent from its adjusted series and stays uncredited, at about 0.5% of price. |
+| D3 | Confirmation would crash on instruments with no bars (AGN, CELG) | Dropped from the window and recorded as delisted |
+| D4 | Correlations used raw closes (GE reverse split) | Split-adjusted closes; returns on discontinuity sessions excluded |
+| D5 | No data checksum manifest | `data_manifest.sha256` over the cache, verified in the run |
+| R6 | C9 ambiguity | Top instrument's net R divided by the **sum of positive instrument nets** |
+| R7 | Uncommitted-file check covered only this folder | The check now covers all of `research/asps`, and the freeze lists every dependency |
+| R8 | A crashed run could be repeated | A "started" record is written first; any later attempt is refused |
+| R9 | 5-letter tickers not enumerated | Added from the asset lists (amendment 7b). Universe re-issued under the unchanged rule: CMCSA in, CMG out; GOOGL replaces GOOG as the more liquid class. Limitation: 5-letter tickers absent from the asset lists stay unseen. |
+| R10 | BABA daily data truncated | Re-requested without `asof` |
+| R11 | Reused FB/PCLN tickers | Records under FB after 2022-06-09 and under PCLN after 2018-02-27 are ignored; META and BKNG map to FB and PCLN |
+| R12 | Fixed per-share cost is small for high-priced stocks | Descriptive sensitivity added: an extra 10 bp of price per round trip (not a criterion) |
+| R13 | GE ATR inflated after the split | Frozen HTC handling kept; noted as conservative |
+| R14 | Recovery measure included run-ups | Measured over drawdown episodes only |
+| R15 | Overlay partial weeks | Weeks are the window's calendar weeks ending Friday; exits after the last Friday are booked to the last week. Partial first and last weeks are measured against the full weekly goal (conservative; descriptive). |

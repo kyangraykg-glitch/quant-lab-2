@@ -1,13 +1,13 @@
 {
- "executable_total": 983,
- "per_week": 3.185,
+ "executable_total": 996,
+ "per_week": 3.227,
  "per_year": {
   "2016": 155,
-  "2017": 143,
-  "2018": 139,
-  "2019": 185,
-  "2020": 184,
-  "2021": 177
+  "2017": 145,
+  "2018": 140,
+  "2019": 186,
+  "2020": 188,
+  "2021": 182
  },
  "per_instrument_min_median_max": [
   15,
@@ -15,14 +15,14 @@
   34
  ],
  "statuses": {
-  "signal": 1087,
-  "R2_fail": 1217,
-  "reserved_session": 486,
-  "R1_fail": 39,
-  "entry_ok": 983,
-  "cancel_recheck_at_fill": 100,
-  "cancel_gap_below_stop": 3,
+  "signal": 1102,
+  "R2_fail": 1210,
+  "reserved_session": 481,
+  "R1_fail": 35,
+  "entry_ok": 996,
+  "cancel_recheck_at_fill": 102,
+  "cancel_gap_below_stop": 2,
   "discontinuity_window": 2,
-  "cancel_gap_above_H": 1
+  "cancel_gap_above_H": 2
  }
 }

@@ -34,20 +34,26 @@ def universe():
 
 
 def build(stage):
+    import periods as PD
     if stage == "dev":
         CA, R = htcx.corp_actions("dev"), htcx.daily_ratio("dev")
-        res = {s: htcx.make(s, 2016, 2021, "dev", CA, R) for s in universe()}
+        win, reserved = (2016, 2021, None, None), None
     else:
-        import periods as PD
         CA = pd.concat([htcx.corp_actions("dev"), htcx.corp_actions("conf")], ignore_index=True)
         R = pd.concat([htcx.daily_ratio("dev"), htcx.daily_ratio("conf")], ignore_index=True)
-        reserved, _ = PD.htc_reserved("reference")
-        res = {}
-        for s in universe():
-            I, integ = htcx.make(s, 2021, 2024, "conf", CA, R, first="2021-01-04", last="2024-12-31")
+        win, (reserved, _) = (2021, 2024, "2021-01-04", "2024-12-31"), PD.htc_reserved("reference")
+    res, dropped = {}, []
+    for s in universe():
+        I, integ = htcx.make(s, win[0], win[1], stage, CA, R, first=win[2], last=win[3])
+        if len(I.b30) == 0:                      # delisted before the window (AGN, CELG in confirmation): recorded, not evaluated
+            dropped.append(s)
+            continue
+        if reserved is not None:
             I.reserved[:] = I.sess.index.isin(reserved)
-            res[s] = (I, integ)
-    return {s: v[0] for s, v in res.items()}, {s: v[1] for s, v in res.items()}
+        res[s] = (I, integ)
+    integ = {s: v[1] for s, v in res.items()}
+    integ["_delisted_before_window"] = dropped
+    return {s: v[0] for s, v in res.items()}, integ, R
 
 
 def trades(insts, years, t0, t1=None):
@@ -77,12 +83,19 @@ def stats(t, years):
     return s
 
 
+def pf(r):
+    r = np.asarray(r, float)
+    l = -r[r <= 0].sum()
+    return float(r[r > 0].sum() / l) if l > 0 else float("inf")
+
+
 def breadth(P):
     g = P.groupby("sym")["R"].agg(["size", "sum"])
     elig = g[g["size"] >= 5]
     pos_share = float((elig["sum"] > 0).mean()) if len(elig) else 0.0
     tot_pos = g["sum"].clip(lower=0).sum()
-    top = float(g["sum"].max() / P["R"].sum()) if P["R"].sum() > 0 else float("inf")
+    # C9 share (clarified before freeze): top instrument's net / sum of positive instrument nets
+    top = float(g["sum"].max() / tot_pos) if tot_pos > 0 else float("inf")
     return {"instruments_ge5": int(len(elig)), "share_positive": pos_share, "top_instrument_share_of_net": top,
             "top_instrument": str(g["sum"].idxmax()), "positive_sum_R": float(tot_pos)}
 
@@ -155,7 +168,7 @@ def run_stage(stage):
     import htc2_eval as H2
     years = DEV_YEARS if stage == "dev" else CONF_YEARS
     t0, t1 = (DEV_START, None) if stage == "dev" else (CONF_START, CONF_END)
-    insts, integ = build(stage)
+    insts, integ, R = build(stage)
     T, status = trades(insts, years, t0, t1)
     P = htc.portfolio(T)
     Pst, Tst = stats(P, years), stats(T, years)
@@ -174,7 +187,10 @@ def run_stage(stage):
     comb = htc.portfolio(pd.concat([T, TB], ignore_index=True))
     out = {"tier": tier, "criteria": crit, "portfolio": Pst, "setup": Tst, "control_mean_R": float(C["R"].mean()),
            "control_n": int(len(C)), "excess_R": excess, "breadth": br, "scan_status": status,
-           "per_instrument": per_inst(T, P, years), "distinct_daily": htcx.daily_corr(insts, "2016-02-01" if stage == "dev" else "2022-01-03"),
+           "per_instrument": per_inst(T, P, years), "distinct_daily": htcx.daily_corr(insts, R, "2016-02-01" if stage == "dev" else "2022-01-03"),
+           "instruments_positive_net_portfolio": int((P.groupby("sym")["R"].sum() > 0).sum()),
+           "cost_sensitivity_extra_10bp_round_trip": {"portfolio_exp": float((P["R"] - 0.001 * P["fill"] / P["risk"]).mean()),
+                                                      "portfolio_pf": pf(P["R"] - 0.001 * P["fill"] / P["risk"])},
            "distinct_trades": htcx.clustering(P, insts, ref=PB), "gaps": gaps(P),
            "exit_mix": P["exit_reason"].value_counts().to_dict(), "t1_rate": float(P["t1_hit"].mean()),
            "hold_sessions_median": float(P["hold_sessions"].median()), "mfe_R_median": float(P["mfe_R"].median()),
@@ -198,25 +214,39 @@ def integrity_check():
         if line.strip() and not line.startswith("#"):
             h, p = line.split()
             chk[p] = hashlib.sha256((ASPS / p).read_bytes()).hexdigest() == h
-    chk["committed_unmodified"] = git("status", "--porcelain", "--", ".").stdout.strip() == ""
+    for line in (HERE / "data_manifest.sha256").read_text().splitlines():
+        h, p = line.split()
+        if not hashlib.sha256((htcx.CACHE / p).read_bytes()).hexdigest() == h:
+            chk["data_manifest"] = False
+    chk.setdefault("data_manifest", True)
+    chk["committed_unmodified"] = git("status", "--porcelain", "--", str(ASPS)).stdout.strip() == ""
     return chk
+
+
+def started(mode):
+    p = OUT / "execution_record.jsonl"
+    recs = [json.loads(x) for x in p.read_text().splitlines()] if p.exists() else []
+    return any(r.get("mode") == mode for r in recs)
 
 
 def main(mode):
     OUT.mkdir(exist_ok=True)
     if mode == "integrity":
-        _, integ = build("dev")
+        _, integ, _ = build("dev")
         (OUT / "integrity_dev.json").write_text(json.dumps(integ, indent=1))
+        integ = {k: v for k, v in integ.items() if not k.startswith("_")}
         low = {s: {y: c for y, c in v["coverage"].items() if c["slots_share"] < 0.95} for s, v in integ.items()}
         print(json.dumps({"low_coverage": {s: v for s, v in low.items() if v},
                           "discontinuities": {s: v["discontinuities"] for s, v in integ.items() if v["discontinuities"]},
                           "unexplained": {s: v["unexplained_ratio_jumps"] for s, v in integ.items() if v["unexplained_ratio_jumps"]},
+                          "inferred": {s: v["inferred_distributions"] for s, v in integ.items() if v["inferred_distributions"]},
+                          "dividends": {s: v["dividends"] for s, v in integ.items()},
                           "insane_rows": sum(v["rows_insane_dropped"] for v in integ.values()),
                           "last_bar_before_2021_12": {s: v["last_bar"] for s, v in integ.items() if v["last_bar"] and v["last_bar"] < "2021-12-01"}}))
         return
     if mode == "count":
         import htc_eval as E
-        insts, _ = build("dev")
+        insts, _, _ = build("dev")
         X, st = E.executable(insts, "30m")
         X = X[X["trig_end"] >= DEV_START] if len(X) else X
         c = X.groupby(["sym", "year"]).size().unstack(fill_value=0) if len(X) else pd.DataFrame()
@@ -231,6 +261,9 @@ def main(mode):
     if not all(chk.values()):
         sys.exit("integrity failed: " + json.dumps(chk))
     start = dt.datetime.now(dt.timezone.utc).isoformat()
+    if started(mode):
+        sys.exit(f"refused: {mode} already started once (a crashed run is not repeated silently)")
+    (OUT / "execution_record.jsonl").open("a").write(json.dumps({"mode": mode, "event": "started", "start_utc": start, "head": head}) + "\n")
     if mode == "evaluate":
         if res_p.exists():
             sys.exit("refused: development already run")
@@ -249,7 +282,7 @@ def main(mode):
         out["confirm_head"] = head
         res_p.write_text(json.dumps(out, indent=1, default=str))
         verdict = c["verdict"]
-    (OUT / "execution_record.jsonl").open("a").write(json.dumps({"mode": mode, "start_utc": start, "head": head, "verdict": verdict}) + "\n")
+    (OUT / "execution_record.jsonl").open("a").write(json.dumps({"mode": mode + "_completed", "start_utc": start, "head": head, "verdict": verdict}) + "\n")
     d = out["development"]
     print(json.dumps({"dev_tier": d["tier"], "criteria": d["criteria"], "confirmation": out["confirmation"] if isinstance(out["confirmation"], str) else out["confirmation"]["verdict"]}))
 

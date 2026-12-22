@@ -37,38 +37,85 @@ def sane(x):
     return x[ok], int((~ok).sum())
 
 
-def corp_actions(tag):
-    raw = json.loads((CACHE / f"corporate_actions_{tag}.json").read_text())
-    alias = {"META": "FB", "BKNG": "PCLN"}
+ALIAS = {"META": "FB", "BKNG": "PCLN"}
+REUSED_AFTER = {"FB": "2022-06-09", "PCLN": "2018-02-27"}     # later FB/PCLN records belong to the ETFs reusing the ticker
+# Amendment 7b supplementary record (public corporate records; Alpaca corporate actions omit them)
+SUPPLEMENT = [("spin_offs", "MRK", "2021-06-03"), ("spin_offs", "IBM", "2021-11-04")]
+INFER_MIN = 0.001
+
+
+def _ca_rows(raw, types=None):
     rows = []
     for typ, recs in raw.items():
+        if types and typ not in types:
+            continue
         for r in recs:
             sym = r.get("symbol") or r.get("source_symbol") or r.get("old_symbol") or r.get("acquiree_symbol")
-            sym = alias.get(sym, sym)
             ex = r.get("ex_date") or r.get("effective_date") or r.get("process_date")
-            rows.append({"type": typ, "symbol": sym, "ex_date": pd.Timestamp(ex) if ex else pd.NaT,
+            ex = pd.Timestamp(ex) if ex else pd.NaT
+            if sym in REUSED_AFTER and pd.notna(ex) and ex >= pd.Timestamp(REUSED_AFTER[sym]):
+                continue
+            rows.append({"type": typ, "symbol": ALIAS.get(sym, sym), "ex_date": ex,
                          "rate": float(r["rate"]) if r.get("rate") not in (None, "") else np.nan,
                          "special": bool(r.get("special", False)), "foreign": bool(r.get("foreign", False))})
-    return pd.DataFrame(rows, columns=["type", "symbol", "ex_date", "rate", "special", "foreign"])
+    return rows
+
+
+def corp_actions(tag):
+    """Non-dividend actions from corporate_actions_{tag}(.json, _add.json); cash dividends from the extended request
+    (amendment 7b) when present; deduplicated on (type, symbol, ex_date, rate); supplementary spin-offs added."""
+    rows = []
+    files = [CACHE / f"corporate_actions_{tag}.json", CACHE / f"corporate_actions_{tag}_add.json"]
+    ext = CACHE / f"dividends_{tag}_ext.json"
+    for f in files:
+        if f.exists():
+            raw = json.loads(f.read_text())
+            keep = None if not ext.exists() else [t for t in raw if t != "cash_dividends"]
+            if f.name.endswith("_add.json"):
+                keep = None                                   # added symbols are not in the extended request
+            rows += _ca_rows(raw, keep)
+    if ext.exists():
+        rows += _ca_rows(json.loads(ext.read_text()))
+    for typ, sym, ex in SUPPLEMENT:
+        rows.append({"type": typ, "symbol": sym, "ex_date": pd.Timestamp(ex), "rate": np.nan, "special": False, "foreign": False})
+    D = pd.DataFrame(rows, columns=["type", "symbol", "ex_date", "rate", "special", "foreign"])
+    return D.drop_duplicates(["type", "symbol", "ex_date", "rate"]).reset_index(drop=True)
+
+
+def _daily(adj, tag):
+    ps = [CACHE / f"daily_{adj}_{tag}.parquet", CACHE / f"daily_{adj}_{tag}_add.parquet"]
+    d = pd.concat([pd.read_parquet(p) for p in ps if p.exists()], ignore_index=True)
+    fix = CACHE / f"daily_{adj}_{tag}_BABA_noasof.parquet"           # asof-mapped BABA daily ends 2017-06
+    if fix.exists():
+        d = pd.concat([d[d["symbol"] != "BABA"], pd.read_parquet(fix)], ignore_index=True)
+    d["date"] = pd.DatetimeIndex(pd.to_datetime(d["timestamp"], utc=True).dt.tz_convert(TZ).dt.date)
+    return d[["symbol", "date", "close"]]
 
 
 def daily_ratio(tag):
-    r = pd.read_parquet(CACHE / f"daily_raw_{tag}.parquet")
-    s = pd.read_parquet(CACHE / f"daily_split_{tag}.parquet")
-    for d in (r, s):
-        d["date"] = pd.DatetimeIndex(pd.to_datetime(d["timestamp"], utc=True).dt.tz_convert(TZ).dt.date)
+    r, s = _daily("raw", tag), _daily("split", tag)
     m = r.merge(s, on=["symbol", "date"], suffixes=("_r", "_s"))
+    try:
+        v = _daily("dividend", tag).rename(columns={"close": "close_v"})
+        m = m.merge(v, on=["symbol", "date"], how="left")
+    except ValueError:
+        m["close_v"] = np.nan
     m["ratio"] = m["close_r"] / m["close_s"]
-    return m[["symbol", "date", "ratio", "close_r"]].sort_values(["symbol", "date"])
+    m["dratio"] = m["close_v"] / m["close_s"]
+    return m[["symbol", "date", "ratio", "dratio", "close_r", "close_s"]].sort_values(["symbol", "date"])
 
 
 def events(sym, CA, R, sess):
-    """Discontinuity sessions and dividend credits for one symbol (UNIVERSE_SPEC.md §3)."""
+    """Discontinuity sessions and dividend credits for one symbol (UNIVERSE_SPEC.md §3, amendment 7b)."""
     pos = {t: i for i, t in enumerate(sess.index)}
     c = CA[CA["symbol"] == sym]
     rs = R[R["symbol"] == sym].set_index("date")
     split_types = {"forward_splits", "reverse_splits", "unit_splits", "stock_dividends"}
     disc, why, divs = set(), {}, {}
+
+    def prev_close(t):
+        p = rs["close_r"][rs.index < t]
+        return float(p.iloc[-1]) if len(p) else np.nan
     for _, e in c.iterrows():
         if pd.isna(e["ex_date"]):
             continue
@@ -78,15 +125,13 @@ def events(sym, CA, R, sess):
         if e["type"] in split_types or e["type"] == "spin_offs":
             disc.add(pos[t]); why[pos[t]] = e["type"]
         elif e["type"] == "cash_dividends" and np.isfinite(e["rate"]):
-            prev = rs["close_r"][rs.index < t]
-            px = float(prev.iloc[-1]) if len(prev) else np.nan
-            if e["special"] and np.isfinite(px) and e["rate"] / px > SPECIAL_DIV:
-                disc.add(pos[t]); why[pos[t]] = "special_dividend_gt_5pct"
+            px = prev_close(t)
+            if np.isfinite(px) and e["rate"] / px > SPECIAL_DIV:
+                disc.add(pos[t]); why[pos[t]] = "dividend_gt_5pct"
             else:
                 divs[pos[t]] = divs.get(pos[t], 0.0) + float(e["rate"])
-    # raw/split ratio jumps
     known = {pd.Timestamp(sess.index[i]) for i in disc}
-    unexplained = []
+    unexplained, inferred = [], []
     if len(rs):
         q = rs["ratio"]
         jump = (q / q.shift(1) - 1).abs() > RATIO_JUMP
@@ -94,7 +139,20 @@ def events(sym, CA, R, sess):
             t = pd.Timestamp(t)
             if t in pos and t not in known:
                 disc.add(pos[t]); why[pos[t]] = "unexplained_ratio_jump"; unexplained.append(str(t.date()))
-    return sorted(disc), why, divs, unexplained
+        dq = rs["dratio"]
+        step = 1 - dq.shift(1) / dq                                   # fraction distributed on the ex-date
+        for t in dq.index[(step > INFER_MIN).fillna(False).to_numpy()]:
+            t = pd.Timestamp(t)
+            if t not in pos or pos[t] in disc or pos[t] in divs:
+                continue
+            px = prev_close(t)
+            f = float(step[t])
+            if f >= SPECIAL_DIV:
+                disc.add(pos[t]); why[pos[t]] = "inferred_distribution_ge_5pct"
+            elif np.isfinite(px):
+                divs[pos[t]] = f * px
+            inferred.append(str(t.date()))
+    return sorted(disc), why, divs, unexplained, inferred
 
 
 def make(sym, y0, y1, tag, CA, R, first=None, last=None):
@@ -107,7 +165,7 @@ def make(sym, y0, y1, tag, CA, R, first=None, last=None):
     b30 = pd.DataFrame({"start": r.index, "end": r["end"].to_numpy(), "open": r["open"].to_numpy(),
                         "high": r["high"].to_numpy(), "low": r["low"].to_numpy(), "close": r["close"].to_numpy(),
                         "s": sidx.reindex(r["session"]).to_numpy()})
-    disc, why, divs, unexpl = events(sym, CA, R, sess)
+    disc, why, divs, unexpl, inferred = events(sym, CA, R, sess)
     I = htc.make_inst(sym, sess, b30, divs=divs, disc=disc)
     exp = B.expected_slots(sess)
     have = b30.groupby("s").size().reindex(range(len(sess)), fill_value=0).to_numpy()
@@ -116,7 +174,8 @@ def make(sym, y0, y1, tag, CA, R, first=None, last=None):
                     "missing_sessions": int(((have == 0) & (yrs == y)).sum())} for y in sorted(set(yrs))}
     last_bar = str(pd.Timestamp(b30["start"].max()).date()) if len(b30) else None
     integ = {"rows_insane_dropped": dropped, "coverage": cov, "discontinuities": {str(sess.index[k].date()): v for k, v in why.items()},
-             "unexplained_ratio_jumps": unexpl, "dividends": len(divs), "last_bar": last_bar}
+             "unexplained_ratio_jumps": unexpl, "inferred_distributions": inferred, "dividends": len(divs),
+             "dividend_total": round(float(sum(divs.values())), 4), "last_bar": last_bar}
     return I, integ
 
 
@@ -127,12 +186,14 @@ def eff_n(C):
     return float(lam.sum() ** 2 / (lam ** 2).sum())
 
 
-def daily_corr(insts, first="2016-02-01"):
+def daily_corr(insts, R, first="2016-02-01"):
+    """Split-adjusted close-to-close log returns; discontinuity sessions set to NaN (audit finding 4)."""
     ret = {}
     for s, I in insts.items():
-        d = I.d["close"]
-        d.index = I.sess.index
-        ret[s] = np.log(d).diff()[first:]
+        d = R[R["symbol"] == s].set_index("date")["close_s"].reindex(I.sess.index)
+        x = np.log(d).diff()
+        x.iloc[[k for k in I.disc if k < len(x)]] = np.nan
+        ret[s] = x[first:]
     X = pd.DataFrame(ret)
     C = X.corr(min_periods=250).to_numpy()
     iu = np.triu_indices(len(C), 1)
@@ -216,14 +277,17 @@ def overlay(T, start, capital=None, months=12, goal_mult=0.6):
     # equity path in exit order
     closed.sort(key=lambda c: c["exit"])
     eq = peak = dd = 0.0
-    peak_t, rec = s0, 0
+    peak_t, rec, under = s0, 0, False                 # recovery: days from the last peak to a new high, drawdown episodes only
     for c in closed:
         eq += c["pnl"]
         if eq >= peak:
-            rec = max(rec, (c["exit"] - peak_t) // (86400 * 10**9))
-            peak, peak_t = eq, c["exit"]
+            if under:
+                rec = max(rec, (c["exit"] - peak_t) // (86400 * 10**9))
+            peak, peak_t, under = eq, c["exit"], False
+        else:
+            under = True
         dd = max(dd, peak - eq)
-    if eq < peak:
+    if under:
         rec = max(rec, (s1 - peak_t) // (86400 * 10**9))
     allw = pd.date_range(pd.Timestamp(start.start_time), pd.Timestamp((start + months).start_time) - pd.Timedelta(days=1), freq="W-FRI")
     wks = {}

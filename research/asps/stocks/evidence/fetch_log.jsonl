@@ -249,3 +249,17 @@
 {"kind": "dev_done", "requests": 243, "utc": "2026-12-22T22:15:49.660744+00:00"}
 {"kind": "bars30_fix", "symbol": "BABA", "year": 2017, "rows": 7316, "note": "no-asof re-request; asof 2016-01-29 file ends 2017-06-23", "utc": "2026-12-22T22:17:02.797180+00:00"}
 {"kind": "u7b_done", "requests": 19, "five_letter_symbols": 13788, "utc": "2026-12-22T22:28:17.619266+00:00"}
+{"kind": "bars30", "symbol": "GOOGL", "year": 2016, "rows": 5122, "utc": "2026-12-22T22:28:44.071329+00:00"}
+{"kind": "bars30", "symbol": "GOOGL", "year": 2017, "rows": 4956, "utc": "2026-12-22T22:28:45.776588+00:00"}
+{"kind": "bars30", "symbol": "GOOGL", "year": 2018, "rows": 5543, "utc": "2026-12-22T22:28:47.380144+00:00"}
+{"kind": "bars30", "symbol": "GOOGL", "year": 2019, "rows": 5171, "utc": "2026-12-22T22:28:48.781223+00:00"}
+{"kind": "bars30", "symbol": "GOOGL", "year": 2020, "rows": 5561, "utc": "2026-12-22T22:28:50.439128+00:00"}
+{"kind": "bars30", "symbol": "GOOGL", "year": 2021, "rows": 5249, "utc": "2026-12-22T22:28:51.928727+00:00"}
+{"kind": "bars30", "symbol": "CMCSA", "year": 2016, "rows": 4116, "utc": "2026-12-22T22:28:53.720380+00:00"}
+{"kind": "bars30", "symbol": "CMCSA", "year": 2017, "rows": 4368, "utc": "2026-12-22T22:28:55.371706+00:00"}
+{"kind": "bars30", "symbol": "CMCSA", "year": 2018, "rows": 5086, "utc": "2026-12-22T22:28:57.473032+00:00"}
+{"kind": "bars30", "symbol": "CMCSA", "year": 2019, "rows": 4844, "utc": "2026-12-22T22:28:59.783133+00:00"}
+{"kind": "bars30", "symbol": "CMCSA", "year": 2020, "rows": 5428, "utc": "2026-12-22T22:29:02.813471+00:00"}
+{"kind": "bars30", "symbol": "CMCSA", "year": 2021, "rows": 5328, "utc": "2026-12-22T22:29:06.214358+00:00"}
+{"kind": "dev_done", "requests": 12, "utc": "2026-12-22T22:29:06.515399+00:00"}
+{"kind": "u2add_done", "symbols": ["GOOGL", "CMCSA"], "requests": 4, "utc": "2026-12-22T22:29:07.328103+00:00"}
