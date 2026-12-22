@@ -1,0 +1,28 @@
+{
+ "executable_total": 983,
+ "per_week": 3.185,
+ "per_year": {
+  "2016": 155,
+  "2017": 143,
+  "2018": 139,
+  "2019": 185,
+  "2020": 184,
+  "2021": 177
+ },
+ "per_instrument_min_median_max": [
+  15,
+  25.0,
+  34
+ ],
+ "statuses": {
+  "signal": 1087,
+  "R2_fail": 1217,
+  "reserved_session": 486,
+  "R1_fail": 39,
+  "entry_ok": 983,
+  "cancel_recheck_at_fill": 100,
+  "cancel_gap_below_stop": 3,
+  "discontinuity_window": 2,
+  "cancel_gap_above_H": 1
+ }
+}
