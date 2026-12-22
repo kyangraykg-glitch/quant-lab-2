@@ -2,3 +2,4 @@
 {"kind": "assets", "status": "inactive", "n": 19120, "utc": "2026-12-22T21:56:07.677143+00:00"}
 {"kind": "corporate_actions_pool", "counts": {"cash_mergers": 265, "name_changes": 377, "stock_and_cash_mergers": 24, "stock_mergers": 214, "worthless_removals": 120}, "utc": "2026-12-22T21:56:08.064853+00:00"}
 {"kind": "u0_result", "pool_size": 33950, "pool_parts": {"active": 14469, "inactive": 19096, "corporate_actions": 892}, "probe_in_pool": ["CELG", "ESRX", "RHT", "APC", "EMC"], "probe_bars_count": {"CELG": 19, "TWX": 19, "MON": 19, "ESRX": 19, "AET": 19, "RHT": 19, "APC": 19, "COL": 19, "CA": 19, "EMC": 19, "LNKD": 19, "YHOO": 19}, "probe_hits": ["CELG", "ESRX", "RHT", "APC", "EMC"], "probe_bars_any": ["AET", "APC", "CA", "CELG", "COL", "EMC", "ESRX", "LNKD", "MON", "RHT", "TWX", "YHOO"], "feasible": false, "utc": "2026-12-22T21:56:08.606612+00:00"}
+{"kind": "u1_done", "requests": 476, "batch": 1000, "utc": "2026-12-22T22:00:42.519070+00:00"}

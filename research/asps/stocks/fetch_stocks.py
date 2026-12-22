@@ -128,5 +128,53 @@ def build_pool():
     return {"active": act, "inactive": ina, "corporate_actions": cas, "all": act | ina | cas}
 
 
+def tickers():
+    import itertools
+    import string
+    L = string.ascii_uppercase
+    out = []
+    for n in range(1, 5):
+        out += ["".join(p) for p in itertools.product(L, repeat=n)]
+    return out
+
+
+def u1(batch=1000):
+    """Amendment 7a: exhaustive 1-4-letter enumeration, January-2016 daily raw bars, asof 2016-01-29."""
+    from alpaca.data.historical import StockHistoricalDataClient
+    k, s = keys()
+    dc = StockHistoricalDataClient(k, s)
+    T = tickers()
+    d = CACHE / "sel"
+    d.mkdir(parents=True, exist_ok=True)
+    i, nreq, found = 0, 0, 0
+    while i < len(T):
+        p = d / f"b{i:06d}.parquet"
+        if p.exists():
+            i += batch
+            continue
+        chunk = T[i:i + batch]
+        try:
+            df = daily(dc, chunk, SEL0, SEL1, asof=SEL1)
+        except Exception as e:  # noqa: BLE001
+            if fatal(e):
+                guard(e, f"u1_batch_{i}")
+            if batch > 500:
+                log(kind="u1_batch_retry_smaller", start=i, error=type(e).__name__)
+                batch = 500
+                continue
+            guard(e, f"u1_batch_{i}")
+        nreq += 1
+        if len(df):
+            df = df.reset_index()[["symbol", "timestamp", "close", "volume", "vwap"]]
+        else:
+            df = pd.DataFrame(columns=["symbol", "timestamp", "close", "volume", "vwap"])
+        df.to_parquet(p)
+        found += df["symbol"].nunique() if len(df) else 0
+        i += batch
+        time.sleep(0.35)
+    log(kind="u1_done", requests=nreq, batch=batch)
+    print(json.dumps({"requests": nreq, "symbols_with_bars_this_run": int(found)}))
+
+
 if __name__ == "__main__":
-    {"u0": u0}[sys.argv[1]]()
+    {"u0": u0, "u1": u1}[sys.argv[1]]()

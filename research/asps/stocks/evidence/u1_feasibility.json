@@ -1,0 +1,19 @@
+{
+ "enumerated_symbols_with_bars": 7579,
+ "probe_bars": {
+  "CELG": 19,
+  "TWX": 19,
+  "MON": 19,
+  "ESRX": 19,
+  "AET": 19,
+  "RHT": 19,
+  "APC": 19,
+  "COL": 19,
+  "CA": 19,
+  "EMC": 19,
+  "LNKD": 19,
+  "YHOO": 19
+ },
+ "probe_hits": 12,
+ "feasible": true
+}

@@ -1,0 +1,312 @@
+{
+ "steps": {
+  "with_bars": 7579,
+  "sessions_ge_15": 7488,
+  "median_close_ge_10": 5280,
+  "type_by_name_with_corrections": 3740,
+  "not_examined": 3737,
+  "one_class_per_issuer": 3694
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "AMZN",
+   "name": "Amazon.com, Inc. Common Stock"
+  },
+  {
+   "rank": 2,
+   "symbol": "FB",
+   "name": "ProShares S&P 500 Dynamic Buffer ETF"
+  },
+  {
+   "rank": 3,
+   "symbol": "NFLX",
+   "name": "Netflix, Inc. Common Stock"
+  },
+  {
+   "rank": 4,
+   "symbol": "MSFT",
+   "name": "Microsoft Corporation Common Stock"
+  },
+  {
+   "rank": 5,
+   "symbol": "BAC",
+   "name": "Bank of America Corporation"
+  },
+  {
+   "rank": 6,
+   "symbol": "GOOG",
+   "name": "Alphabet Inc. Class C Capital Stock"
+  },
+  {
+   "rank": 7,
+   "symbol": "XOM",
+   "name": "ExxonMobil Holdings Corporation"
+  },
+  {
+   "rank": 8,
+   "symbol": "GE",
+   "name": "GE Aerospace"
+  },
+  {
+   "rank": 9,
+   "symbol": "JPM",
+   "name": "JPMorgan Chase & Co."
+  },
+  {
+   "rank": 10,
+   "symbol": "C",
+   "name": "Citigroup Inc."
+  },
+  {
+   "rank": 11,
+   "symbol": "T",
+   "name": "AT&T Inc."
+  },
+  {
+   "rank": 12,
+   "symbol": "GILD",
+   "name": "Gilead Sciences, Inc. Common Stock"
+  },
+  {
+   "rank": 13,
+   "symbol": "BABA",
+   "name": "Alibaba Group Holding Limited American Depositary Shares, each represents eight Ordinary Shares"
+  },
+  {
+   "rank": 14,
+   "symbol": "PFE",
+   "name": "Pfizer Inc."
+  },
+  {
+   "rank": 15,
+   "symbol": "CVX",
+   "name": "Chevron Corporation"
+  },
+  {
+   "rank": 16,
+   "symbol": "WFC",
+   "name": "Wells Fargo & Co."
+  },
+  {
+   "rank": 17,
+   "symbol": "DIS",
+   "name": "The Walt Disney Company"
+  },
+  {
+   "rank": 18,
+   "symbol": "JNJ",
+   "name": "Johnson & Johnson"
+  },
+  {
+   "rank": 19,
+   "symbol": "MCD",
+   "name": "McDonald's Corporation"
+  },
+  {
+   "rank": 20,
+   "symbol": "CSCO",
+   "name": "Cisco Systems, Inc. Common Stock (DE)"
+  },
+  {
+   "rank": 21,
+   "symbol": "PCLN",
+   "name": "Pictet Cleaner Planet ETF"
+  },
+  {
+   "rank": 22,
+   "symbol": "VZ",
+   "name": "Verizon Communications"
+  },
+  {
+   "rank": 23,
+   "symbol": "V",
+   "name": "VISA Inc."
+  },
+  {
+   "rank": 24,
+   "symbol": "INTC",
+   "name": "Intel Corporation Common Stock"
+  },
+  {
+   "rank": 25,
+   "symbol": "HD",
+   "name": "Home Depot, Inc."
+  },
+  {
+   "rank": 26,
+   "symbol": "GS",
+   "name": "Goldman Sachs Group Inc."
+  },
+  {
+   "rank": 27,
+   "symbol": "AGN",
+   "name": "Allergan plc"
+  },
+  {
+   "rank": 28,
+   "symbol": "PG",
+   "name": "Procter & Gamble Company"
+  },
+  {
+   "rank": 29,
+   "symbol": "WMT",
+   "name": "Walmart Inc. Common Stock"
+  },
+  {
+   "rank": 30,
+   "symbol": "SLB",
+   "name": "SLB Limited"
+  },
+  {
+   "rank": 31,
+   "symbol": "CELG",
+   "name": "Celgene Corporation Common Stock"
+  },
+  {
+   "rank": 32,
+   "symbol": "BA",
+   "name": "Boeing Company"
+  },
+  {
+   "rank": 33,
+   "symbol": "SBUX",
+   "name": "Starbucks Corporation Common Stock"
+  },
+  {
+   "rank": 34,
+   "symbol": "IBM",
+   "name": "International Business Machines Corporation"
+  },
+  {
+   "rank": 35,
+   "symbol": "MRK",
+   "name": "Merck & Co., Inc."
+  },
+  {
+   "rank": 36,
+   "symbol": "COP",
+   "name": "ConocoPhillips"
+  },
+  {
+   "rank": 37,
+   "symbol": "ORCL",
+   "name": "Oracle Corp"
+  },
+  {
+   "rank": 38,
+   "symbol": "KO",
+   "name": "Coca-Cola Company"
+  },
+  {
+   "rank": 39,
+   "symbol": "AMGN",
+   "name": "Amgen Inc. Common Stock"
+  },
+  {
+   "rank": 40,
+   "symbol": "CMG",
+   "name": "Chipotle Mexican Grill, Inc."
+  },
+  {
+   "rank": 41,
+   "symbol": "QCOM",
+   "name": "QUALCOMM Incorporated Common Stock"
+  },
+  {
+   "rank": 42,
+   "symbol": "F",
+   "name": "Ford Motor Company"
+  },
+  {
+   "rank": 43,
+   "symbol": "UTX",
+   "name": ""
+  },
+  {
+   "rank": 44,
+   "symbol": "AVGO",
+   "name": "Broadcom Inc. Common Stock"
+  },
+  {
+   "rank": 45,
+   "symbol": "BIDU",
+   "name": "Baidu, Inc. ADS"
+  },
+  {
+   "rank": 46,
+   "symbol": "AXP",
+   "name": "American Express Company"
+  },
+  {
+   "rank": 47,
+   "symbol": "NKE",
+   "name": "Nike, Inc."
+  },
+  {
+   "rank": 48,
+   "symbol": "BIIB",
+   "name": "Biogen Inc. Common Stock"
+  },
+  {
+   "rank": 49,
+   "symbol": "MDLZ",
+   "name": "Mondelez International, Inc. Class A Common Stock"
+  },
+  {
+   "rank": 50,
+   "symbol": "TWX",
+   "name": ""
+  },
+  {
+   "rank": 51,
+   "symbol": "ABBV",
+   "name": "ABBVIE INC."
+  },
+  {
+   "rank": 52,
+   "symbol": "AIG",
+   "name": "American International Group, Inc."
+  },
+  {
+   "rank": 53,
+   "symbol": "UNP",
+   "name": "Union Pacific Corp."
+  },
+  {
+   "rank": 54,
+   "symbol": "BMY",
+   "name": "Bristol-Myers Squibb Co."
+  },
+  {
+   "rank": 55,
+   "symbol": "MA",
+   "name": "Mastercard Incorporated"
+  },
+  {
+   "rank": 56,
+   "symbol": "PEP",
+   "name": "PepsiCo, Inc. Common Stock"
+  },
+  {
+   "rank": 57,
+   "symbol": "VRX",
+   "name": ""
+  },
+  {
+   "rank": 58,
+   "symbol": "DAL",
+   "name": "Delta Air Lines, Inc."
+  },
+  {
+   "rank": 59,
+   "symbol": "GM",
+   "name": "General Motors Company Common Stock"
+  },
+  {
+   "rank": 60,
+   "symbol": "KMI",
+   "name": "Kinder Morgan, Inc."
+  }
+ ]
+}

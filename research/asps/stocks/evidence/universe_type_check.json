@@ -1,0 +1,8 @@
+{
+ "scope": "every symbol above the rank-40 dollar-volume cut-off that the name rule excluded or that has no asset-list name; identity as of January 2016 (asset-list names are current and tickers can be reused)",
+ "excluded_by_name_confirmed_etf_etn_2016": ["SPY", "QQQ", "IWM", "VXX (old iPath ETN in 2016)", "EEM", "EFA", "XLE", "DIA", "UVXY", "XLF", "IVV", "TLT", "HYG", "XLV", "FXI", "MDY", "IBB", "IYR", "GDX", "XLI", "XLY", "XLP", "VWO", "GLD", "XLK", "VOO"],
+ "excluded_by_name_but_common_stock_in_2016": {"FB": "Facebook, Inc. (now META; FB ticker reused by an ETF)", "PCLN": "The Priceline Group (now BKNG; PCLN reused by an ETF)"},
+ "unnamed_above_cutoff": {"XIV": "ETN, excluded", "UTX": "United Technologies common (rank below 40 after corrections)", "TWX": "Time Warner common (below 40)", "VRX": "Valeant common (below 40)", "ESRX": "Express Scripts common (below 40)"},
+ "named_selected_checked": "all 40 selected names are common stocks or ADRs (BABA ADS); current names of renamed issuers (GE Aerospace, SLB Limited, ExxonMobil Holdings) refer to the same listed entity",
+ "basis": "public instrument identity, not performance; recorded before any 2016-02+ data is requested"
+}

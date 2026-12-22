@@ -1,0 +1,227 @@
+{
+ "rule": "UNIVERSE_SPEC.md section 2 with amendment 7a pool; January 2016 data only",
+ "type_corrections": {
+  "FB": [
+   "include",
+   "Facebook, Inc. Class A common (ticker now reused by an ETF)"
+  ],
+  "PCLN": [
+   "include",
+   "The Priceline Group Inc. common (renamed Booking Holdings/BKNG 2018; ticker now reused by an ETF)"
+  ],
+  "XIV": [
+   "exclude",
+   "VelocityShares Daily Inverse VIX Short-Term ETN (unnamed in the asset list; an ETN, not a stock)"
+  ]
+ },
+ "steps": {
+  "with_bars": 7579,
+  "sessions_ge_15": 7488,
+  "median_close_ge_10": 5280,
+  "type_by_name_with_corrections": 3740,
+  "not_examined": 3737,
+  "one_class_per_issuer": 3694
+ },
+ "universe": [
+  {
+   "rank": 1,
+   "symbol": "AMZN",
+   "asset_name_current": "Amazon.com, Inc. Common Stock"
+  },
+  {
+   "rank": 2,
+   "symbol": "FB",
+   "asset_name_current": "ProShares S&P 500 Dynamic Buffer ETF"
+  },
+  {
+   "rank": 3,
+   "symbol": "NFLX",
+   "asset_name_current": "Netflix, Inc. Common Stock"
+  },
+  {
+   "rank": 4,
+   "symbol": "MSFT",
+   "asset_name_current": "Microsoft Corporation Common Stock"
+  },
+  {
+   "rank": 5,
+   "symbol": "BAC",
+   "asset_name_current": "Bank of America Corporation"
+  },
+  {
+   "rank": 6,
+   "symbol": "GOOG",
+   "asset_name_current": "Alphabet Inc. Class C Capital Stock"
+  },
+  {
+   "rank": 7,
+   "symbol": "XOM",
+   "asset_name_current": "ExxonMobil Holdings Corporation"
+  },
+  {
+   "rank": 8,
+   "symbol": "GE",
+   "asset_name_current": "GE Aerospace"
+  },
+  {
+   "rank": 9,
+   "symbol": "JPM",
+   "asset_name_current": "JPMorgan Chase & Co."
+  },
+  {
+   "rank": 10,
+   "symbol": "C",
+   "asset_name_current": "Citigroup Inc."
+  },
+  {
+   "rank": 11,
+   "symbol": "T",
+   "asset_name_current": "AT&T Inc."
+  },
+  {
+   "rank": 12,
+   "symbol": "GILD",
+   "asset_name_current": "Gilead Sciences, Inc. Common Stock"
+  },
+  {
+   "rank": 13,
+   "symbol": "BABA",
+   "asset_name_current": "Alibaba Group Holding Limited American Depositary Shares, each represents eight Ordinary Shares"
+  },
+  {
+   "rank": 14,
+   "symbol": "PFE",
+   "asset_name_current": "Pfizer Inc."
+  },
+  {
+   "rank": 15,
+   "symbol": "CVX",
+   "asset_name_current": "Chevron Corporation"
+  },
+  {
+   "rank": 16,
+   "symbol": "WFC",
+   "asset_name_current": "Wells Fargo & Co."
+  },
+  {
+   "rank": 17,
+   "symbol": "DIS",
+   "asset_name_current": "The Walt Disney Company"
+  },
+  {
+   "rank": 18,
+   "symbol": "JNJ",
+   "asset_name_current": "Johnson & Johnson"
+  },
+  {
+   "rank": 19,
+   "symbol": "MCD",
+   "asset_name_current": "McDonald's Corporation"
+  },
+  {
+   "rank": 20,
+   "symbol": "CSCO",
+   "asset_name_current": "Cisco Systems, Inc. Common Stock (DE)"
+  },
+  {
+   "rank": 21,
+   "symbol": "PCLN",
+   "asset_name_current": "Pictet Cleaner Planet ETF"
+  },
+  {
+   "rank": 22,
+   "symbol": "VZ",
+   "asset_name_current": "Verizon Communications"
+  },
+  {
+   "rank": 23,
+   "symbol": "V",
+   "asset_name_current": "VISA Inc."
+  },
+  {
+   "rank": 24,
+   "symbol": "INTC",
+   "asset_name_current": "Intel Corporation Common Stock"
+  },
+  {
+   "rank": 25,
+   "symbol": "HD",
+   "asset_name_current": "Home Depot, Inc."
+  },
+  {
+   "rank": 26,
+   "symbol": "GS",
+   "asset_name_current": "Goldman Sachs Group Inc."
+  },
+  {
+   "rank": 27,
+   "symbol": "AGN",
+   "asset_name_current": "Allergan plc"
+  },
+  {
+   "rank": 28,
+   "symbol": "PG",
+   "asset_name_current": "Procter & Gamble Company"
+  },
+  {
+   "rank": 29,
+   "symbol": "WMT",
+   "asset_name_current": "Walmart Inc. Common Stock"
+  },
+  {
+   "rank": 30,
+   "symbol": "SLB",
+   "asset_name_current": "SLB Limited"
+  },
+  {
+   "rank": 31,
+   "symbol": "CELG",
+   "asset_name_current": "Celgene Corporation Common Stock"
+  },
+  {
+   "rank": 32,
+   "symbol": "BA",
+   "asset_name_current": "Boeing Company"
+  },
+  {
+   "rank": 33,
+   "symbol": "SBUX",
+   "asset_name_current": "Starbucks Corporation Common Stock"
+  },
+  {
+   "rank": 34,
+   "symbol": "IBM",
+   "asset_name_current": "International Business Machines Corporation"
+  },
+  {
+   "rank": 35,
+   "symbol": "MRK",
+   "asset_name_current": "Merck & Co., Inc."
+  },
+  {
+   "rank": 36,
+   "symbol": "COP",
+   "asset_name_current": "ConocoPhillips"
+  },
+  {
+   "rank": 37,
+   "symbol": "ORCL",
+   "asset_name_current": "Oracle Corp"
+  },
+  {
+   "rank": 38,
+   "symbol": "KO",
+   "asset_name_current": "Coca-Cola Company"
+  },
+  {
+   "rank": 39,
+   "symbol": "AMGN",
+   "asset_name_current": "Amgen Inc. Common Stock"
+  },
+  {
+   "rank": 40,
+   "symbol": "CMG",
+   "asset_name_current": "Chipotle Mexican Grill, Inc."
+  }
+ ]
+}
