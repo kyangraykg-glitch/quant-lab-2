@@ -176,5 +176,90 @@ def u1(batch=1000):
     print(json.dumps({"requests": nreq, "symbols_with_bars_this_run": int(found)}))
 
 
+def universe():
+    u = json.loads((HERE / "universe.json").read_text())
+    return [x["symbol"] for x in u["universe"]]
+
+
+def committed(p):
+    import subprocess
+    r = subprocess.run(["git", "status", "--porcelain", "--", str(p)], cwd=HERE, capture_output=True, text=True)
+    t = subprocess.run(["git", "ls-files", "--error-unmatch", str(p)], cwd=HERE, capture_output=True, text=True)
+    return r.stdout.strip() == "" and t.returncode == 0
+
+
+def fetch_period(y0, y1, tag):
+    from alpaca.data.enums import Adjustment, DataFeed
+    from alpaca.data.historical import StockHistoricalDataClient
+    from alpaca.data.historical.corporate_actions import CorporateActionsClient
+    from alpaca.data.requests import CorporateActionsRequest, StockBarsRequest
+    from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
+    if not committed(HERE / "universe.json"):
+        raise SystemExit("universe.json not committed")
+    syms = universe()
+    k, s = keys()
+    dc = StockHistoricalDataClient(k, s)
+    d30 = CACHE / "bars30"
+    d30.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for sym in syms:
+        for y in range(y0, y1 + 1):
+            p = d30 / f"{sym}_raw_30m_{y}.parquet"
+            if p.exists():
+                continue
+            a = pd.Timestamp(f"{y}-01-01", tz=TZ)
+            b = pd.Timestamp(f"{y}-12-31 23:59", tz=TZ)
+            try:
+                df = dc.get_stock_bars(StockBarsRequest(symbol_or_symbols=sym, timeframe=TimeFrame(30, TimeFrameUnit.Minute),
+                                                        start=a.to_pydatetime(), end=b.to_pydatetime(), adjustment=Adjustment.RAW,
+                                                        feed=DataFeed.SIP, asof=SEL1)).df
+            except Exception as e:  # noqa: BLE001
+                guard(e, f"bars30_{sym}_{y}")
+            n += 1
+            if len(df):
+                df = df.xs(sym, level="symbol")[["open", "high", "low", "close", "volume", "trade_count", "vwap"]].astype(float)
+                df.index = pd.DatetimeIndex(df.index).tz_convert(TZ).as_unit("ns")
+                df.index.name = "start"
+            else:
+                df = pd.DataFrame(columns=["open", "high", "low", "close", "volume", "trade_count", "vwap"])
+            df.to_parquet(p)
+            log(kind="bars30", symbol=sym, year=y, rows=len(df))
+            time.sleep(0.3)
+    for adj in ("raw", "split"):
+        p = CACHE / f"daily_{adj}_{tag}.parquet"
+        if not p.exists():
+            try:
+                df = daily(dc, syms, f"{y0}-01-01", f"{y1}-12-31", asof=SEL1, adj=adj)
+            except Exception as e:  # noqa: BLE001
+                guard(e, f"daily_{adj}")
+            n += 1
+            df.reset_index().to_parquet(p)
+            log(kind="daily", adjustment=adj, rows=len(df))
+    p = CACHE / f"corporate_actions_{tag}.json"
+    if not p.exists():
+        cc = CorporateActionsClient(k, s, raw_data=True)
+        try:
+            ca = cc.get_corporate_actions(CorporateActionsRequest(symbols=syms + ["META", "BKNG"], start=pd.Timestamp(f"{y0}-01-01").date(),
+                                                                  end=pd.Timestamp(f"{y1}-12-31").date()))
+        except Exception as e:  # noqa: BLE001
+            guard(e, "corporate_actions")
+        n += 1
+        p.write_text(json.dumps(ca, default=str))
+        log(kind="corporate_actions", tag=tag, counts={t: len(v) for t, v in ca.items()})
+    log(kind=f"{tag}_done", requests=n)
+    print(json.dumps({"requests": n}))
+
+
+def u2():
+    fetch_period(2016, 2021, "dev")
+
+
+def u3():
+    r = json.loads((HERE / "evidence/results.json").read_text())
+    if r["development"]["tier"] not in ("PASS", "INCONCLUSIVE"):
+        raise SystemExit("confirmation not allowed by the development verdict")
+    fetch_period(2022, 2024, "conf")
+
+
 if __name__ == "__main__":
-    {"u0": u0, "u1": u1}[sys.argv[1]]()
+    {"u0": u0, "u1": u1, "u2": u2, "u3": u3}[sys.argv[1]]()
