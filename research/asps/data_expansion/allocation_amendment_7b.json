@@ -1,0 +1,15 @@
+{
+ "record": "data_expansion_allocation_amendment_7b",
+ "amends": "allocation_amendment_7 / 7a; nothing overwritten",
+ "date": "2026-12-22",
+ "status": "committed before any request it enables and before any stock outcome is computed",
+ "reason": "Independent pre-run audit of the HTCX implementation (outcome-blind) found data-completeness gaps: (1) Alpaca corporate actions omit the MRK/Organon (ex 2021-06-03) and IBM/Kyndryl (ex 2021-11-04) spin-offs; (2) the dividend request filtered by process date, dropping late-2021 ex-dates, and one GE dividend is duplicated; (3) the 1-4-letter enumeration cannot see 5-letter tickers (e.g. CMCSA); (4) BABA daily raw/split bars are truncated in 2017-06 under asof mapping.",
+ "requests": {
+  "five_letter_selection": "January-2016 daily raw bars (asof 2016-01-29) for every 5-letter alphabetic symbol in the cached Alpaca asset lists (13,788 symbols; about 14 requests). They are re-ranked with the 1-4-letter pool under the unchanged frozen rule. If any enters the top 40, the universe is re-issued (documented) and its development data fetched under step U2. Residual limitation: 5-letter symbols absent from the asset lists stay unseen.",
+  "dividends": "cash-dividend corporate actions for the universe (plus META, BKNG) 2016-01-01..2022-02-28; only ex_date <= 2021-12-31 used; deduplicated on (symbol, ex_date, rate)",
+  "dividend_adjusted_daily": "daily dividend-adjusted bars 2016-2021 for the universe (asof 2016-01-29), plus BABA raw/split/dividend daily without asof; used only to cross-check dividends and detect unrecorded distributions",
+  "supplementary_spin_offs": "MRK 2021-06-03 (Organon) and IBM 2021-11-04 (Kyndryl), recorded as discontinuities from public corporate records; no price used"
+ },
+ "rules": "A dividend-adjusted/split-adjusted ratio drop above 0.1% on a session without a recorded dividend or distribution is reported. Below 5% of price it is credited as an inferred dividend (rate = ratio drop x prior raw close); at or above 5% it is a discontinuity.",
+ "additional_cost": "none"
+}
