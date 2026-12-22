@@ -1,0 +1,2163 @@
+{
+ "head": "914b1f546389f34e25c4aa1635aee5f53739e713",
+ "integrity": {
+  "stocks/HTCX_SPEC.md": true,
+  "stocks/UNIVERSE_SPEC.md": true,
+  "stocks/universe.json": true,
+  "stocks/htcx.py": true,
+  "stocks/htcx_eval.py": true,
+  "stocks/test_htcx.py": true,
+  "stocks/data_manifest.sha256": true,
+  "stocks/select_universe.py": true,
+  "htc/htc.py": true,
+  "htc/htc2_eval.py": true,
+  "htc/htc_eval.py": true,
+  "htc/htc2_contract.json": true,
+  "data_expansion/bars.py": true,
+  "im/im.py": true,
+  "consolidated/periods.py": true,
+  "dev/replay_reserved_sessions_2016_2021.csv": true,
+  "data_expansion/allocation_amendment_7.json": true,
+  "data_expansion/allocation_amendment_7a.json": true,
+  "data_expansion/allocation_amendment_7b.json": true,
+  "data_manifest": true,
+  "committed_unmodified": true
+ },
+ "development": {
+  "tier": "UNSUCCESSFUL",
+  "criteria": {
+   "C1": false,
+   "C2": false,
+   "C3": false,
+   "C4": false,
+   "C5": false,
+   "C6_ex_top5": true,
+   "C6_boot": false,
+   "C7": false,
+   "C8": true,
+   "C9": false
+  },
+  "portfolio": {
+   "n": 520,
+   "win": 0.4,
+   "exp": 0.055230554786212624,
+   "pf": 1.0833562195514512,
+   "net": 28.719888488830563,
+   "max_dd": 27.717970077777537,
+   "per_year": {
+    "2016": -10.41,
+    "2017": 1.17,
+    "2018": 17.37,
+    "2019": 19.0,
+    "2020": -4.87,
+    "2021": 6.47
+   },
+   "trades_by_year": {
+    "2016": 86,
+    "2017": 74,
+    "2018": 73,
+    "2019": 103,
+    "2020": 98,
+    "2021": 86
+   },
+   "years_positive": 4,
+   "worst_year": -10.412812410825445,
+   "ex_top5": 1.217784445345501,
+   "trades_per_year": 86.66666666666667,
+   "avg_win": 1.7945381088206658,
+   "avg_loss": -1.1043078145700893,
+   "boot_lb90": -0.05954959914654134,
+   "median": -1.0082145821467483,
+   "payoff": 1.6250343293271772,
+   "longest_losing_streak": 13,
+   "trades_per_week": 1.6845924582091485,
+   "exp_base": 0.07433418779359664,
+   "cost_R_mean": 0.038207266014768065
+  },
+  "setup": {
+   "n": 996,
+   "win": 0.39759036144578314,
+   "exp": 0.07360265589908113,
+   "pf": 1.1116439684050046,
+   "net": 73.30824527548481,
+   "max_dd": 48.31183954654107,
+   "per_year": {
+    "2016": -2.45,
+    "2017": 8.8,
+    "2018": 13.5,
+    "2019": 30.64,
+    "2020": 8.4,
+    "2021": 14.42
+   },
+   "trades_by_year": {
+    "2016": 155,
+    "2017": 145,
+    "2018": 140,
+    "2019": 186,
+    "2020": 188,
+    "2021": 182
+   },
+   "years_positive": 5,
+   "worst_year": -2.449351096650319,
+   "ex_top5": 39.50829821807304,
+   "trades_per_year": 166.0,
+   "avg_win": 1.8432663255456765,
+   "avg_loss": -1.094375366067672,
+   "boot_lb90": -0.03190540114371435,
+   "median": -1.0082145821467483,
+   "payoff": 1.6843090430378855,
+   "longest_losing_streak": 14,
+   "trades_per_week": 3.2266424776467537,
+   "exp_base": 0.09288882602374962,
+   "cost_R_mean": 0.03857234024933697
+  },
+  "control_mean_R": 0.012296051516701314,
+  "control_n": 19918,
+  "excess_R": 0.061306604382379816,
+  "breadth": {
+   "instruments_ge5": 40,
+   "share_positive": 0.55,
+   "top_instrument_share_of_net": 0.15043782587782242,
+   "top_instrument": "V",
+   "positive_sum_R": 113.89333257008822
+  },
+  "scan_status": {
+   "signal": 1102,
+   "R2_fail": 1210,
+   "reserved_session": 481,
+   "R1_fail": 35,
+   "trade": 996,
+   "cancel_recheck_at_fill": 102,
+   "cancel_gap_below_stop": 2,
+   "discontinuity_window": 2,
+   "cancel_gap_above_H": 2
+  },
+  "per_instrument": {
+   "AGN": {
+    "setup_n": 15,
+    "setup_exp": 0.605,
+    "setup_net": 9.08,
+    "port_n": 8,
+    "port_win": 0.25,
+    "port_exp": 0.306,
+    "port_net": 2.45
+   },
+   "AMGN": {
+    "setup_n": 22,
+    "setup_exp": -0.42,
+    "setup_net": -9.24,
+    "port_n": 13,
+    "port_win": 0.231,
+    "port_exp": -0.481,
+    "port_net": -6.25
+   },
+   "AMZN": {
+    "setup_n": 32,
+    "setup_exp": 0.179,
+    "setup_net": 5.74,
+    "port_n": 21,
+    "port_win": 0.381,
+    "port_exp": 0.137,
+    "port_net": 2.87
+   },
+   "BA": {
+    "setup_n": 26,
+    "setup_exp": 0.143,
+    "setup_net": 3.73,
+    "port_n": 14,
+    "port_win": 0.286,
+    "port_exp": -0.488,
+    "port_net": -6.83
+   },
+   "BABA": {
+    "setup_n": 25,
+    "setup_exp": 0.454,
+    "setup_net": 11.35,
+    "port_n": 16,
+    "port_win": 0.375,
+    "port_exp": 0.092,
+    "port_net": 1.47
+   },
+   "BAC": {
+    "setup_n": 25,
+    "setup_exp": -0.286,
+    "setup_net": -7.14,
+    "port_n": 10,
+    "port_win": 0.4,
+    "port_exp": 0.089,
+    "port_net": 0.89
+   },
+   "C": {
+    "setup_n": 27,
+    "setup_exp": 0.429,
+    "setup_net": 11.57,
+    "port_n": 12,
+    "port_win": 0.583,
+    "port_exp": 0.368,
+    "port_net": 4.41
+   },
+   "CELG": {
+    "setup_n": 19,
+    "setup_exp": -0.169,
+    "setup_net": -3.22,
+    "port_n": 10,
+    "port_win": 0.6,
+    "port_exp": 0.192,
+    "port_net": 1.92
+   },
+   "CMCSA": {
+    "setup_n": 27,
+    "setup_exp": 0.163,
+    "setup_net": 4.41,
+    "port_n": 18,
+    "port_win": 0.444,
+    "port_exp": 0.252,
+    "port_net": 4.54
+   },
+   "COP": {
+    "setup_n": 22,
+    "setup_exp": 0.782,
+    "setup_net": 17.21,
+    "port_n": 10,
+    "port_win": 0.5,
+    "port_exp": 0.25,
+    "port_net": 2.5
+   },
+   "CSCO": {
+    "setup_n": 17,
+    "setup_exp": -0.301,
+    "setup_net": -5.11,
+    "port_n": 9,
+    "port_win": 0.444,
+    "port_exp": -0.467,
+    "port_net": -4.2
+   },
+   "CVX": {
+    "setup_n": 25,
+    "setup_exp": -0.244,
+    "setup_net": -6.1,
+    "port_n": 10,
+    "port_win": 0.3,
+    "port_exp": -0.244,
+    "port_net": -2.44
+   },
+   "DIS": {
+    "setup_n": 31,
+    "setup_exp": -0.619,
+    "setup_net": -19.2,
+    "port_n": 13,
+    "port_win": 0.308,
+    "port_exp": -0.348,
+    "port_net": -4.52
+   },
+   "FB": {
+    "setup_n": 33,
+    "setup_exp": 0.389,
+    "setup_net": 12.85,
+    "port_n": 19,
+    "port_win": 0.579,
+    "port_exp": 0.66,
+    "port_net": 12.54
+   },
+   "GE": {
+    "setup_n": 16,
+    "setup_exp": -0.188,
+    "setup_net": -3.01,
+    "port_n": 10,
+    "port_win": 0.3,
+    "port_exp": -0.318,
+    "port_net": -3.18
+   },
+   "GILD": {
+    "setup_n": 20,
+    "setup_exp": -0.64,
+    "setup_net": -12.79,
+    "port_n": 11,
+    "port_win": 0.364,
+    "port_exp": -0.385,
+    "port_net": -4.24
+   },
+   "GOOGL": {
+    "setup_n": 28,
+    "setup_exp": 0.379,
+    "setup_net": 10.62,
+    "port_n": 12,
+    "port_win": 0.5,
+    "port_exp": 0.656,
+    "port_net": 7.87
+   },
+   "GS": {
+    "setup_n": 26,
+    "setup_exp": -0.233,
+    "setup_net": -6.06,
+    "port_n": 13,
+    "port_win": 0.462,
+    "port_exp": 0.285,
+    "port_net": 3.71
+   },
+   "HD": {
+    "setup_n": 28,
+    "setup_exp": 0.327,
+    "setup_net": 9.14,
+    "port_n": 15,
+    "port_win": 0.333,
+    "port_exp": -0.043,
+    "port_net": -0.64
+   },
+   "IBM": {
+    "setup_n": 34,
+    "setup_exp": 0.025,
+    "setup_net": 0.85,
+    "port_n": 13,
+    "port_win": 0.308,
+    "port_exp": -0.103,
+    "port_net": -1.33
+   },
+   "INTC": {
+    "setup_n": 24,
+    "setup_exp": -0.361,
+    "setup_net": -8.66,
+    "port_n": 13,
+    "port_win": 0.231,
+    "port_exp": -0.743,
+    "port_net": -9.66
+   },
+   "JNJ": {
+    "setup_n": 21,
+    "setup_exp": -0.355,
+    "setup_net": -7.45,
+    "port_n": 12,
+    "port_win": 0.083,
+    "port_exp": -0.908,
+    "port_net": -10.9
+   },
+   "JPM": {
+    "setup_n": 26,
+    "setup_exp": 0.429,
+    "setup_net": 11.15,
+    "port_n": 10,
+    "port_win": 0.4,
+    "port_exp": 0.101,
+    "port_net": 1.01
+   },
+   "KO": {
+    "setup_n": 25,
+    "setup_exp": 0.175,
+    "setup_net": 4.38,
+    "port_n": 15,
+    "port_win": 0.533,
+    "port_exp": 0.542,
+    "port_net": 8.13
+   },
+   "MCD": {
+    "setup_n": 26,
+    "setup_exp": 0.082,
+    "setup_net": 2.12,
+    "port_n": 19,
+    "port_win": 0.421,
+    "port_exp": 0.343,
+    "port_net": 6.53
+   },
+   "MRK": {
+    "setup_n": 25,
+    "setup_exp": 0.236,
+    "setup_net": 5.89,
+    "port_n": 15,
+    "port_win": 0.333,
+    "port_exp": -0.347,
+    "port_net": -5.2
+   },
+   "MSFT": {
+    "setup_n": 32,
+    "setup_exp": 0.239,
+    "setup_net": 7.65,
+    "port_n": 20,
+    "port_win": 0.2,
+    "port_exp": -0.437,
+    "port_net": -8.74
+   },
+   "NFLX": {
+    "setup_n": 28,
+    "setup_exp": 0.02,
+    "setup_net": 0.57,
+    "port_n": 17,
+    "port_win": 0.353,
+    "port_exp": -0.002,
+    "port_net": -0.04
+   },
+   "ORCL": {
+    "setup_n": 33,
+    "setup_exp": 0.432,
+    "setup_net": 14.26,
+    "port_n": 15,
+    "port_win": 0.533,
+    "port_exp": 0.375,
+    "port_net": 5.63
+   },
+   "PCLN": {
+    "setup_n": 27,
+    "setup_exp": -0.304,
+    "setup_net": -8.21,
+    "port_n": 15,
+    "port_win": 0.333,
+    "port_exp": -0.618,
+    "port_net": -9.27
+   },
+   "PFE": {
+    "setup_n": 26,
+    "setup_exp": 0.402,
+    "setup_net": 10.46,
+    "port_n": 14,
+    "port_win": 0.429,
+    "port_exp": 0.333,
+    "port_net": 4.66
+   },
+   "PG": {
+    "setup_n": 18,
+    "setup_exp": 0.499,
+    "setup_net": 8.98,
+    "port_n": 8,
+    "port_win": 0.625,
+    "port_exp": 0.345,
+    "port_net": 2.76
+   },
+   "SBUX": {
+    "setup_n": 23,
+    "setup_exp": -0.582,
+    "setup_net": -13.39,
+    "port_n": 10,
+    "port_win": 0.3,
+    "port_exp": -0.139,
+    "port_net": -1.39
+   },
+   "SLB": {
+    "setup_n": 23,
+    "setup_exp": 0.111,
+    "setup_net": 2.56,
+    "port_n": 14,
+    "port_win": 0.5,
+    "port_exp": 0.367,
+    "port_net": 5.13
+   },
+   "T": {
+    "setup_n": 26,
+    "setup_exp": -0.161,
+    "setup_net": -4.19,
+    "port_n": 14,
+    "port_win": 0.357,
+    "port_exp": 0.329,
+    "port_net": 4.6
+   },
+   "V": {
+    "setup_n": 22,
+    "setup_exp": 0.752,
+    "setup_net": 16.54,
+    "port_n": 9,
+    "port_win": 0.889,
+    "port_exp": 1.904,
+    "port_net": 17.13
+   },
+   "VZ": {
+    "setup_n": 18,
+    "setup_exp": 0.216,
+    "setup_net": 3.88,
+    "port_n": 8,
+    "port_win": 0.75,
+    "port_exp": 0.743,
+    "port_net": 5.95
+   },
+   "WFC": {
+    "setup_n": 22,
+    "setup_exp": -0.069,
+    "setup_net": -1.51,
+    "port_n": 6,
+    "port_win": 0.333,
+    "port_exp": -0.03,
+    "port_net": -0.18
+   },
+   "WMT": {
+    "setup_n": 28,
+    "setup_exp": -0.341,
+    "setup_net": -9.55,
+    "port_n": 17,
+    "port_win": 0.294,
+    "port_exp": -0.362,
+    "port_net": -6.15
+   },
+   "XOM": {
+    "setup_n": 25,
+    "setup_exp": 0.526,
+    "setup_net": 13.15,
+    "port_n": 12,
+    "port_win": 0.5,
+    "port_exp": 0.599,
+    "port_net": 7.19
+   }
+  },
+  "distinct_daily": {
+   "median_pairwise": 0.384,
+   "effective_n": 5.18,
+   "n": 40
+  },
+  "instruments_positive_net_portfolio": 22,
+  "cost_sensitivity_extra_10bp_round_trip": {
+   "portfolio_exp": -0.021163908398286017,
+   "portfolio_pf": 0.9702038568299
+  },
+  "distinct_trades": {
+   "trades": 520,
+   "clusters": 158,
+   "trades_per_cluster": 3.291,
+   "share_entries_near_other_instrument": 0.977,
+   "clusters_per_year": {
+    "2016": 27,
+    "2017": 24,
+    "2018": 25,
+    "2019": 27,
+    "2020": 28,
+    "2021": 29
+   },
+   "share_near_spy_qqq_entry": 0.31,
+   "mean_pairwise_monthly_R_corr": -0.087
+  },
+  "gaps": {
+   "stop_gap_share": 0.12115384615384615,
+   "stop_gap_mean_R": -1.2265325510207379,
+   "stop_gap_share_of_losses": 0.23860285723490632,
+   "trades_R_below_minus_1_10": 82,
+   "overnight_R_total": 43.8044261311135,
+   "intraday_R_total": -7.809129605677775,
+   "discontinuity_exits": 0,
+   "data_end_exits": 2
+  },
+  "exit_mix": {
+   "stop": 250,
+   "t2": 96,
+   "runner_stop": 92,
+   "stop_gap": 63,
+   "time_t1": 14,
+   "time_runner": 3,
+   "data_end": 2
+  },
+  "t1_rate": 0.3942307692307692,
+  "hold_sessions_median": 3.0,
+  "mfe_R_median": 1.0370228164156226,
+  "mae_R_median": -1.0201819800979726,
+  "benchmark_spy_qqq": {
+   "portfolio": {
+    "n": 41,
+    "win": 0.5121951219512195,
+    "exp": 0.6515502188190645,
+    "pf": 2.249405858860092,
+    "net": 26.713558971581644,
+    "max_dd": 6.092176655531365,
+    "per_year": {
+     "2016": -0.89,
+     "2017": 4.83,
+     "2018": 2.84,
+     "2019": 14.56,
+     "2020": 7.97,
+     "2021": -2.59
+    },
+    "trades_by_year": {
+     "2016": 6,
+     "2017": 3,
+     "2018": 5,
+     "2019": 6,
+     "2020": 13,
+     "2021": 8
+    },
+    "years_positive": 4,
+    "worst_year": -2.5903788045097196,
+    "ex_top5": 5.330836538659909,
+    "trades_per_year": 6.833333333333333,
+    "avg_win": 2.2902175628046386,
+    "avg_loss": -1.0690504923657884,
+    "boot_lb90": 0.22940717471827216,
+    "median": 0.17812422373386178,
+    "payoff": 2.1422912941524688,
+    "longest_losing_streak": 6,
+    "trades_per_week": 0.13282363612802903,
+    "exp_base": 0.6605557287197297,
+    "cost_R_mean": 0.01801101980133032
+   },
+   "setup_n": 44
+  },
+  "combined_descriptive": {
+   "n": 524,
+   "win": 0.4064885496183206,
+   "exp": 0.08431032754265408,
+   "pf": 1.128506708331424,
+   "net": 44.17861163235074,
+   "max_dd": 28.028718991866903,
+   "per_year": {
+    "2016": -9.49,
+    "2017": 4.95,
+    "2018": 21.01,
+    "2019": 27.23,
+    "2020": -3.02,
+    "2021": 3.5
+   },
+   "trades_by_year": {
+    "2016": 86,
+    "2017": 75,
+    "2018": 74,
+    "2019": 102,
+    "2020": 97,
+    "2021": 90
+   },
+   "years_positive": 4,
+   "worst_year": -9.487610334741802,
+   "ex_top5": 17.38612891107107,
+   "trades_per_year": 87.33333333333333,
+   "avg_win": 1.8214229556234467,
+   "avg_loss": -1.1054163277023903,
+   "boot_lb90": -0.034707921269460644,
+   "median": -1.0076587669373112,
+   "payoff": 1.6477257572350839,
+   "longest_losing_streak": 13,
+   "trades_per_week": 1.6975508617338344,
+   "exp_base": 0.10331486997605734,
+   "cost_R_mean": 0.03800908486680648
+  },
+  "integrity": {
+   "AMZN": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 0.9997,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 0,
+    "dividend_total": 0.0,
+    "last_bar": "2021-12-31"
+   },
+   "FB": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 0.9997,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 0,
+    "dividend_total": 0.0,
+    "last_bar": "2021-12-31"
+   },
+   "NFLX": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 0.9997,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 0,
+    "dividend_total": 0.0,
+    "last_bar": "2021-12-31"
+   },
+   "MSFT": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 0.9997,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 11.06,
+    "last_bar": "2021-12-31"
+   },
+   "BAC": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 3.34,
+    "last_bar": "2021-12-31"
+   },
+   "GOOGL": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 0.9997,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 0,
+    "dividend_total": 0.0,
+    "last_bar": "2021-12-31"
+   },
+   "XOM": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 19.67,
+    "last_bar": "2021-12-31"
+   },
+   "GE": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {
+     "2021-08-02": "reverse_splits",
+     "2019-02-25": "spin_offs"
+    },
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 2.4,
+    "last_bar": "2021-12-31"
+   },
+   "JPM": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 16.96,
+    "last_bar": "2021-12-31"
+   },
+   "C": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 8.92,
+    "last_bar": "2021-12-31"
+   },
+   "T": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 12.08,
+    "last_bar": "2021-12-31"
+   },
+   "GILD": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 0.9997,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 14.28,
+    "last_bar": "2021-12-31"
+   },
+   "BABA": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 0,
+    "dividend_total": 0.0,
+    "last_bar": "2021-12-31"
+   },
+   "PFE": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 0.9997,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {
+     "2020-11-17": "spin_offs"
+    },
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 8.36,
+    "last_bar": "2021-12-31"
+   },
+   "CVX": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 28.32,
+    "last_bar": "2021-12-31"
+   },
+   "WFC": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 8.435,
+    "last_bar": "2021-12-31"
+   },
+   "DIS": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 8,
+    "dividend_total": 6.59,
+    "last_bar": "2021-12-31"
+   },
+   "JNJ": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 21.93,
+    "last_bar": "2021-12-31"
+   },
+   "MCD": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 0.9994,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 0.9997,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 26.65,
+    "last_bar": "2021-12-31"
+   },
+   "CSCO": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 0.9997,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 7.68,
+    "last_bar": "2021-12-31"
+   },
+   "PCLN": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 0.9997,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 0,
+    "dividend_total": 0.0,
+    "last_bar": "2021-12-31"
+   },
+   "VZ": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 14.385,
+    "last_bar": "2021-12-31"
+   },
+   "V": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 5.76,
+    "last_bar": "2021-12-31"
+   },
+   "INTC": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 0.9997,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 7.2875,
+    "last_bar": "2021-12-31"
+   },
+   "HD": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 28.48,
+    "last_bar": "2021-12-31"
+   },
+   "GS": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 24.3,
+    "last_bar": "2021-12-31"
+   },
+   "AGN": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 0.3531,
+      "missing_sessions": 164
+     },
+     "2021": {
+      "slots_share": 0.0,
+      "missing_sessions": 252
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 14,
+    "dividend_total": 10.12,
+    "last_bar": "2020-05-08"
+   },
+   "PG": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 0.9997,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 17.7239,
+    "last_bar": "2021-12-31"
+   },
+   "WMT": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 12.6,
+    "last_bar": "2021-12-31"
+   },
+   "SLB": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 9.375,
+    "last_bar": "2021-12-31"
+   },
+   "CELG": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 0.9997,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 0.8959,
+      "missing_sessions": 27
+     },
+     "2020": {
+      "slots_share": 0.0,
+      "missing_sessions": 253
+     },
+     "2021": {
+      "slots_share": 0.0,
+      "missing_sessions": 252
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 0,
+    "dividend_total": 0.0,
+    "last_bar": "2019-11-20"
+   },
+   "CMCSA": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 0.9997,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {
+     "2017-02-21": "forward_splits"
+    },
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 5.25,
+    "last_bar": "2021-12-31"
+   },
+   "BA": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 17,
+    "dividend_total": 27.155,
+    "last_bar": "2021-12-31"
+   },
+   "SBUX": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 0.9997,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 23,
+    "dividend_total": 7.87,
+    "last_bar": "2021-12-31"
+   },
+   "IBM": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {
+     "2021-11-04": "spin_offs"
+    },
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 37.1,
+    "last_bar": "2021-12-31"
+   },
+   "MRK": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 0.9997,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {
+     "2021-06-03": "spin_offs"
+    },
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 13.11,
+    "last_bar": "2021-12-31"
+   },
+   "COP": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 25,
+    "dividend_total": 8.195,
+    "last_bar": "2021-12-31"
+   },
+   "ORCL": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 0.9963,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 5.15,
+    "last_bar": "2021-12-31"
+   },
+   "KO": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 0.9997,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 9.36,
+    "last_bar": "2021-12-31"
+   },
+   "AMGN": {
+    "rows_insane_dropped": 0,
+    "coverage": {
+     "2016": {
+      "slots_share": 0.9997,
+      "missing_sessions": 0
+     },
+     "2017": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2018": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2019": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2020": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     },
+     "2021": {
+      "slots_share": 1.0,
+      "missing_sessions": 0
+     }
+    },
+    "discontinuities": {},
+    "unexplained_ratio_jumps": [],
+    "inferred_distributions": [],
+    "dividends": 24,
+    "dividend_total": 33.12,
+    "last_bar": "2021-12-31"
+   },
+   "_delisted_before_window": []
+  },
+  "account": {
+   "schedule": {
+    "windows": 60,
+    "pct_weeks_goal_met": 0.0,
+    "pct_months_goal_met": 0.0,
+    "weekly_net_mean_median": [
+     18.06,
+     0.0
+    ],
+    "monthly_net_mean_median": [
+     78.54,
+     1.45
+    ],
+    "pct_losing_weeks": 20.47,
+    "pct_losing_months": 41.81,
+    "week_shortfall_mean": 10277.56,
+    "month_shortfall_mean": 41121.46,
+    "longest_goal_run_weeks_max": 0,
+    "net_12m_min_q25_median_q75_max": [
+     -11987.82,
+     -1049.01,
+     1649.36,
+     3538.02,
+     7765.63
+    ],
+    "return_on_designated_capital_pct_median": 4.123,
+    "max_dd_usd_median_worst": [
+     2125.69,
+     12378.8
+    ],
+    "max_dd_pct_of_max_capital_worst": 30.947,
+    "max_recovery_days_median_worst": [
+     119.0,
+     292
+    ],
+    "max_exposure": 40000.0,
+    "trades_per_window_median": 27.0,
+    "skips_total": {
+     "skip_position_open": 8259,
+     "skip_two_losses": 186
+    }
+   },
+   "constant_10k": {
+    "windows": 60,
+    "pct_weeks_goal_met": 0.0,
+    "pct_months_goal_met": 0.0,
+    "weekly_net_mean_median": [
+     12.21,
+     0.0
+    ],
+    "monthly_net_mean_median": [
+     53.1,
+     59.17
+    ],
+    "pct_losing_weeks": 20.15,
+    "pct_losing_months": 37.92,
+    "week_shortfall_mean": 5987.79,
+    "month_shortfall_mean": 23946.9,
+    "longest_goal_run_weeks_max": 0,
+    "net_12m_min_q25_median_q75_max": [
+     -2361.57,
+     -56.23,
+     791.5,
+     1660.57,
+     3311.14
+    ],
+    "return_on_designated_capital_pct_median": 7.915,
+    "max_dd_usd_median_worst": [
+     1026.5,
+     3849.52
+    ],
+    "max_dd_pct_of_max_capital_worst": 38.495,
+    "max_recovery_days_median_worst": [
+     161.0,
+     365
+    ],
+    "max_exposure": 10000.0,
+    "trades_per_window_median": 27.0,
+    "skips_total": {
+     "skip_position_open": 8259,
+     "skip_two_losses": 186
+    }
+   },
+   "weekly_return_on_notional_mean_median_pct": [
+    0.1221,
+    0.0
+   ],
+   "capital_required_for_goals": {
+    "mean_week": {
+     "notional_per_1_designated": 491.36,
+     "by_month_capital": {
+      "500": 245678,
+      "1000": 491356,
+      "2000": 982711,
+      "4000": 1965423,
+      "8000": 3930846,
+      "10000": 4913557,
+      "20000": 9827114,
+      "40000": 19654228
+     },
+     "implied_worst_dd_pct_of_notional": 38.5,
+     "implied_worst_dd_usd_at_40000_designated": 7565935,
+     "mean_dollar_risk_per_trade_at_40000_designated": 336881
+    },
+    "median_week": "not attainable: non-positive net per week",
+    "mean_month": {
+     "notional_per_1_designated": 451.97,
+     "by_month_capital": {
+      "500": 225983,
+      "1000": 451966,
+      "2000": 903931,
+      "4000": 1807863,
+      "8000": 3615725,
+      "10000": 4519656,
+      "20000": 9039313,
+      "40000": 18078626
+     },
+     "implied_worst_dd_pct_of_notional": 38.5,
+     "implied_worst_dd_usd_at_40000_designated": 6959404,
+     "mean_dollar_risk_per_trade_at_40000_designated": 309875
+    }
+   },
+   "overlay_trades_per_week_median": 0.517
+  }
+ },
+ "confirmation": "NOT RUN (development not PASS/INCONCLUSIVE)"
+}

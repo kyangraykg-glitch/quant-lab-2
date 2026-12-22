@@ -1,0 +1,2 @@
+{"mode": "evaluate", "event": "started", "start_utc": "2026-12-22T22:32:30.355165+00:00", "head": "914b1f546389f34e25c4aa1635aee5f53739e713"}
+{"mode": "evaluate_completed", "start_utc": "2026-12-22T22:32:30.355165+00:00", "head": "914b1f546389f34e25c4aa1635aee5f53739e713", "verdict": "UNSUCCESSFUL"}
