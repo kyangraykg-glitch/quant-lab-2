@@ -37,7 +37,8 @@ def names():
 
 
 def rank():
-    D = pd.concat([pd.read_parquet(p) for p in sorted((CACHE / "sel").glob("b*.parquet"))], ignore_index=True)
+    D = pd.concat([pd.read_parquet(p) for p in sorted((CACHE / "sel").glob("b*.parquet")) + sorted((CACHE / "sel5").glob("b*.parquet"))
+                   if len(pd.read_parquet(p))], ignore_index=True)        # sel5: amendment 7b five-letter symbols
     g = D.groupby("symbol")
     S = pd.DataFrame({"sessions": g.size(), "med_close": g["close"].median(),
                       "med_dv": (D["volume"] * D["vwap"]).groupby(D["symbol"]).median()})

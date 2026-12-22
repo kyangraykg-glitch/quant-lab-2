@@ -1,11 +1,11 @@
 {
  "steps": {
-  "with_bars": 7579,
-  "sessions_ge_15": 7488,
-  "median_close_ge_10": 5280,
-  "type_by_name_with_corrections": 3740,
-  "not_examined": 3737,
-  "one_class_per_issuer": 3694
+  "with_bars": 7655,
+  "sessions_ge_15": 7563,
+  "median_close_ge_10": 5342,
+  "type_by_name_with_corrections": 3774,
+  "not_examined": 3771,
+  "one_class_per_issuer": 3714
  },
  "candidates": [
   {
@@ -35,8 +35,8 @@
   },
   {
    "rank": 6,
-   "symbol": "GOOG",
-   "name": "Alphabet Inc. Class C Capital Stock"
+   "symbol": "GOOGL",
+   "name": "Alphabet Inc. Class A Common Stock"
   },
   {
    "rank": 7,
@@ -165,148 +165,148 @@
   },
   {
    "rank": 32,
+   "symbol": "CMCSA",
+   "name": "Comcast Corporation Class A Common Stock"
+  },
+  {
+   "rank": 33,
    "symbol": "BA",
    "name": "Boeing Company"
   },
   {
-   "rank": 33,
+   "rank": 34,
    "symbol": "SBUX",
    "name": "Starbucks Corporation Common Stock"
   },
   {
-   "rank": 34,
+   "rank": 35,
    "symbol": "IBM",
    "name": "International Business Machines Corporation"
   },
   {
-   "rank": 35,
+   "rank": 36,
    "symbol": "MRK",
    "name": "Merck & Co., Inc."
   },
   {
-   "rank": 36,
+   "rank": 37,
    "symbol": "COP",
    "name": "ConocoPhillips"
   },
   {
-   "rank": 37,
+   "rank": 38,
    "symbol": "ORCL",
    "name": "Oracle Corp"
   },
   {
-   "rank": 38,
+   "rank": 39,
    "symbol": "KO",
    "name": "Coca-Cola Company"
   },
   {
-   "rank": 39,
+   "rank": 40,
    "symbol": "AMGN",
    "name": "Amgen Inc. Common Stock"
   },
   {
-   "rank": 40,
+   "rank": 41,
    "symbol": "CMG",
    "name": "Chipotle Mexican Grill, Inc."
   },
   {
-   "rank": 41,
+   "rank": 42,
    "symbol": "QCOM",
    "name": "QUALCOMM Incorporated Common Stock"
   },
   {
-   "rank": 42,
+   "rank": 43,
    "symbol": "F",
    "name": "Ford Motor Company"
   },
   {
-   "rank": 43,
+   "rank": 44,
    "symbol": "UTX",
    "name": ""
   },
   {
-   "rank": 44,
+   "rank": 45,
    "symbol": "AVGO",
    "name": "Broadcom Inc. Common Stock"
   },
   {
-   "rank": 45,
+   "rank": 46,
    "symbol": "BIDU",
    "name": "Baidu, Inc. ADS"
   },
   {
-   "rank": 46,
+   "rank": 47,
    "symbol": "AXP",
    "name": "American Express Company"
   },
   {
-   "rank": 47,
+   "rank": 48,
    "symbol": "NKE",
    "name": "Nike, Inc."
   },
   {
-   "rank": 48,
+   "rank": 49,
    "symbol": "BIIB",
    "name": "Biogen Inc. Common Stock"
   },
   {
-   "rank": 49,
+   "rank": 50,
    "symbol": "MDLZ",
    "name": "Mondelez International, Inc. Class A Common Stock"
   },
   {
-   "rank": 50,
+   "rank": 51,
    "symbol": "TWX",
    "name": ""
   },
   {
-   "rank": 51,
+   "rank": 52,
    "symbol": "ABBV",
    "name": "ABBVIE INC."
   },
   {
-   "rank": 52,
+   "rank": 53,
    "symbol": "AIG",
    "name": "American International Group, Inc."
   },
   {
-   "rank": 53,
+   "rank": 54,
    "symbol": "UNP",
    "name": "Union Pacific Corp."
   },
   {
-   "rank": 54,
+   "rank": 55,
    "symbol": "BMY",
    "name": "Bristol-Myers Squibb Co."
   },
   {
-   "rank": 55,
+   "rank": 56,
    "symbol": "MA",
    "name": "Mastercard Incorporated"
   },
   {
-   "rank": 56,
+   "rank": 57,
    "symbol": "PEP",
    "name": "PepsiCo, Inc. Common Stock"
   },
   {
-   "rank": 57,
+   "rank": 58,
    "symbol": "VRX",
    "name": ""
   },
   {
-   "rank": 58,
+   "rank": 59,
    "symbol": "DAL",
    "name": "Delta Air Lines, Inc."
   },
   {
-   "rank": 59,
+   "rank": 60,
    "symbol": "GM",
    "name": "General Motors Company Common Stock"
-  },
-  {
-   "rank": 60,
-   "symbol": "KMI",
-   "name": "Kinder Morgan, Inc."
   }
  ]
 }

@@ -261,5 +261,95 @@ def u3():
     fetch_period(2022, 2024, "conf")
 
 
+def u7b():
+    """Amendment 7b supplement."""
+    from alpaca.data.historical import StockHistoricalDataClient
+    from alpaca.data.historical.corporate_actions import CorporateActionsClient
+    from alpaca.data.requests import CorporateActionsRequest
+    k, s = keys()
+    dc = StockHistoricalDataClient(k, s)
+    a = json.loads((CACHE / "assets.json").read_text())
+    five = sorted({x["symbol"] for st in a for x in a[st] if len(x["symbol"]) == 5 and x["symbol"].isalpha()})
+    d = CACHE / "sel5"
+    d.mkdir(exist_ok=True)
+    n = 0
+    for i in range(0, len(five), 1000):
+        p = d / f"b{i:06d}.parquet"
+        if p.exists():
+            continue
+        try:
+            df = daily(dc, five[i:i + 1000], SEL0, SEL1, asof=SEL1)
+        except Exception as e:  # noqa: BLE001
+            guard(e, f"u7b_five_{i}")
+        n += 1
+        (df.reset_index()[["symbol", "timestamp", "close", "volume", "vwap"]] if len(df)
+         else pd.DataFrame(columns=["symbol", "timestamp", "close", "volume", "vwap"])).to_parquet(p)
+        time.sleep(0.35)
+    syms = universe()
+    p = CACHE / "daily_dividend_dev.parquet"
+    if not p.exists():
+        try:
+            df = daily(dc, syms, "2016-01-01", "2021-12-31", asof=SEL1, adj="dividend")
+        except Exception as e:  # noqa: BLE001
+            guard(e, "u7b_divadj")
+        n += 1
+        df.reset_index().to_parquet(p)
+    for adj in ("raw", "split", "dividend"):
+        p = CACHE / f"daily_{adj}_dev_BABA_noasof.parquet"
+        if not p.exists():
+            try:
+                df = daily(dc, ["BABA"], "2016-01-01", "2021-12-31", adj=adj)
+            except Exception as e:  # noqa: BLE001
+                guard(e, f"u7b_baba_{adj}")
+            n += 1
+            df.reset_index().to_parquet(p)
+    p = CACHE / "dividends_dev_ext.json"
+    if not p.exists():
+        cc = CorporateActionsClient(k, s, raw_data=True)
+        try:
+            ca = cc.get_corporate_actions(CorporateActionsRequest(symbols=syms + ["META", "BKNG"], types=["cash_dividend"],
+                                                                  start=pd.Timestamp("2016-01-01").date(), end=pd.Timestamp("2022-02-28").date()))
+        except Exception as e:  # noqa: BLE001
+            guard(e, "u7b_dividends")
+        n += 1
+        p.write_text(json.dumps(ca, default=str))
+    log(kind="u7b_done", requests=n, five_letter_symbols=len(five))
+    print(json.dumps({"requests": n, "five_letter": len(five)}))
+
+
+def u2add():
+    """Amendment 7b: daily, dividend and corporate-action data for symbols added by the re-issued universe."""
+    from alpaca.data.historical import StockHistoricalDataClient
+    from alpaca.data.historical.corporate_actions import CorporateActionsClient
+    from alpaca.data.requests import CorporateActionsRequest
+    old = set(pd.read_parquet(CACHE / "daily_raw_dev.parquet")["symbol"])
+    new = [x for x in universe() if x not in old]
+    fetch_period(2016, 2021, "dev")                      # 30m bars for new symbols (existing files skipped)
+    k, s = keys()
+    dc = StockHistoricalDataClient(k, s)
+    n = 0
+    for adj in ("raw", "split", "dividend"):
+        p = CACHE / f"daily_{adj}_dev_add.parquet"
+        if not p.exists():
+            try:
+                df = daily(dc, new, "2016-01-01", "2021-12-31", asof=SEL1, adj=adj)
+            except Exception as e:  # noqa: BLE001
+                guard(e, f"u2add_{adj}")
+            n += 1
+            df.reset_index().to_parquet(p)
+    p = CACHE / "corporate_actions_dev_add.json"
+    if not p.exists():
+        cc = CorporateActionsClient(k, s, raw_data=True)
+        try:
+            ca = cc.get_corporate_actions(CorporateActionsRequest(symbols=new, start=pd.Timestamp("2016-01-01").date(),
+                                                                  end=pd.Timestamp("2022-02-28").date()))
+        except Exception as e:  # noqa: BLE001
+            guard(e, "u2add_ca")
+        n += 1
+        p.write_text(json.dumps(ca, default=str))
+    log(kind="u2add_done", symbols=new, requests=n)
+    print(json.dumps({"added": new, "requests": n}))
+
+
 if __name__ == "__main__":
-    {"u0": u0, "u1": u1, "u2": u2, "u3": u3}[sys.argv[1]]()
+    {"u0": u0, "u1": u1, "u2": u2, "u3": u3, "u7b": u7b, "u2add": u2add}[sys.argv[1]]()

@@ -248,3 +248,4 @@
 {"kind": "corporate_actions", "tag": "dev", "counts": {"cash_dividends": 731, "cash_mergers": 5, "reverse_splits": 1, "spin_offs": 2, "stock_and_cash_mergers": 1, "stock_mergers": 3}, "utc": "2026-12-22T22:15:49.660584+00:00"}
 {"kind": "dev_done", "requests": 243, "utc": "2026-12-22T22:15:49.660744+00:00"}
 {"kind": "bars30_fix", "symbol": "BABA", "year": 2017, "rows": 7316, "note": "no-asof re-request; asof 2016-01-29 file ends 2017-06-23", "utc": "2026-12-22T22:17:02.797180+00:00"}
+{"kind": "u7b_done", "requests": 19, "five_letter_symbols": 13788, "utc": "2026-12-22T22:28:17.619266+00:00"}

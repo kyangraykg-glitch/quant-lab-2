@@ -15,12 +15,12 @@
   ]
  },
  "steps": {
-  "with_bars": 7579,
-  "sessions_ge_15": 7488,
-  "median_close_ge_10": 5280,
-  "type_by_name_with_corrections": 3740,
-  "not_examined": 3737,
-  "one_class_per_issuer": 3694
+  "with_bars": 7655,
+  "sessions_ge_15": 7563,
+  "median_close_ge_10": 5342,
+  "type_by_name_with_corrections": 3774,
+  "not_examined": 3771,
+  "one_class_per_issuer": 3714
  },
  "universe": [
   {
@@ -50,8 +50,8 @@
   },
   {
    "rank": 6,
-   "symbol": "GOOG",
-   "asset_name_current": "Alphabet Inc. Class C Capital Stock"
+   "symbol": "GOOGL",
+   "asset_name_current": "Alphabet Inc. Class A Common Stock"
   },
   {
    "rank": 7,
@@ -180,48 +180,48 @@
   },
   {
    "rank": 32,
+   "symbol": "CMCSA",
+   "asset_name_current": "Comcast Corporation Class A Common Stock"
+  },
+  {
+   "rank": 33,
    "symbol": "BA",
    "asset_name_current": "Boeing Company"
   },
   {
-   "rank": 33,
+   "rank": 34,
    "symbol": "SBUX",
    "asset_name_current": "Starbucks Corporation Common Stock"
   },
   {
-   "rank": 34,
+   "rank": 35,
    "symbol": "IBM",
    "asset_name_current": "International Business Machines Corporation"
   },
   {
-   "rank": 35,
+   "rank": 36,
    "symbol": "MRK",
    "asset_name_current": "Merck & Co., Inc."
   },
   {
-   "rank": 36,
+   "rank": 37,
    "symbol": "COP",
    "asset_name_current": "ConocoPhillips"
   },
   {
-   "rank": 37,
+   "rank": 38,
    "symbol": "ORCL",
    "asset_name_current": "Oracle Corp"
   },
   {
-   "rank": 38,
+   "rank": 39,
    "symbol": "KO",
    "asset_name_current": "Coca-Cola Company"
   },
   {
-   "rank": 39,
+   "rank": 40,
    "symbol": "AMGN",
    "asset_name_current": "Amgen Inc. Common Stock"
-  },
-  {
-   "rank": 40,
-   "symbol": "CMG",
-   "asset_name_current": "Chipotle Mexican Grill, Inc."
   }
  ]
 }
