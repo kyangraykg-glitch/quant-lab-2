@@ -1,0 +1,12 @@
+{
+ "record": "data_expansion_allocation_amendment_7a",
+ "amends": "allocation_amendment_7 step U0/U1 pool definition only; nothing else changed or overwritten",
+ "date": "2026-12-22",
+ "status": "committed before any request it enables",
+ "finding": "U0 (evidence stocks/evidence/u0_result.json): Alpaca returns January-2016 daily bars for all 12 probe non-survivors (asof 2016-01-29), but its asset and corporate-action lists contain only 5 of them (CELG, ESRX, RHT, APC, EMC). The listed pool misses older delistings, so the frozen feasibility rule correctly classified it as infeasible. No price was used in this finding.",
+ "remedy": "The pool is replaced by exhaustive enumeration: every 1-4-letter uppercase ticker (26 + 26^2 + 26^3 + 26^4 = 475,254 strings), queried for daily raw SIP bars 2016-01-04..2016-01-29 with asof 2016-01-29, so each ticker is read as it was on the selection date. Every symbol that traded in January 2016 under a 1-4-letter ticker is captured whether or not it survived; no list of names is consulted. Asset-list names are used only for the instrument-type exclusions; unnamed symbols follow UNIVERSE_SPEC.md 2.3 and the selected 40 are each checked for instrument type and documented.",
+ "feasibility_rule": "Re-applied to the enumerated pool: at least 11 of 12 probe symbols must appear with >= 15 bars. Otherwise stop and report.",
+ "known_limitation": "5-letter tickers (mostly warrants, units, preferreds, foreign ordinaries/ADRs with F/Y suffixes) are not enumerated. A top-40 liquid US common stock with a 5-letter ticker in January 2016 is not expected but is not excluded by construction; recorded as a limitation.",
+ "requests": "about 480 multi-symbol daily-bar requests of 1,000 tickers each (500 if a request is rejected for length), plus pagination; counts only are logged; stop on any payment, subscription or permission error",
+ "additional_cost": "none"
+}
