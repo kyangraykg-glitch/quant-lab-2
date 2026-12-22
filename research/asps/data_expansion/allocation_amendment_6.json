@@ -1,0 +1,10 @@
+{
+ "record": "data_expansion_allocation_amendment_6",
+ "amends": "allocation.json and amendments 1-5, none modified",
+ "date": "2026-12-22",
+ "status": "committed before any outcome of the use it enables; reclassification only, zero new requests",
+ "authority": "owner directive of 2026-12-22: 'Continue with the authorized intraday momentum evaluation under these clarified requirements' (recommendation research/asps/NEXT_DIRECTION_2026-12.md, step 1)",
+ "reclassification": "Cached SPY/QQQ regular-session 30-minute bars 2016-01-04..2026-12-18 (dx 2016-2021; 2021-2026 built from cached 1-minute bars by the consolidated harness) and the reconciled dividend records are released for the session-flow continuation (intraday momentum) premise test: development 2016-2021, then confirmation 2022-01-03..2026-12-18 only if development is SUPPORTED.",
+ "unchanged": "sealed and restricted sets (TLT/XLE, sector ETFs 2022-2024, GLD, IWM 2022-2024, non-SPY/QQQ 2025-2026); lab5 replay-reserved sessions excluded as decision sessions and the manifest unopened; sessions after 2026-12-18 prospective; HTC-A observation protocol",
+ "additional_cost": "none; no request"
+}
