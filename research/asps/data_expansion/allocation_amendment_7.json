@@ -1,0 +1,36 @@
+{
+ "record": "data_expansion_allocation_amendment_7",
+ "amends": "allocation.json (conditional large_caps entry) and amendments 1-6, none modified",
+ "date": "2026-12-22",
+ "status": "committed before any request it enables",
+ "authority": "owner directive of 2026-12-22: 'Proceed with Option 1: broaden the trading universe ... Authorize the necessary free historical data acquisition after documenting the universe, allocation amendment and data-integrity requirements. Do not purchase data.'",
+ "supersedes_for_this_cycle": "The 2015 largest-per-sector rule could not be verified (no point-in-time market-cap source reachable). It is replaced for this cycle by a liquidity rule computed only from data dated before the evaluation period (research/asps/stocks/UNIVERSE_SPEC.md). The old rule remains on record, unused.",
+ "provider": "Alpaca Basic plan, SIP feed, zero additional cost. Stop on the first payment, subscription or permission error. Credentials never printed or logged.",
+ "steps": {
+  "U0_pool_and_survivorship_probe": {
+   "requests": "trading API asset list (us_equity, status active and inactive: 2 requests); corporate actions 2016-02-01..2026-12-18 of types cash_merger, stock_merger, stock_and_cash_merger, worthless_removal, name_change (paged); daily raw bars 2016-01-04..2016-01-29 for the 12 probe symbols with asof 2016-01-29 (1 request)",
+   "probe_symbols": ["CELG", "TWX", "MON", "ESRX", "AET", "RHT", "APC", "COL", "CA", "EMC", "LNKD", "YHOO"],
+   "probe_note": "Large US stocks that existed in January 2016 and were acquired, merged or renamed by 2021, recalled from memory. Used only to test whether the pool reaches non-survivors; never used to select.",
+   "feasibility_rule": "Feasible only if at least 11 of 12 probe symbols are in the pool and return January 2016 daily bars. Otherwise the universe cannot be built without survivorship bias: stop and report the limitation, download nothing further.",
+   "output": "counts only (pool size, probe hits); no prices printed"
+  },
+  "U1_selection_data": {
+   "condition": "U0 feasible",
+   "requests": "daily raw bars 2016-01-04..2016-01-29 for every pool symbol, in batches (active symbols with default asof; inactive and corporate-action symbols with asof 2016-01-29)",
+   "use": "ranking by the frozen selection rule only; the selected list is committed before U2"
+  },
+  "U2_development_bars": {
+   "condition": "selected list committed",
+   "requests": "30-minute SIP raw bars 2016-01-04..2021-12-31 for the selected symbols, per symbol and year; daily raw and split-adjusted bars for the same window (split cross-check); corporate actions (splits, dividends, spin-offs, mergers) 2016-01-01..2021-12-31 for the selected symbols",
+   "use": "development evaluation 2016-02-01..2021-12-31 (January 2016 is warm-up only)"
+  },
+  "U3_confirmation_bars": {
+   "condition": "development verdict PASS or INCONCLUSIVE under the frozen protocol",
+   "requests": "the same data for 2022-01-03..2024-12-31",
+   "use": "single confirmation run"
+  }
+ },
+ "unchanged": "sealed TLT/XLE 2016-2024; sector ETFs 2022-2024 reserve; GLD and IWM restrictions; every instrument other than SPY/QQQ stays restricted for 2025-2026 (selected stocks included); sessions after 2026-12-18 prospective; lab5 replay-reserved sessions excluded as decision sessions, manifest unopened; HTC-A/HTC-B and their observation protocol",
+ "storage": "research/asps/dev/data/cache/stocks/ (gitignored); no existing file or checksum record overwritten",
+ "additional_cost": "none"
+}
