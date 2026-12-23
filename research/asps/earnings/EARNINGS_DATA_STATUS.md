@@ -1,36 +1,33 @@
-# Earnings reaction continuation: data status (2026-12-23)
+# Earnings reaction continuation: data status (updated 2026-12-23)
 
-**Status: BLOCKED BY DATA before any hypothesis freeze or outcome.** Nothing was tested and no price data was used.
+**Status: one source verified on a sample. Full acquisition needs a free Alpha Vantage API key. No hypothesis frozen, no outcome computed, 2022–2024 untouched.**
 
-## What was tried (amendments 8 and 8a, about 21 free requests, all HTTP 200, no charges)
+## Sources evaluated
 
-| Probe | Result |
-|---|---|
-| Alpaca news feed (Benzinga), FB 2016-01, ORCL 2016-03, WMT 2016-02 | 0 items |
-| WMT and MSFT, first half of February each year 2016–2021, plus META 2021-02 | 0 items |
-| MSFT latest headlines, no date filter | 5 items, December 2026: the API and credentials work |
-| MSFT earliest available item (ascending sort, with and without a 2015 start) | **2026-04-29** |
+| Source | Access | Release dates | Release timing | EPS / estimates | Verdict |
+|---|---|---|---|---|---|
+| Alpaca news (Benzinga) | free, allowed | none before 2026-04-29 | — | — | unusable |
+| Alpaca corporate actions | free, cached | no earnings events | — | — | unusable |
+| SEC EDGAR (8-K Item 2.02) | host allowed 2026-12-23 | filing date | **filing** acceptance time, not release time | reported only | **deferred**: SEC requires a contact email in each request and none was supplied; none was fabricated, and no request was made |
+| Yahoo Finance (query1) | host allowed | quoteSummary 401 and visualization 405 (need a browser session crumb); timeseries 200 but fiscal-period values only, no report dates | — | — | unusable without a session workaround (not attempted) |
+| **Alpha Vantage EARNINGS** | host allowed; free key (25 requests/day); public demo key serves IBM only | `reportedDate` | `reportTime`: pre-market / post-market | reported EPS, vendor estimate, surprise | **primary candidate** |
 
-**Conclusion:** on this account the free feed's history begins 2026-04-29. It cannot supply 2016–2021 earnings dates or release times.
+## Alpha Vantage sample check (IBM, demo key)
 
-## Other sources
+- 24 quarterly reports in 2016–2021, all labelled post-market, as IBM always reports after the close.
+- **Independent cross-check from existing data:** the implied reaction session (the report date if pre-market, the next session if post-market) had the highest volume within ±1 session in **24 of 24** events.
+  - This validates date and timing together without using any return.
+  - The same check is the frozen cross-validation for every stock (stop if fewer than 90% pass).
 
-| Source | Status |
-|---|---|
-| Alpaca corporate actions | No earnings events |
-| SEC EDGAR (8-K Item 2.02 filings carry exact acceptance timestamps, which would give date and before/after-market timing) | Host not on the network allowlist |
-| Nasdaq, exchange and vendor calendars | Not reachable |
+## What the data is and is not
 
-## Not done, and why
+- **Release time:** a category (pre-/post-market) attributed to the release, not an exact timestamp. Filing timestamps (SEC) are a different quantity and are not used.
+- **Estimates:** a vendor consensus whose point-in-time status is unknown, so they may be revised. **No surprise-based PEAD test is run.** The premise stays price-behavior earnings-reaction continuation; surprise is reported descriptively only.
+- **Delisted and renamed stocks:** AGN and CELG coverage is unknown until queried. FB and PCLN will be queried as META and BKNG. Missing names are reported as coverage gaps, not replaced.
 
-- **Inferring "earnings days" from volume spikes or gaps would select events by the size of the price reaction.** That would test large-gap continuation, not earnings reaction continuation, and it biases the reaction sample. The directive forbids substitution, and the frozen 8a rule says to report the block instead.
-- **Recall-based date lists** are not point-in-time records.
+## To proceed
 
-## Ways to unblock (owner's choice)
-
-1. **Allow `data.sec.gov` and `www.sec.gov`** in the environment's network settings.
-   - EDGAR's free submissions API lists every 8-K with its Item 2.02 flag and acceptance time.
-   - It is point-in-time and authoritative, and gives release timing.
-   - SEC requires a User-Agent with a contact name and email, which the owner must supply or approve.
-2. **Owner-supplied earnings-date file** (date and before-open/after-close flag) for the 40 stocks, 2016–2021, from any source the owner can export. Volume-spike and spacing checks would then validate it, objectively.
-3. **Close the earnings direction** and move to cross-sectional relative strength. That needs no event dates.
+- A free Alpha Vantage key (alphavantage.co/support/#api-key), added by the owner as an environment variable `ALPHAVANTAGE_API_KEY` in the environment settings.
+  - The key travels as a URL parameter, so the header-injecting credential form cannot be used.
+- 41 requests (40 symbols; IBM is already cached) at 25 a day: about 2 days on the free tier.
+- Then: volume cross-check, data-status report with frequency by month and quarter (earnings-season concentration), and the frozen hypothesis. No backtest.
