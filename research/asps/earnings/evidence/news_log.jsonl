@@ -1,1 +1,4 @@
 {"kind": "probe", "FB": {"items": 0, "eps_headlines": 0}, "ORCL": {"items": 0, "eps_headlines": 0}, "WMT": {"items": 0, "eps_headlines": 0}, "requests": 3, "utc": "2026-12-23T00:07:33.690472+00:00"}
+{"kind": "coverage_probe", "WMT2016": [200, 0, 0, null], "WMT2017": [200, 0, 0, null], "WMT2018": [200, 0, 0, null], "WMT2019": [200, 0, 0, null], "WMT2020": [200, 0, 0, null], "WMT2021": [200, 0, 0, null], "MSFT2016": [200, 0, 0, null], "MSFT2017": [200, 0, 0, null], "MSFT2018": [200, 0, 0, null], "MSFT2019": [200, 0, 0, null], "MSFT2020": [200, 0, 0, null], "MSFT2021": [200, 0, 0, null], "META2021": [200, 0], "utc": "2026-12-23T00:07:51.267272+00:00"}
+{"kind": "api_sanity", "status": 200, "utc": "2026-12-23T00:08:01.480146+00:00"}
+{"kind": "api_earliest_probe", "utc": "2026-12-23T00:08:08.083474+00:00"}
