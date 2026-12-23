@@ -95,3 +95,6 @@ Frozen source snapshot: local commit 1f5dbee18d5bed11f981f021649779d4130400a9. T
   Gross is −0.071R. Setups: B −0.042R (311), C −0.128R (183), A −0.208R (74), D 1 fill.
 - **Diagnostics.** Grades do not order outcomes. The primary deterioration management is worse than the inherited +1R control on identical fills.
 - Report: `adaptive_playbook_v1/REPORT.md`. Stopped after delivery.
+
+## 2026-12-23: governing update
+The $500→$250k plan is retired; dollar goals become capital-dependent benchmarks (`GOVERNING_OBJECTIVES.md`). HTCX (frozen HTC-A on 40 stocks) was development UNSUCCESSFUL (`stocks/HTCX_RESULTS.md`). Next: one bounded earnings-reaction continuation premise test (`earnings/`).

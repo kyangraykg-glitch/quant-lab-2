@@ -1,0 +1,16 @@
+{
+ "record": "data_expansion_allocation_amendment_8",
+ "amends": "amendments 7/7a/7b; nothing modified",
+ "date": "2026-12-23",
+ "status": "committed before any request it enables",
+ "authority": "owner directive of 2026-12-23: 'ASPS - Earnings Reaction Continuation: Bounded Premise Test' (acquire and cross-validate earnings dates for the 40-stock universe, 2016-2021; no paid data; do not touch 2022-2024 confirmation data)",
+ "source": "Alpaca news API (data.alpaca.markets/v1beta1/news, Benzinga feed), free on the Basic plan; the only free earnings-date source reachable (SEC, Nasdaq, exchange and vendor calendars are not on the network allowlist).",
+ "steps": {
+  "N0_probe": "headline-only news (no content) for 3 symbol-months (FB 2016-01, ORCL 2016-03, WMT 2016-02), counts only, to measure page volume and confirm earnings headlines exist with timestamps",
+  "N1_pull": "headline-only news for the 40 universe symbols (FB and PCLN under their 2016 tickers; META/BKNG aliases if the feed requires), 2016-01-01..2021-12-31, all pages; budget at most 30,000 requests. If the probe projects more, stop and record amendment 8a before any further request."
+ },
+ "use": "earnings-event dates and release times only (development 2016-2021); headlines are never used as signals",
+ "unchanged": "2022-2024 stock data untouched (no news or bars requested for it); 2025-2026 restricted; sealed and reserved sets as before",
+ "storage": "research/asps/dev/data/cache/stocks/news/ (gitignored); headlines are not printed",
+ "additional_cost": "none; stop on any payment, subscription or permission error"
+}
