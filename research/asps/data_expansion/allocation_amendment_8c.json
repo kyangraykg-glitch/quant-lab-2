@@ -1,0 +1,10 @@
+{
+ "record": "data_expansion_allocation_amendment_8c",
+ "date": "2026-12-23",
+ "status": "committed before the requests",
+ "authority": "owner directive of 2026-12-23: proceed without a project email; defer SEC; evaluate Yahoo Finance, Alpha Vantage, cached data and other accessible public sources; no paid data",
+ "sec": "DEFERRED (8b plan kept as allocation_amendment_8b_DEFERRED.json). No SEC request made; no contact identity fabricated.",
+ "probes": "Yahoo Finance (query1.finance.yahoo.com) public endpoints for IBM and MSFT earnings history, a few requests; Alpha Vantage EARNINGS with the public 'demo' key (documented to serve IBM only), 1 request. Earnings metadata only: dates, release time, reported and estimated EPS. Counts and coverage are logged; no price data.",
+ "use": "event dates and timing for the 2016-2021 development test only; 2022-2024 untouched",
+ "additional_cost": "none"
+}
