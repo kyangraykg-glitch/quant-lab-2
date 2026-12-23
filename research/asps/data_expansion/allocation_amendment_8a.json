@@ -1,0 +1,10 @@
+{
+ "record": "data_expansion_allocation_amendment_8a",
+ "amends": "amendment 8 (probe only)",
+ "date": "2026-12-23",
+ "status": "committed before the requests",
+ "finding": "N0 probe returned 0 news items for FB 2016-01, ORCL 2016-03 and WMT 2016-02 (3 requests, HTTP 200).",
+ "coverage_probe": "headline-only news, limit 50, first page only, for WMT and MSFT in the first half of February of each year 2016-2021 and META in 2021-02 (13 requests), counts only, to locate where the feed's coverage begins",
+ "rule": "If coverage does not span 2016-2021 for these symbols, the free feed cannot supply 2016-2021 earnings dates; the premise test is reported as blocked by data (owner stopping rule: document source, coverage and gaps), not run on a substitute.",
+ "additional_cost": "none"
+}
