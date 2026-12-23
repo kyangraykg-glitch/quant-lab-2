@@ -1,0 +1,22 @@
+{
+ "record": "data_expansion_allocation_amendment_8b (DRAFT: not committed as an amendment until the contact is supplied; no SEC request made)",
+ "date": "2026-12-23",
+ "authority": "owner decision of 2026-12-23: pursue Option 1 (SEC EDGAR) with constraints 1-6",
+ "network": "data.sec.gov, www.sec.gov, query1.finance.yahoo.com, www.alphavantage.co added to the environment allowlist by the owner on 2026-12-23. Before that, all four were refused by the network policy (proxy CONNECT 403); no request reached them.",
+ "contact_user_agent": "PENDING: owner-supplied project contact, format 'ASPS research <project-email>'. No personal address will be used.",
+ "rate_limit": "at most 5 requests per second (SEC cap 10/s); single-threaded, sleep 0.25 s between requests",
+ "endpoints": {
+  "ticker_map": "https://www.sec.gov/files/company_tickers.json (1 request). Current tickers only: FB maps to META and PCLN to BKNG by CIK.",
+  "delisted": "AGN (Allergan plc) and CELG (Celgene): CIK from EDGAR company lookup (www.sec.gov/cgi-bin/browse-edgar?action=getcompany&company=...&type=8-K&output=atom), at most 4 requests. Accepted only if the submissions JSON entity name and historical tickers match.",
+  "filings": "https://data.sec.gov/submissions/CIK##########.json per company (40 requests), plus each older-filings page listed under filings.files that covers 2015-12..2022-01 (estimated 2-8 per company)"
+ },
+ "expected_requests": "about 150-350 in total",
+ "extraction": {
+  "event": "form 8-K or 8-K/A whose items include 2.02 (Results of Operations and Financial Condition), filing date 2016-01-01..2021-12-31; for each company and fiscal quarter the earliest such filing (8-K/A only if no 8-K); any second 2.02 within 20 trading days is reported and not used as a new event",
+  "timing": "from acceptanceDateTime only. Its time zone is verified empirically before use: EDGAR is known to stamp Eastern time with a 'Z' suffix, so the hour distribution is checked and documented. BMO: acceptance before 09:30 ET on a trading day (reaction session = that day). AMC: acceptance at or after 16:00 ET, or on a non-trading day (reaction session = next trading day). Ambiguous: 09:30-16:00 ET, excluded from the primary test and reported.",
+  "known_risk": "a press release can precede its 8-K. A release after the close with the 8-K filed before the next open still gives the correct reaction session. An 8-K filed after the reaction session's open would be misplaced or marked ambiguous; this is measured by the cross-validation."
+ },
+ "cross_validation": "10 prespecified stocks (universe ranks 1-10: AMZN, FB, NFLX, MSFT, BAC, GOOGL, XOM, GE, JPM, C) against Yahoo earnings history (query1.finance.yahoo.com, if it serves without a session cookie) or Alpha Vantage EARNINGS (needs a free API key from the owner). Stop and report if more than 10% of dates disagree by more than one trading day.",
+ "boundaries": "development 2016-2021 only; 2022-2024 untouched; no outcomes computed; next deliverable is the data-status report and the frozen hypothesis",
+ "additional_cost": "none"
+}
