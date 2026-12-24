@@ -1,0 +1,5 @@
+{"kind": "request", "symbol": "AMZN", "query": "AMZN", "status": 200, "utc": "2026-12-24T21:56:58.545215+00:00"}
+{"kind": "request", "symbol": "FB", "query": "META", "status": 200, "utc": "2026-12-24T21:57:11.861363+00:00"}
+{"kind": "request", "symbol": "NFLX", "query": "NFLX", "status": 200, "utc": "2026-12-24T21:57:25.156881+00:00"}
+{"kind": "stop", "symbol": "NFLX", "reason": "Information", "text": "We have detected your API key as [key] and our standard API rate limit is 25 requests per day. Please subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly remove all daily rate limits.", "utc": "2026-12-24T21:57:25.157168+00:00"}
+{"kind": "pull_done", "fetched": 2, "missing": 38, "utc": "2026-12-24T21:57:25.157786+00:00"}

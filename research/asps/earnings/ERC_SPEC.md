@@ -99,3 +99,68 @@ This measures the R distortion a stop would suffer.
 4. Single run.
 5. Independent audit.
 6. Report and ledger entry.
+
+## 7. Amendment 1 (2026-12-24, owner directive; committed before any earnings outcome)
+
+At this commit, earnings metadata existed for 2 of 40 stocks and no ERC return had been computed. Where this section differs from §§1–6, **this section governs**. The primary horizon (k = 3), the development window, S0–S3 and the untouched 2022–2024 period are unchanged.
+
+### A1. Surrounding-session volume is a diagnostic (replaces the volume gate in §1)
+
+The 90% stop rule is **withdrawn**: for each stock and overall. The share of events with the highest daily volume on S within [S−1, S+1] is still reported. An event failing it is investigated, using volume only (no price is read):
+
+- **Extended-hours volume** X(s) = volume from 16:30 to 20:00 on session s−1, plus 04:00 to 09:30 on session s. The 16:00 bar is left out because it carries closing-auction prints. X̃(s) = X(s) / median of X over the 20 sessions ending at S−2.
+- The session a release moved is the one *preceded* by unusual extended-hours volume, whichever side of midnight the release fell on.
+
+| Class | Condition | Treatment |
+|---|---|---|
+| `consistent` | S has the highest daily volume | kept |
+| `volume_variation` | not consistent; X̃(S) is the highest of the three and ≥ 2 | kept: timing supported, volume simply peaked on another day |
+| `timing_conflict` | not consistent; the neighbour with the highest daily volume also has the highest X̃, X̃ ≥ 2 there, and ≥ 1.5 × X̃(S) | **excluded** as a probable date or timing error; never relabelled, since no second source exists |
+| `unresolved` | anything else | kept and flagged |
+
+- **Unreliable stock:** ≥ 3 conflicts **and** > 10% of its events → the stock is excluded.
+- **Unreliable dataset:** conflicts > 10% of all events → stop and report before outcomes.
+- **Sensitivity (reported, not selectable):** the primary result with `timing_conflict` events restored, and with `unresolved` events removed.
+
+### A2. Execution (replaces the cost terms in §2)
+
+- **Entry only after the observation is complete:** the first bar (09:30–10:00) must have ended at or before the entry bar starts; the entry bar must be the 10:00 bar. The code asserts this on every event and control.
+- **Every adjustment is adverse to the trader.** With d = +1 (bullish) or −1 (bearish), and cost per side a(p) = $0.02 + 0.05% × p:
+
+| | Bullish (buy, then sell) | Bearish (sell short, then buy back) |
+|---|---|---|
+| Entry fill = open + d·a(open) | open **+** a | open **−** a |
+| Exit fill = close − d·a(close) | close **−** a | close **+** a |
+
+- **Why 0.05% per side is added:** $0.02 is under 0.01% of price for the high-priced stocks, and spreads are wide at 10:00 after a report. It equals the 10 bp round-trip sensitivity already used in HTCX (§9, R12). Results at $0.02 per side only are reported as a diagnostic.
+- **Not modelled:** short-borrow fees (small for these large caps over three days) and the delay between the 10:00 close of the observation and the fill.
+
+### A3. Costs must be able to change the verdict (adds one gate)
+
+Controls pay the same costs, so costs largely cancel in the matched excess and S1–S3 cannot detect an edge that costs consume.
+
+| # | Rule |
+|---|---|
+| S4 | Mean net directional R of **all** eligible events at k = 3, after A2 costs, ≤ 0 → stop |
+
+PASS now needs S1–S4. This only makes passing harder.
+
+### A4. Holding period
+
+k = 3 is the only horizon with a verdict. k = 0, 1, 2, 4, 5 are secondary diagnostics. **None may be adopted, or described as validated, because of these results**, whatever they show.
+
+### A5. Clarifications (outcome-blind)
+
+- **Control direction:** a control must have the same sign of r₀ as its event, besides |Δr₀| ≤ 0.5 pp.
+- **Control distance:** ±5 sessions from every vendor report date and reaction session, including ambiguous and excluded ones.
+- **Warm-up:** events and controls need 20 prior daily returns and ATR(14) at S−1, so reports from January 2016 are dropped and counted.
+- **Discontinuities:** S is excluded if one falls in the 20 sessions up to and including S (ATR and volatility would be distorted), or in (S, S+k] for horizon k.
+- **Holding window:** every session to S+k needs its opening and closing bars. Windows never extend past 2021-12-31.
+- **Matching limit:** large reactions seldom have a same-size non-event match. The matched share by |r₀| size is reported with the S0 counts, and the excess speaks only for matched events.
+- **Coverage:** S0 and the evaluation run only when all 40 stocks have been queried. No partial-universe outcome is computed.
+- **Overlay order:** same-time entries are taken alphabetically by symbol.
+- **Objectives:** expectancy, profit factor, win rate and drawdown of the events and the overlay are reported against `GOVERNING_OBJECTIVES.md`. A pass here is a premise result, not a finished strategy.
+
+### A6. Data preservation
+
+The repository is public, so raw vendor files are not committed. They stay in the git-ignored cache, with checksums and the request log in `evidence/`.

@@ -55,17 +55,23 @@ def pull():
         if left <= 0:
             break
         q = QUERY_AS.get(sym, sym)
-        r = requests.get("https://www.alphavantage.co/query", params={"function": "EARNINGS", "symbol": q, "apikey": key}, timeout=60)
         left -= 1
-        log(kind="request", symbol=sym, query=q, status=r.status_code)
-        j = r.json() if r.ok else {}
-        if not r.ok or "Information" in j or "Note" in j or "Error Message" in j:
-            msg = next((k for k in ("Information", "Note", "Error Message") if k in j), f"http {r.status_code}")
-            log(kind="stop", symbol=sym, reason=msg)
-            if msg == "Error Message":          # unknown symbol (e.g. delisted): record as a coverage gap, continue
-                p.write_text(json.dumps({"coverage_gap": True, "query": q}))
-                continue
+        try:                                     # exception text can contain the URL and so the key: log its type only
+            r = requests.get("https://www.alphavantage.co/query", params={"function": "EARNINGS", "symbol": q, "apikey": key}, timeout=60)
+            status, j = r.status_code, (r.json() if r.ok else None)
+        except Exception as e:  # noqa: BLE001
+            log(kind="request", symbol=sym, query=q, status=None, error=type(e).__name__)
             break
+        log(kind="request", symbol=sym, query=q, status=status)
+        if not isinstance(j, dict) or "Information" in j or "Note" in j:
+            f = next((x for x in ("Information", "Note") if isinstance(j, dict) and x in j), None)
+            log(kind="stop", symbol=sym, reason=f or f"http {status}", text=(str(j[f]).replace(key, "[key]")[:300] if f else None))
+            break
+        if "Error Message" in j or not j.get("quarterlyEarnings"):   # unknown symbol or empty reply: coverage gap, not data
+            log(kind="coverage_gap", symbol=sym, query=q)
+            p.write_text(json.dumps({"coverage_gap": True, "query": q}))
+            time.sleep(13)
+            continue
         p.write_text(json.dumps(j))
         got.append(sym)
         time.sleep(13)                           # free tier also limits requests per minute
