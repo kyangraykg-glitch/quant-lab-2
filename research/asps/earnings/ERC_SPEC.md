@@ -164,3 +164,23 @@ k = 3 is the only horizon with a verdict. k = 0, 1, 2, 4, 5 are secondary diagno
 ### A6. Data preservation
 
 The repository is public, so raw vendor files are not committed. They stay in the git-ignored cache, with checksums and the request log in `evidence/`.
+
+### A7. Independent pre-run audit (2026-12-24; no outcome computed)
+
+The auditor's separate implementation matched returns in 9,066 of 9,066 synthetic session-horizon cells, and found no look-ahead or sign error. Every finding is settled here, before the freeze, and each choice is the stricter one.
+
+| # | Finding | Resolution |
+|---|---|---|
+| D1 | A missing price file would pass unnoticed | Freeze and run require every file; bars are compared with the HTCX manifest |
+| D2 | Two vendor rows could make one trade count twice | One event per stock and reaction session; same date with different release times = ambiguous |
+| D3 | A failed git command read as "committed" | It now stops the run |
+| D4 | One failed vendor reply became a permanent coverage gap | A gap needs empty replies on two different UTC days; an API-key error stops the pull |
+| R1 | ATR stays inflated long after a split | Discontinuity exclusion before S is **60** sessions (replaces 20 in A5) |
+| R2 | Timing classes use volume from S and S+1, known only after entry | Disclosed. New gate **S5**: S1–S4 must also hold with `timing_conflict` events (and unreliable stocks) restored |
+| R3 | A report the vendor lacks would leave an earnings day among the controls | No controls from a gap of more than 120 days between reports; gaps are listed |
+| R4 | S1–S4 can pass by luck (about 4–8% in the auditor's no-edge simulation) | A PASS whose 90% interval for excess includes zero is reported as **WEAK** |
+| R5 | S1–S3 cover matched events only, S4 all events | Net R is reported for matched and unmatched events separately |
+| R6 | Controls are reused and can be later in time; the interval ignores reuse | Disclosed: the interval is probably too narrow |
+| R7 | Holding windows may cross replay-reserved sessions | Intended; only S is checked |
+| R8 | No rule for a crashed run | A crash is logged. A rerun is allowed only if no output was written or seen, after a re-freeze |
+| R9 | Smaller gaps | Events with too little volume history are `not_checkable` and kept; extended-hours volume starts 30 minutes after the actual close, so early-close days are covered |

@@ -87,20 +87,36 @@ def test_timing_classes():
 
 
 def test_discontinuity_and_window():
-    p, _ = make(disc=[70])
+    p, _ = make(200, disc=[70])
     ok, why = erc.eligible(p)
-    assert why[70] == why[89] == "discontinuity" and why[90] != "discontinuity" and ok[69]
+    assert why[70] == why[129] == "discontinuity" and why[130] == "" and ok[69]
     assert np.isfinite(erc.returns(p, 0)[69]) and np.isnan(erc.returns(p, 1)[69])
     assert np.isnan(erc.returns(p, 3)[-3:]).all() and np.isfinite(erc.returns(p, 3)[-4])
 
 
 def test_controls_same_sign_outside_buffer():
     p, _ = make(300)
-    q = pd.DataFrame({"report": [p["sess"].index[60], p["sess"].index[150]], "time": ["pre-market", ""], "surprise": [0.0, 0.0]})
+    q = pd.DataFrame({"report": p["sess"].index[[60, 100, 150, 210, 270]], "time": ["pre-market", "", "", "", ""], "surprise": 0.0})
     pool = erc.control_pool(p, q)
     assert not pool[55:67].any() and not pool[145:157].any() and pool[70:80].any()
     c = erc.match(p, pool, 60)
     assert len(c) and (np.sign(p["r0"][c]) == np.sign(p["r0"][60])).all() and (abs(p["r0"][c] - p["r0"][60]) <= 0.005).all()
+
+
+def test_missing_report_gap_gives_no_controls():
+    p, _ = make(300)
+    ix = p["sess"].index
+    f = lambda a: erc.control_pool(p, pd.DataFrame({"report": ix[a], "time": "pre-market", "surprise": 0.0}))
+    assert not f([30, 210, 270])[31:210].any() and f([30, 90, 150, 210, 270])[100:140].any()
+
+
+def test_duplicates_give_one_event():
+    p, _ = make(300)
+    ix = p["sess"].index
+    q = erc.clean(pd.DataFrame({"report": [ix[60], ix[61], ix[120], ix[120]], "time": ["post-market", "pre-market", "pre-market", "post-market"],
+                                "surprise": 0.0}))
+    E, _ = erc.events({"A": p}, {"A": q})
+    assert E["use"].tolist() == [True, False, False] and E["status"].tolist() == ["eligible", "duplicate_session", "ambiguous"]
 
 
 def test_gates_and_overlay():

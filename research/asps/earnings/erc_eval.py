@@ -30,11 +30,12 @@ sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()  # noqa: E731
 
 
 def extended_volume(x, sess):
-    """Volume 16:30-20:00 on session s-1 plus 04:00-09:30 on session s."""
+    """Volume from 30 minutes after the close (16:30; 13:30 on early-close days) to 20:00 on session s-1, plus 04:00-09:30 on s."""
     m = x.index.hour * 60 + x.index.minute
     day = pd.DatetimeIndex(x.index.tz_localize(None).normalize())
     g = lambda k: x["volume"][k].groupby(day[k]).sum().reindex(sess.index).fillna(0).to_numpy()  # noqa: E731
-    return np.r_[0.0, g((m >= 990) & (m < 1200))[:-1]] + g((m >= 240) & (m < 570))
+    cl = pd.Series((sess["close"].dt.hour * 60 + sess["close"].dt.minute).to_numpy(), index=sess.index).reindex(day).to_numpy()
+    return np.r_[0.0, g((m >= cl + 30) & (m < 1200))[:-1]] + g((m >= 240) & (m < 570))
 
 
 def load(syms):
@@ -76,7 +77,9 @@ def quality():
     allwk = pd.period_range("2016-01-04", "2021-12-31", freq="W-SUN")
     n = wk.value_counts().reindex(allwk, fill_value=0)
     top4 = [float(v.nlargest(4).sum() / v.sum()) for _, v in n.groupby(n.index.end_time.to_period("Q")) if v.sum()]
-    out = {"stocks_queried": len(meta), "stocks_missing": [s for s in SYMS if s not in meta], "coverage_gaps": gap,
+    gaps = {s: [f"{a.date()}..{b.date()}" for a, b in zip(q["report"], q["report"][1:]) if (b - a).days > erc.P["max_gap_days"]
+                and b >= pd.Timestamp("2016-01-04") and a <= pd.Timestamp("2021-12-31")] for s, q in meta.items() if q is not None}
+    out = {"report_gaps_over_120_days": {s: v for s, v in gaps.items() if v}, "stocks_queried": len(meta), "stocks_missing": [s for s in SYMS if s not in meta], "coverage_gaps": gap,
            "reports_in_window": len(E), "reports_per_stock": {s: int((E["sym"] == s).sum()) for s in meta},
            "report_time": E["time"].replace("", "missing").value_counts().to_dict(), "status": E["status"].value_counts().to_dict(),
            "timing": E["timing"].replace("", "ambiguous").value_counts().to_dict(),
@@ -145,7 +148,7 @@ def horizon(E, panels, meta, k):
     out = dict(net=book(z.loc[E[m].sort_values(["s", "sym"]).index, "R"]), gross_exp=float(z["gross"].mean()), exp_2c_only=float(z["R_2c"].mean()),
                net_ci90=erc.boot(z["R"][m], mon[m]), n_excess=len(x), excess=float(x.mean()), excess_ci90=erc.boot(x, mon[x.index]), sides=side,
                net_by_year=z["R"][m].groupby(E["year"][m]).mean().to_dict(), excess_by_year=x.groupby(E["year"][x.index]).mean().to_dict(),
-               net_unmatched=float(z["R"][m & z["excess"].isna()].mean()))
+               net_matched=float(z["R"][z["excess"].notna()].mean()), net_unmatched=float(z["R"][m & z["excess"].isna()].mean()))
     return out, z
 
 
@@ -162,7 +165,26 @@ def path(E, panels, k):
 
 
 def git(*a):
-    return subprocess.run(["git", *a], cwd=HERE, capture_output=True, text=True).stdout.strip()
+    r = subprocess.run(["git", *a], cwd=HERE, capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"git {a[0]} failed")
+    return r.stdout.strip()
+
+
+def price_check():
+    """Every price input is present; 30m bars equal the HTCX manifest or are listed as different."""
+    C = htcx.CACHE
+    need = [f"bars30/{s}_raw_30m_{y}.parquet" for s in SYMS for y in range(2016, 2022)] + ["bars30_fix/BABA_raw_30m_2017.parquet"]
+    need += [f"daily_{a}_dev{t}.parquet" for a in ("raw", "split", "dividend") for t in ("", "_BABA_noasof")]
+    need += ["corporate_actions_dev.json", "dividends_dev_ext.json"]
+    man = {p: h for h, p in (x.split(None, 1) for x in (ASPS / "stocks/data_manifest.sha256").read_text().splitlines())}
+    missing = [p for p in need if not (C / p).exists()]
+    return missing, [p for p in need if p.startswith("bars30") and p not in missing and man.get(p) != sha(C / p)]
+
+
+def prices():
+    missing, diff = price_check()
+    print(json.dumps({"missing": missing, "bars_different_from_htcx_manifest": diff}))
 
 
 def data_files():
@@ -172,6 +194,8 @@ def data_files():
 def freeze():
     if len(queried()) < len(SYMS):
         sys.exit("refused: acquisition incomplete")
+    if price_check()[0]:
+        sys.exit("refused: price files missing")
     OUT.joinpath("data_manifest.sha256").write_text("".join(f"{sha(p)} {p.relative_to(htcx.CACHE)}\n" for p in data_files()))
     (HERE / "erc_freeze.sha256").write_text("".join(f"{sha(ASPS / p)} {p}\n" for p in FROZEN))
 
@@ -183,7 +207,8 @@ def integrity():
         chk[f.name] = bool(L) and all((root / p).exists() and sha(root / p) == h for h, p in L)
         if root is htcx.CACHE:
             chk["no_extra_data"] = {p for _, p in L} == {str(p.relative_to(root)) for p in data_files()}
-    chk["committed"] = git("status", "--porcelain", "--", str(ASPS)) == ""
+    chk["prices_complete"] = not price_check()[0]
+    chk["committed"] = bool(git("rev-parse", "HEAD")) and git("status", "--porcelain", "--", str(ASPS)) == ""
     chk["quality_ok"] = not json.loads((OUT / "quality.json").read_text())["dataset_unreliable"]
     chk["s0"] = json.loads((OUT / "counts.json").read_text())["S0_pass"]
     return chk
@@ -191,8 +216,9 @@ def integrity():
 
 def evaluate():
     rec, head = OUT / "execution_record.jsonl", git("rev-parse", "HEAD")
-    if rec.exists():
-        sys.exit("refused: already started once")
+    past = [json.loads(x)["event"] for x in rec.read_text().splitlines()] if rec.exists() else []
+    if past and (past[-1] != "crashed" or (OUT / "results.json").exists()):       # A7: rerun only after a logged crash without output
+        sys.exit("refused: already started")
     chk = integrity()
     if not all(chk.values()):
         sys.exit("integrity failed: " + json.dumps(chk))
@@ -203,6 +229,17 @@ def evaluate():
     now = lambda: dt.datetime.now(dt.timezone.utc).isoformat()  # noqa: E731
     with rec.open("a") as f:
         f.write(json.dumps({"event": "started", "utc": now(), "head": head}) + "\n")
+    try:
+        verdict = run(panels, meta, A, bad, head, chk)
+    except Exception as e:
+        with rec.open("a") as f:
+            f.write(json.dumps({"event": "crashed", "utc": now(), "error": type(e).__name__}) + "\n")
+        raise
+    with rec.open("a") as f:
+        f.write(json.dumps({"event": "completed", "utc": now(), "verdict": verdict}) + "\n")
+
+
+def run(panels, meta, A, bad, head, chk):
     E, K = A[A["use"]].copy(), erc.P["primary"]
     E["s"], E["year"] = E["s"].astype(int), E["year"].astype(int)
     H, Z = {}, {}
@@ -217,9 +254,12 @@ def evaluate():
     for nme, q in (("conflicts_restored", A["status"] == "eligible"), ("without_unresolved", A["use"] & (A["timing"] != "unresolved"))):
         e = A[q].copy()
         y = erc.with_excess(e, panels, meta, K)
-        sens[nme] = dict(n=int(y["R"].notna().sum()), net=float(y["R"].mean()), excess=float(y["excess"].mean()))
+        e["year"] = e["year"].astype(int)
+        sens[nme] = dict(gates=erc.gates(e, y)[0], n=int(y["R"].notna().sum()), net=float(y["R"].mean()), excess=float(y["excess"].mean()))
+    g["S5_holds_with_conflicts_restored"] = all(sens["conflicts_restored"]["gates"].values())
+    verdict = "NOT SUPPORTED" if not all(g.values()) else "PASS" if H[K]["excess_ci90"][0] > 0 else "PASS (WEAK: 90% interval includes zero)"
     weeks = pd.period_range("2016-02-01", "2021-12-31", freq="W-SUN")
-    out = dict(head=head, integrity=chk, primary=K, verdict="PASS" if all(g.values()) else "NOT SUPPORTED", gates=g, detail=detail,
+    out = dict(head=head, integrity=chk, primary=K, verdict=verdict, gates=g, detail=detail,
                horizons_secondary_except_primary=H, unreliable_stocks=bad, sensitivity=sens,
                by_stock={s: dict(n=int(len(v)), net=float(v.mean())) for s, v in z["R"].dropna().groupby(E["sym"])},
                by_size=z["R"].groupby(size_bins(E), observed=False).agg(["size", "mean"]).to_dict("index"),
@@ -233,10 +273,9 @@ def evaluate():
     L = E[["sym", "S", "time", "timing", "r0", "year"]].join(z).join(W)
     L["overlay"] = L.index.isin(keep)
     L.to_csv(OUT / "events.csv", index=False)
-    with rec.open("a") as f:
-        f.write(json.dumps({"event": "completed", "utc": now(), "verdict": out["verdict"]}) + "\n")
     print(json.dumps({k: out[k] for k in ("verdict", "gates", "detail", "sensitivity", "overlay")}, default=str))
+    return verdict
 
 
 if __name__ == "__main__":
-    {"quality": quality, "count": counts, "freeze": freeze, "evaluate": evaluate}[sys.argv[1]]()
+    {"quality": quality, "count": counts, "freeze": freeze, "evaluate": evaluate, "prices": prices}[sys.argv[1]]()

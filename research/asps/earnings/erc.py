@@ -14,7 +14,7 @@ AV = ASPS / "dev/data/cache/stocks/earnings"
 TZ = "America/New_York"
 P = dict(first="2016-01-04", last="2021-12-30", horizons=[0, 1, 2, 3, 4, 5], primary=3, slip=0.02, bps=0.0005,
          buffer=5, r0_tol=0.005, rv_n=20, rv_tol=0.20, x_n=20, x_min=2.0, x_margin=1.5, conflict_share=0.10,
-         conflict_n=3, min_events=50, s1=0.05, s3_years=4)
+         conflict_n=3, disc_n=60, max_gap_days=120, min_events=50, s1=0.05, s3_years=4)
 
 
 # ===================================================================== panel (one stock, arrays per session)
@@ -52,7 +52,7 @@ def panel(sess, bars, x_volume, atr, reserved, divs, disc):
     lr = np.log((dclose + div) / pc)
     lr[dm] = np.nan
     rv = pd.Series(lr).rolling(P["rv_n"], min_periods=P["rv_n"]).std().shift(1).to_numpy()      # through S-1
-    recent = pd.Series(dm.astype(float)).rolling(P["rv_n"], min_periods=1).max().to_numpy() > 0  # disc in (S-20, S]
+    recent = pd.Series(dm.astype(float)).rolling(P["disc_n"], min_periods=1).max().to_numpy() > 0  # in (S-60, S]: ATR recovery
     return dict(sess=sess, n=n, so=so, o=o, c=c, t0=t0, t1=t1, vol=vol, x=np.asarray(x_volume, float), dopen=dopen, dclose=dclose,
                 full13=full13, div=div, disc=dm, r0=r0, rv=rv, atr1=np.r_[np.nan, atr[:-1]], recent=recent, reserved=np.asarray(reserved, bool))
 
@@ -106,7 +106,14 @@ def load_events(sym):
     q["report"] = pd.to_datetime(q["reportedDate"], errors="coerce")
     q["time"] = q["reportTime"].fillna("") if "reportTime" in q else ""
     q["surprise"] = pd.to_numeric(q["surprise"], errors="coerce")
-    return q[["report", "time", "surprise"]].dropna(subset=["report"]).drop_duplicates(["report"]).sort_values("report").reset_index(drop=True)
+    return clean(q[["report", "time", "surprise"]])
+
+
+def clean(q):
+    """One row per report date; the same date with different release times is ambiguous."""
+    q = q.dropna(subset=["report"]).sort_values("report", kind="stable")
+    clash = q.groupby("report")["time"].transform("nunique") > 1
+    return q.assign(time=q["time"].mask(clash, "conflicting")).drop_duplicates("report").reset_index(drop=True)
 
 
 def reaction_index(sess_index, report, time):
@@ -160,6 +167,7 @@ def events(panels, meta):
                 z.update(S=ix[s], timing=cl, xr=xr, shift=sh, status=why[s] or "eligible", r0=p["r0"][s], year=ix[s].year)
             rows.append(z)
     E = pd.DataFrame(rows)
+    E.loc[(E["s"] >= 0) & E.duplicated(["sym", "s"]), "status"] = "duplicate_session"      # one event per stock and reaction session
     g = E[E["timing"] != ""].groupby("sym")["timing"].agg(n="size", c=lambda t: (t == "timing_conflict").sum())
     bad = g.index[(g["c"] >= P["conflict_n"]) & (g["c"] / g["n"] > P["conflict_share"])]
     E["use"] = (E["status"] == "eligible") & (E["timing"] != "timing_conflict") & ~E["sym"].isin(bad)
@@ -173,10 +181,15 @@ def control_pool(p, q):
     ix = p["sess"].index
     near = np.zeros(p["n"], bool)
     b = P["buffer"]
-    for r in q.itertuples():
+    end = ix[-1] + pd.Timedelta(days=30)
+    for r in q[(q["report"] >= ix[0] - pd.Timedelta(days=30)) & (q["report"] <= end)].itertuples():
         for s in {int(ix.searchsorted(r.report, side="left")), int(ix.searchsorted(r.report, side="right"))}:
-            if r.report >= ix[0] - pd.Timedelta(days=30):
-                near[max(0, s - b):max(0, s + b + 1)] = True
+            near[max(0, s - b):max(0, s + b + 1)] = True
+    # a longer gap between vendor reports probably hides a missing report: no control is taken from it
+    rep = [ix[0] - pd.Timedelta(days=P["max_gap_days"]), *q["report"], pd.Timestamp.max]
+    for a, z in zip(rep[:-1], rep[1:]):
+        if (min(z, end) - a).days > P["max_gap_days"]:
+            near |= np.asarray((ix > a) & (ix < z))
     return ok & ~near
 
 

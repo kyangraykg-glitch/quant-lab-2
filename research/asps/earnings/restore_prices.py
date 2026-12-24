@@ -64,10 +64,20 @@ def main():
         save(df, p)
         return 1
 
+    def retry(job, tries=5):                         # dropped connections only; any other error stops the restore
+        import requests
+        for i in range(tries):
+            try:
+                return bars30(job)
+            except requests.exceptions.ConnectionError:
+                if i == tries - 1:
+                    raise
+                time.sleep(5 * 2 ** i)
+
     jobs = [(x, y, F.SEL1, C / f"bars30/{x}_raw_30m_{y}.parquet") for x in syms for y in range(2016, 2022)]
     jobs.append(("BABA", 2017, None, C / "bars30_fix/BABA_raw_30m_2017.parquet"))
     with ThreadPoolExecutor(3) as ex:
-        n = sum(ex.map(bars30, jobs))
+        n = sum(ex.map(retry, jobs))
     for adj in ("raw", "split", "dividend"):
         for names, asof, p in ((syms, F.SEL1, C / f"daily_{adj}_dev.parquet"), (["BABA"], None, C / f"daily_{adj}_dev_BABA_noasof.parquet")):
             if not p.exists():

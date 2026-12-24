@@ -67,9 +67,14 @@ def pull():
             f = next((x for x in ("Information", "Note") if isinstance(j, dict) and x in j), None)
             log(kind="stop", symbol=sym, reason=f or f"http {status}", text=(str(j[f]).replace(key, "[key]")[:300] if f else None))
             break
-        if "Error Message" in j or not j.get("quarterlyEarnings"):   # unknown symbol or empty reply: coverage gap, not data
-            log(kind="coverage_gap", symbol=sym, query=q)
-            p.write_text(json.dumps({"coverage_gap": True, "query": q}))
+        if "Error Message" in j or not j.get("quarterlyEarnings"):   # no data: a gap only if it repeats on another UTC day
+            text = str(j.get("Error Message", "empty")).replace(key, "[key]")[:300]
+            log(kind="no_data", symbol=sym, query=q, text=text)
+            if "apikey" in text.lower() or "api key" in text.lower():
+                break
+            days = {x["utc"][:10] for x in map(json.loads, LOG.read_text().splitlines()) if x.get("kind") == "no_data" and x["symbol"] == sym}
+            if len(days) >= 2:
+                p.write_text(json.dumps({"coverage_gap": True, "query": q}))
             time.sleep(13)
             continue
         p.write_text(json.dumps(j))
