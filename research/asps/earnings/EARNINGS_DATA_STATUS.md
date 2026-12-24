@@ -31,3 +31,17 @@
   - The key travels as a URL parameter, so the header-injecting credential form cannot be used.
 - 41 requests (40 symbols; IBM is already cached) at 25 a day: about 2 days on the free tier.
 - Then: volume cross-check, data-status report with frequency by month and quarter (earnings-season concentration), and the frozen hypothesis. No backtest.
+
+## Update 2026-12-24 (keyed acquisition started; supersedes the volume gate above, see ERC_SPEC.md §7)
+
+**Acquisition:** 2 of 40 stocks (AMZN, META). The provider refused the third request of the day, citing its 25-a-day limit, although this project had sent only two. The key or the shared cloud address had other use. Pulls resume after each daily reset; the limit is not worked around.
+
+**Interim quality (2 stocks, volume only, no return):** 48 reports, all post-market; 44 usable. Highest volume on the reaction session in 44 of 46 checkable events. Both misses (AMZN 2017-07-27, 2018-02-01) are `volume_variation`: extended-hours volume before the labelled session was 10–14 times normal and the highest of the three sessions. No timing conflicts.
+
+**Price cache:** lost with the previous container and downloaded again (all 241 half-hour files and 8 others).
+- No half-hour file is byte-identical to the HTCX manifest. The cause for files with unchanged row counts is not established; re-encoding one with 6 other library combinations did not reproduce its hash.
+- Content check: all **996 of 996** committed HTCX setup fills equal the restored bar open + $0.02 (`evidence/price_verify.json`).
+- 25 files for 2021 have 16–26 more rows and 5 for 2019 have one more. Where inspected, the provider had filled regular-session bars that were missing on 2026-12-22. HTCX results are unchanged and were not rerun.
+- The freeze will take its own checksum manifest of the data actually used.
+
+**Not done:** S0 counts, freeze and evaluation. All need the 40 stocks.

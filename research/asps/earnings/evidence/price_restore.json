@@ -1,0 +1,27 @@
+{
+ "requests": 114,
+ "bars30_files": 241,
+ "bars30_identical_to_htcx_manifest": 0,
+ "bars30_not_identical": [
+  "bars30/AGN_raw_30m_2016.parquet",
+  "bars30/AGN_raw_30m_2017.parquet",
+  "bars30/AGN_raw_30m_2018.parquet",
+  "bars30/AGN_raw_30m_2019.parquet",
+  "bars30/AGN_raw_30m_2020.parquet",
+  "bars30/AGN_raw_30m_2021.parquet",
+  "bars30/AMGN_raw_30m_2016.parquet",
+  "bars30/AMGN_raw_30m_2017.parquet",
+  "bars30/AMGN_raw_30m_2018.parquet",
+  "bars30/AMGN_raw_30m_2019.parquet",
+  "bars30/AMGN_raw_30m_2020.parquet",
+  "bars30/AMGN_raw_30m_2021.parquet",
+  "bars30/AMZN_raw_30m_2016.parquet",
+  "bars30/AMZN_raw_30m_2017.parquet",
+  "bars30/AMZN_raw_30m_2018.parquet",
+  "bars30/AMZN_raw_30m_2019.parquet",
+  "bars30/AMZN_raw_30m_2020.parquet",
+  "bars30/AMZN_raw_30m_2021.parquet",
+  "bars30/BABA_raw_30m_2016.parquet",
+  "bars30/BABA_raw_30m_2017.parquet"
+ ]
+}

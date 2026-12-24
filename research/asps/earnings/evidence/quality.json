@@ -1,0 +1,98 @@
+{
+ "report_gaps_over_120_days": {},
+ "stocks_queried": 2,
+ "stocks_missing": [
+  "NFLX",
+  "MSFT",
+  "BAC",
+  "GOOGL",
+  "XOM",
+  "GE",
+  "JPM",
+  "C",
+  "T",
+  "GILD",
+  "BABA",
+  "PFE",
+  "CVX",
+  "WFC",
+  "DIS",
+  "JNJ",
+  "MCD",
+  "CSCO",
+  "PCLN",
+  "VZ",
+  "V",
+  "INTC",
+  "HD",
+  "GS",
+  "AGN",
+  "PG",
+  "WMT",
+  "SLB",
+  "CELG",
+  "CMCSA",
+  "BA",
+  "SBUX",
+  "IBM",
+  "MRK",
+  "COP",
+  "ORCL",
+  "KO",
+  "AMGN"
+ ],
+ "coverage_gaps": [],
+ "reports_in_window": 48,
+ "reports_per_stock": {
+  "AMZN": 24,
+  "FB": 24
+ },
+ "report_time": {
+  "post-market": 48
+ },
+ "status": {
+  "eligible": 44,
+  "warm_up": 2,
+  "reserved_session": 2
+ },
+ "timing": {
+  "consistent": 44,
+  "not_checkable": 2,
+  "volume_variation": 2
+ },
+ "highest_volume_share": 0.9565,
+ "highest_volume_share_by_stock": {
+  "AMZN": 0.913,
+  "FB": 1.0
+ },
+ "timing_conflict_share": 0.0,
+ "unreliable_stocks": [],
+ "dataset_unreliable": false,
+ "usable_events": 44,
+ "usable_by_year": {
+  "2016": 6,
+  "2017": 8,
+  "2018": 8,
+  "2019": 8,
+  "2020": 6,
+  "2021": 8
+ },
+ "by_month": {
+  "1": 6,
+  "2": 6,
+  "4": 10,
+  "5": 2,
+  "7": 12,
+  "10": 10,
+  "11": 2
+ },
+ "by_quarter": {
+  "1": 12,
+  "2": 12,
+  "3": 12,
+  "4": 12
+ },
+ "share_in_busiest_4_weeks_of_quarter": 1.0,
+ "weeks_without_event": 283,
+ "weeks": 313
+}
