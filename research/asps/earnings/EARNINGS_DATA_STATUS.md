@@ -45,3 +45,21 @@
 - The freeze will take its own checksum manifest of the data actually used.
 
 **Not done:** S0 counts, freeze and evaluation. All need the 40 stocks.
+
+### Restored prices: provisionally accepted (owner, 2026-12-24)
+
+New checksums: `evidence/price_manifest_restored.sha256` (249 files). Checks: `evidence/price_backfill_check.json`. No post-entry return was computed.
+
+| Check | Result |
+|---|---|
+| Added regular-session bars | 12 per affected stock in 2021, where compared with the old coverage record (0.37% of that year's bars); 25 stocks |
+| Which session(s) were filled | **Not identified**: the old files are gone and row counts fit several dates |
+| 2021 closing bars vs separately downloaded daily bars | none differs by more than 0.5% (largest 0.42%) |
+| 30-minute range outside the daily range, 59,492 stock-sessions | 92 by more than 0.1%, none by more than 1% (largest 0.61%) |
+| Sessions still incomplete | 2016-02-22 (one bar, 13 stocks) and MCD 2017-03-01 (two bars); the frozen 13-bar rule already excludes them as event or control sessions |
+
+**Conclusion: the added bars do not materially compromise the evaluation.** They fill holes and agree with an independent request. Their only effect is that a few sessions once excluded as incomplete can now count.
+
+**Disclosed limitation, unrelated to the added bars:** the exit uses the last trade before 16:00, not the closing auction. The two differ by over 0.5% in 70 stock-sessions, 40 of them in March 2020 (up to 8.3%); the median difference is 0.015%. The definition is unchanged and no filter is added.
+
+**AMZN volume discrepancies (2017-07-27, 2018-02-01):** accepted by the owner as explained diagnostics. Both events are kept.
