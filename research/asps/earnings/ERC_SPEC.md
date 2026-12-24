@@ -184,3 +184,14 @@ The auditor's separate implementation matched returns in 9,066 of 9,066 syntheti
 | R7 | Holding windows may cross replay-reserved sessions | Intended; only S is checked |
 | R8 | No rule for a crashed run | A crash is logged. A rerun is allowed only if no output was written or seen, after a re-freeze |
 | R9 | Smaller gaps | Events with too little volume history are `not_checkable` and kept; extended-hours volume starts 30 minutes after the actual close, so early-close days are covered |
+
+### A8. Closing-price sensitivity (owner, 2026-12-24; defined before any outcome, done within the post-run audit)
+
+The frozen exit stays the last regular-session trade, and **the verdict comes from it alone**. The auditor recomputes the primary horizon (k = 3) with one change: the exit price is the official daily close (raw daily bars) of session S+3. Signal, entry, costs, events and controls stay the same.
+
+**Reported, frozen exit against official close:**
+- net expectancy, profit factor, win rate and maximum drawdown, for all events and for the one-position overlay;
+- matched excess and gates S1–S5;
+- the number of trades whose result changes sign, the distribution of the change in R, and the ten largest changes, listed individually.
+
+**Material** if any gate changes, net expectancy or excess moves by more than 0.02R, maximum drawdown moves by more than 1R, or more than 2% of trades change sign. A material difference is stated beside the verdict. It neither changes the verdict nor selects an exit rule.
