@@ -4,3 +4,6 @@
 {"kind": "stop", "symbol": "NFLX", "reason": "Information", "text": "We have detected your API key as [key] and our standard API rate limit is 25 requests per day. Please subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly remove all daily rate limits.", "utc": "2026-12-24T21:57:25.157168+00:00"}
 {"kind": "pull_done", "fetched": 2, "missing": 38, "utc": "2026-12-24T21:57:25.157786+00:00"}
 {"kind": "request", "symbol": "NFLX", "query": "NFLX", "status": 200, "utc": "2026-12-25T05:20:59.064354+00:00"}
+{"kind": "request", "symbol": "MSFT", "query": "MSFT", "status": 200, "utc": "2026-12-25T05:21:12.302730+00:00"}
+{"kind": "stop", "symbol": "MSFT", "reason": "Information", "text": "We have detected your API key as [key] and our standard API rate limit is 25 requests per day. Please subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly remove all daily rate limits.", "utc": "2026-12-25T05:21:12.303065+00:00"}
+{"kind": "pull_done", "fetched": 1, "missing": 37, "utc": "2026-12-25T05:21:12.304091+00:00"}
