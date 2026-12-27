@@ -1,0 +1,26 @@
+44 trades
+SPY/QQQ dev                  n=  22 mean +0.551 ATR q05 -0.084 median +0.898 pos 59% | R_htc +0.821 | to-K risk med 1.63 ATR, mean/that +0.437; to-L med 2.13, +0.313 | ovn hold 12.0
+   by year {2016: (1, np.float64(-0.87)), 2017: (3, np.float64(1.7)), 2018: (2, np.float64(1.86)), 2019: (6, np.float64(0.44)), 2020: (7, np.float64(0.95)), 2021: (3, np.float64(-1.7))}
+    SPY 9 0.72
+    QQQ 13 0.44
+22 trades
+SPY/QQQ ref 22-24            n=  11 mean +1.664 ATR q05 +0.873 median +1.857 pos 91% | R_htc +2.161 | to-K risk med 1.48 ATR, mean/that +1.137; to-L med 2.16, +0.774 | ovn hold 8.0
+   by year {2022: (1, np.float64(2.11)), 2023: (6, np.float64(1.85)), 2024: (4, np.float64(1.28))}
+    SPY 4 2.02
+    QQQ 7 1.46
+217 trades
+10 ETFs dev                  n=  91 mean +0.454 ATR q05 +0.156 median +1.112 pos 62% | R_htc +0.698 | to-K risk med 1.38 ATR, mean/that +0.368; to-L med 1.98, +0.272 | ovn hold 10.0
+   by year {2016: (7, np.float64(0.75)), 2017: (13, np.float64(0.99)), 2018: (9, np.float64(-0.47)), 2019: (23, np.float64(0.65)), 2020: (24, np.float64(0.77)), 2021: (15, np.float64(-0.39))}
+    SPY 9 0.72
+    QQQ 13 0.44
+996 trades
+40 stocks dev                n= 392 mean +0.236 ATR q05 +0.055 median +0.456 pos 54% | R_htc +0.292 | to-K risk med 1.35 ATR, mean/that +0.157; to-L med 1.93, +0.111 | ovn hold 10.0
+   by year {2016: (61, np.float64(0.04)), 2017: (56, np.float64(0.4)), 2018: (55, np.float64(0.37)), 2019: (77, np.float64(0.2)), 2020: (73, np.float64(0.32)), 2021: (70, np.float64(0.12))}
+   stocks positive 28 of 40
+    {'t2': 185, 'runner_stop': 169, 'stop_gap': 31, 'time_runner': 6, 'data_end': 1}
+
+DRIFT CHECK (ledger-only: log growth between first and last fill per symbol, per weekday, in that symbol ATR units)
+SPY/QQQ dev n 22 days med/mean 7.0 8.6 post 0.551 drift 0.62 excess -0.069 t -0.19 excess/K-risk 0.068 dropped [] {2016: -2.05, 2017: 0.69, 2018: 1.19, 2019: -0.25, 2020: 0.72, 2021: -2.49}
+SPY/QQQ ref 22-24 n 11 days med/mean 6.0 5.8 post 1.664 drift 0.187 excess 1.477 t 3.36 excess/K-risk 1.015 dropped [] {2022: 1.97, 2023: 1.69, 2024: 1.03}
+10 ETFs dev n 91 days med/mean 7.0 8.1 post 0.454 drift 0.343 excess 0.112 t 0.68 excess/K-risk 0.145 dropped [] {2016: 0.34, 2017: 0.36, 2018: -0.78, 2019: 0.32, 2020: 0.58, 2021: -0.74}
+40 stocks dev n 326 days med/mean 5.0 7.6 post 0.179 drift 0.204 excess -0.025 t -0.26 excess/K-risk -0.019 dropped ['BA', 'CMCSA', 'COP', 'GE', 'SLB', 'WFC', 'XOM'] {2016: -0.39, 2017: -0.22, 2018: 0.31, 2019: 0.22, 2020: 0.08, 2021: -0.22}

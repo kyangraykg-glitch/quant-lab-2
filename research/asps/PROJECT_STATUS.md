@@ -101,3 +101,8 @@ The $500→$250k plan is retired; dollar goals become capital-dependent benchmar
 
 ## 2026-12-27: ERC preliminary evaluation (27 of 40 stocks)
 Gates not met: net −0.002R per trade after costs; matched excess +0.093R, not distinguishable from zero. Preliminary only; the full 40-stock run follows with identical frozen rules once 13 more stocks are acquired. See `earnings/ERC_PRELIM_RESULTS.md`.
+
+## 2026-12-27: development direction (proposal, awaiting authorization)
+
+- `recovery/DIRECTION_2026-12-27.md` recommends one strategy: Structural Recovery. Nothing is frozen, implemented or run.
+- The full 40-stock ERC run is on hold. Only the collection of earnings dates continues.
