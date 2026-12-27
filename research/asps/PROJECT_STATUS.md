@@ -123,3 +123,18 @@ Gates not met: net −0.002R per trade after costs; matched excess +0.093R, not 
 - Drafted for separate approval, not in force: HTC-B comparison protocol, 30-trade review framework, corrected HTC observation materials (`governance/proposed/`).
 - **Do not use the checklist in section 9 of `htc/HTC_STRATEGY_SPEC.md`:** it does not match the frozen HTC-A rules.
 - HTC-A's approved observation is unchanged. No market data read, no evaluation run, no frozen file changed. Priority 3 is not authorized.
+
+## 2026-12-27: owner's final review; governing methodology conditionally approved
+- Governing methodology revision 4 is **conditionally approved** (A-1a). It supersedes nothing until the owner confirms. Decision record: `governance/OWNER_DECISIONS.md`.
+- The original outline (Sections 0–13) is reconciled in `governance/OUTLINE_RECONCILIATION.md`.
+- **HTC observation from 2027-01-04:** follow `htc/PAPER_OBSERVATION_ADDENDUM_1.md` (run `htc/paper_run.py`, not `paper_observe.py` alone). HTC-B is recorded as a comparison only. Review framework: `htc/HTC_30_TRADE_REVIEW_FRAMEWORK.md`.
+- The download script no longer saves bars from unsettled sessions. Tested on invented bars only; not yet run against the provider.
+- HTC-A: frozen candidate under prospective observation; latest classification REMAIN_CLOSED. No frozen file, class or result changed. No market data read, no evaluation run. Priority 3 is not authorized.
+
+## 2026-12-27: governing methodology approved
+- **`governance/ASPS_CONSOLIDATED_GOVERNING_METHODOLOGY.md` revision 5 is the authoritative ASPS document** (A-1a), frozen in `governance/GOVERNING_FREEZE.sha256`.
+- `reports/adaptive_strategy_implementation_spec.md` is **historical** (A-9).
+- Earnings research (ERC) **stopped by the owner, no verdict** (A-9). 27 of 40 stocks were run. This is neither a failure nor a plan to resume.
+- V2_6 prospective protocol inactive (A-9).
+- Recorder defect corrected (`htc/HTC_RECORDER_CORRECTION_1.md`). Strategy logic unchanged.
+- Where the HTC observation will run is not decided. Priority 3 is authorized as an assessment only.

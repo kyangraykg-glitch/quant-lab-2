@@ -42,6 +42,8 @@ The 10 minor findings were also corrected.
 
 ### Limits
 - The checks were made by reading documents and code. The HTC card was not tested on charts or with a person.
+- **The statement in Part 2 that running after 17:00 "is safe" is a judgement from reading code, not a verified fix.** See section 4a of the [HTC reconciliation](proposed/HTC_OBSERVATION_RECONCILIATION.md).
+- Revision 3a (Priority 3 definition, the wording above, and the working behind the one-in-twelve figure) came after this re-audit.
 - The reviewer did not recheck matched controls, the full data inventory, or the searches of other branches.
 - This page was written after the final confirmation, so it has not been reviewed. Parts 2 to 4 reproduce the reports with only heading levels changed.
 - The reviewer is an AI and may share the author's blind spots. The owner's reading remains the final check.

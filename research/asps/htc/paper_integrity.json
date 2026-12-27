@@ -1,0 +1,7 @@
+{
+ "bar_minutes": 30,
+ "settle_minutes": 60,
+ "recheck_sessions": 10,
+ "authority": "owner decision A-13, 2026-12-27: narrowly scoped recording-integrity correction, synthetic-data tests only",
+ "note": "settle_minutes is a precaution, not a verified property of the data provider"
+}

@@ -1,6 +1,6 @@
 # HTC-A 30-trade review: proposed framework
 
-> **DRAFT, 2026-12-27. NOT APPROVED (decision A-12).** To count as pre-registered, it must be approved before the first observed trade closes. It changes no HTC rule, frozen criterion or class, and does not amend HTC-A's approved protocol.
+> **Superseded draft, kept as a record.** The approved version, with the owner's clarifications, is [`htc/HTC_30_TRADE_REVIEW_FRAMEWORK.md`](../../htc/HTC_30_TRADE_REVIEW_FRAMEWORK.md).
 
 ## 1. What the review decides
 The approved protocol requires an owner review at 30 closed trades but does not say what a given result means. This framework supplies that.
@@ -82,7 +82,7 @@ Tested by resampling HTC-A's past results, shifted to different true averages. I
 | +0.64R (as in history) | 3% | 26% | 71% |
 
 **In plain terms:**
-- A worthless strategy would pass about 1 time in 12. That is why passing is not validation.
+- A worthless strategy would pass about 1 time in 12 (working in section 11). That is why passing is not validation.
 - A strategy that truly earns +0.30R would be rejected about 1 time in 5 and often end inconclusive. At HTC-A's spread, +0.30R usually comes with a profit factor below 1.75, so the two objectives pull apart.
 - A win-rate cut-off is close to a coin toss for a strategy whose true rate is about 50%. That is why criterion 4 allows the owner to accept the figure.
 
@@ -123,4 +123,45 @@ Permission to fetch the data ends **2031-12-31**.
 7. The 2031 rules: count-only check, reduced review, 12-trade minimum.
 8. Judging the counted setups instead of the account book, and leaving out C5 and C8 as requirements.
 
-**Source of the figures:** [`review_odds.py`](review_odds.py), [output](review_odds_output.txt). Arithmetic on committed trade records. No market data was read and no strategy was run.
+## 11. Working behind "about 1 time in 12"
+
+**Question:** if HTC-A truly earned nothing after costs, how often would 30 trades still meet the standard by luck?
+
+**Method**
+1. Take HTC-A's 75 past setups, after stressed costs: average +0.644R, spread 1.96R.
+2. Subtract 0.644R from every trade. The average is now exactly 0R, with the same spread and large winners.
+3. Draw 30 of these at random, with repeats allowed. Do this 20,000 times.
+4. Count how often a set of 30 meets criteria 1, 2, 3, 5 and 6 together.
+
+| Test | Met alone | Met with all tests above it |
+|---|---|---|
+| Average ≥ +0.30R | 19.8% | 19.8% |
+| Profit factor ≥ 1.75 | 7.9% | 7.9% |
+| Drawdown ≤ 15R | 78.6% | 7.9% |
+| Positive without the best three | 13.2% | 7.9% |
+| 90% lower bound above 0 | 8.8% | **7.9%** |
+
+**7.9% is 1 in 12.6.** The profit factor does almost all the work. The last three tests removed no further cases here.
+
+**Check by hand for the first line:** the average of 30 trades has an uncertainty of 1.96 ÷ √30 = 0.36R. A result of +0.30R is 0.84 of that away from zero, which happens by luck about 20% of the time.
+
+**Assumptions, and what they do**
+
+| Assumption | Effect |
+|---|---|
+| Future trades have the same spread as the 75 past ones | Unknown. If they differ, so does the figure |
+| Trades are independent | **Makes it look too low.** Keeping trades from the same week together gives 10.3%, or 1 in 10 |
+| "Worthless" means every trade is 0.644R worse | Shrinking only the winners instead gives 7.2%, or 1 in 14; with weeks kept together, 9.3%, or 1 in 11 |
+| Criterion 5 uses a simple formula, not the month-by-month method | Small here, because it removed no cases |
+| Criterion 4 (win rate) is left out | The owner may accept the figure, so it cannot be simulated |
+| Criterion 7 (matched control) is left out | It can only lower the pass rate. It needs market bars, so the size is unknown |
+
+**What the figure does not cover.** "Worthless" here means an average of 0R. A strategy that merely rides a rising market can average above 0R with no skill, and would pass more often. At +0.15R it passes about 16% of the time. Only criterion 7 guards against that.
+
+**A fair summary: roughly 1 in 10 to 1 in 14, most likely nearer 1 in 10 to 1 in 11 because trades cluster.** It is an estimate from 75 trades, not a guarantee.
+
+**Files:** [`false_pass_check.py`](false_pass_check.py), [output](false_pass_check_output.txt).
+
+---
+
+**Source of the other figures:** [`review_odds.py`](review_odds.py), [output](review_odds_output.txt). Arithmetic on committed trade records. No market data was read and no strategy was run.

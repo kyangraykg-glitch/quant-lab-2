@@ -1,6 +1,6 @@
 # HTC-B comparison record: proposed observation protocol
 
-> **DRAFT, 2026-12-27. NOT APPROVED. Nothing may be recorded for HTC-B until the owner approves this (decision A-11).** HTC-A's approved protocol is unchanged and takes priority in any conflict.
+> **Superseded draft, kept as a record.** The approved version, with the owner's clarifications, is [`htc/HTC_B_OBSERVATION_PROTOCOL.md`](../../htc/HTC_B_OBSERVATION_PROTOCOL.md).
 
 ## 1. Purpose
 HTC-A and HTC-B take the **same entries** and manage them differently. This record answers one question: *on new trades, what does holding the whole position gain and cost, compared with taking half at the prior high?*

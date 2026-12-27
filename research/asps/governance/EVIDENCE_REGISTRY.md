@@ -1,6 +1,6 @@
 # ASPS evidence registry
 
-**Date:** 2026-12-27. **Status:** draft companion to the Consolidated Governing Methodology. Records to commit `ad73ec3`. No market data was read and no evaluation was run.
+**Date:** 2026-12-27. **Status:** companion to the Consolidated Governing Methodology (approved 2026-12-27). Records to commit `ad73ec3`. No market data was read and no evaluation was run.
 
 ## How to read it
 
@@ -119,6 +119,20 @@ SPY and QQQ: **34 trades**, +0.389R. Not evidence.
 |---|---|---|---|---|
 | **E-40** | Status in methodology §16.1 | Established from records; cannot cover what a person has seen on charts | Reviewed | `data_expansion/allocation.json` and amendments 1–8; `EXPOSURE_AUDIT.md`; `results/test_ledger.json`; `docs/research_ledger.md` |
 
-## 8. Not recalculated
+## 8. Added from the original outline (revision 4)
 
-Matched controls, bootstrap ranges, HCR, IM, P-MR3, APv1, MPO, Strategy A, SSS, revised breakout, D5, V4 and all Lab results are quoted from their reports. They could be checked further from committed files without new market data, if the owner wants it.
+Figures marked *partially verified* were added up again from committed ledgers by [`check_outline_findings.py`](check_outline_findings.py) ([output](check_outline_findings_output.txt)). SPY and QQQ, 2016–2021, stressed.
+
+| ID | Finding | Strength | Method | Source | What it does not show |
+|---|---|---|---|---|---|
+| **E-42** | **Late or mislabeled structure.** A 1-hour swing is confirmed a median 11 fifteen-minute bars (about 2.75 trading hours) after its extreme; major swings a median 1,118 clock minutes, overnight included. Ranges were recognized after a median 75% of their observed life. "Transition" was a leftover category (about 1,411 labels). APv1 used the latest ordinary 1-hour low as the protected level | Established for those detectors | Reviewed | `h2_structure_first/assessment/ASSESSMENT.md`; `b1v3/EA_AUDIT_REPORT.md` §3; `pre_implementation_contract_audit/AUDIT.md` §1.4; `revised_breakout/REVIEW.md` | How fast a trader reads the same structure |
+| **E-43** | **Consolidation gate removed (C1).** Setup book: 153 trades and +14.65R became 161 and +17.24R. Range of the difference −3.51R to +9.42R. Eight new trades added +2.62R. **Rejected by its frozen rule:** drawdown 23.35R against 22.45R | Inconclusive | Partially verified; range Reviewed | `b1v3/EA_AUDIT_REPORT.md` §1 | That the gate is useful or useless |
+| **E-44** | **EMA-free entries (N1).** Setup book: 153 trades and +8.22R became 308 and **−7.79R**; drawdown 21.8R to 42.4R. The range of the difference includes zero (−48.3R to +16.7R) | Rejected: Established for that build. Size of the harm: Directional | Partially verified; range Reviewed | `b1v3/REVISIONS_REPORT.md` | That EMAs predict. They removed trades that the other B1 rules let in |
+| **E-45** | **Bearish 1-hour group in B1.** Long breakouts with a bearish 1-hour label: **44 trades**, +15.61R, more than the whole book's +14.65R. The later frozen test (B1 T): 39 trades +0.455R; 2022–24, 16 trades +0.241R, INCONCLUSIVE; 2025–26, 11 trades −0.342R | Inconclusive | Subgroup Reviewed; B1 T Partially verified | `b1v3/EA_AUDIT_REPORT.md` §3; `b1v3/T_REFERENCE_REPORT.md`; `consolidated/evidence/` | An edge: the group was chosen after seeing results |
+| **E-46** | **B1 V4: more trades, less from each.** Setup book 153 to 220 trades; +0.096R to +0.063R each; PF 1.19 to 1.13; drawdown 22.4R to 24.8R; total +14.65R to +13.82R. Portfolio 146 to 200 trades; +0.110R to +0.073R | Established that it met neither its criteria nor the objectives | Partially verified | `b1v3/V4_EVALUATION_REPORT.md` | — |
+| **E-47** | **Immediate breakouts against retests, with entry capped at 0.25R above the close.** Portfolio book: 136 immediate +0.033R each; 177 retests −0.117R. The range for immediate breakouts includes zero (−0.143R to +0.203R) | Directional | Reviewed | `rule_attribution/REPORT.md` §§1–4 | A profitable breakout |
+| **E-48** | **Options and futures.** An options affordability review and a futures feasibility note exist. No strategy was tested on either. ETF findings are not evidence for them | Unverified | Reviewed | `account/OPTIONS_REVIEW.md`; `docs/lab5_futures_feasibility.md` | Any applicability |
+
+## 9. Not recalculated
+
+Matched controls, bootstrap ranges, HCR, IM, P-MR3, APv1, MPO, Strategy A, SSS, revised breakout, D5 and all Lab results are quoted from their reports. They could be checked further from committed files without new market data, if the owner wants it.

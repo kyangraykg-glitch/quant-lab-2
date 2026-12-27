@@ -11,7 +11,10 @@ Each run, as of the last completed session:
   - records every V30 signal whose trigger session is on or after the start, managed by A (htc.simulate), unchanged;
   - appends to evidence/paper/observations.csv; a trade recorded as closed may never change (the run stops if a
     recomputation differs), open trades are updated; each run appends a line with the ledger hash to run_log.jsonl.
-No live orders; no parameter may change during observation."""
+No live orders; no parameter may change during observation.
+
+Correction (owner, 2026-12-27; HTC_RECORDER_CORRECTION_1.md): an instrument without any candidate correction no longer stops
+the run, and run_log.jsonl lists the instruments with no recorded setup. No strategy rule or recorded field changed."""
 from __future__ import annotations
 
 import hashlib
@@ -94,6 +97,8 @@ def run(asof):
     for sym in cfg["instruments"]:
         I = build(sym, cfg, asof)
         sig = htc.scan(I, "30m")
+        if len(sig) == 0:       # no candidate correction yet: the scan returns a table without columns
+            continue
         sig = sig[sig["status"] == "signal"]
         sig = sig[in_window(I.sess.index[sig["s"].astype(int)].to_series(), cfg["start_session"], asof)]
         for _, r in sig.iterrows():
@@ -116,6 +121,7 @@ def run(asof):
     closed = led[led["state"] == "closed"]
     log = {"run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "asof": str(asof),
            "observations": int(len(led)), "closed": int(len(closed)), "open": int((led["state"] == "open").sum()),
+           "no_opportunity": [s for s in cfg["instruments"] if not (led["sym"] == s).any()],
            "ledger_sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
     with open(EV / "run_log.jsonl", "a") as fh:
         fh.write(json.dumps(log) + "\n")

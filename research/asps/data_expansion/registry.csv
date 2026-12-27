@@ -25,3 +25,10 @@ large caps (conditional),2016-01-04,2021-12-31,conditional development (not enab
 large caps (conditional),2022-01-01,2024-12-31,untouched confirmation reserve,none,not requested; separate approval
 all instruments,2025-01-01,2026-12-31,final holdout (locked; not untouched: Lab 2 test run),Lab 2 test run (SPY QQQ IWM DIA),not requested
 all instruments,260 reserved sessions in 2016-2021,,reserved (replay),none by rule,stored for continuity; flagged; never event sessions
+SPY QQQ,2025-01-02,2026-12-18,CORRECTION 2026-12-27 (owner A-8): used; not available for independent confirmation; replaces the final-holdout row for these two,released by amendment 3 (2026-12-20); consolidated evaluation and later approved studies,no further use without the seven conditions
+SPY QQQ,2026-12-19,2026-12-31,CORRECTION 2026-12-27 (owner A-8): warm-up only for HTC observation,none; no session requested yet,amendment 2 from 2027-01-04 after the close
+SPY QQQ,2027-01-04,,CORRECTION 2026-12-27 (owner A-8): prospective,none,HTC-A recording (amendment 2); HTC-B comparison reads the same bars (amendment 9)
+40 stocks (stocks/ universe),2016-01-04,2021-12-31,CORRECTION 2026-12-27 (owner A-8): development; missing from this file until now,HTCX; ERC (27 of 40); Structural Recovery,30-minute cached; amendments 7 to 7b
+40 stocks (38 at most still listed),2022-01-01,2024-12-31,CORRECTION 2026-12-27 (owner A-8): never downloaded; reserve,none; market path known through SPY and QQQ,not requested; separate approval
+IWM DIA,2025-01-01,2026-12-04,CORRECTION 2026-12-27 (owner A-8): partly exposed,Lab 2 test run,not requested
+SPY QQQ,2022-01-01; 2025-01-01,2024-12-31; 2026-12-18,CORRECTION 2026-12-27 (owner A-8): reserved replay sessions: 125 and 5 (beside the 260 in 2016-2021),replay exposure,flagged; never event sessions

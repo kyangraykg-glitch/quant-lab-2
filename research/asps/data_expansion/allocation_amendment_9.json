@@ -1,0 +1,11 @@
+{
+ "record": "data_expansion_allocation_amendment_9",
+ "amends": "allocation_amendment_2.json, which is not modified",
+ "date": "2026-12-27",
+ "status": "recorded before any paper-observation request",
+ "authority": "owner decision A-11 of 2026-12-27",
+ "adds": "Bars fetched under amendment 2 may also be read, without any further request, to record HTC-B management on HTC-A's observed trades, as a comparison only.",
+ "not_covered": "any additional request, instrument, timeframe or period; HTC-B entries of its own; matched controls; buy-and-hold comparison; optimization; live orders",
+ "expires": "with amendment 2",
+ "additional_cost": "none permitted"
+}

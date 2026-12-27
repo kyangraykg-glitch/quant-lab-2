@@ -1,0 +1,12 @@
+== setup
+B1 V3 benchmark (A0 x R3): 153 trades, +14.65R, +0.096R each, PF 1.19, 56.9% wins, DD 22.4R
+C1, consolidation gate removed: 161 trades, +17.24R, +0.107R each, PF 1.21, 57.1% wins, DD 23.3R
+A0 x R1 (N1's comparison): 153 trades, +8.22R, +0.054R each, PF 1.10, 48.4% wins, DD 21.8R
+N1, EMA-free entries: 308 trades, -7.79R, -0.025R each, PF 0.96, 44.8% wins, DD 42.4R
+B1 V4: 220 trades, +13.82R, +0.063R each, PF 1.13, 57.7% wins, DD 24.8R
+== portfolio
+B1 V3 benchmark (A0 x R3): 146 trades, +16.10R, +0.110R each, PF 1.22, 57.5% wins, DD 18.6R
+C1, consolidation gate removed: 154 trades, +18.69R, +0.121R each, PF 1.24, 57.8% wins, DD 19.5R
+A0 x R1 (N1's comparison): 145 trades, +10.38R, +0.072R each, PF 1.13, 49.0% wins, DD 18.0R
+N1, EMA-free entries: 295 trades, -2.15R, -0.007R each, PF 0.99, 45.4% wins, DD 35.1R
+B1 V4: 200 trades, +14.57R, +0.073R each, PF 1.15, 58.0% wins, DD 19.0R

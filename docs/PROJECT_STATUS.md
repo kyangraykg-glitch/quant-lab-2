@@ -91,3 +91,6 @@ V2_6 remains the prospective benchmark: the logger and its protocol are unchange
 `docs/strategy_v4_results.md` covers V4_A (an early entry at the breakout bar) and V4_B (a 1h context re-check at entry). Both failed the promotion criteria frozen beforehand on 2016–2021, so V4_C and the 2022–24 reference run did not happen.
 
 The opportunity, attempt and trade records for V2_6, V3_D, V3_E, V4_A and V4_B, with a data dictionary and reconciliation, are in `results/v4_export/`. V3_D remains the development benchmark.
+
+## 2026-12-27: status note
+V2_6 prospective protocol **inactive** (owner, A-9). It was set to start 2026-12-07. No observation was ever recorded, and V2_6 is closed. The only active observation is HTC, from 2027-01-04. V3_D is no longer a development benchmark: its corrected 2016–2026 result was slightly negative (−0.023R a trade, 921 trades).

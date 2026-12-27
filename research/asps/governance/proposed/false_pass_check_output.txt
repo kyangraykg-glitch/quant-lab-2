@@ -1,0 +1,17 @@
+input: 75 trades, average +0.644R, spread 1.96R
+worthless version, shifted : average -0.000R, wins 44%
+worthless version, smaller wins: average -0.000R, wins 51%, spread 1.15R
+
+base case: chance a worthless strategy meets each test, and all tests up to that point
+  average >= +0.30R           19.8%   cumulative  19.8%
+  profit factor >= 1.75        7.9%   cumulative   7.9%
+  drawdown <= 15R             78.6%   cumulative   7.9%
+  positive without best 3     13.2%   cumulative   7.9%
+  90% lower bound > 0          8.8%   cumulative   7.9%
+  all five: 7.91% = 1 in 12.6; simulation error about +/-0.37%
+
+sensitivity (all five tests)
+  shifted, single trades (reported)    8.1% = 1 in 12
+  shifted, whole weeks together        10.3% = 1 in 10
+  smaller wins, single trades          7.2% = 1 in 14
+  smaller wins, whole weeks together   9.3% = 1 in 11

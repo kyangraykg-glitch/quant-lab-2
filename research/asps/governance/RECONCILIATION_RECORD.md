@@ -37,6 +37,23 @@
 | **D-27** | **Maintenance as the default** | Drafts 1 and 2 said approval would put the project into maintenance. The owner has not agreed that ASPS must wait for HTC, or that no opportunity remains | *Corrected* in §20 | A-1b |
 | **D-28** | **What HTC-A's observation permission covers** | Amendment 2 allows the bars for HTC-A recording only. HTC-B recording, matched controls and a buy-and-hold comparison would be new uses of the same bars | Raised in both drafts | A-11, A-12 |
 
+### Updates after the owner's final review, 2026-12-27
+
+The rows above are kept as written. Current state:
+
+| # | Now |
+|---|---|
+| D-01 | Outline substance reconciled. Original wording still unavailable |
+| D-02, D-11 | Dated corrections added to `registry.csv` (A-8) |
+| D-03, D-28 | HTC-B comparison approved; `allocation_amendment_9.json` covers the reading of HTC-A's bars. Matched-control and buy-and-hold data permission is still to be granted at the review |
+| D-04, D-25 | Notice, card and addendum approved and in `htc/` (A-13) |
+| D-06 | 15R preferred, with explicit owner acceptance above it. HTC's win-rate decision is not universal (A-6) |
+| D-07 | Review framework approved (A-12) |
+| D-08 | One label approved (A-5) |
+| D-14, D-27 | Approved as proposed (A-1e, A-1b) |
+| D-16 | Checks approved without a universal confidence gate (A-7) |
+| D-17, D-18, D-23 | Dated notes applied (A-9) |
+
 ## 2. What the new document changes compared with earlier ones
 
 | Earlier governance | Draft |
@@ -57,9 +74,9 @@ Searched: every branch of `quant-lab-2`, the `quant-lab` repository, and this se
 
 | # | Missing source | How it is known | Effect on the governing document | Needed before approval? |
 |---|---|---|---|---|
-| **M-1** | **The earlier outline, Sections 0–13** | The 2026-12-27 directive asks for its "substantive evidence and requirements" to be incorporated | The structure follows the directive's Sections 0–21. **Any requirement that appeared only in the outline is missing, and I cannot tell what that would be** | **Yes, if you want that instruction fully met.** The most important gap |
-| **M-2** | **The six-question framework** | The directive replaces it with nine questions | Small. The replacement is complete. We cannot check whether a useful question was dropped | No |
-| **M-3** | **The document or message defining Priorities 1, 2 and 3** | Both directives name "Priority 3". The second says it decides whether a material opportunity remains | The document can say only that Priority 3 is not authorized. It cannot state its scope or method | Not for approval. **Yes, before Priority 3 starts** |
+| **M-1** | **The earlier outline, Sections 0–13** | **Substance received 2026-12-27** as the owner's consolidated restatement. The original wording has not been supplied | Resolved in substance. Every requirement is traced in [`OUTLINE_RECONCILIATION.md`](OUTLINE_RECONCILIATION.md) | No |
+| **M-2** | **The six-question framework** | The owner's restatement lists its six topics. Exact wording not supplied | Resolved in substance. All six topics are in the nine questions, which supersede them | No |
+| **M-3** | **The definition of Priority 3** | **Received 2026-12-27.** The definitions of Priorities 1 and 2 have not been supplied | Resolved. Quoted word for word in §20. Its nine points match the nine questions in §18, so no requirement had to change | No. Priority 3 was authorized as an assessment on 2026-12-27 |
 | **M-4** | **The Pine V2 strategy** (script or rules) | `account/ACCOUNT_RESULTS.md` lists it as "Candidate C", deferred | Your own strategy has never been read or tested here. The document cannot say whether it overlaps a closed pathway | No |
 | **M-5** | **A written account of how you read a chart** | No record shows that one exists. The project holds only fitted rules, partial replay answers and ratings | The manual-to-system problem stays unresolved (L-1, Q-1) | No |
 | **M-6** | **Records of real trades, written before the outcome** | No record shows that they exist. `journal/trades.csv` has four, all logged afterwards | Nothing can be said about your real trading results | No |

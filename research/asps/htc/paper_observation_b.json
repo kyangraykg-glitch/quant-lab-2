@@ -1,0 +1,13 @@
+{
+ "approved": true,
+ "approval": "owner decision A-11, 2026-12-27: comparison record only; script authorized subject to passing its integrity tests",
+ "candidate": "HTC-B: htc.simulate_full on HTC-A's observed trades only, frozen at aad73ba (htc2_freeze.sha256)",
+ "data": "bars already saved for HTC-A; no request (data_expansion/allocation_amendment_9.json)",
+ "costs": "as HTC-A: stressed 0.04 round trip and 0.02 slippage per side; base cost also recorded; no dividend credit",
+ "pairs_warning_below": 100,
+ "cluster_days": 7,
+ "bootstrap_draws": 5000,
+ "bootstrap_seed": 0,
+ "range_needs_clusters": 10,
+ "live_orders": false
+}

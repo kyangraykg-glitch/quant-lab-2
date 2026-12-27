@@ -1,6 +1,6 @@
 # HTC observation: checklist reconciliation and proposed corrections
 
-> **PROPOSED, 2026-12-27. NOT APPROVED (decision A-13).** No frozen file or approved protocol has been edited. Until approval, **do not follow the checklist in section 9 of `HTC_STRATEGY_SPEC.md`.**
+> **Approved 2026-12-27 (decision A-13).** This file is the comparison record. The approved texts are the [supersession notice](../../htc/HTC_CHECKLIST_SUPERSESSION_NOTICE.md), the [card](../../htc/HTC_A_OBSERVATION_CARD.md) and the [addendum](../../htc/PAPER_OBSERVATION_ADDENDUM_1.md). Sections 5 to 8 below are the proposals as they were presented. **O1, O2 and O10 are now handled in code;** see the addendum.
 
 ## 1. The problem
 The checklist describes the first design of HTC. The owner corrected it on 2026-12-19, and the frozen candidate uses a 30-minute trigger instead of a 1-hour one. The specification keeps the old text in several places, with the corrections at the end (section 11).
@@ -40,7 +40,7 @@ The checklist describes the first design of HTC. The owner corrected it on 2026-
 
 | # | Finding | Effect | Proposed correction |
 |---|---|---|---|
-| **O1** | **A partial bar could be saved permanently.** The download stops 16 minutes before the current time and later downloads never go back. Run at 16:05, its window ends at 15:49, inside the 15:30–16:00 bar. *Found by reading the code. Not tested, because that needs a data request* | **High.** A wrong closing bar could alter signals and exits, with no warning | Run only **after 17:00 New York time** (after 14:00 on early-close days). Never during a session |
+| **O1** | **A partial bar could be saved permanently.** The download stops 16 minutes before the current time and later downloads never go back. Run at 16:05, its window ends at 15:49, inside the 15:30–16:00 bar. *Found by reading the code. Not tested, because that needs a data request* | **High.** A wrong closing bar could alter signals and exits, with no warning | **Mitigation, not a verified fix:** run only after 17:00 New York time (after 14:00 on early-close days), never during a session. See section 4a |
 | **O2** | The daily script checks `htc.py` only. `bars.py`, which builds the bars, is also frozen but is not checked | Medium. A change there could go unnoticed | Before each run: `sha256sum -c htc2_freeze.sha256`. All seven files matched today. That list does not cover the recording script, the download script, the access gate or the configuration, so record their checksums in the addendum when it is approved |
 | **O3** | The script records **every** qualifying setup. HTC's headline figures (72 trades) come from the one-position-per-instrument book. History has 75 against 72 | Medium. "30 trades" could be read two ways | State that the 30 are setups, as the protocol says, with the account book beside them |
 | **O4** | Signals that are later cancelled are not recorded | Low | Note it. No change to the script |
@@ -51,6 +51,25 @@ The checklist describes the first design of HTC. The owner corrected it on 2026-
 | **O9** | The script runs after the close, using the full day's bars | It tests the rules. **It does not test whether a person can follow them in real time** | State this limit plainly |
 | **O10** | The script does not check for **missing** bars or sessions | Medium. A gap in the data could pass unnoticed | After each run, confirm that every session since the start has a full set of bars: 13 on a normal day, 7 on a 13:00 close |
 | **O11** | No script produces the one-position-per-instrument account book | Low | Prepare it by hand from the ledger for the review, or approve a small reporting script later |
+
+### 4a. The recording risk: what is known and what is not
+
+| Statement | Basis |
+|---|---|
+| The download asks for data up to 16 minutes before it is run | **Confirmed in the code** |
+| A saved bar is never downloaded again | **Confirmed in the code** |
+| A run at 16:05 asks for data ending inside the final 15:30–16:00 bar | **Confirmed by arithmetic** |
+| The provider would then return an *incomplete* bar | **Assumed.** It might return nothing, or a complete bar. Not tested |
+| At 17:00 the request ends at 16:44, after the final bar has closed | **Confirmed by arithmetic** |
+| The final bar returned at 17:00 is therefore complete and final | **Inferred, not verified.** The provider could publish late or revise the bar afterwards. The script would not notice |
+
+**So 17:00 is a sensible precaution, not a guarantee.** The re-audit report calls it "safe"; that was also a judgement from reading code.
+
+**What would make it a verified fix** (*written before approval. Since then: part 1 is done and tested on invented bars; part 2 is built but cannot run before 2027-01-04*):
+1. *Without market data:* change the download so that it saves only bars that had already ended at the request time, and test that with invented bars. This edits a script used by the approved observation, so it needs approval.
+2. *With data, from 2027-01-04:* for the first 10 sessions, request the same day's bars again the next day and compare them. Any difference means the timing or method must change. The 10 is a suggestion. This also needs a small approved check, because the current script never asks twice.
+
+Until both are done, describe the recording as "run with a precaution, not verified". Together they would show that the method works on the days checked, not that it can never fail.
 
 ---
 
@@ -122,7 +141,7 @@ The checklist describes the first design of HTC. The owner corrected it on 2026-
 
 > **To be saved as `htc/PAPER_OBSERVATION_ADDENDUM_1.md` if approved.** It explains how to run the approved protocol. It does not change it.
 >
-> 1. Fetch and record after 17:00 New York time (14:00 on early-close days), never during a session.
+> 1. Fetch and record after 17:00 New York time (14:00 on early-close days), never during a session. This is a precaution against saving an incomplete final bar. It has not been verified in operation (section 4a).
 > 2. Before each run, check all frozen files with `sha256sum -c htc2_freeze.sha256`, and the recording script, download script, access gate and configuration against the checksums listed here on approval: ____. If any differ, do not run. After each run, confirm that no bar or session is missing.
 > 3. The 30 closed trades are recorded setups. The account book is prepared from the ledger and shown beside them at the review.
 > 4. Reports state that no dividends are credited and cancelled signals are not recorded.

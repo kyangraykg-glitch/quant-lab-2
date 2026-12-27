@@ -1,24 +1,64 @@
-# Decisions for the owner
+# Owner decisions
 
-**Updated:** 2026-12-27, after the owner's second directive. Nothing marked *open* is in force.
+**Updated:** 2026-12-27, after the owner's final governance approval.
 
-## 1. Summary
+## 1. Decision record
 
-| # | Decision | Status | Recommendation |
-|---|---|---|---|
-| **A-1** | Approve the governing document | **Deferred by owner** | Review first |
-| **A-2** | Close Structural Recovery as a standalone strategy | **Approved 2026-12-27** | — |
-| **A-3** | Draft an HTC-B comparison protocol | **Drafting approved; draft delivered** | See A-11 |
-| **A-4** | Draft a 30-trade review framework | **Drafting approved; draft delivered** | See A-12 |
-| **A-5** | HTC-A's current label | Deferred | Accept |
-| **A-6** | Meaning of the objectives | Deferred | Accept, in three parts |
-| **A-7** | Three checks for future evaluations | Deferred | Accept |
-| **A-8** | Update the data registry | Deferred | Accept |
-| **A-9** | Housekeeping on old records | Deferred | Accept, in three parts |
-| **A-10** | Supply missing sources | Deferred | Supply the outline and Priority 3 first |
-| **A-11** | Approve the HTC-B protocol | **Open. Decide before 2027-01-04** | Approve |
-| **A-12** | Approve the 30-trade framework | **Open. Decide before the first observed trade closes** | Approve |
-| **A-13** | Approve the corrected HTC materials | **Open. Decide before 2027-01-04** | Approve all three parts |
+| # | Decision | Status, 2026-12-27 | Owner's terms | Put into effect in |
+|---|---|---|---|---|
+| **A-1a** | Governing document | **Approved** | Subject to final integrity checks, which passed | Revision 5, §21 |
+| **A-1b** | Meaning of maintenance | **Approved** | Not tied to HTC's timetable | §20 |
+| **A-1c** | Nine-question framework | **Approved, qualified** | Two pages is a default. Counts, cost ratios and condition limits are guidance. Closed items without a reopening policy need owner approval. Good reasoning does not establish profit. Evaluation in proportion to the question | §18 |
+| **A-1d** | Seven reserved-data conditions | **Approved** | — | §16.2 |
+| **A-1e** | Implementations against concepts | **Approved** | — | §15 |
+| **A-2** | Structural Recovery closed as standalone | **Approved** | Classes and evidence preserved | §6.3, §15 |
+| **A-3, A-4** | Drafting of the HTC-B protocol and review framework | **Complete** | Now A-11 and A-12 | — |
+| **A-5** | HTC-A's description | **Approved** | "Frozen candidate under prospective observation; latest classification REMAIN_CLOSED" | §14 |
+| **A-6a** | Objective hierarchy | **Approved** | — | §1 |
+| **A-6b** | 15R drawdown | **Approved** | Preferred. Exceptions need explicit owner acceptance | §1 |
+| **A-6c** | Win rate | **Decided against the proposal** | HTC's conditional decision is *not* universal. 65–75% preferred; frozen minimums kept; exceptions need explicit approval | §1 |
+| **A-7** | Checks for future evaluations | **Approved, qualified** | Concentration and matched controls yes. A confidence bound only where the design, sample and dependence justify it | §19 |
+| **A-8** | Data registry | **Approved and applied** | Dated corrections; earlier rows kept | `data_expansion/registry.csv` |
+| **A-9** | Notes on old records | **Approved and applied** | — | [Notes](A9_NOTES_PENDING_FINAL_APPROVAL.md) |
+| **A-10** | Original outline | **Reconciled** | Unavailable sources stay unresolved | [Reconciliation](OUTLINE_RECONCILIATION.md) |
+| **A-11** | HTC-B comparison | **Approved** | Record only. Shared entries are not independent. Clustering allowed for. Must pass integrity checks before use | [Protocol](../htc/HTC_B_OBSERVATION_PROTOCOL.md) |
+| **A-12** | 30-trade review | **Approved, clarified** | Eight clarifications (part 2) | [Framework](../htc/HTC_30_TRADE_REVIEW_FRAMEWORK.md), [methods](../htc/HTC_REVIEW_BENCHMARK_METHODS.md) |
+| **A-13** | HTC observation materials | **Approved** | Includes a narrow recording-integrity correction. 17:00 is a precaution, not a verified solution | [Notice](../htc/HTC_CHECKLIST_SUPERSESSION_NOTICE.md), [card](../htc/HTC_A_OBSERVATION_CARD.md), [addendum](../htc/PAPER_OBSERVATION_ADDENDUM_1.md) |
+| **Priority 3** | Whether a material opportunity remains | **Authorized as an assessment only** | No backtest, premise study, data, optimization or implementation | §20 |
+| **Portfolio threshold** | Material underperformance | **Approved** | Below +0.30R, below 1.75, or above 15R without owner acceptance. Not the same as unprofitable | Framework §4 |
+| **Repeat requests** | Re-reading observation bars | **Approved** | Integrity checks only. Same instruments, period, timeframe and source | `allocation_amendment_10.json` |
+| **Recorder defect** | `paper_observe.py` with no candidate | **Approved, corrected** | Strategy logic unchanged | [Correction 1](../htc/HTC_RECORDER_CORRECTION_1.md) |
+| **Commit and push** | Final package | **Approved** | This branch only; no merge | — |
+
+## 2. A-12 clarifications
+
+| # | Owner's clarification | Where |
+|---|---|---|
+| 1, 2 | Main criteria and the best-three-trades check approved | Framework §4 |
+| 3 | Discontinuing is an operating decision, not proof of a negative average | §1, §4 |
+| 4 | Period-dependence flag approved | §5 |
+| 5 | Benchmark methods drafted and fixed. Run only at the review, with data permission | §6 and the methods file |
+| 6 | At most one further review; any data extension is separate | §8 |
+| 7 | 2031 count-only and insufficient rules approved | §9 |
+| 8 | Both books reported. Material portfolio underperformance prevents an unqualified recommendation. Yearly consistency and frequency stay unresolved | §2, §4 |
+
+The one-in-twelve figure is described as an illustrative simulation of selected criteria, not the review's calibrated false-pass rate (§7, §11).
+
+## 3. What still needs you
+
+| # | Question | When |
+|---|---|---|
+| 1 | Where the daily observation runs | Before 2027-01-04 |
+| 2 | Data permission for the matched-control and buy-and-hold comparison | At the 30-trade review |
+
+## 4. Not authorized
+New strategy work, historical evaluation, backtests, optimization, earnings research, other market-data access or live trading.
+
+---
+
+# Earlier decision paper, kept as a record
+
+*The text below is what was put to the owner before these decisions. Its recommendations are superseded by part 1.*
 
 ## 2. Decisions with a date
 
@@ -26,7 +66,7 @@
 [Full comparison and proposed texts](proposed/HTC_OBSERVATION_RECONCILIATION.md). Parts: **(a)** a notice that the old checklist is superseded; **(b)** a corrected card; **(c)** an addendum on how to run the approved protocol.
 - **Evidence:** the checklist uses a 1-hour trigger and a stop moved to entry. The frozen code uses 30 minutes and leaves the stop alone. Separately, running the download too soon after the close could save an incomplete final bar that is never replaced.
 - **If you accept:** three new files are added. No frozen file, rule or approved protocol is edited.
-- **If you reject:** the old checklist stays as the only step-by-step guide. HTC-A's recorded results are still correct, provided the script is run late enough in the day.
+- **If you reject:** the old checklist stays as the only step-by-step guide. HTC-A's recording still uses the frozen rules, but the partial-bar risk has no agreed safeguard. Running later in the day should reduce it; that has not been verified.
 
 ### A-11. HTC-B comparison record
 [Draft protocol](proposed/HTC_B_OBSERVATION_PROTOCOL_DRAFT.md).
@@ -103,7 +143,7 @@ Each is a dated note beside the old record. Nothing is deleted or rewritten.
 ### A-10. Missing sources
 The exact list and effects are in [part 4 of the reconciliation record](RECONCILIATION_RECORD.md#4-missing-source-materials).
 - **Most useful before you approve the document:** the earlier Sections 0–13 outline. You asked for its requirements to be included, and I can confirm only what your directive restates.
-- **Needed before Priority 3 starts:** the message or document defining Priorities 1 to 3.
+- **Received:** the definition of Priority 3, now in §20. Priority 3 stays unauthorized until A-1 is approved.
 - **Optional:** the six questions, your Pine V2 script, your written chart-reading method, and earlier directives.
 - **If you supply them:** I compare them with the draft and list differences. Nothing is tested.
 - **If you do not:** the gaps stay recorded, and the document says so.

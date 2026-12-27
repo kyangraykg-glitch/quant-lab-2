@@ -1,0 +1,15 @@
+{
+ "record": "data_expansion_allocation_amendment_10",
+ "amends": "allocation_amendment_2.json, which is not modified",
+ "date": "2026-12-27",
+ "status": "recorded before any paper-observation request",
+ "authority": "owner, 2026-12-27: final governance approval, item 3",
+ "adds": "HTC observation bars already requested under amendment 2 may be requested again, solely to verify recording integrity.",
+ "limits": {
+  "symbols": ["SPY", "QQQ"], "timeframe": "30Min", "adjustment": "raw", "feed": "sip",
+  "first_session": "2027-01-04", "expires": "with amendment 2"
+ },
+ "rules": "discrepancies are logged; the original observation record is preserved; closed trades are never silently revised",
+ "not_covered": "reserved historical data, the 2026 warm-up bars, any other instrument, timeframe, source or period, strategy evaluation, matched controls or buy-and-hold comparison",
+ "additional_cost": "none permitted"
+}
