@@ -111,3 +111,8 @@ Gates not met: net −0.002R per trade after costs; matched excess +0.093R, not 
 - Authorized, frozen and run once (`recovery/SR_RESULTS.md`). Long class PROMISING (portfolio +0.08R, PF 1.13); bearish mirror UNSUCCESSFUL.
 - The independent audit found the profit concentrated in a few market-wide rebound days. Recommendation: close as standalone; awaiting the owner's decision.
 - 2022–2024 stock data untouched. HTC-A/B unchanged; prospective observation starts 2027-01-04. Scheduled earnings-data pull disabled.
+
+## 2026-12-27: consolidated governing methodology, DRAFT pending owner approval
+- Draft, evidence registry, reconciliation, independent audit and owner decisions are in `governance/`. The draft supersedes nothing until the owner approves it.
+- The owner's directive of 2026-12-27 rules out reopening Structural Recovery as a standalone strategy. Its frozen class is unchanged (long PROMISING, bearish UNSUCCESSFUL). Formal confirmation is decision A-2.
+- No market data read, no evaluation run, no frozen file changed. No development is active.
