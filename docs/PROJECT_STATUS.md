@@ -94,3 +94,5 @@ The opportunity, attempt and trade records for V2_6, V3_D, V3_E, V4_A and V4_B, 
 
 ## 2026-12-27: status note
 V2_6 prospective protocol **inactive** (owner, A-9). It was set to start 2026-12-07. No observation was ever recorded, and V2_6 is closed. The only active observation is HTC, from 2027-01-04. V3_D is no longer a development benchmark: its corrected 2016–2026 result was slightly negative (−0.023R a trade, 921 trades).
+
+**2026-12-27, maintenance.** Active ASPS development is concluded by owner decision and Priority 3 is complete. Only passive HTC observation continues. See `research/asps/PROJECT_STATUS.md`.

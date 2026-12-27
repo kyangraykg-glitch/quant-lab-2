@@ -138,3 +138,12 @@ Gates not met: net −0.002R per trade after costs; matched excess +0.093R, not 
 - V2_6 prospective protocol inactive (A-9).
 - Recorder defect corrected (`htc/HTC_RECORDER_CORRECTION_1.md`). Strategy logic unchanged.
 - Where the HTC observation will run is not decided. Priority 3 is authorized as an assessment only.
+
+## 2026-12-27: active development concluded; maintenance
+- **Owner decision:** Priority 3 is complete and its outcome is maintenance (Option B). No identified direction satisfies the governing framework.
+- **The original objective is unchanged and has not been achieved.** This is a project decision, not a conclusion that technical trading cannot be profitable.
+- **Preserved unchanged:** the frozen governing methodology, specifications, evidence, corrected execution contracts, classifications and the HTC-A/HTC-B observation protocols.
+- **Permitted:** passive HTC observation, and only the operational arrangements it needs, subject to data permission, feasibility and the owner's authorization.
+- **Not to be started or proposed:** development, backtests or evaluations, optimization, new indicators or filters, further assessments or audit cycles, strategy-representation work, discretionary decision recording, reopening closed implementations, or governance changes without a material defect.
+- **Reconsideration:** only on genuinely new evidence that arises independently of a research cycle, through the frozen framework, with the owner's explicit approval. Nothing reopens automatically.
+- **Clarification:** the 20 replay episodes were blind, first-viewing decisions recorded before outcomes. The gap was too few complete decisions, not missing blinding.
