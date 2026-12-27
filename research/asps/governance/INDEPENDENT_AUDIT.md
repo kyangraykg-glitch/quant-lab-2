@@ -27,7 +27,7 @@ I checked the main claims against their sources. All nine material findings were
 - **Length.** HTC figures still appear in §12, §14 and §20, because each supports a different decision. The duplicate in §7 was removed.
 - **Minimum counts and cost ratios** are starting points in §18, not limits. No evidence supports fixed values.
 
-**Closing check.** The same reviewer then checked revision 2. It found M1–M9 substantively fixed and no frozen class or contract value changed. It raised one more material point and seven small ones:
+**Closing check.** The full report is in [`SECOND_AUDIT_AND_CORRECTIONS.md`](SECOND_AUDIT_AND_CORRECTIONS.md). The same reviewer then checked revision 2. It found M1–M9 substantively fixed and no frozen class or contract value changed. It raised one more material point and seven small ones:
 - *Material:* the new measurement step had no frozen test or review before it. Fixed in §18, which now also says what scope approval does and does not authorize.
 - *Minor:* wording in §1, §7, §14, §15, §18 and §20. All fixed.
 - Its verdict was that the draft is fit to present once the material point is corrected. These last edits are the author's and have not been reviewed again.

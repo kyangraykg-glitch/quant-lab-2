@@ -1,15 +1,16 @@
 # ASPS Consolidated Governing Methodology
 
-> **DRAFT, revision 2 (after independent audit), 2026-12-27. PENDING OWNER APPROVAL.** This document does not supersede any existing record until the owner approves it (§21). Frozen specifications stay in force exactly as written.
+> **DRAFT, revision 3, 2026-12-27. NOT APPROVED: the owner has deferred approval (A-1).** This document does not supersede any existing record until the owner approves it (§21). Frozen specifications stay in force exactly as written.
 
 **The position in brief**
 - **Goal:** a practical, profitable, adaptable trading methodology that the owner can understand, trade by hand and later automate.
 - **Where we stand:** no validated strategy exists. One frozen candidate family (HTC) is worth observing. It trades about once every eight weeks, against a goal of two to three trades a week.
 - **What went wrong:** ASPS kept building detailed trading mechanics on chart observations before showing that those observations made money.
 - **What this document changes:** chart tools are judged by the job they do and must earn their place. A new idea must pass nine questions before it can even be proposed.
-- **What happens on approval:** the project enters maintenance. HTC observation starts 2027-01-04. Nothing else is authorized.
+- **What happens on approval:** this becomes the governing document. No development starts. HTC-A observation begins 2027-01-04 under its own approval.
+- **What stays open:** whether a worthwhile development question remains. That belongs to Priority 3, which has not been authorized. HTC observation is not a substitute for completing ASPS, and ASPS does not have to wait for it to finish.
 
-**Companion files:** [`EVIDENCE_REGISTRY.md`](EVIDENCE_REGISTRY.md) (E-numbers), [`RECONCILIATION_RECORD.md`](RECONCILIATION_RECORD.md) (D-numbers), [`INDEPENDENT_AUDIT.md`](INDEPENDENT_AUDIT.md), [`OWNER_DECISIONS.md`](OWNER_DECISIONS.md) (A-numbers).
+**Companion files:** [`EVIDENCE_REGISTRY.md`](EVIDENCE_REGISTRY.md) (E-numbers), [`RECONCILIATION_RECORD.md`](RECONCILIATION_RECORD.md) (D-numbers), [`OWNER_DECISIONS.md`](OWNER_DECISIONS.md) (A-numbers). **Audits:** [first](INDEPENDENT_AUDIT.md), [second and corrections](SECOND_AUDIT_AND_CORRECTIONS.md), [final re-audit](FINAL_REAUDIT.md).
 
 **Contents:** 0 Control · 1 Objectives · 2 First principles · 3 Trader-first philosophy · 4 Market reading · 5 Decision architecture · 6 Pathways · 7 Evidence · 8 Contradictions · 9 Limitations · 10 Entry · 11 Risk · 12 Payoff · 13 Manual use · 14 Frozen candidates · 15 Restrictions · 16 Reserved data · 17 Open questions · 18 Decision framework · 19 Audits · 20 Standing · 21 Approvals
 
@@ -49,7 +50,7 @@
 - Until approval, `GOVERNING_OBJECTIVES.md` (2026-12-23) and the frozen contracts remain the governing records.
 - An older file, `reports/adaptive_strategy_implementation_spec.md`, still calls itself the "governing architecture". On approval it becomes history, and §5 replaces its role (D-23).
 
-**Known gap.** The earlier outline (Sections 0–13), the six-question framework and the document that defines "Priority 3" are not in this repository. Their content is included only as far as the owner's 2026-12-27 directive restates it (D-01).
+**Known gap.** The earlier outline (Sections 0–13), the six-question framework and the document that defines "Priority 3" are not in this repository. Their content is included only as far as the owner's 2026-12-27 directive restates it. The full list, and what each absence affects, is in [part 4 of the reconciliation record](RECONCILIATION_RECORD.md#4-missing-source-materials) (D-01).
 
 ## 1. Original governing objectives
 
@@ -225,7 +226,7 @@ READ context → NAME the opportunity → WHY should it pay?
 |---|---|---|---|
 | **Trend continuation after a correction, swing, long** | HTC-A, HTC-B on SPY/QQQ | Promising (2016–21); A confirms (2022–24); both **Remain closed** (2016–2026) | Whether it holds on new data. Under observation |
 | Same rules, 40 stocks | HTCX | Unsuccessful | Other designs on stocks |
-| **Recovery inside a decline, swing** | Structural Recovery (SR) | Long **Promising**; bearish **Unsuccessful**. Closed as standalone under the 2026-12-27 directive (confirmation: A-2) | Recovery as context |
+| **Recovery inside a decline, swing** | Structural Recovery (SR) | Long **Promising**; bearish **Unsuccessful**. Closed as standalone; confirmed by the owner 2026-12-27 (A-2) | Recovery as context |
 | **Breakout, intraday to three sessions** | V2, V3, B1 family, revised breakout | Remain closed / unsuccessful | Breakouts at daily scale (a partial ledger read was negative) |
 | **Breakout retest** | Inside V3 and B1 | Negative under realistic execution | Retests at daily scale |
 | **Area rejection or fade** | MPO, H1, H2, ASRM | MPO not promoted; others infeasible | Daily-scale areas |
@@ -412,10 +413,10 @@ A pathway is not finished until a person can trade it from a chart. Formal educa
 | What makes it ready? | The first completed 30-minute bar closing above the correction's latest confirmed lower high. Buy at the next 30-minute open. Only the first trigger in each correction counts |
 | Where is it invalid? | Before entry: a daily close below the trend's last higher low. In the trade: 0.10 daily ATR below the correction low |
 | What means wait or reject? | No 30-minute close yet; risk outside 0.4–2.5 daily ATR; less than 1R of room to the prior high at the actual fill. Cancel if the entry open is already at or above the prior high, or at or below the stop |
-| How does the trader respond? | Keep the structural stop until half is sold at the prior high. *After that*, raise the stop only when a 4-hour low formed after entry is confirmed as a higher low, to 0.10 daily ATR below it. Sell the rest at the measured move. Time limits: 15 sessions before the first target, 30 in total |
+| How does the trader respond? | Keep the structural stop until half is sold at the prior high. *After that*, raise the stop only when a 4-hour low formed after entry is confirmed as a higher low, to 0.10 daily ATR below it. One already confirmed by then applies at once. Sell the rest at the measured move. Time limits: 15 sessions before the first target, 30 in total |
 | Would two people agree? | Likely for most steps, because each is objective. **Never tested with people** |
 
-This table is a summary. The frozen specification and code govern. **Caution:** the step-by-step checklist in the HTC specification (its section 9) still describes the original 1-hour trigger and "stop to entry" after the first target. The owner's later corrections removed the breakeven stop, and the frozen candidate uses 30-minute bars. Anyone trading from that checklist would not be trading HTC-A (D-04).
+This table is a summary. The frozen specification and code govern. **Caution:** the step-by-step checklist in the HTC specification (its section 9) still describes the original 1-hour trigger and "stop to entry" after the first target. The owner's later corrections removed the breakeven stop, and the frozen candidate uses 30-minute bars. Anyone trading from that checklist would not be trading HTC-A (D-04). The [full comparison and a corrected card](proposed/HTC_OBSERVATION_RECONCILIATION.md) await decision A-13.
 
 **Standards**
 - Every condition can be checked on a normal chart in under a minute.
@@ -434,7 +435,7 @@ This table is a summary. The frozen specification and code govern. **Caution:** 
 | Earlier class | Promising; Confirms on 2022–24 | Promising |
 | Latest frozen class | **Remain closed**: fails only the 2025–26 clause (9 trades, net negative) | **Remain closed**: fails that clause and the 50% win-rate minimum |
 | Selected by its frozen rule? | Yes | No: below the 50% win-rate floor |
-| Observation protocol | **Approved.** First session on or after 2027-01-04 | **None exists.** No approved protocol, ledger or runner (D-03) |
+| Observation protocol | **Approved.** First session on or after 2027-01-04 | **None approved.** A comparison-only draft awaits decision A-11 (D-03) |
 
 **HTC-A observation (approved 2026-12-20, unchanged)**
 - SPY and QQQ, paper only, frozen rules, run after each session close.
@@ -443,18 +444,18 @@ This table is a summary. The frozen specification and code govern. **Caution:** 
 
 **What to expect, honestly**
 - **Time.** At the historical 6.6 trades a year, 30 trades take about 4.5 years, to mid-2031. At the 2025–26 pace (9 in about two years) they would take over six years. The data permission expires 2031-12-31, so it could run out first (D-07).
-- **Power.** With HTC-A's historical spread of about 2R a trade, the average of 30 trades is uncertain by roughly ±0.6R (90% range). The review can detect a breakdown or strong support. It cannot settle whether the true average is +0.30R. A worthless strategy would average +0.30R or more about one time in five.
-- **No decision rule.** The protocol says the owner reviews the result. It does not say what result leads to what decision. Agreeing that before 2027-01-04 would prevent judging it by feel (A-4).
+- **Power.** With HTC-A's historical spread of about 2R a trade, the average of 30 trades is uncertain by roughly ±0.6R (90% range). The review can detect a breakdown or strong support. It cannot settle whether the true average is +0.30R. A worthless strategy would average +0.30R or more about one time in five. Under the full draft standard it would pass about one time in twelve.
+- **No decision rule yet.** The protocol says the owner reviews the result. It does not say what result leads to what decision. A [draft framework](proposed/HTC_30_TRADE_REVIEW_DRAFT.md) awaits decision A-12.
 
 **Win rate.** HTC-A's 50% was accepted by the owner on 2026-12-20 for continued observation, given its other results. The 65–75% preference stands.
 
-**HTC does not meet the availability, intraday or bearish objectives.** Observing it does not complete ASPS.
+**HTC does not meet the availability, intraday or bearish objectives.** Observing it does not complete ASPS, and its timetable does not set the timetable for ASPS.
 
 ## 15. Research restrictions and closed pathways
 
 **Closed. Not to be reopened, varied or optimized:**
 - V3 and B1, in all forms.
-- Structural Recovery as a standalone strategy.
+- Structural Recovery as a standalone strategy (confirmed 2026-12-27).
 - The existing retest, FBR, SSS, MPO and APv1 implementations, unless genuinely new supporting evidence appears.
 - HTC expansion or optimization, including HTCX.
 - IM and the P-MR family.
@@ -531,7 +532,9 @@ Any access is logged first, by amendment to the allocation record. Once read, th
 **Who may enter**
 - **A closed implementation** needs genuinely new evidence (§15) *and* the nine questions.
 - **A concept never adequately tested** (for example, areas at daily scale, or a bearish idea materially different from SR's) needs the nine questions only.
-- In maintenance, either route needs the owner to ask for a proposal first.
+- Anyone may point out a limitation or new evidence at any time. Turning it into a proposal needs the owner's request (§20).
+
+**Start with the trader's case.** Answer questions 1, 2 and 6 first, in plain words, as if explaining the trade to another trader at the chart: what is happening, who may be wrong, why price should move, what you would do, and when you would leave it alone. If that does not make sense as a trade, stop. No statistic can rescue it.
 
 **The nine questions.** A proposal must answer all nine, in writing, in no more than two pages.
 
@@ -539,7 +542,7 @@ Any access is logged first, by amendment to the allocation record. Once read, th
 |---|---|---|---|
 | 1 | What meaningful market behavior or trading problem remains inadequately represented? | It names a situation, and what we cannot do today | "We haven't tried this indicator" |
 | 2 | Why would a competent trader consider this opportunity worthwhile? | It says who may be wrong or forced to act, and why price should move | A pattern name without a reason anyone would be on the wrong side |
-| 3 | What is the hypothesized source of economic advantage? (§2) | It names one main source and what would disprove it | "The confluence of signals" |
+| 3 | What is the hypothesized source of economic advantage? (§2) | It names the main source, or a stated combination, and what would disprove it | "The confluence of signals" |
 | 4 | How is this materially different from previously unsuccessful implementations? | The situation or decision differs, and the old cause of failure is addressed | A new parameter, filter, subset or timeframe |
 | 5 | What existing evidence supports it, and what contradictory evidence exists? | Both sides are stated, with a reason the contrary evidence may not decide it. **Contrary evidence alone is not a fail** | Only the supporting half |
 | 6 | Can the proposed decisions be practically and manually reproduced? | The seven answers of §13 fit on one page | "The code handles it" |
@@ -562,10 +565,10 @@ Any access is logged first, by amendment to the allocation record. Once read, th
 
 ```
 owner approves scope
-   → define the situation in its simplest form; count opportunities, no outcomes
+   → write the minimum definitions (below); count opportunities, no outcomes
    → freeze the measurement: matched comparison, data, pass mark → independent review
    → MEASURE THE CLAIMED ADVANTAGE once, before building mechanics
-        (payoff or management claims: compare on identical entries)
+        (the comparison depends on the claim: see below)
    → only if it passes, and the owner agrees: freeze the full specification → independent review
    → one evaluation → independent audit → owner decision → (maybe) reserved data, §16.2
 ```
@@ -573,6 +576,23 @@ owner approves scope
 - **Approving the scope** authorizes only the count and the one measurement, on named development data. The full evaluation needs a separate owner decision.
 - If the evaluation reuses the measurement data, it is not independent confirmation.
 - Each arrow is a stop. Too few opportunities means stop, not loosen.
+
+**Minimum definitions, not a strategy.** Measuring an advantage needs some fixed definitions. That is not permission to build. The minimum is only what the claimed advantage needs:
+
+| Claimed advantage | Define only this | Compare with |
+|---|---|---|
+| Direction | The situation; the decision time; one holding period | The same market at similar times without the situation |
+| Entry timing | The opportunity; the proposed moment | Other moments in the same opportunity |
+| Payoff asymmetry | The situation; one invalidation point; one destination or time limit | The same payoff on matched entries |
+| Risk geometry | The entry; the proposed invalidation point; one alternative | The same entries with the alternative |
+| Selectivity | The rule for skipping | Trades kept against trades skipped |
+| Position management | Entries that are already fixed; one management rule; one simple alternative | Identical entries |
+| A combination | The minimum for each part | The combination against matched entries, and against its strongest part alone |
+
+- **A payoff, risk or management claim does not have to show directional prediction first.** It has to show that it beats the right comparison after costs.
+- A stop or target may be used as a measuring device. It is fixed once, not tuned.
+- **Not allowed at this stage:** extra filters, setup grades, multiple targets or trailing rules beyond the one being measured, several versions, portfolio rules, or parameter searches. These belong to the full specification, which needs its own approval.
+- **Test for "too much":** if removing a definition would still leave the claim measurable, remove it.
 
 The measurement step exists because skipping it is the project's most repeated mistake: it was identified in Lab 1 and repeated in at least five later cycles.
 
@@ -606,7 +626,7 @@ The measurement step exists because skipping it is the project's most repeated m
 
 ## 20. Project standing, roadmap and maintenance
 
-**Standing on 2026-12-27:** no validated strategy; one family to observe; no active development; no proposal pending.
+**Standing on 2026-12-27:** no validated strategy; one family to observe; no active development; no proposal pending. **Not decided:** whether a material opportunity remains. This document does not claim that none does. That question belongs to Priority 3.
 
 **Objective scorecard for HTC-A, the closest candidate** (2016–2026-12-18, 72 trades, under 100)
 
@@ -623,7 +643,7 @@ The measurement step exists because skipping it is the project's most repeated m
 | Held on recent data | 9 trades, slightly negative | No |
 | Manually reproducible | Objective rules; never tested with people | Unproven |
 
-**Maintenance.** If no proposal satisfies §18, ASPS is in maintenance. This is a legitimate outcome, not a failure to be filled with activity.
+**Maintenance.** If no future proposal satisfies §18, ASPS is in maintenance. This is a legitimate state, not a failure to be filled with activity. It is not a waiting period tied to HTC: a meaningful development question may be reconsidered whenever the owner chooses.
 
 | Permitted | Not authorized |
 |---|---|
@@ -633,25 +653,43 @@ The measurement step exists because skipping it is the project's most repeated m
 | Reviewing existing findings | Reserved-data access |
 | Recording material implementation limits | Live capital or automated execution |
 
-Maintenance does not permanently prohibit reconsidering. A proposal may enter under §18's entry rules, if the owner asks for one.
+**Four different activities, kept apart**
 
-**A warning from our own record.** On 2026-12-20 the project review advised: if the pullback premise fails its gate, stop strategy development. It proved infeasible, and six more evaluations followed under later owner directives (Candidate B, P-MR3, IM, HTCX, ERC, SR). None met the objectives. Maintenance only works if it is allowed to hold.
+| Activity | Example | Authorization |
+|---|---|---|
+| 1. Maintenance and preserving evidence | Records, HTC-A observation as approved | Standing |
+| 2. Identifying material limitations | "The owner's reading has never been tested as written" (L-1) | Standing. Records only; no testing |
+| 3. Considering genuinely new evidence | A documented error; new recorded decisions; a missing source supplied | Reading and assessing it: standing. A written proposal: when the owner asks |
+| 4. Strategy development | Counting, measuring, specifying, testing | **Separate owner authorization at each step** (§18) |
+
+Activities 1 to 3 never turn into 4 by themselves.
+
+**A warning from our own record.** On 2026-12-20 the project review advised: if the pullback premise fails its gate, stop strategy development. It proved infeasible, and six more evaluations followed under later owner directives (Candidate B, P-MR3, IM, HTCX, ERC, SR). None met the objectives. The lesson is to be selective about which question comes next, not that no question is left.
 
 **Roadmap**
 
 | When | What |
 |---|---|
-| Now | Owner reviews this draft and decides A-1 to A-10 |
-| Before 2027-01-04 | Owner settles the observation questions (A-3, A-4) |
+| Now | Owner reviews this draft and the open decisions |
+| Before 2027-01-04 | Owner decides the HTC observation drafts (A-11 to A-13) |
 | From 2027-01-04 | HTC-A observation, after each session close |
 | At 30 closed trades | Owner review |
+| When the owner authorizes it | Priority 3: whether a material opportunity remains |
 | Any time | A proposal under §18's entry rules, if the owner asks |
 
 **Upkeep:** changes go through §21. Evidence entries are added, not rewritten. A corrected figure keeps the old one beside it, with the reason.
 
 ## 21. Owner approvals and change log
 
-**Approval status: none given.** The list is in [`OWNER_DECISIONS.md`](OWNER_DECISIONS.md).
+**Approval status: document approval deferred by the owner, 2026-12-27.** All decisions are in [`OWNER_DECISIONS.md`](OWNER_DECISIONS.md).
+
+| Owner decision, 2026-12-27 | Result |
+|---|---|
+| A-1 Governing document | **Deferred** |
+| A-2 Close Structural Recovery as standalone | **Approved.** Frozen classes and evidence kept |
+| A-3 HTC-B comparison protocol | **Drafting approved.** The protocol needs separate approval |
+| A-4 30-trade review framework | **Drafting approved.** The framework needs separate approval |
+| A-5 to A-10 | **Deferred** |
 
 **On approval, this document would:**
 - become the governing methodology, under the authority order in §0;
@@ -663,4 +701,5 @@ Maintenance does not permanently prohibit reconsidering. A proposal may enter un
 | Revision | Date | Change | Approved |
 |---|---|---|---|
 | 1 | 2026-12-27 | First complete draft | Superseded by revision 2 |
-| 2 | 2026-12-27 | Corrected after the independent audit: 9 material and 16 minor findings | Pending |
+| 2 | 2026-12-27 | Corrected after the independent audit: 9 material and 16 minor findings, then 1 material and 7 minor from a second check | Superseded by revision 3 |
+| 3 | 2026-12-27 | Owner's second directive: minimum definitions separated from strategy building; trader's case first; maintenance no longer tied to HTC's timetable; A-2 recorded; links to the HTC drafts; Lab 1 records found. Corrections from the final re-audit are listed in [`FINAL_REAUDIT.md`](FINAL_REAUDIT.md) | Not approved |

@@ -1,0 +1,17 @@
+HTC-A setup: n=75 win=50.7% mean=+0.644R sd=1.96 median=+0.10 PF=2.23 DD=8.7R best 1/3/5 share=11%/31%/49% worst=-1.82R losses beyond 1.2R=4
+HTC-B setup: n=75 win=45.3% mean=+0.893R sd=2.51 median=-0.90 PF=2.57 DD=9.3R best 1/3/5 share=11%/31%/49% worst=-1.82R losses beyond 1.2R=4
+HTC-A portfolio: n=72 win=50.0% mean=+0.631R sd=1.98 median=-0.45 PF=2.18 DD=7.7R best 1/3/5 share=12%/33%/52% worst=-1.82R losses beyond 1.2R=4
+HTC-B portfolio: n=72 win=44.4% mean=+0.880R sd=2.54 median=-0.95 PF=2.52 DD=8.2R best 1/3/5 share=12%/33%/52% worst=-1.82R losses beyond 1.2R=4
+
+pairs=75 same fill and risk=True B-A mean=+0.248R sd=0.84 better/worse/equal=26/14/35 90% range of a 30-pair average=+/-0.25R correlation=0.96
+75 setups fall in 60 separate one-week entry clusters
+
+true average | reject | inconclusive | consider | consider and win>=50%   (30 trades)
++0.00R | 50% | 41% | 8% | 8%
++0.15R | 34% | 49% | 16% | 16%
++0.30R | 21% | 50% | 29% | 27%
++0.64R | 3% | 26% | 71% | 58%
+
+chance of enough closed trades by 2031-12-31 (Poisson)
+2016-2026 setup rate 6.8/year: 30 trades take 4.4 years; P(>=30)=78% P(>=12)=100%
+2025-26 rate 4.6/year: 30 trades take 6.5 years; P(>=30)=9% P(>=12)=100%
