@@ -98,3 +98,6 @@ Frozen source snapshot: local commit 1f5dbee18d5bed11f981f021649779d4130400a9. T
 
 ## 2026-12-23: governing update
 The $500→$250k plan is retired; dollar goals become capital-dependent benchmarks (`GOVERNING_OBJECTIVES.md`). HTCX (frozen HTC-A on 40 stocks) was development UNSUCCESSFUL (`stocks/HTCX_RESULTS.md`). Next: one bounded earnings-reaction continuation premise test (`earnings/`).
+
+## 2026-12-27: ERC preliminary evaluation (27 of 40 stocks)
+Gates not met: net −0.002R per trade after costs; matched excess +0.093R, not distinguishable from zero. Preliminary only; the full 40-stock run follows with identical frozen rules once 13 more stocks are acquired. See `earnings/ERC_PRELIM_RESULTS.md`.
