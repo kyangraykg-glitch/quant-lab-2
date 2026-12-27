@@ -36,9 +36,13 @@ If a check fails, results are not interpreted until it is resolved and logged.
 | 2 | Stressed profit factor | ≥ 1.75 | Existing objective |
 | 3 | Maximum drawdown | ≤ 15R | Existing: preferred objective; limit in HTC's contract |
 | 4 | Win rate | ≥ 50%, **or** the owner explicitly accepts the actual figure | Existing minimum. The owner accepted about 50% for HTC on 2026-12-20 |
-| 5 | Uncertainty | One-sided 90% lower bound of the average above 0R | Existing in HTC's contract (criterion C6) |
+| 5 | Uncertainty | One-sided 90% lower bound of the average above 0R, by HTC's frozen method: resampling whole calendar months, 5,000 draws, seed 0 | Existing method and level (C6), but there on the account book. **Proposed** here on the counted setups |
 | 6 | Concentration | Still positive without the best **three** trades | **Proposed.** HTC's contract used five of 41 trades; three of 30 is a similar share |
 | 7 | Matched control | At least +0.10R better than comparable random entries | Existing in HTC's contract (C7). Needs separate approval to run: §6 |
+
+**Two differences from HTC's frozen contract, to be accepted knowingly:**
+- **Which trades.** The contract applied its main criteria to the one-position-per-instrument book. The approved observation counts every setup. This review uses the counted setups, and shows the same measures for the account book beside them.
+- **What is left out.** The contract also required at least 5 of 6 years positive with none below −3R (C5), and at least 6 trades a year (C8). With about 30 trades, single years hold too few to judge, so both are **reported but not required**. HTC-A failed C5 in 2016–21.
 
 **Reject:** the average is **0R or below**. **Proposed.**
 
@@ -65,10 +69,10 @@ HTC-A is long only. A period without a falling market says nothing about how it 
 | Buy and hold SPY and QQQ over the same period | Would simply owning the market have done as well? | Context only. **Needs approval** |
 | HTC-A's own history | Are the new trades consistent with the past? | Uses committed records |
 
-The first two use bars already fetched, but the data permission covers HTC-A recording only. **Proposed:** write and freeze the control method before the first observed trade closes. Run it once, at the review. If it is not approved, criterion 7 cannot be met and the best possible outcome is *inconclusive*.
+The first two use bars already fetched, but the data permission covers HTC-A recording only. The control also needs to know the daily trend at each random entry, which may use the July to December 2026 warm-up bars. Those are restricted to HTC-A recognition, so approval must cover that too. **Proposed:** write and freeze the control method before the first observed trade closes. Run it once, at the review. If it is not approved, criterion 7 cannot be met and the best possible outcome is *inconclusive*.
 
 ## 7. How reliable is this rule?
-Tested by resampling HTC-A's past results, shifted to different true averages. It covers criteria 1, 2, 3, 5 and 6 only, and treats trades as independent. Real reliability will be lower.
+Tested by resampling HTC-A's past results, shifted to different true averages. It covers criteria 1, 2, 3, 5 and 6 only. It treats trades as independent and uses a simple formula for criterion 5, not the month-by-month method. Real reliability will be lower.
 
 | If the true average is | Reject | Inconclusive | Consider |
 |---|---|---|---|
@@ -89,7 +93,7 @@ The average of 30 trades is uncertain by about ±0.6R (90% range).
 | Outcome | Next step |
 |---|---|
 | **Reject** | Stop recording. Log the result. HTC-A closes as an implementation; the trading idea is not declared worthless. No variant follows |
-| **Inconclusive** | No change to rules or class. Observation continues only while permission lasts. **Proposed:** the next review comes after 30 *more* closed trades, so the decision is not re-read after every trade. The owner may also simply stop |
+| **Inconclusive** | No change to rules or class. Observation continues only while permission lasts. **Proposed:** at most one more review, after 30 *further* closed trades. It judges those 30 alone by the same standard, and shows all 60 beside them. This **needs a longer data permission**: at past rates there is almost no chance of 60 trades by the end of 2031. The owner may also simply stop |
 | **Consider** | The owner may ask for a bounded validation proposal. It must pass the governing framework and the reserved-data conditions. Paper only |
 
 **Before 30 trades:** counts and closed results only. No verdict, rule change or early stop for performance, as already approved.
@@ -115,7 +119,8 @@ Permission to fetch the data ends **2031-12-31**.
 3. Rejecting at 0R or below.
 4. The "dependent on one period" flag.
 5. Freezing and running the matched control and buy-and-hold comparison, using bars already fetched.
-6. A further review only after 30 more trades.
+6. At most one further review, on 30 new trades, needing a longer permission.
 7. The 2031 rules: count-only check, reduced review, 12-trade minimum.
+8. Judging the counted setups instead of the account book, and leaving out C5 and C8 as requirements.
 
 **Source of the figures:** [`review_odds.py`](review_odds.py), [output](review_odds_output.txt). Arithmetic on committed trade records. No market data was read and no strategy was run.

@@ -75,7 +75,7 @@ There is no pass or fail. The result is reported beside HTC-A's review and the o
 - Entry details must match HTC-A's exactly. Any mismatch stops the recording and is reported.
 - Closed results never change. Open trades may update.
 - Interim reports show counts and closed results only. No rule changes and no stopping early for performance.
-- It ends when HTC-A's observation ends.
+- New pairs stop when HTC-A's observation ends. A trade still open under either rule is followed to its exit if the data permission allows. Otherwise it is reported as *unpaired* and left out of the averages.
 
 ## 8. What approval would authorize
 1. A small separate recording script with tests. **It has not been written.** It would read HTC-A's bars and ledger and change neither.

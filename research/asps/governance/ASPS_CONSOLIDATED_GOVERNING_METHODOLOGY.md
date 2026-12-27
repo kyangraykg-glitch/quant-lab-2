@@ -408,7 +408,7 @@ A pathway is not finished until a person can trade it from a chart. Formal educa
 
 | Question | HTC-A answer (frozen rules, summarized) |
 |---|---|
-| What does the trader observe? | SPY or QQQ in a daily uptrend (last two swing highs and lows rising), pulled back at least one daily ATR from the high, 1 to 20 sessions old |
+| What does the trader observe? | SPY or QQQ in a daily uptrend (the prior high is above the swing high before the last higher low, and that low is above the one before it), pulled back at least one daily ATR from the high, 1 to 20 sessions old |
 | Why might it be worthwhile? | Sellers in a correction may be running out while the larger trend is intact. The prior high is a visible destination. *This is a hypothesis with limited support* |
 | What makes it ready? | The first completed 30-minute bar closing above the correction's latest confirmed lower high. Buy at the next 30-minute open. Only the first trigger in each correction counts |
 | Where is it invalid? | Before entry: a daily close below the trend's last higher low. In the trade: 0.10 daily ATR below the correction low |
@@ -443,7 +443,7 @@ This table is a summary. The frozen specification and code govern. **Caution:** 
 - Interim reports show counts and closed-trade R only. No early stop for performance and no rule change in response to interim profits or losses.
 
 **What to expect, honestly**
-- **Time.** At the historical 6.6 trades a year, 30 trades take about 4.5 years, to mid-2031. At the 2025–26 pace (9 in about two years) they would take over six years. The data permission expires 2031-12-31, so it could run out first (D-07).
+- **Time.** At the historical 6.8 setups a year, 30 trades take about 4.4 years, to mid-2031. (The account book, one position per instrument, averaged 6.6.) At the 2025–26 pace (9 in about two years) they would take over six years. The data permission expires 2031-12-31, so it could run out first (D-07).
 - **Power.** With HTC-A's historical spread of about 2R a trade, the average of 30 trades is uncertain by roughly ±0.6R (90% range). The review can detect a breakdown or strong support. It cannot settle whether the true average is +0.30R. A worthless strategy would average +0.30R or more about one time in five. Under the full draft standard it would pass about one time in twelve.
 - **No decision rule yet.** The protocol says the owner reviews the result. It does not say what result leads to what decision. A [draft framework](proposed/HTC_30_TRADE_REVIEW_DRAFT.md) awaits decision A-12.
 
@@ -461,7 +461,7 @@ This table is a summary. The frozen specification and code govern. **Caution:** 
 - IM and the P-MR family.
 - Earnings-based development.
 - A pivot to cross-sectional relative strength.
-- Every other implementation listed in §6.3 as failed, infeasible, closed or not supported. Also Protocol S, capped entry and V2_6.
+- Every other implementation listed in §6.3 as failed, infeasible, closed or not supported. Also Protocol S, capped entry and V2_6. (Proposed reopening route: §18.)
 
 **Never permitted as a shortcut:**
 - trade quotas;
@@ -530,22 +530,24 @@ Any access is logged first, by amendment to the allocation record. Once read, th
 ## 18. Future development decision framework
 
 **Who may enter**
-- **A closed implementation** needs genuinely new evidence (§15) *and* the nine questions.
-- **A concept never adequately tested** (for example, areas at daily scale, or a bearish idea materially different from SR's) needs the nine questions only.
+- **Retest, FBR, SSS, MPO and APv1 implementations** need genuinely new evidence (§15) *and* the nine questions.
+- **V3, B1, standalone Structural Recovery, HTC expansion or optimization (including HTCX), IM, P-MR, earnings and cross-sectional relative strength** have no such route. The owner must first lift the closure explicitly.
+- **Other closed implementations in §15** are treated like the first group. *This is a proposal (A-1c): the owner's directives set no reopening rule for them.*
+- **A concept never adequately tested** (for example, areas at daily scale, or a bearish idea materially different from SR's) needs the nine questions only. It must not be a closed item under a new name.
 - Anyone may point out a limitation or new evidence at any time. Turning it into a proposal needs the owner's request (§20).
 
-**Start with the trader's case.** Answer questions 1, 2 and 6 first, in plain words, as if explaining the trade to another trader at the chart: what is happening, who may be wrong, why price should move, what you would do, and when you would leave it alone. If that does not make sense as a trade, stop. No statistic can rescue it.
+**Start with the trader's case.** Answer questions 1, 2 and 6 first, in plain words, as if explaining the trade to another trader at the chart: what is happening, why it should pay (who may be wrong, or why this choice keeps more or loses less), what you would do, and when you would leave it alone. If that does not make sense as a trade, stop. No statistic can rescue it.
 
 **The nine questions.** A proposal must answer all nine, in writing, in no more than two pages.
 
 | # | Question | Passes when | A weak answer looks like |
 |---|---|---|---|
 | 1 | What meaningful market behavior or trading problem remains inadequately represented? | It names a situation, and what we cannot do today | "We haven't tried this indicator" |
-| 2 | Why would a competent trader consider this opportunity worthwhile? | It says who may be wrong or forced to act, and why price should move | A pattern name without a reason anyone would be on the wrong side |
+| 2 | Why would a competent trader consider this opportunity worthwhile? | For a claim about direction: it says who may be wrong or forced to act, and why price should move. For a claim about payoff: it says why gains should be larger than losses, beyond what the chosen stop and target create. For a claim about timing, risk, selectivity or management: it says why this choice should keep more, or lose less, on trades already worth considering | A pattern name without a reason anyone would be on the wrong side |
 | 3 | What is the hypothesized source of economic advantage? (§2) | It names the main source, or a stated combination, and what would disprove it | "The confluence of signals" |
 | 4 | How is this materially different from previously unsuccessful implementations? | The situation or decision differs, and the old cause of failure is addressed | A new parameter, filter, subset or timeframe |
 | 5 | What existing evidence supports it, and what contradictory evidence exists? | Both sides are stated, with a reason the contrary evidence may not decide it. **Contrary evidence alone is not a fail** | Only the supporting half |
-| 6 | Can the proposed decisions be practically and manually reproduced? | The seven answers of §13 fit on one page | "The code handles it" |
+| 6 | Can the proposed decisions be practically and manually reproduced? | A person could recognize the situation and make the *claimed* decision by hand, explained in plain words. Parts the claim does not need are marked "not yet designed". All seven answers of §13 are required only before the full specification is frozen | "The code handles it" |
 | 7 | How would the advantage be measured and independently verified? | It names the matched comparison and what size would matter | A profit target without a matched comparison |
 | 8 | What are the bounded scope, success criteria and termination conditions? | One version, fixed limits, and what ends it. Includes expected opportunities a year, and typical move against cost | "Refine if promising" |
 | 9 | How would resolving this problem materially advance the original ASPS objective? | It serves a named objective in §1 | It would be interesting to know |
@@ -589,7 +591,9 @@ owner approves scope
 | Position management | Entries that are already fixed; one management rule; one simple alternative | Identical entries |
 | A combination | The minimum for each part | The combination against matched entries, and against its strongest part alone |
 
-- **A payoff, risk or management claim does not have to show directional prediction first.** It has to show that it beats the right comparison after costs.
+- **Every row also needs** one fixed way to measure the outcome (an exit or a holding period) and stated costs. Selectivity also needs a fixed set of trades to select from.
+- **A payoff, timing, risk, selectivity or management claim does not have to show directional prediction first.** It has to beat the right comparison after costs.
+- **Losing less is not an advantage.** For timing, risk, selectivity and management claims, beating the alternative is not enough. The resulting trades must also be positive after costs *and* be compared with matched entries before any full specification. Otherwise good management could disguise a losing idea. Both checks are part of the same single, frozen measurement.
 - A stop or target may be used as a measuring device. It is fixed once, not tuned.
 - **Not allowed at this stage:** extra filters, setup grades, multiple targets or trailing rules beyond the one being measured, several versions, portfolio rules, or parameter searches. These belong to the full specification, which needs its own approval.
 - **Test for "too much":** if removing a definition would still leave the claim measurable, remove it.
@@ -659,7 +663,7 @@ The measurement step exists because skipping it is the project's most repeated m
 |---|---|---|
 | 1. Maintenance and preserving evidence | Records, HTC-A observation as approved | Standing |
 | 2. Identifying material limitations | "The owner's reading has never been tested as written" (L-1) | Standing. Records only; no testing |
-| 3. Considering genuinely new evidence | A documented error; new recorded decisions; a missing source supplied | Reading and assessing it: standing. A written proposal: when the owner asks |
+| 3. Considering genuinely new evidence | A documented error; new recorded decisions; a missing source supplied | Reading and assessing it: standing. A written proposal: when the owner asks. *Author's proposal (A-1b)* |
 | 4. Strategy development | Counting, measuring, specifying, testing | **Separate owner authorization at each step** (§18) |
 
 Activities 1 to 3 never turn into 4 by themselves.

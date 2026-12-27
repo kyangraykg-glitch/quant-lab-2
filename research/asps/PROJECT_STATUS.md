@@ -116,3 +116,10 @@ Gates not met: net −0.002R per trade after costs; matched excess +0.093R, not 
 - Draft, evidence registry, reconciliation, independent audit and owner decisions are in `governance/`. The draft supersedes nothing until the owner approves it.
 - The owner's directive of 2026-12-27 rules out reopening Structural Recovery as a standalone strategy. Its frozen class is unchanged (long PROMISING, bearish UNSUCCESSFUL). Formal confirmation is decision A-2.
 - No market data read, no evaluation run, no frozen file changed. No development is active.
+
+## 2026-12-27: owner decisions on the draft governing methodology
+- **Structural Recovery: closure as a standalone strategy confirmed by the owner (A-2).** Frozen classes stay long PROMISING and bearish UNSUCCESSFUL. All evidence is preserved.
+- Approval of the governing document (A-1) and decisions A-5 to A-10 are deferred. The document is a draft (revision 3) and supersedes nothing.
+- Drafted for separate approval, not in force: HTC-B comparison protocol, 30-trade review framework, corrected HTC observation materials (`governance/proposed/`).
+- **Do not use the checklist in section 9 of `htc/HTC_STRATEGY_SPEC.md`:** it does not match the frozen HTC-A rules.
+- HTC-A's approved observation is unchanged. No market data read, no evaluation run, no frozen file changed. Priority 3 is not authorized.
