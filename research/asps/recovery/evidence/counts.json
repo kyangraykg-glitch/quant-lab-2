@@ -1,0 +1,119 @@
+{
+ "bull": {
+  "setups": 941,
+  "per_week": 3.05,
+  "per_year": {
+   "2016": 142,
+   "2017": 123,
+   "2018": 220,
+   "2019": 119,
+   "2020": 192,
+   "2021": 145
+  },
+  "clusters_5_sessions": 160,
+  "weeks_with_a_setup_share": 0.703,
+  "busiest_week": 34,
+  "top_10_weeks_share": 0.224,
+  "stocks_with_a_setup": 40,
+  "funnel": {
+   "warm_up": 8,
+   "ok": 941,
+   "reserved_session": 246,
+   "reward_below_1R": 282,
+   "gap_below_stop": 10,
+   "declines_without_K": 8,
+   "low_too_old": 8,
+   "gap_above_PH": 15,
+   "discontinuity": 9
+  },
+  "risk_atr_T1_R_medians": [
+   1.26,
+   1.42
+  ],
+  "ready_controls": {
+   "unmatched": 30,
+   "median": 20.0
+  },
+  "bounce_controls": {
+   "unmatched": 96,
+   "median": 19.0
+  },
+  "non_overlapping_setups": 906,
+  "portfolio_trades_per_week": 1.219
+ },
+ "bear": {
+  "setups": 1545,
+  "per_week": 5.007,
+  "per_year": {
+   "2016": 269,
+   "2017": 273,
+   "2018": 251,
+   "2019": 278,
+   "2020": 211,
+   "2021": 263
+  },
+  "clusters_5_sessions": 189,
+  "weeks_with_a_setup_share": 0.817,
+  "busiest_week": 21,
+  "top_10_weeks_share": 0.112,
+  "stocks_with_a_setup": 40,
+  "funnel": {
+   "ok": 1545,
+   "reserved_session": 390,
+   "reward_below_1R": 323,
+   "gap_below_stop": 2,
+   "declines_without_K": 5,
+   "warm_up": 19,
+   "low_too_old": 4,
+   "gap_above_PH": 30,
+   "discontinuity": 11
+  },
+  "risk_atr_T1_R_medians": [
+   1.11,
+   1.53
+  ],
+  "ready_controls": {
+   "unmatched": 35,
+   "median": 20.0
+  },
+  "bounce_controls": {
+   "unmatched": 119,
+   "median": 20.0
+  },
+  "non_overlapping_setups": 1474,
+  "portfolio_trades_per_week": 1.594
+ },
+ "etf_bull": {
+  "setups": 34,
+  "per_week": 0.11,
+  "per_year": {
+   "2016": 4,
+   "2017": 2,
+   "2018": 10,
+   "2019": 4,
+   "2020": 9,
+   "2021": 5
+  },
+  "clusters_5_sessions": 19,
+  "weeks_with_a_setup_share": 0.084,
+  "busiest_week": 2,
+  "top_10_weeks_share": 0.529,
+  "stocks_with_a_setup": 2,
+  "funnel": {
+   "reward_below_1R": 14,
+   "ok": 34,
+   "reserved_session": 13,
+   "gap_below_stop": 2,
+   "gap_above_PH": 1,
+   "declines_without_K": 0,
+   "warm_up": 1
+  },
+  "risk_atr_T1_R_medians": [
+   1.59,
+   1.22
+  ],
+  "non_overlapping_setups": 34,
+  "portfolio_trades_per_week": 0.11
+ },
+ "feasible": true
+}
