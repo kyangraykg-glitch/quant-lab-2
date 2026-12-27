@@ -133,6 +133,14 @@ Figures marked *partially verified* were added up again from committed ledgers b
 | **E-47** | **Immediate breakouts against retests, with entry capped at 0.25R above the close.** Portfolio book: 136 immediate +0.033R each; 177 retests −0.117R. The range for immediate breakouts includes zero (−0.143R to +0.203R) | Directional | Reviewed | `rule_attribution/REPORT.md` §§1–4 | A profitable breakout |
 | **E-48** | **Options and futures.** An options affordability review and a futures feasibility note exist. No strategy was tested on either. ETF findings are not evidence for them | Unverified | Reviewed | `account/OPTIONS_REVIEW.md`; `docs/lab5_futures_feasibility.md` | Any applicability |
 
+### V2_6 under realistic execution (added 2026-12-27)
+
+E-35 stands unchanged. **The figures below are estimates from the saved 2016–2021 trades in `results/v4_export/trades.parquet` (720 trades, stressed costs). They are not a corrected-execution run and have not been independently verified.**
+
+| ID | Finding | Strength | Method | What it does not show |
+|---|---|---|---|---|
+| **E-49** | **V2_6 depended on generous fills.** As published: +0.079R. Limiting 54 overnight gap exits to the +1R target: **−0.032R**; those gaps supplied 80R above target, against 57R for the whole book. Adding slippage: about −0.10R, or about +0.01R if gaps fill at the open. Same-session trades: 592, −0.058R. Widened stops: 53, −0.176R. 10% of entries came while HTC held the same instrument | Directional | Estimated from saved trades; not re-run | The exact corrected result. Delayed fills and changed entries were not simulated. 2022–24 was not estimated |
+
 ## 9. Not recalculated
 
 Matched controls, bootstrap ranges, HCR, IM, P-MR3, APv1, MPO, Strategy A, SSS, revised breakout, D5 and all Lab results are quoted from their reports. They could be checked further from committed files without new market data, if the owner wants it.

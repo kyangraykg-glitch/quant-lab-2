@@ -147,3 +147,22 @@ Gates not met: net −0.002R per trade after costs; matched excess +0.093R, not 
 - **Not to be started or proposed:** development, backtests or evaluations, optimization, new indicators or filters, further assessments or audit cycles, strategy-representation work, discretionary decision recording, reopening closed implementations, or governance changes without a material defect.
 - **Reconsideration:** only on genuinely new evidence that arises independently of a research cycle, through the frozen framework, with the owner's explicit approval. Nothing reopens automatically.
 - **Clarification:** the 20 replay episodes were blind, first-viewing decisions recorded before outcomes. The gap was too few complete decisions, not missing blinding.
+
+## 2026-12-27: V2_6 reconsideration closed without a run
+- **Owner decision:** V2_6 is rejected as a suitable foundation on current evidence. No evaluation was run and none is planned.
+- **Preserved:** V2_6's original results, rules and classification (E-35). The corrected-execution figures are **estimates, not verified results** (E-49).
+- **HTC-A/B unchanged.**
+- **The original objective is unchanged and has not been achieved.** This decision does not abandon developing a profitable technical trading strategy.
+- **Not to be started:** another strategy proposal, assessment, optimization cycle or audit.
+- **Index Pullback Strategy v0.1:** a design delivered to the owner on 2026-12-27. Not approved, coded, counted or tested. Inactive.
+- **Data incident:** an unapproved SPY download is recorded in `docs/research_ledger.md`. The new check is in `CLAUDE.md`.
+
+**Findings kept from earlier strategies** (sources in the evidence registry; findings, not proven rules):
+
+| Area | Finding |
+|---|---|
+| **Entry quality** | Later confirmation leaves less room: HTC's 1-hour trigger gave 104 setups against 217 on 30 minutes. Waiting for full EMA alignment did worse in Structural Recovery. Grades did not identify better trades |
+| **Structural risk** | Stops at daily scale cut costs to about 1.5% of risk, against 5–10% on small intraday stops. V2_6's widened stops averaged −0.176R in its original results |
+| **Payoff management** | HTC's gains came mostly from holding part of the trade beyond the prior high. Early breakeven stops cost B1 56R on its older fills. Selling everything at +1R leaves V2_6 needing about 68% wins to average +0.30R |
+| **Opportunity recognition** | Pullbacks in daily uptrends (HTC) have the strongest support, on fewer than 100 trades. HTC rejected 166 SPY and QQQ setups for lack of room and took 75. Touching a level gave no advantage |
+| **Execution** | Overnight gap profits must be checked before trusting a result. They explained most of the historical profit in B1 and V2_6 |

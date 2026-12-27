@@ -32,3 +32,4 @@ SPY QQQ,2027-01-04,,CORRECTION 2026-12-27 (owner A-8): prospective,none,HTC-A re
 40 stocks (38 at most still listed),2022-01-01,2024-12-31,CORRECTION 2026-12-27 (owner A-8): never downloaded; reserve,none; market path known through SPY and QQQ,not requested; separate approval
 IWM DIA,2025-01-01,2026-12-04,CORRECTION 2026-12-27 (owner A-8): partly exposed,Lab 2 test run,not requested
 SPY QQQ,2022-01-01; 2025-01-01,2024-12-31; 2026-12-18,CORRECTION 2026-12-27 (owner A-8): reserved replay sessions: 125 and 5 (beside the 260 in 2016-2021),replay exposure,flagged; never event sessions
+SPY,2016-01-01,2024-12-31,INCIDENT 2026-12-27: downloaded without approval; files deleted,none viewed; no outcome computed,see docs/research_ledger.md; grants no permission
