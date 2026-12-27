@@ -1,0 +1,62 @@
+{
+ "SPY_sip_raw_30m_2016.parquet": {
+  "rows": 7853,
+  "sha256": "e188ca2deba44cebd400b8c837ee9a4d809c81281cc0d4769bf3b8dba15e7ce8",
+  "matches_original_manifest": false
+ },
+ "SPY_sip_raw_30m_2017.parquet": {
+  "rows": 7784,
+  "sha256": "10d3ea36b0801dae10a552be4e459dc3cada3bd3a9530b3f7a2918a5e2511689",
+  "matches_original_manifest": false
+ },
+ "SPY_sip_raw_30m_2018.parquet": {
+  "rows": 7813,
+  "sha256": "23573f5048f648ad7e08f8922c0c11ca10641870383860a958f1eab963cdf813",
+  "matches_original_manifest": false
+ },
+ "SPY_sip_raw_30m_2019.parquet": {
+  "rows": 7842,
+  "sha256": "cf4aea0963a7f93e6b5c8756e822ec16fa15d1c7c0c77b771695bad12e911f80",
+  "matches_original_manifest": false
+ },
+ "SPY_sip_raw_30m_2020.parquet": {
+  "rows": 7897,
+  "sha256": "e5b64b85c29b66235d5f27f81f3b22318812726583978d9d257e8980149c1543",
+  "matches_original_manifest": false
+ },
+ "SPY_sip_raw_30m_2021.parquet": {
+  "rows": 7876,
+  "sha256": "453ccd2ead9645c33101f7ca62f34310710209e4c4cc7dedd8ace40368d18ae5",
+  "matches_original_manifest": false
+ },
+ "QQQ_sip_raw_30m_2016.parquet": {
+  "rows": 7513,
+  "sha256": "bc76550762e94d698f43245a55745e00098dd16e796ef37a4e0d7da3548d9b57",
+  "matches_original_manifest": false
+ },
+ "QQQ_sip_raw_30m_2017.parquet": {
+  "rows": 7540,
+  "sha256": "dfc91dbcd3d9c7f2e0b6777713d65841318b1e167a208938ec4db760d650555f",
+  "matches_original_manifest": false
+ },
+ "QQQ_sip_raw_30m_2018.parquet": {
+  "rows": 7808,
+  "sha256": "14df36716db6d36f0458f38241cf6db9f6dccd5157f892037e5c7d9f9ecc0e6a",
+  "matches_original_manifest": false
+ },
+ "QQQ_sip_raw_30m_2019.parquet": {
+  "rows": 7841,
+  "sha256": "49104805df7fd49585732b4b5661da1e0841a31080984e026fb08a174a721933",
+  "matches_original_manifest": false
+ },
+ "QQQ_sip_raw_30m_2020.parquet": {
+  "rows": 7892,
+  "sha256": "b87b1100094b90b57840a5cf840ea8c4fcb3a69691dcc76adf0f96ee0f0665ac",
+  "matches_original_manifest": false
+ },
+ "QQQ_sip_raw_30m_2021.parquet": {
+  "rows": 7862,
+  "sha256": "3f8158d263748eb34bc5d26b32d8a673a9a5b4e74b97fc9aebd3a2be14bc2219",
+  "matches_original_manifest": false
+ }
+}
