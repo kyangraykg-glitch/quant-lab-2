@@ -161,8 +161,8 @@ Gates not met: net −0.002R per trade after costs; matched excess +0.093R, not 
 
 | Area | Finding |
 |---|---|
-| **Entry quality** | Later confirmation leaves less room: HTC's 1-hour trigger gave 104 setups against 217 on 30 minutes. Waiting for full EMA alignment did worse in Structural Recovery. Grades did not identify better trades |
+| **Entry quality** | Later confirmation leaves less room: HTC's 1-hour trigger gave 104 setups against 217 on 30 minutes. Waiting for full EMA alignment did worse in Structural Recovery. Grades have been inconsistent: no help in APv1, while V2_6's grade A trades won 64% against 55% in 2022–24 on its original fills |
 | **Structural risk** | Stops at daily scale cut costs to about 1.5% of risk, against 5–10% on small intraday stops. V2_6's widened stops averaged −0.176R in its original results |
 | **Payoff management** | HTC's gains came mostly from holding part of the trade beyond the prior high. Early breakeven stops cost B1 56R on its older fills. Selling everything at +1R leaves V2_6 needing about 68% wins to average +0.30R |
-| **Opportunity recognition** | Pullbacks in daily uptrends (HTC) have the strongest support, on fewer than 100 trades. HTC rejected 166 SPY and QQQ setups for lack of room and took 75. Touching a level gave no advantage |
+| **Opportunity recognition** | Pullbacks in daily uptrends (HTC) have the strongest support, on fewer than 100 trades. HTC rejected 166 SPY and QQQ setups for lack of room and took 75 (counted from committed records on 2026-12-27). Touching a level gave no advantage |
 | **Execution** | Overnight gap profits must be checked before trusting a result. They explained most of the historical profit in B1 and V2_6 |
