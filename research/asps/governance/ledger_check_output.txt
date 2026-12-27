@@ -1,0 +1,79 @@
+HTC-A frozen portfolio 2016-21: n=41 win=51.2% exp=+0.652R net=+26.71R PF=2.25 DD=6.1R avgW=+2.29 avgL=-1.07
+HTC-A frozen portfolio 2022-24: n=22 win=50.0% exp=+0.875R net=+19.25R PF=2.72 DD=2.0R avgW=+2.77 avgL=-1.02
+HTC-A frozen portfolio 2025-26: n=9 win=44.4% exp=-0.061R net=-0.55R PF=0.91 DD=3.8R avgW=+1.33 avgL=-1.18
+HTC-A frozen portfolio 2016-now: n=72 win=50.0% exp=+0.631R net=+45.41R PF=2.18 DD=7.7R avgW=+2.33 avgL=-1.07
+HTC-A frozen setup 2016-21: n=44 win=52.3% exp=+0.674R net=+29.64R PF=2.32 DD=6.9R avgW=+2.26 avgL=-1.07
+HTC-A frozen setup 2022-24: n=22 win=50.0% exp=+0.875R net=+19.25R PF=2.72 DD=2.0R avgW=+2.77 avgL=-1.02
+HTC-A frozen setup 2025-26: n=9 win=44.4% exp=-0.061R net=-0.55R PF=0.91 DD=3.8R avgW=+1.33 avgL=-1.18
+HTC-A frozen setup 2016-now: n=75 win=50.7% exp=+0.644R net=+48.34R PF=2.23 DD=8.7R avgW=+2.31 avgL=-1.07
+HTC-B frozen portfolio 2016-21: n=41 win=46.3% exp=+0.814R net=+33.38R PF=2.46 DD=6.5R avgW=+2.96 avgL=-1.04
+HTC-B frozen portfolio 2022-24: n=22 win=45.5% exp=+1.429R net=+31.45R PF=3.65 DD=3.0R avgW=+4.33 avgL=-0.99
+HTC-B frozen portfolio 2025-26: n=9 win=33.3% exp=-0.163R net=-1.47R PF=0.79 DD=3.8R avgW=+1.81 avgL=-1.15
+HTC-B frozen portfolio 2016-now: n=72 win=44.4% exp=+0.880R net=+63.36R PF=2.52 DD=8.2R avgW=+3.28 avgL=-1.04
+HTC-B frozen setup 2016-21: n=44 win=47.7% exp=+0.840R net=+36.97R PF=2.55 DD=7.6R avgW=+2.90 avgL=-1.04
+HTC-B frozen setup 2022-24: n=22 win=45.5% exp=+1.429R net=+31.45R PF=3.65 DD=3.0R avgW=+4.33 avgL=-0.99
+HTC-B frozen setup 2025-26: n=9 win=33.3% exp=-0.163R net=-1.47R PF=0.79 DD=3.8R avgW=+1.81 avgL=-1.15
+HTC-B frozen setup 2016-now: n=75 win=45.3% exp=+0.893R net=+66.95R PF=2.57 DD=9.3R avgW=+3.22 avgL=-1.04
+V3_D corrected portfolio 2016-21: n=473 win=52.6% exp=-0.077R net=-36.63R PF=0.86 DD=54.6R avgW=+0.91 avgL=-1.17
+V3_D corrected portfolio 2022-24: n=265 win=61.5% exp=+0.170R net=+45.13R PF=1.43 DD=8.4R avgW=+0.93 avgL=-1.04
+V3_D corrected portfolio 2025-26: n=183 win=47.5% exp=-0.164R net=-29.98R PF=0.73 DD=34.1R avgW=+0.95 avgL=-1.17
+V3_D corrected portfolio 2016-now: n=921 win=54.2% exp=-0.023R net=-21.48R PF=0.96 DD=54.6R avgW=+0.92 avgL=-1.14
+V3_D corrected setup 2016-21: n=549 win=52.5% exp=-0.079R net=-43.26R PF=0.86 DD=65.8R avgW=+0.91 avgL=-1.17
+V3_D corrected setup 2022-24: n=291 win=62.5% exp=+0.190R net=+55.30R PF=1.49 DD=9.5R avgW=+0.93 avgL=-1.04
+V3_D corrected setup 2025-26: n=202 win=48.0% exp=-0.149R net=-30.00R PF=0.75 DD=34.1R avgW=+0.95 avgL=-1.16
+V3_D corrected setup 2016-now: n=1042 win=54.4% exp=-0.017R net=-17.96R PF=0.97 DD=65.8R avgW=+0.92 avgL=-1.14
+V3_D historical portfolio 2016-21: n=491 win=55.4% exp=+0.152R net=+74.51R PF=1.31 DD=30.7R avgW=+1.17 avgL=-1.11
+V3_D historical portfolio 2022-24: n=271 win=61.3% exp=+0.221R net=+59.93R PF=1.54 DD=8.4R avgW=+1.03 avgL=-1.05
+V3_D historical portfolio 2025-26: n=188 win=48.4% exp=-0.040R net=-7.53R PF=0.94 DD=26.1R avgW=+1.20 avgL=-1.20
+V3_D historical portfolio 2016-now: n=950 win=55.7% exp=+0.134R net=+126.91R PF=1.27 DD=30.7R avgW=+1.13 avgL=-1.12
+V3_D historical setup 2016-21: n=564 win=55.3% exp=+0.153R net=+86.46R PF=1.31 DD=30.5R avgW=+1.17 avgL=-1.11
+V3_D historical setup 2022-24: n=301 win=63.1% exp=+0.305R net=+91.89R PF=1.79 DD=9.5R avgW=+1.10 avgL=-1.05
+V3_D historical setup 2025-26: n=210 win=49.0% exp=-0.011R net=-2.38R PF=0.98 DD=28.7R avgW=+1.21 avgL=-1.19
+V3_D historical setup 2016-now: n=1075 win=56.3% exp=+0.164R net=+175.96R PF=1.34 DD=30.5R avgW=+1.15 avgL=-1.11
+V3_E corrected portfolio 2016-21: n=368 win=53.3% exp=-0.049R net=-17.87R PF=0.91 DD=38.5R avgW=+0.92 avgL=-1.15
+V3_E corrected portfolio 2022-24: n=221 win=62.0% exp=+0.170R net=+37.62R PF=1.42 DD=6.6R avgW=+0.93 avgL=-1.07
+V3_E corrected portfolio 2025-26: n=148 win=49.3% exp=-0.135R net=-19.92R PF=0.77 DD=23.3R avgW=+0.94 avgL=-1.18
+V3_E corrected portfolio 2016-now: n=737 win=55.1% exp=-0.000R net=-0.18R PF=1.00 DD=38.5R avgW=+0.93 avgL=-1.14
+V3_E corrected setup 2016-21: n=413 win=53.3% exp=-0.047R net=-19.41R PF=0.91 DD=46.5R avgW=+0.92 avgL=-1.15
+V3_E corrected setup 2022-24: n=236 win=62.3% exp=+0.176R net=+41.62R PF=1.44 DD=7.5R avgW=+0.93 avgL=-1.07
+V3_E corrected setup 2025-26: n=163 win=50.3% exp=-0.109R net=-17.74R PF=0.81 DD=21.1R avgW=+0.94 avgL=-1.17
+V3_E corrected setup 2016-now: n=812 win=55.3% exp=+0.005R net=+4.46R PF=1.01 DD=46.5R avgW=+0.93 avgL=-1.13
+B1_R3 frozen portfolio 2016-21: n=146 win=57.5% exp=+0.110R net=+16.10R PF=1.22 DD=18.6R avgW=+1.07 avgL=-1.20
+B1_R3 frozen portfolio 2022-24: n=76 win=56.6% exp=+0.120R net=+9.11R PF=1.25 DD=6.5R avgW=+1.06 avgL=-1.11
+B1_R3 frozen portfolio 2025-26: n=50 win=44.0% exp=-0.136R net=-6.81R PF=0.79 DD=10.0R avgW=+1.14 avgL=-1.14
+B1_R3 frozen portfolio 2016-now: n=272 win=54.8% exp=+0.068R net=+18.39R PF=1.13 DD=18.6R avgW=+1.08 avgL=-1.16
+B1_R3 frozen setup 2016-21: n=153 win=56.9% exp=+0.096R net=+14.65R PF=1.19 DD=22.4R avgW=+1.08 avgL=-1.20
+B1_R3 frozen setup 2022-24: n=77 win=57.1% exp=+0.138R net=+10.62R PF=1.29 DD=6.5R avgW=+1.08 avgL=-1.11
+B1_R3 frozen setup 2025-26: n=51 win=43.1% exp=-0.155R net=-7.88R PF=0.76 DD=10.4R avgW=+1.14 avgL=-1.13
+B1_R3 frozen setup 2016-now: n=281 win=54.4% exp=+0.062R net=+17.39R PF=1.12 DD=22.4R avgW=+1.08 avgL=-1.16
+B1_T frozen portfolio 2016-21: n=39 win=69.2% exp=+0.455R net=+17.75R PF=2.29 DD=3.6R avgW=+1.17 avgL=-1.14
+B1_T frozen portfolio 2022-24: n=16 win=68.8% exp=+0.241R net=+3.86R PF=1.53 DD=2.5R avgW=+1.02 avgL=-1.46
+B1_T frozen portfolio 2025-26: n=11 win=27.3% exp=-0.342R net=-3.76R PF=0.54 DD=3.8R avgW=+1.49 avgL=-1.03
+B1_T frozen portfolio 2016-now: n=66 win=62.1% exp=+0.271R net=+17.85R PF=1.61 DD=5.7R avgW=+1.15 avgL=-1.17
+B1_T frozen setup 2016-21: n=42 win=66.7% exp=+0.387R net=+16.24R PF=2.00 DD=6.0R avgW=+1.16 avgL=-1.16
+B1_T frozen setup 2022-24: n=16 win=68.8% exp=+0.261R net=+4.18R PF=1.57 DD=2.5R avgW=+1.05 avgL=-1.46
+B1_T frozen setup 2025-26: n=11 win=27.3% exp=-0.342R net=-3.76R PF=0.54 DD=3.8R avgW=+1.49 avgL=-1.03
+B1_T frozen setup 2016-now: n=69 win=60.9% exp=+0.241R net=+16.66R PF=1.52 DD=6.0R avgW=+1.15 avgL=-1.18
+SR trades_bear.csv.gz [R]: n=1545 win=29.7% exp=-0.323R net=-498.34R PF=0.59 DD=504.1R avgW=+1.54 avgL=-1.11
+   bear: n=1545 win=29.7% exp=-0.323R net=-498.34R PF=0.59 DD=504.1R avgW=+1.54 avgL=-1.11
+SR trades_bull.csv.gz [R]: n=941 win=45.6% exp=+0.139R net=+130.79R PF=1.24 DD=66.4R avgW=+1.56 avgL=-1.05
+   bull: n=941 win=45.6% exp=+0.139R net=+130.79R PF=1.24 DD=66.4R avgW=+1.56 avgL=-1.05
+SR trades_etf_bull.csv.gz [R]: n=34 win=52.9% exp=+0.389R net=+13.23R PF=1.79 DD=6.2R avgW=+1.67 avgL=-1.05
+   bull: n=34 win=52.9% exp=+0.389R net=+13.23R PF=1.79 DD=6.2R avgW=+1.67 avgL=-1.05
+FBR portfolio.csv.gz [R]: n=363 win=30.6% exp=-0.189R net=-68.52R PF=0.74 DD=70.0R avgW=+1.76 avgL=-1.05
+   bear: n=171 win=28.1% exp=-0.251R net=-42.94R PF=0.67 DD=44.4R avgW=+1.79 avgL=-1.05
+   bull: n=192 win=32.8% exp=-0.133R net=-25.58R PF=0.81 DD=45.4R avgW=+1.73 avgL=-1.04
+HTCX trades_portfolio_dev.csv.gz [R]: n=520 win=40.0% exp=+0.055R net=+28.72R PF=1.08 DD=27.7R avgW=+1.79 avgL=-1.10
+HTCX trades_setup_dev.csv.gz [R]: n=996 win=39.8% exp=+0.074R net=+73.31R PF=1.11 DD=48.3R avgW=+1.84 avgL=-1.09
+B1 frozen setup [stress]: n=411 win=56.4% exp=+0.218R net=+89.65R PF=1.45 DD=24.7R avgW=+1.24 avgL=-1.11
+B1 frozen portfolio [stress]: n=366 win=57.7% exp=+0.241R net=+88.38R PF=1.51 DD=22.6R avgW=+1.24 avgL=-1.11
+B1 corrected setup [stress]: n=217 win=47.9% exp=-0.093R net=-20.15R PF=0.84 DD=40.2R avgW=+1.00 avgL=-1.10
+B1 corrected portfolio [stress]: n=201 win=47.3% exp=-0.106R net=-21.29R PF=0.82 DD=37.8R avgW=+1.00 avgL=-1.10
+capped capped_entry_025R_portfolio_trades.csv.gz [stress]: n=338 win=53.3% exp=-0.053R net=-18.07R PF=0.90 DD=36.8R avgW=+0.92 avgL=-1.16
+capped capped_entry_025R_setup_trades.csv.gz [stress]: n=387 win=52.7% exp=-0.063R net=-24.44R PF=0.88 DD=49.5R avgW=+0.92 avgL=-1.16
+capped control_portfolio_trades.csv.gz [stress]: n=201 win=47.3% exp=-0.106R net=-21.29R PF=0.82 DD=37.8R avgW=+1.00 avgL=-1.10
+capped control_setup_trades.csv.gz [stress]: n=217 win=47.9% exp=-0.093R net=-20.15R PF=0.84 DD=40.2R avgW=+1.00 avgL=-1.10
+V3_D reconciled [stress]: n=564 win=55.3% exp=+0.153R net=+86.46R PF=1.31 DD=30.5R avgW=+1.17 avgL=-1.11
+B1 reconciled [stress]: n=411 win=56.4% exp=+0.218R net=+89.65R PF=1.45 DD=24.7R avgW=+1.24 avgL=-1.11
+V30 setup [R]: n=217 win=41.5% exp=+0.180R net=+39.02R PF=1.27 DD=20.9R avgW=+2.02 avgL=-1.13
+V30 portfolio [R]: n=191 win=39.8% exp=+0.136R net=+25.98R PF=1.20 DD=22.7R avgW=+2.04 avgL=-1.12
