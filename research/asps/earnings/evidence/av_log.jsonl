@@ -34,3 +34,6 @@
 {"kind": "no_data", "symbol": "AGN", "query": "AGN", "text": "empty", "utc": "2026-12-26T05:25:44.008501+00:00"}
 {"kind": "request", "symbol": "PG", "query": "PG", "status": 200, "utc": "2026-12-26T05:25:57.329350+00:00"}
 {"kind": "pull_done", "fetched": 24, "missing": 13, "utc": "2026-12-26T05:26:10.330820+00:00"}
+{"kind": "request", "symbol": "AGN", "query": "AGN", "status": 200, "utc": "2026-12-27T05:20:44.707153+00:00"}
+{"kind": "stop", "symbol": "AGN", "reason": "Information", "text": "We have detected your API key as [key] and our standard API rate limit is 25 requests per day. Please subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly remove all daily rate limits.", "utc": "2026-12-27T05:20:44.707351+00:00"}
+{"kind": "pull_done", "fetched": 0, "missing": 13, "utc": "2026-12-27T05:20:44.707723+00:00"}
