@@ -73,3 +73,5 @@ New checksums: `evidence/price_manifest_restored.sha256` (249 files). Checks: `e
 | 2026-12-27 | 1, refused | 0 | 27 of 40 |
 
 **Likely cause of the refusals (inferred, not confirmed by the provider):** the limit counts a rolling 24 hours, so a pull at the same minute as the last one still sees it. The daily run moves to 02:10 US Eastern (07:10 UTC). No 24-hour period will exceed 25 requests.
+
+**Correction, 2026-12-27 07:10 UTC:** the rolling-24-hour explanation above is **refuted**. A single request, sent after every request of the previous pull was over 24 hours old, with only one refused request in between, was also refused. The allowance is being used outside this project's logged requests: by a shared cloud address, or by other use of the key. Which one is not established. No further attempt is made today. The daily run moves to 00:04 US Eastern, close to the presumed reset (reset time also unconfirmed).
