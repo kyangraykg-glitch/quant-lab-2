@@ -106,3 +106,8 @@ Gates not met: net −0.002R per trade after costs; matched excess +0.093R, not 
 
 - `recovery/DIRECTION_2026-12-27.md` recommends one strategy: Structural Recovery. Nothing is frozen, implemented or run.
 - The full 40-stock ERC run is on hold. Only the collection of earnings dates continues.
+
+## 2026-12-27: Structural Recovery evaluated
+- Authorized, frozen and run once (`recovery/SR_RESULTS.md`). Long class PROMISING (portfolio +0.08R, PF 1.13); bearish mirror UNSUCCESSFUL.
+- The independent audit found the profit concentrated in a few market-wide rebound days. Recommendation: close as standalone; awaiting the owner's decision.
+- 2022–2024 stock data untouched. HTC-A/B unchanged; prospective observation starts 2027-01-04. Scheduled earnings-data pull disabled.
