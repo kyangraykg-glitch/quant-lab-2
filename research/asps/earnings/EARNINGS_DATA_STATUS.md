@@ -63,3 +63,13 @@ New checksums: `evidence/price_manifest_restored.sha256` (249 files). Checks: `e
 **Disclosed limitation, unrelated to the added bars:** the exit uses the last trade before 16:00, not the closing auction. The two differ by over 0.5% in 70 stock-sessions, 40 of them in March 2020 (up to 8.3%); the median difference is 0.015%. The definition is unchanged and no filter is added.
 
 **AMZN volume discrepancies (2017-07-27, 2018-02-01):** accepted by the owner as explained diagnostics. Both events are kept.
+
+### Acquisition log, 2026-12-25 to 2026-12-27
+
+| Pull (05:20 UTC) | Requests | New stocks | Total |
+|---|---|---|---|
+| 2026-12-25 | 2 | 1 | 3 of 40 |
+| 2026-12-26 | 25 | 24 (AGN returned empty) | 27 of 40 |
+| 2026-12-27 | 1, refused | 0 | 27 of 40 |
+
+**Likely cause of the refusals (inferred, not confirmed by the provider):** the limit counts a rolling 24 hours, so a pull at the same minute as the last one still sees it. The daily run moves to 02:10 US Eastern (07:10 UTC). No 24-hour period will exceed 25 requests.
