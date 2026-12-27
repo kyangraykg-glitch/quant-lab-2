@@ -1,0 +1,131 @@
+{
+ "stage": "preliminary",
+ "frozen": "2026-12-27, before any outcome",
+ "rule": "every stock of stocks/universe.json whose Alpha Vantage earnings had been acquired by 2026-12-26 (requests in universe rank order; AGN returned empty)",
+ "intended_full_universe": "stocks/universe.json (40)",
+ "universe": [
+  {
+   "rank": 1,
+   "symbol": "AMZN"
+  },
+  {
+   "rank": 2,
+   "symbol": "FB"
+  },
+  {
+   "rank": 3,
+   "symbol": "NFLX"
+  },
+  {
+   "rank": 4,
+   "symbol": "MSFT"
+  },
+  {
+   "rank": 5,
+   "symbol": "BAC"
+  },
+  {
+   "rank": 6,
+   "symbol": "GOOGL"
+  },
+  {
+   "rank": 7,
+   "symbol": "XOM"
+  },
+  {
+   "rank": 8,
+   "symbol": "GE"
+  },
+  {
+   "rank": 9,
+   "symbol": "JPM"
+  },
+  {
+   "rank": 10,
+   "symbol": "C"
+  },
+  {
+   "rank": 11,
+   "symbol": "T"
+  },
+  {
+   "rank": 12,
+   "symbol": "GILD"
+  },
+  {
+   "rank": 13,
+   "symbol": "BABA"
+  },
+  {
+   "rank": 14,
+   "symbol": "PFE"
+  },
+  {
+   "rank": 15,
+   "symbol": "CVX"
+  },
+  {
+   "rank": 16,
+   "symbol": "WFC"
+  },
+  {
+   "rank": 17,
+   "symbol": "DIS"
+  },
+  {
+   "rank": 18,
+   "symbol": "JNJ"
+  },
+  {
+   "rank": 19,
+   "symbol": "MCD"
+  },
+  {
+   "rank": 20,
+   "symbol": "CSCO"
+  },
+  {
+   "rank": 21,
+   "symbol": "PCLN"
+  },
+  {
+   "rank": 22,
+   "symbol": "VZ"
+  },
+  {
+   "rank": 23,
+   "symbol": "V"
+  },
+  {
+   "rank": 24,
+   "symbol": "INTC"
+  },
+  {
+   "rank": 25,
+   "symbol": "HD"
+  },
+  {
+   "rank": 26,
+   "symbol": "GS"
+  },
+  {
+   "rank": 28,
+   "symbol": "PG"
+  }
+ ],
+ "not_acquired": [
+  "AGN",
+  "WMT",
+  "SLB",
+  "CELG",
+  "CMCSA",
+  "BA",
+  "SBUX",
+  "IBM",
+  "MRK",
+  "COP",
+  "ORCL",
+  "KO",
+  "AMGN"
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "report_gaps_over_120_days": {
+  "JPM": [
+   "2018-10-12..2019-02-26"
+  ],
+  "WFC": [
+   "2016-10-14..2017-03-01",
+   "2017-10-13..2018-03-01"
+  ]
+ },
+ "stocks_queried": 27,
+ "stocks_missing": [],
+ "coverage_gaps": [],
+ "reports_in_window": 648,
+ "reports_per_stock": {
+  "AMZN": 24,
+  "FB": 24,
+  "NFLX": 24,
+  "MSFT": 24,
+  "BAC": 24,
+  "GOOGL": 24,
+  "XOM": 24,
+  "GE": 24,
+  "JPM": 24,
+  "C": 24,
+  "T": 24,
+  "GILD": 24,
+  "BABA": 24,
+  "PFE": 24,
+  "CVX": 24,
+  "WFC": 24,
+  "DIS": 24,
+  "JNJ": 24,
+  "MCD": 24,
+  "CSCO": 24,
+  "PCLN": 24,
+  "VZ": 24,
+  "V": 24,
+  "INTC": 24,
+  "HD": 24,
+  "GS": 24,
+  "PG": 24
+ },
+ "report_time": {
+  "pre-market": 377,
+  "post-market": 271
+ },
+ "status": {
+  "eligible": 553,
+  "reserved_session": 71,
+  "warm_up": 22,
+  "discontinuity": 2
+ },
+ "timing": {
+  "consistent": 560,
+  "volume_variation": 51,
+  "not_checkable": 23,
+  "timing_conflict": 7,
+  "unresolved": 7
+ },
+ "highest_volume_share": 0.896,
+ "highest_volume_share_by_stock": {
+  "AMZN": 0.913,
+  "BABA": 0.7826,
+  "BAC": 0.913,
+  "C": 0.7826,
+  "CSCO": 0.9583,
+  "CVX": 0.8261,
+  "DIS": 0.9167,
+  "FB": 1.0,
+  "GE": 0.9565,
+  "GILD": 0.913,
+  "GOOGL": 0.9565,
+  "GS": 1.0,
+  "HD": 0.9583,
+  "INTC": 1.0,
+  "JNJ": 0.8696,
+  "JPM": 0.8261,
+  "MCD": 1.0,
+  "MSFT": 0.9565,
+  "NFLX": 1.0,
+  "PCLN": 0.8333,
+  "PFE": 0.7391,
+  "PG": 1.0,
+  "T": 0.9565,
+  "V": 0.913,
+  "VZ": 0.6957,
+  "WFC": 0.8261,
+  "XOM": 0.6957
+ },
+ "timing_conflict_share": 0.0112,
+ "unreliable_stocks": [],
+ "dataset_unreliable": false,
+ "usable_events": 547,
+ "usable_by_year": {
+  "2016": 71,
+  "2017": 77,
+  "2018": 108,
+  "2019": 98,
+  "2020": 91,
+  "2021": 102
+ },
+ "by_month": {
+  "1": 103,
+  "2": 57,
+  "3": 2,
+  "4": 119,
+  "5": 43,
+  "7": 126,
+  "8": 36,
+  "10": 122,
+  "11": 40
+ },
+ "by_quarter": {
+  "1": 162,
+  "2": 162,
+  "3": 162,
+  "4": 162
+ },
+ "share_in_busiest_4_weeks_of_quarter": 0.858,
+ "weeks_without_event": 162,
+ "weeks": 313
+}

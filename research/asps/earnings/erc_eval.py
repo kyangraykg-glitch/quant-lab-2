@@ -1,7 +1,8 @@
 """ERC runner (ERC_SPEC.md with amendment 1).
   python erc_eval.py quality    acquisition, coverage and volume-only timing report (no return; works on partial data)
   python erc_eval.py count      S0 matched-event counts (no return)
-  python erc_eval.py evaluate   single development run (all 40 stocks queried, freeze intact, committed)"""
+  python erc_eval.py evaluate   single development run (all 40 stocks queried, freeze intact, committed)
+Add "prelim" as a second argument for the preliminary stage (A9): 27 frozen stocks, own outputs in evidence/prelim."""
 from __future__ import annotations
 
 import datetime as dt
@@ -23,9 +24,22 @@ import erc  # noqa: E402
 import htcx  # noqa: E402
 
 OUT = HERE / "evidence"
+STAGE, FREEZE = "full", HERE / "erc_freeze.sha256"
 SYMS = [x["symbol"] for x in json.loads((ASPS / "stocks/universe.json").read_text())["universe"]]
 FROZEN = ["earnings/ERC_SPEC.md", "earnings/erc.py", "earnings/erc_eval.py", "earnings/test_erc.py", "stocks/universe.json", "stocks/htcx.py",
           "htc/htc.py", "data_expansion/bars.py", "dev/replay_reserved_sessions_2016_2021.csv", "earnings/evidence/data_manifest.sha256"]
+
+
+def use_prelim():
+    """Preliminary stage: only the frozen stock list, output folder and freeze file differ from the full run."""
+    global OUT, STAGE, FREEZE, SYMS
+    OUT, STAGE, FREEZE = HERE / "evidence/prelim", "prelim", HERE / "erc_freeze_prelim.sha256"
+    SYMS = [x["symbol"] for x in json.loads((HERE / "prelim_universe.json").read_text())["universe"]]
+    FROZEN[FROZEN.index("earnings/evidence/data_manifest.sha256")] = "earnings/evidence/prelim/data_manifest.sha256"
+    FROZEN.append("earnings/prelim_universe.json")
+    OUT.mkdir(exist_ok=True)
+
+
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()  # noqa: E731
 
 
@@ -188,7 +202,8 @@ def prices():
 
 
 def data_files():
-    return sorted([*(htcx.CACHE).glob("bars30*/*.parquet"), *(htcx.CACHE).glob("daily_*.parquet"), *(htcx.CACHE).glob("*dev*.json"), *erc.AV.glob("*.json")])
+    return sorted([*(htcx.CACHE).glob("bars30*/*.parquet"), *(htcx.CACHE).glob("daily_*.parquet"), *(htcx.CACHE).glob("*dev*.json"),
+                   *(erc.AV / f"AV_{s}.json" for s in SYMS)])
 
 
 def freeze():
@@ -197,16 +212,19 @@ def freeze():
     if price_check()[0]:
         sys.exit("refused: price files missing")
     OUT.joinpath("data_manifest.sha256").write_text("".join(f"{sha(p)} {p.relative_to(htcx.CACHE)}\n" for p in data_files()))
-    (HERE / "erc_freeze.sha256").write_text("".join(f"{sha(ASPS / p)} {p}\n" for p in FROZEN))
+    FREEZE.write_text("".join(f"{sha(ASPS / p)} {p}\n" for p in FROZEN))
 
 
 def integrity():
     chk = {}
-    for f, root in ((HERE / "erc_freeze.sha256", ASPS), (OUT / "data_manifest.sha256", htcx.CACHE)):
+    for f, root in ((FREEZE, ASPS), (OUT / "data_manifest.sha256", htcx.CACHE)):
         L = [x.split(None, 1) for x in f.read_text().splitlines()]
         chk[f.name] = bool(L) and all((root / p).exists() and sha(root / p) == h for h, p in L)
         if root is htcx.CACHE:
             chk["no_extra_data"] = {p for _, p in L} == {str(p.relative_to(root)) for p in data_files()}
+    if STAGE == "full":                                   # A9: the rules may not change after the preliminary result
+        pre = dict(reversed(x.split(None, 1)) for x in (HERE / "erc_freeze_prelim.sha256").read_text().splitlines())
+        chk["rules_identical_to_preliminary"] = all(sha(ASPS / f"earnings/{p}") == pre[f"earnings/{p}"] for p in ("erc.py", "erc_eval.py"))
     chk["prices_complete"] = not price_check()[0]
     chk["committed"] = bool(git("rev-parse", "HEAD")) and git("status", "--porcelain", "--", str(ASPS)) == ""
     chk["quality_ok"] = not json.loads((OUT / "quality.json").read_text())["dataset_unreliable"]
@@ -258,8 +276,10 @@ def run(panels, meta, A, bad, head, chk):
         sens[nme] = dict(gates=erc.gates(e, y)[0], n=int(y["R"].notna().sum()), net=float(y["R"].mean()), excess=float(y["excess"].mean()))
     g["S5_holds_with_conflicts_restored"] = all(sens["conflicts_restored"]["gates"].values())
     verdict = "NOT SUPPORTED" if not all(g.values()) else "PASS" if H[K]["excess_ci90"][0] > 0 else "PASS (WEAK: 90% interval includes zero)"
+    if STAGE == "prelim":
+        verdict = f"PRELIMINARY (27 of 40 stocks, not a verdict): gates {'met' if all(g.values()) else 'not met'}"
     weeks = pd.period_range("2016-02-01", "2021-12-31", freq="W-SUN")
-    out = dict(head=head, integrity=chk, primary=K, verdict=verdict, gates=g, detail=detail,
+    out = dict(stage=STAGE, head=head, integrity=chk, primary=K, verdict=verdict, gates=g, detail=detail,
                horizons_secondary_except_primary=H, unreliable_stocks=bad, sensitivity=sens,
                by_stock={s: dict(n=int(len(v)), net=float(v.mean())) for s, v in z["R"].dropna().groupby(E["sym"])},
                by_size=z["R"].groupby(size_bins(E), observed=False).agg(["size", "mean"]).to_dict("index"),
@@ -278,4 +298,6 @@ def run(panels, meta, A, bad, head, chk):
 
 
 if __name__ == "__main__":
+    if sys.argv[2:] == ["prelim"]:
+        use_prelim()
     {"quality": quality, "count": counts, "freeze": freeze, "evaluate": evaluate, "prices": prices}[sys.argv[1]]()

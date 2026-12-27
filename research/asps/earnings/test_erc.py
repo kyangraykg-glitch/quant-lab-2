@@ -146,7 +146,8 @@ def test_planted_edge_is_recovered_and_absent_edge_is_not():
     assert m.sum() > 20 and (z["excess"] - base["excess"])[m].mean() == pytest.approx(0.5, abs=0.01)
 
 
-def test_full_evaluation_on_noise(tmp_path, monkeypatch):
+@pytest.mark.parametrize("stage", ["full", "prelim"])
+def test_full_evaluation_on_noise(tmp_path, monkeypatch, stage):
     """Whole pipeline (quality, count, evaluate) on random walks with fake report dates: no crash, one run only."""
     import json
 
@@ -173,10 +174,12 @@ def test_full_evaluation_on_noise(tmp_path, monkeypatch):
     monkeypatch.setattr(V, "load", lambda have: panels)
     monkeypatch.setattr(V, "integrity", lambda: {"test": True})
     monkeypatch.setattr(erc, "load_events", lambda s: meta[s])
+    monkeypatch.setattr(V, "STAGE", stage)
     V.quality()
     V.counts()
     V.evaluate()
     r, c = json.loads((tmp_path / "results.json").read_text()), json.loads((tmp_path / "counts.json").read_text())
+    assert r["verdict"].startswith("PRELIMINARY") == (stage == "prelim")
     h = r["horizons_secondary_except_primary"]["3"]
     assert h["net"]["n"] == c["events_k3"] and h["n_excess"] == c["matched"] >= 50
     assert abs(h["excess"]) < 0.5 and h["exp_2c_only"] < h["gross_exp"] and h["net"]["exp"] < h["exp_2c_only"]

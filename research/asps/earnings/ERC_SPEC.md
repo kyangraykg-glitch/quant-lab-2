@@ -195,3 +195,31 @@ The frozen exit stays the last regular-session trade, and **the verdict comes fr
 - the number of trades whose result changes sign, the distribution of the change in R, and the ten largest changes, listed individually.
 
 **Material** if any gate changes, net expectancy or excess moves by more than 0.02R, maximum drawdown moves by more than 1R, or more than 2% of trades change sign. A material difference is stated beside the verdict. It neither changes the verdict nor selects an exit rule.
+
+### A9. Preliminary evaluation on 27 stocks (owner, 2026-12-27; committed before any outcome)
+
+The owner lifted the "no partial-universe outcome" rule (A5, Coverage) for **one** preliminary development run. The provider's daily allowance is erratic, and 13 stocks are still missing.
+
+**Universe:** `prelim_universe.json`, frozen here: the 27 stocks acquired by 2026-12-26. The 40-stock universe stays the intended full evaluation. Hypothesis, signal, entry, exit, costs, controls, quality rules, S0 and gates are identical; both stages run the same code, and the full run is refused if that code has changed.
+
+**Does acquisition order bias the sample?** Requests followed the January-2016 dollar-volume ranking, fixed before any result, so selection cannot depend on earnings reactions. The sample still differs from the 40 (`evidence/prelim_universe_characteristics.csv`):
+
+| Difference | 27 acquired | 13 missing | Likely effect |
+|---|---|---|---|
+| Liquidity rank | 1–26 and 28 | 27, 29–40 | The most traded stocks: tighter spreads, probably faster price discovery. Median daily dollar volume $1,087m vs $641m |
+| Volatility (median, annualised) | 28.7% | 26.3% | No clear difference (permutation p = 0.60) |
+| Delisted during the period | **0** | **2** (AGN 2020, CELG 2019) | **Survivorship:** the preliminary sample holds no delisted stock; both were taken over |
+| Sector | all 6 financials, both telecoms, 6 of 8 technology | 4 of 7 health care, 2 of 3 staples | Heavier in financials and technology |
+
+**Assessment:** no outcome-based selection, but material differences in liquidity, survivorship and sector mix. The preliminary result speaks for these 27 stocks and is not assumed to hold for the 40.
+
+**What the preliminary result can and cannot do**
+- It is always labelled preliminary. It is not a PASS or NOT SUPPORTED verdict, whichever gates are met.
+- It cannot open the 2022–2024 confirmation, close the earnings direction, or change any rule, horizon or stock list.
+- The full run follows once the remaining 13 are queried. It contains these 27 stocks, so it is **not independent** of this result. The 13 added stocks are therefore also reported separately, as a description only.
+
+**Quality and feasibility of the 27 (volume and counts only, before any outcome)**
+- 648 reports (24 per stock), none ambiguous. Highest volume on the reaction session: 89.6% (diagnostic only). Probable timing errors: 7 of 625 checkable events (1.1%; limit 10%), excluded. No unreliable stock. Usable: **547**.
+- **S0 passes:** 366 events have at least one control (at least 46 in every year; 162 bullish, 204 bearish; median 17 controls).
+- **Matching limit:** controls exist for 98% of reactions under 1%, 97% of 1–2%, 73% of 2–4%, but only **10% above 4%**. The matched excess (S1–S3) therefore says little about large reactions; S4 covers all events.
+- **Wrong vendor dates the volume rule does not catch:** WFC 2017-03-01 and 2018-03-01 (and JPM 2019-02-26, already out as a reserved session) are annual-filing dates. The volume pattern puts the releases on 2017-01-13, 2018-01-12 and 2019-01-15. The frozen rules keep the two WFC events (2 of 547); the 120-day rule already keeps the true dates out of the controls. The audit reports the primary result without them, as a sensitivity only.
