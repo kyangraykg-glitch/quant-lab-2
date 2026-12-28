@@ -1,0 +1,17 @@
+{
+ "name": "V2_6 contemporary evaluation", "frozen": "2026-12-28, before any data request under amendment 11",
+ "authority": "owner approval 2026-12-28",
+ "periods": {"D": [2019, 2020, 2021], "R": [2022, 2023, 2024], "C": [2025, 2026]},
+ "spans": {"D": ["2019-01-01", "2021-12-31"], "R": ["2022-01-01", "2024-12-31"], "C": ["2025-01-01", "2026-12-31"],
+           "RC": ["2022-01-01", "2026-12-31"], "ALL": ["2019-01-01", "2026-12-31"]},
+ "last_session": "2026-12-18",
+ "strategy": {"config": "V2_6", "changes": [], "cells": ["A_long", "B_long"]},
+ "bootstrap": {"reps": 5000, "seed": 0, "quantile": 0.05},
+ "matched": {"draws": 100, "seed": 20261228, "max_redraws": 200},
+ "retention": {"exp_C_min": 0.10, "n_C_min": 100, "pf_C_min": 1.20, "exp_D_above": 0.0, "exp_R_above": 0.0, "boot_RC_q05_above": 0.0,
+               "years_positive_min": 6, "both_instruments_total_above": 0.0, "max_dd_ALL": 15.0, "win_ALL_min": 0.50,
+               "matched_excess_ALL_min": 0.10, "matched_percentile_ALL_above": 95.0, "matched_excess_C_above": 0.0,
+               "htc_monthly_corr_max": 0.30, "htc_ratio": "combined monthly mean/sd (ddof 1) strictly above HTC-A alone"},
+ "identity": {"R_setup": {"n": 367, "total_R": 85.21}, "R_portfolio": {"n": 336, "total_R": 54.32}, "tolerance_R": 0.006},
+ "loss_beyond_plan_R": 1.1, "small_group_n": 100
+}

@@ -33,3 +33,4 @@ SPY QQQ,2027-01-04,,CORRECTION 2026-12-27 (owner A-8): prospective,none,HTC-A re
 IWM DIA,2025-01-01,2026-12-04,CORRECTION 2026-12-27 (owner A-8): partly exposed,Lab 2 test run,not requested
 SPY QQQ,2022-01-01; 2025-01-01,2024-12-31; 2026-12-18,CORRECTION 2026-12-27 (owner A-8): reserved replay sessions: 125 and 5 (beside the 260 in 2016-2021),replay exposure,flagged; never event sessions
 SPY,2016-01-01,2024-12-31,INCIDENT 2026-12-27: downloaded without approval; files deleted,none viewed; no outcome computed,see docs/research_ledger.md; grants no permission
+SPY QQQ,2016-01-04; 2025-01-02,2024-12-31; 2026-12-18,amendment 11 (2026-12-28): V2_6 single evaluation; 2016-2018 warm-up only,V2_6 contemporary evaluation,one download; bars deleted after the run

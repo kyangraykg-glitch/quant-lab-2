@@ -1,0 +1,17 @@
+{
+ "record": "data_expansion_allocation_amendment_11",
+ "amends": "allocation.json and amendments 1-10, none of which is modified",
+ "date": "2026-12-28",
+ "status": "committed before any request under it",
+ "authority": "owner approval of 2026-12-28: one V2_6 evaluation under research/asps/v2_6_contemporary/SPECIFICATION.md",
+ "adds": {
+  "symbols": ["SPY", "QQQ"], "timeframe": "1Min", "adjustment": "split", "feed": "sip",
+  "first_et": "2016-01-04T00:00:00", "last_et": "2026-12-18T23:59:59", "requests": 22,
+  "warm_up_only": "2016-01-04 to 2018-12-31: indicators only, no entry and no result"
+ },
+ "release": "SPY and QQQ sessions 2025-01-02 through 2026-12-18, released by amendment 3 for six named candidates, are also released for V2_6 in this one evaluation",
+ "replay_reserved_sessions": "contained in the files; no entry on them; bars feed indicators and may price a trade already open; the sealed manifest is read by script only and its dates are never shown",
+ "unchanged": "sessions after 2026-12-18, all sealed and restricted sets, the HTC observation rules",
+ "storage": "git-ignored cache; deleted after the run; never committed",
+ "additional_cost": "none permitted"
+}
