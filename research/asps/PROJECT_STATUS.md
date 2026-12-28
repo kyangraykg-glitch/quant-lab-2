@@ -166,3 +166,10 @@ Gates not met: net −0.002R per trade after costs; matched excess +0.093R, not 
 | **Payoff management** | HTC's gains came mostly from holding part of the trade beyond the prior high. Early breakeven stops cost B1 56R on its older fills. Selling everything at +1R leaves V2_6 needing about 68% wins to average +0.30R |
 | **Opportunity recognition** | Pullbacks in daily uptrends (HTC) have the strongest support, on fewer than 100 trades. HTC rejected 166 SPY and QQQ setups for lack of room and took 75 (counted from committed records on 2026-12-27). Touching a level gave no advantage |
 | **Execution** | Overnight gap profits must be checked before trusting a result. They explained most of the historical profit in B1 and V2_6 |
+
+## 2026-12-28: V2_6 contemporary evaluation, failed; closed definitively
+- **One frozen run, approved by the owner.** V2_6 passed 1 of 9 retention tests. Portfolio, corrected fills, stressed costs: 2025–26 −0.121R (222 trades); 2019–26 +0.003R (872 trades), PF 1.01, drawdown 31.5R. See `v2_6_contemporary/RESULTS.md` and E-50.
+- **V2_6 is closed definitively.** No repair, variant or follow-up.
+- **HTC-A/B unchanged.** V2_6 did not improve on HTC-A alone.
+- **2025 to 2026-12-18 is now also used for V2_6.** Sessions after 2026-12-18 were not requested by this evaluation.
+- **The original objective is unchanged and has not been achieved.**

@@ -141,6 +141,14 @@ E-35 stands unchanged. **The figures below are estimates from the saved 2016–2
 |---|---|---|---|---|
 | **E-49** | **V2_6 depended on generous fills.** As published: +0.079R. Limiting 54 overnight gap exits to the +1R target: **−0.032R**; those gaps supplied 80R above target, against 57R for the whole book. Adding slippage: about −0.10R, or about +0.01R if gaps fill at the open. Same-session trades: 592, −0.058R. Widened stops: 53, −0.176R. 10% of entries came while HTC held the same instrument | Directional | Estimated from saved trades; not re-run | The exact corrected result. Delayed fills and changed entries were not simulated. 2022–24 was not estimated |
 
+### V2_6 corrected-execution evaluation (added 2026-12-28)
+
+This is an actual run. It supersedes the E-49 estimates for 2019 onward. E-35 and E-49 stay as written.
+
+| ID | Finding | Strength | Status | Source | What it does not show |
+|---|---|---|---|---|---|
+| **E-50** | **V2_6 failed under realistic fills (1 of 9 retention tests).** Portfolio, stressed: 2019–21 −0.027R (320); 2022–24 +0.115R (330); **2025–26 −0.121R (222)**; 2019–26 +0.003R (872), PF 1.01, drawdown 31.5R. Advantage over matched entries +0.074R overall, −0.042R in 2025–26. Added to HTC-A, it lowered total R and raised drawdown | Established for V2_6 | One frozen run; original results reproduced first; not independently re-derived | `v2_6_contemporary/RESULTS.md` | Corrected results for 2016–18, which were not rerun |
+
 ## 9. Not recalculated
 
 Matched controls, bootstrap ranges, HCR, IM, P-MR3, APv1, MPO, Strategy A, SSS, revised breakout, D5 and all Lab results are quoted from their reports. They could be checked further from committed files without new market data, if the owner wants it.

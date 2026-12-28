@@ -1,0 +1,30 @@
+{
+ "D": {
+  "hist_layer_equals_original": true,
+  "saved_ids_unknown": 0,
+  "n_rerun": 382,
+  "n_saved": 382,
+  "equals_saved": true
+ },
+ "R": {
+  "hist_layer_equals_original": true,
+  "R_setup": {
+   "n": 367,
+   "total_R": 85.21
+  },
+  "R_setup_equals_published": true,
+  "R_portfolio": {
+   "n": 336,
+   "total_R": 54.32
+  },
+  "R_portfolio_equals_published": true,
+  "ledger_prices": 291,
+  "ledger_prices_match": true
+ },
+ "C": {
+  "ledger_prices": 202,
+  "ledger_prices_match": true
+ },
+ "file_checksums_match": "0 of 12",
+ "passed": true
+}
